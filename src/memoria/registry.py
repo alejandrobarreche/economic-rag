@@ -51,6 +51,7 @@ embedders: Registry[type] = Registry("embedders")
 vector_stores: Registry[type] = Registry("vector_stores")
 interpreters: Registry[type] = Registry("interpreters")
 llm_providers: Registry[type] = Registry("llm_providers")
+text_repairers: Registry[type] = Registry("text_repairers")
 
 _BUILTIN_MODULES = (
     "memoria.ingest.adapters.text",
@@ -61,6 +62,8 @@ _BUILTIN_MODULES = (
     "memoria.indexing.vector_store",
     "memoria.pipeline.interpret",
     "memoria.llm.fake",
+    "memoria.llm.ollama",
+    "memoria.ingest.repair",
 )
 _loaded = False
 

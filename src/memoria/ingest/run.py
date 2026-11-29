@@ -16,6 +16,7 @@ from memoria.contracts import Document, Observation, SourceRecord, SourceStatus
 from memoria.contracts.base import Contract
 from memoria.data.store import rebuild_warehouse
 from memoria.ingest.adapters.base import AdapterError, adapter_for
+from memoria.ingest.repair import repair_documents
 from memoria.textutils import file_sha256
 
 
@@ -25,6 +26,9 @@ class SourceIngestSummary(Contract):
     source_id: str = Field(description="Fuente")
     documents: int = Field(description="Documentos producidos")
     observations: int = Field(description="Observaciones producidas")
+    repaired_chars: dict[str, int] = Field(
+        default_factory=dict, description="Caracteres «�» sustituidos, por método"
+    )
     warnings: list[str] = Field(default_factory=list, description="Avisos")
 
 
@@ -121,7 +125,8 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
             output = adapter_for(source.format, catalog).run(source, raw_dir)
         except AdapterError as exc:
             raise AdapterError(f"{source.id}: {exc}") from exc
-        documents = _inherit_coverage(source, output.documents)
+        repaired = repair_documents(settings, _inherit_coverage(source, output.documents))
+        documents = repaired.documents
         write_documents(documents_path(settings, source.id), documents)
         write_observations(observations_path(settings, source.id), output.observations)
         report.sources.append(
@@ -129,7 +134,8 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
                 source_id=source.id,
                 documents=len(documents),
                 observations=len(output.observations),
-                warnings=output.warnings,
+                repaired_chars=repaired.by_method,
+                warnings=output.warnings + repaired.warnings,
             )
         )
 
@@ -148,6 +154,35 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
     rebuild_warehouse(settings, catalog, sources, obs_files, all_documents)
     _write_manifest(settings, active)
     return report
+
+
+def repair_interim(settings: Settings, source_id: str | None = None) -> list[SourceIngestSummary]:
+    """Repara los «�» de los documentos ya extraídos en ``data/interim`` sin volver a
+    ejecutar los adaptadores (útil tras cambiar ``ingest.text_repair``)."""
+    sources = [s for s in load_sources(settings.root) if s.status == SourceStatus.active]
+    if source_id is not None:
+        sources = [s for s in sources if s.id == source_id]
+        if not sources:
+            raise ConfigError(f"La fuente «{source_id}» no está active en config/sources.yaml")
+    summaries = []
+    for source in sources:
+        path = documents_path(settings, source.id)
+        if not path.is_file() or path.stat().st_size == 0:
+            continue
+        documents = read_documents(path)
+        result = repair_documents(settings, documents)
+        if result.by_method:
+            write_documents(path, result.documents)
+        summaries.append(
+            SourceIngestSummary(
+                source_id=source.id,
+                documents=len(documents),
+                observations=0,
+                repaired_chars=result.by_method,
+                warnings=result.warnings,
+            )
+        )
+    return summaries
 
 
 def _write_manifest(settings: Settings, active: list[SourceRecord]) -> None:

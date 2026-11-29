@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import date
+from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field
 
@@ -15,6 +17,47 @@ class PageSpan(Contract):
     page: int = Field(ge=1, description="Número de página (desde 1)")
     char_start: int = Field(ge=0, description="Primer carácter (incluido)")
     char_end: int = Field(ge=0, description="Último carácter (excluido)")
+
+
+REPAIR_CHARS = (
+    "’", "‘", "“", "”", "–", "—", "•", "…", "·", "°",
+    "á", "à", "â", "ä", "é", "è", "ê", "ë", "í", "ì", "î", "ï",
+    "ó", "ò", "ô", "ö", "ú", "ù", "û", "ü", "ñ", "ç",
+    "Á", "É", "Í", "Ó", "Ú", "Ñ", "Ç", "ß", "€", "£",
+)  # fmt: skip
+
+
+class RepairMethod(StrEnum):
+    """Cómo se eligió el carácter que sustituye a un ``\ufffd``."""
+
+    llm = "llm"
+    rules = "rules"
+
+
+class CharRepair(Contract):
+    """Sustitución de un carácter que la extracción no reconoció (``\ufffd``).
+
+    La sustitución conserva la longitud del texto, así que ``position`` y ``page_spans``
+    siguen valiendo y basta poner ``\ufffd`` en ``position`` para deshacerla.
+    """
+
+    position: int = Field(ge=0, description="Posición del carácter en text_md")
+    char: str = Field(min_length=1, max_length=1, description="Carácter puesto")
+    method: RepairMethod = Field(description="llm | rules")
+    model: str | None = Field(default=None, description="Modelo, si method es llm")
+
+
+class CharRepairRequest(Contract):
+    """Lo que recibe el LLM para reparar un carácter."""
+
+    context: str = Field(description="Texto alrededor, con el carácter marcado como ⟦?⟧")
+    allowed: list[str] = Field(description="Caracteres entre los que elegir")
+
+
+class CharRepairAnswer(Contract):
+    """Respuesta del LLM: un único carácter de la lista permitida."""
+
+    char: Literal[REPAIR_CHARS] = Field(description="Carácter elegido de la lista permitida")
 
 
 class Document(Contract):
@@ -34,6 +77,10 @@ class Document(Contract):
         default_factory=list, description="Páginas, para localizar cada fragmento"
     )
     extra: dict[str, str] = Field(default_factory=dict, description="Metadatos adicionales")
+    text_repairs: list[CharRepair] = Field(
+        default_factory=list,
+        description="Caracteres no reconocidos que se han sustituido, con método y modelo",
+    )
 
 
 class Chunk(Contract):

@@ -790,7 +790,7 @@
       "properties": {
         "task": {
           "$ref": "#/$defs/LLMTask",
-          "description": "interpret | draft | semantic_check"
+          "description": "interpret | draft | semantic_check | text_repair"
         },
         "model": {
           "description": "Modelo usado",
@@ -844,7 +844,8 @@
       "enum": [
         "interpret",
         "draft",
-        "semantic_check"
+        "semantic_check",
+        "text_repair"
       ],
       "title": "LLMTask",
       "type": "string"

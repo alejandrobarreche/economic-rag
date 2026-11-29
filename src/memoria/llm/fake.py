@@ -12,6 +12,8 @@ from memoria import registry
 from memoria.config import Settings
 from memoria.contracts import (
     Catalog,
+    CharRepairAnswer,
+    CharRepairRequest,
     Claim,
     ClaimKind,
     Draft,
@@ -48,6 +50,7 @@ class FakeLLM:
     - ``interpret``: delega en el intérprete heurístico.
     - ``draft``: una afirmación por evidencia, con marcadores válidos para las de datos.
     - ``semantic_check``: todo ``supported``.
+    - ``text_repair``: el carácter que darían las reglas.
 
     ``responses`` permite inyectar, por tarea, respuestas (o excepciones) que se consumen
     en orden antes del comportamiento por defecto.
@@ -82,6 +85,8 @@ class FakeLLM:
             result = schema.model_validate(self._draft(user).model_dump())
         elif task == LLMTask.semantic_check:
             result = schema.model_validate(self._semantic(user).model_dump())
+        elif task == LLMTask.text_repair:
+            result = schema.model_validate(self._text_repair(user).model_dump())
         else:
             raise LLMOutputError(f"Tarea desconocida: {task}")
         call = LLMCall(
@@ -95,6 +100,14 @@ class FakeLLM:
         )
         self.calls.append(call)
         return result, call
+
+    def _text_repair(self, user: str) -> CharRepairAnswer:
+        from memoria.ingest.repair import MARK, rule_char
+
+        request = CharRepairRequest.model_validate_json(user)
+        i = request.context.index(MARK)
+        text = request.context.replace(MARK, "\ufffd", 1)
+        return CharRepairAnswer(char=rule_char(text, i))
 
     def _interpret(self, question: str):
         from memoria.config import load_catalog

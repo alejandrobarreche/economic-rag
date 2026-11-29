@@ -39,6 +39,15 @@ pipeline:
   semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true
 
+ingest:
+  text_repair:                    # caracteres «�» que la extracción no reconoció
+    method: rules                 # none | rules | llm; reglas: mejor resultado medido (ver decisiones.md)
+    provider: ollama              # modelo local: no usa la API ni gasta tokens
+    model: gemma3:4b
+    base_url: http://localhost:11434
+    context_chars: 60
+    timeout_s: 30
+
 llm:
   provider: none                  # none | fake | proveedor elegido en la Fase 2
   model: null

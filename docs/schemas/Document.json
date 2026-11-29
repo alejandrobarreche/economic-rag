@@ -1,6 +1,49 @@
 {
   "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
   "$defs": {
+    "CharRepair": {
+      "additionalProperties": false,
+      "description": "Sustitución de un carácter que la extracción no reconoció (``�``).\n\nLa sustitución conserva la longitud del texto, así que ``position`` y ``page_spans``\nsiguen valiendo y basta poner ``�`` en ``position`` para deshacerla.",
+      "properties": {
+        "position": {
+          "description": "Posición del carácter en text_md",
+          "minimum": 0,
+          "title": "Position",
+          "type": "integer"
+        },
+        "char": {
+          "description": "Carácter puesto",
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Char",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/RepairMethod",
+          "description": "llm | rules"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Modelo, si method es llm",
+          "title": "Model"
+        }
+      },
+      "required": [
+        "position",
+        "char",
+        "method"
+      ],
+      "title": "CharRepair",
+      "type": "object"
+    },
     "PageSpan": {
       "additionalProperties": false,
       "description": "Tramo de caracteres de ``text_md`` que corresponde a una página.",
@@ -31,6 +74,15 @@
       ],
       "title": "PageSpan",
       "type": "object"
+    },
+    "RepairMethod": {
+      "description": "Cómo se eligió el carácter que sustituye a un ``�``.",
+      "enum": [
+        "llm",
+        "rules"
+      ],
+      "title": "RepairMethod",
+      "type": "string"
     }
   },
   "additionalProperties": false,
@@ -148,6 +200,14 @@
       "description": "Metadatos adicionales",
       "title": "Extra",
       "type": "object"
+    },
+    "text_repairs": {
+      "description": "Caracteres no reconocidos que se han sustituido, con método y modelo",
+      "items": {
+        "$ref": "#/$defs/CharRepair"
+      },
+      "title": "Text Repairs",
+      "type": "array"
     }
   },
   "required": [

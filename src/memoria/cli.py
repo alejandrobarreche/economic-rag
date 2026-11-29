@@ -118,8 +118,14 @@ def _run_ingest(settings: Settings, source: str | None) -> None:
     table.add_column("Fuente")
     table.add_column("Documentos", justify="right")
     table.add_column("Observaciones", justify="right")
+    table.add_column("«�» reparados", justify="right")
     for item in report.sources:
-        table.add_row(item.source_id, str(item.documents), str(item.observations))
+        table.add_row(
+            item.source_id,
+            str(item.documents),
+            str(item.observations),
+            _repaired_text(item.repaired_chars),
+        )
     console.print(table)
     for warning in report.warnings + [w for s in report.sources for w in s.warnings]:
         console.print(f"[yellow]Aviso:[/] {warning}")
@@ -132,6 +138,37 @@ def ingest_command(
 ) -> None:
     """data/raw → data/interim + data/warehouse.duckdb."""
     _run_ingest(_settings(), source)
+
+
+def _repaired_text(by_method: dict[str, int]) -> str:
+    return ", ".join(f"{n} ({method})" for method, n in sorted(by_method.items())) or "0"
+
+
+@app.command()
+def repair(
+    source: str | None = typer.Option(None, "--source", help="Solo esta fuente"),
+    overrides: list[str] | None = SetOption,
+) -> None:
+    """Sustituye los «�» del texto ya extraído en data/interim, sin repetir la extracción."""
+    from memoria.ingest.run import repair_interim
+
+    settings = _settings(overrides)
+    try:
+        summaries = repair_interim(settings, source)
+    except ConfigError as exc:
+        _fail(str(exc))
+        return
+    method = settings.ingest.text_repair
+    model = f", modelo {method.model}" if method.method == "llm" else ""
+    table = Table(title=f"Reparación de caracteres (método {method.method}{model})")
+    table.add_column("Fuente")
+    table.add_column("Documentos", justify="right")
+    table.add_column("«�» reparados", justify="right")
+    for item in summaries:
+        table.add_row(item.source_id, str(item.documents), _repaired_text(item.repaired_chars))
+    console.print(table)
+    for warning in dict.fromkeys(w for s in summaries for w in s.warnings):
+        console.print(f"[yellow]Aviso:[/] {warning}")
 
 
 def _run_index(settings: Settings, force: bool) -> None:

@@ -19,12 +19,13 @@ class LLMTask(StrEnum):
     interpret = "interpret"
     draft = "draft"
     semantic_check = "semantic_check"
+    text_repair = "text_repair"
 
 
 class LLMCall(Contract):
     """Registro de una llamada al LLM (sin claves ni contenido sensible)."""
 
-    task: LLMTask = Field(description="interpret | draft | semantic_check")
+    task: LLMTask = Field(description="interpret | draft | semantic_check | text_repair")
     model: str = Field(description="Modelo usado")
     prompt_sha256: str = Field(description="Huella del prompt enviado")
     input_tokens: int = Field(ge=0, description="Tokens de entrada")

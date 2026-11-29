@@ -132,6 +132,26 @@ class LLMSettings(_Section):
     max_output_tokens: int = Field(default=2000, gt=0, description="Tokens máximos de salida")
     timeout_s: int = Field(default=60, gt=0, description="Tiempo máximo por llamada")
     api_key_env: str = Field(default="LLM_API_KEY", description="Variable con la clave de API")
+    base_url: str | None = Field(
+        default=None, description="URL del servidor, para proveedores locales como ollama"
+    )
+
+
+class TextRepairSettings(_Section):
+    """Reparación de caracteres no reconocidos (``\ufffd``) al extraer texto."""
+
+    method: str = Field(default="rules", description="Reparador registrado: none | rules | llm")
+    provider: str = Field(default="ollama", description="Proveedor de LLM, si method es llm")
+    model: str | None = Field(default=None, description="Modelo, si method es llm")
+    base_url: str | None = Field(default=None, description="URL del servidor local")
+    context_chars: int = Field(default=60, gt=0, description="Caracteres de contexto por lado")
+    timeout_s: int = Field(default=30, gt=0, description="Tiempo máximo por llamada")
+
+
+class IngestSettings(_Section):
+    """Ingesta."""
+
+    text_repair: TextRepairSettings = Field(default_factory=TextRepairSettings)
 
 
 class Settings(_Section):
@@ -142,6 +162,7 @@ class Settings(_Section):
     retrieval: RetrievalSettings
     pipeline: PipelineSettings
     llm: LLMSettings
+    ingest: IngestSettings = Field(default_factory=IngestSettings)
 
     _root: Path = PrivateAttr(default=Path("."))
 
@@ -405,7 +426,7 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
     except (ConfigError, ValidationError, yaml.YAMLError) as exc:
         problems.append(ConfigProblem("config/answer_templates.yaml", "(archivo)", str(exc)))
 
-    for prompt in ("interpret", "draft"):
+    for prompt in ("interpret", "draft", "text_repair"):
         if not (project_root / "config" / "prompts" / f"{prompt}.md").is_file():
             problems.append(ConfigProblem(f"config/prompts/{prompt}.md", "(archivo)", "no existe"))
 
@@ -533,6 +554,7 @@ def _registry_problems(settings: Settings) -> list[ConfigProblem]:
             registry.vector_stores,
         ),
         ("pipeline.interpreter", settings.pipeline.interpreter, registry.interpreters),
+        ("ingest.text_repair.method", settings.ingest.text_repair.method, registry.text_repairers),
     ]
     problems = [
         ConfigProblem(file, field, f"«{value}» no está registrado ({', '.join(reg.names())})")
@@ -546,6 +568,16 @@ def _registry_problems(settings: Settings) -> list[ConfigProblem]:
                 file,
                 "llm.provider",
                 f"«{settings.llm.provider}» no está registrado ({', '.join(llm_names)})",
+            )
+        )
+    repair = settings.ingest.text_repair
+    if repair.method == "llm" and repair.provider not in registry.llm_providers.names():
+        problems.append(
+            ConfigProblem(
+                file,
+                "ingest.text_repair.provider",
+                f"«{repair.provider}» no está registrado "
+                f"({', '.join(registry.llm_providers.names())})",
             )
         )
     return problems

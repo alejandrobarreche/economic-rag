@@ -18,6 +18,7 @@ TEST_SETTINGS_OVERRIDES = {
     ("retrieval", "gate", "min_dense_similarity"): 0.15,
     ("llm", "provider"): "fake",
     ("llm", "model"): "fake",
+    ("ingest", "text_repair", "provider"): "fake",
 }
 
 # Composición ficticia de la zona euro para probar agregados calculados.

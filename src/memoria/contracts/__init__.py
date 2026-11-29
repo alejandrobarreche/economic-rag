@@ -34,7 +34,16 @@ from memoria.contracts.catalog import (
     TerritoryType,
     normalize_text,
 )
-from memoria.contracts.documents import Chunk, Document, PageSpan
+from memoria.contracts.documents import (
+    REPAIR_CHARS,
+    CharRepair,
+    CharRepairAnswer,
+    CharRepairRequest,
+    Chunk,
+    Document,
+    PageSpan,
+    RepairMethod,
+)
 from memoria.contracts.evaluation import (
     EvalMetrics,
     EvalQuestion,
@@ -106,6 +115,7 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
 
 __all__ = [
     "PUBLIC_MODELS",
+    "REPAIR_CHARS",
     "Aggregation",
     "Answer",
     "AnswerSection",
@@ -114,6 +124,9 @@ __all__ = [
     "AnswerTemplate",
     "AnswerTemplates",
     "Catalog",
+    "CharRepair",
+    "CharRepairAnswer",
+    "CharRepairRequest",
     "CheckResult",
     "Chunk",
     "Citation",
@@ -155,6 +168,7 @@ __all__ = [
     "QuestionType",
     "RawFile",
     "RawFileMeta",
+    "RepairMethod",
     "ScoreKind",
     "SemanticCheckInput",
     "SemanticCheckResult",
