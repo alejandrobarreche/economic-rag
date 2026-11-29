@@ -8,113 +8,545 @@
 #   format           pdf | txt | md | html | csv | xlsx | json.
 #   origin           download (se baja con `memoria fetch`) | manual (se copia a mano
 #                    a data/raw/<id>/ junto con su _meta.yaml).
-#   url              URL de origen; obligatoria si origin es download.
-#   license          Licencia de uso.
+#   url              Archivo que se descarga o, si hay downloads, página de la fuente.
+#   downloads        Varios archivos: url, filename y, para textos, title, published,
+#                    author, episodes y period (los archivos de data/raw/ no se tocan,
+#                    así que sus metadatos van aquí).
+#   license          Licencia de uso (uso privado y académico: se anota como procedencia).
 #   downloaded_at    Fecha de descarga (AAAA-MM-DD); obligatoria si status es active.
 #   coverage         Cobertura conocida: period [inicio, fin], territories (códigos de
 #                    config/territories.yaml) y episodes (ids de config/episodes.yaml).
-#                    Lo que no se conoce con seguridad se deja vacío.
+#                    Los textos sin episodios propios en downloads heredan estos.
 #   status           candidate (en estudio, no se ingiere) | active (se ingiere).
-#   tabular_mapping  Solo datasets; obligatorio al activarlos. Columnas, layout
-#                    (long | wide_years), indicator_map, territory_map, unit_overrides
-#                    y base_years.
+#   tabular_mapping  Solo datasets; obligatorio al activarlos:
+#                      layout           long | wide_years | wide_indicators
+#                      sheet, skip_rows Hoja de Excel y filas iniciales que se saltan.
+#                      columns          territory, indicator, period y value según el layout.
+#                      frequency        annual | quarterly | monthly si el periodo es una fecha.
+#                      fixed_territory  Territorio de todas las filas si no hay columna.
+#                      indicator_map    Código de la serie (o columna) → indicador.
+#                      territory_map    Código del territorio en la fuente → catálogo.
+#                      unit_overrides   Unidad de la fuente si no es la del catálogo.
+#                      base_years       Año base de las series reales.
+#                      value_scale      Factor que se aplica al valor (p. ej. 100 o 0.000001).
 #   notes            Notas libres.
-#
-# Las candidatas no llevan URL hasta que se confirme en la Fase 1.
 
 sources:
+  # ── Datos ──────────────────────────────────────────────────────────────────
+
   - id: maddison_project
-    title: Maddison Project Database
-    publisher: Groningen Growth and Development Centre, Universidad de Groningen
+    title: Maddison Project Database 2023
+    publisher: Groningen Growth and Development Centre (Bolt y van Zanden, 2024)
     kind: dataset
     format: xlsx
-    origin: manual
-    url: null
-    license: null
-    downloaded_at: null
+    origin: download
+    url: https://dataverse.nl/api/access/datafile/421302
+    license: CC BY 4.0
+    downloaded_at: 2026-11-29
     coverage:
-      period: null
-      territories: []
+      period: [1900, 2022]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX]
       episodes: []
-    status: candidate
-    notes: PIB real por habitante y población a muy largo plazo. Versión y URL por confirmar en la Fase 1.
+    status: active
+    tabular_mapping:
+      layout: wide_indicators
+      sheet: Full data
+      columns: {territory: countrycode, period: year}
+      min_year: 1820
+      indicator_map:
+        gdppc: gdp_real_pc
+        pop: population
+      unit_overrides:
+        gdp_real_pc: dólares internacionales de 2011 (PPA) por habitante
+      base_years:
+        gdp_real_pc: 2011
+    notes: >-
+      PIB real por habitante y población a largo plazo (169 países). DOI 10.34894/INZBF2.
+      Se descartan las estimaciones anteriores a 1820, que son dispersas.
 
   - id: jst_macrohistory
-    title: Jordà-Schularick-Taylor Macrohistory Database
+    title: Jordà-Schularick-Taylor Macrohistory Database, release 6
     publisher: Òscar Jordà, Moritz Schularick y Alan M. Taylor
     kind: dataset
     format: xlsx
-    origin: manual
-    url: null
-    license: null
-    downloaded_at: null
+    origin: download
+    url: https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx
+    license: Uso académico citando la fuente
+    downloaded_at: 2026-11-29
     coverage:
-      period: null
+      period: [1870, 2020]
       territories: [ESP, DEU, FRA, ITA, PRT, IRL, GBR, USA, JPN]
       episodes: []
-    status: candidate
-    notes: Series macrofinancieras anuales de economías avanzadas desde 1870. Versión y URL por confirmar.
+    status: active
+    tabular_mapping:
+      layout: wide_indicators
+      columns: {territory: iso, period: year}
+      indicator_map:
+        unemp: unemployment_rate
+        debtgdp: public_debt_gdp
+        cpi: cpi_index
+      unit_overrides:
+        cpi_index: índice (1990 = 100)
+        public_debt_gdp: "% del PIB (deuda pública)"
+      value_scale:
+        public_debt_gdp: 100
+    notes: >-
+      18 economías avanzadas, 1870-2020, anual. La deuda viene como fracción del PIB
+      (0,95) y se pasa a porcentaje. No se usan el PIB nominal ni el comercio, que están
+      en moneda nacional histórica (pesetas, marcos…), ni rgdpmad, que repite Maddison.
 
   - id: wb_wdi
     title: World Development Indicators
     publisher: Banco Mundial
     kind: dataset
-    format: csv
-    origin: manual
-    url: null
-    license: null
-    downloaded_at: null
+    format: json
+    origin: download
+    url: https://datatopics.worldbank.org/world-development-indicators/
+    downloads:
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.PCAP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_pcap_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5000&date=1960:2025", filename: fp_cpi_totl_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=5000&date=1960:2025", filename: sl_uem_totl_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
+    license: CC BY 4.0
+    downloaded_at: 2026-11-29
     coverage:
-      period: null
-      territories: []
+      period: [1960, 2025]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, WLD, EMU, EUU]
       episodes: []
-    status: candidate
-    notes: Indicadores anuales por país y agregados (mundo, zona euro, UE). Series y URL por confirmar.
-
-  - id: imf_weo
-    title: World Economic Outlook database
-    publisher: Fondo Monetario Internacional
-    kind: dataset
-    format: xlsx
-    origin: manual
-    url: null
-    license: null
-    downloaded_at: null
-    coverage:
-      period: null
-      territories: []
-      episodes: []
-    status: candidate
-    notes: Incluye proyecciones; habrá que excluir los años futuros. Edición y URL por confirmar.
+    status: active
+    tabular_mapping:
+      layout: long
+      columns:
+        territory: countryiso3code
+        indicator: indicator.id
+        period: date
+        value: value
+      indicator_map:
+        NY.GDP.MKTP.CD: gdp_nominal
+        NY.GDP.MKTP.KD: gdp_real
+        NY.GDP.MKTP.KD.ZG: gdp_real_growth
+        NY.GDP.PCAP.KD: gdp_real_pc
+        FP.CPI.TOTL.ZG: inflation_cpi
+        SL.UEM.TOTL.ZS: unemployment_rate
+        GC.DOD.TOTL.GD.ZS: public_debt_gdp
+        NE.TRD.GNFS.ZS: trade_gdp
+        SP.POP.TOTL: population
+      unit_overrides:
+        gdp_nominal: millones de dólares corrientes
+        gdp_real: millones de dólares constantes de 2015
+        gdp_real_pc: dólares constantes de 2015 por habitante
+        unemployment_rate: "% de la población activa (estimación de la OIT)"
+        public_debt_gdp: "% del PIB (deuda del gobierno central)"
+      base_years:
+        gdp_real: 2015
+        gdp_real_growth: 2015
+        gdp_real_pc: 2015
+      value_scale:
+        gdp_nominal: 0.000001
+        gdp_real: 0.000001
+        population: 0.001
+    notes: >-
+      API v2 del Banco Mundial, un archivo por indicador. Incluye los agregados WLD
+      (mundo), EMU (zona euro), EUU (UE) y, a la espera de definir Europa y Asia, ECS
+      (Europa y Asia Central), EAS (Asia Oriental y Pacífico), SAS (Asia Meridional) y
+      LCN (América Latina y Caribe). Desempleo desde 1991; deuda solo del gobierno central.
 
   - id: eurostat
-    title: Eurostat
+    title: Eurostat (cuentas nacionales, IAPC, desempleo y deuda)
     publisher: Oficina Estadística de la Unión Europea
     kind: dataset
     format: csv
+    origin: download
+    url: https://ec.europa.eu/eurostat/data/database
+    downloads:
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CLV20_MEUR+CP_MEUR+CLV_PCH_PRE.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: nama_10_gdp.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CLV20_EUR_HAB.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: nama_10_pc.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00.ES+DE+FR+IT+PT+EL+IE+EA+EU27_2020?format=SDMX-CSV", filename: prc_hicp_aind.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: une_rt_a.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: gov_10dd_edpt1.csv}
+    license: Reutilización libre citando la fuente (Decisión 2011/833/UE)
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1995, 2025]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, EMU, EUU]
+      episodes: []
+    status: active
+    tabular_mapping:
+      layout: long
+      columns: {territory: geo, indicator: unit, period: TIME_PERIOD, value: OBS_VALUE}
+      indicator_map:
+        CP_MEUR: gdp_nominal
+        CLV20_MEUR: gdp_real
+        CLV_PCH_PRE: gdp_real_growth
+        CLV20_EUR_HAB: gdp_real_pc
+        RCH_A_AVG: inflation_cpi
+        PC_ACT: unemployment_rate
+        PC_GDP: public_debt_gdp
+      territory_map: {ES: ESP, DE: DEU, FR: FRA, IT: ITA, PT: PRT, EL: GRC, IE: IRL, EA: EMU}
+      unit_overrides:
+        gdp_nominal: millones de euros corrientes
+        gdp_real: millones de euros (volúmenes encadenados, 2020)
+        gdp_real_pc: euros por habitante (volúmenes encadenados, 2020)
+        inflation_cpi: "% (IAPC, media anual)"
+        unemployment_rate: "% de la población activa (15-74 años)"
+        public_debt_gdp: "% del PIB (deuda bruta de las administraciones públicas)"
+      base_years:
+        gdp_real: 2020
+        gdp_real_growth: 2020
+        gdp_real_pc: 2020
+    notes: >-
+      API SDMX de Eurostat: nama_10_gdp, nama_10_pc, prc_hicp_aind, une_rt_a y
+      gov_10dd_edpt1. Zona euro = EA21 (composición fija de 2026, con Bulgaria), salvo en
+      el IAPC, que no publica EA21 y usa EA (composición de cada año); UE = EU27_2020. PIB desde 1995, IAPC desde 1996, desempleo desde 2009 y deuda desde 1995.
+
+  - id: imf_weo
+    title: World Economic Outlook database, octubre de 2026
+    publisher: Fondo Monetario Internacional
+    kind: dataset
+    format: csv
     origin: manual
-    url: null
-    license: null
+    url: https://data.imf.org/datasets/WEO
+    license: Uso con cita de la fuente
     downloaded_at: null
     coverage:
-      period: null
+      period: [1980, 2025]
       territories: []
       episodes: []
     status: candidate
-    notes: Tablas concretas por elegir en la Fase 1.
+    notes: >-
+      La web del FMI bloquea las descargas automáticas: hay que bajarlo a mano desde el
+      portal de datos. Aporta los agregados del FMI (zona euro, Asia emergente y en
+      desarrollo, Europa emergente). Incluye proyecciones: se excluyen los años futuros.
 
   - id: fred
-    title: FRED
+    title: FRED (precio del petróleo WTI e IPC de EE. UU.)
     publisher: Banco de la Reserva Federal de St. Louis
     kind: dataset
     format: csv
     origin: manual
-    url: null
-    license: null
+    url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC,CPIAUCNS
+    license: Dominio público (series de fuentes oficiales de EE. UU.)
     downloaded_at: null
     coverage:
-      period: null
-      territories: []
-      episodes: []
+      period: [1913, 2025]
+      territories: [USA]
+      episodes: [oil_crises_stagflation]
     status: candidate
-    notes: Series concretas por elegir en la Fase 1.
+    notes: >-
+      FRED no responde a descargas automáticas desde este equipo: hay que bajar el CSV
+      a mano. WTISPLC (petróleo WTI, mensual, desde 1946) y CPIAUCNS (IPC, mensual,
+      desde 1913). Falta en el catálogo un indicador de precio del petróleo.
+
+  # ── Textos ─────────────────────────────────────────────────────────────────
+
+  - id: fed_history_essays
+    title: Federal Reserve History, ensayos
+    publisher: Sistema de la Reserva Federal
+    kind: document
+    format: html
+    origin: download
+    url: https://www.federalreservehistory.org/essays
+    downloads:
+      - url: https://www.federalreservehistory.org/essays/federal-reserve-act-signed
+        filename: federal-reserve-act-signed.html
+        title: "Federal Reserve Act Signed into Law"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1913, 1914]
+      - url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1929
+        filename: stock-market-crash-of-1929.html
+        title: "Stock Market Crash of 1929"
+        episodes: [great_depression]
+        period: [1929, 1929]
+      - url: https://www.federalreservehistory.org/essays/banking-panics-1930-31
+        filename: banking-panics-1930-31.html
+        title: "Banking Panics of 1930-31"
+        episodes: [great_depression]
+        period: [1930, 1931]
+      - url: https://www.federalreservehistory.org/essays/great-depression
+        filename: great-depression.html
+        title: "The Great Depression"
+        episodes: [great_depression]
+        period: [1929, 1941]
+      - url: https://www.federalreservehistory.org/essays/roosevelts-gold-program
+        filename: roosevelts-gold-program.html
+        title: "Roosevelt's Gold Program"
+        episodes: [great_depression, gold_standard_ww1_interwar]
+        period: [1933, 1934]
+      - url: https://www.federalreservehistory.org/essays/gold-reserve-act
+        filename: gold-reserve-act.html
+        title: "Gold Reserve Act of 1934"
+        episodes: [great_depression, gold_standard_ww1_interwar]
+        period: [1934, 1934]
+      - url: https://www.federalreservehistory.org/essays/bretton-woods-created
+        filename: bretton-woods-created.html
+        title: "Creation of the Bretton Woods System"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://www.federalreservehistory.org/essays/treasury-fed-accord
+        filename: treasury-fed-accord.html
+        title: "The Treasury-Fed Accord"
+        episodes: [bretton_woods_postwar]
+        period: [1951, 1951]
+      - url: https://www.federalreservehistory.org/essays/gold-convertibility-ends
+        filename: gold-convertibility-ends.html
+        title: "Nixon Ends Convertibility of US Dollars to Gold and Announces Wage/Price Controls"
+        episodes: [bretton_woods_postwar]
+        period: [1971, 1973]
+      - url: https://www.federalreservehistory.org/essays/great-inflation
+        filename: great-inflation.html
+        title: "The Great Inflation"
+        episodes: [oil_crises_stagflation]
+        period: [1965, 1982]
+      - url: https://www.federalreservehistory.org/essays/oil-shock-of-1973-74
+        filename: oil-shock-of-1973-74.html
+        title: "Oil Shock of 1973-74"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1974]
+      - url: https://www.federalreservehistory.org/essays/oil-shock-of-1978-79
+        filename: oil-shock-of-1978-79.html
+        title: "Oil Shock of 1978-79"
+        episodes: [oil_crises_stagflation]
+        period: [1978, 1979]
+      - url: https://www.federalreservehistory.org/essays/latin-american-debt-crisis
+        filename: latin-american-debt-crisis.html
+        title: "Latin American Debt Crisis of the 1980s"
+        episodes: [latam_debt_crisis]
+        period: [1982, 1989]
+      - url: https://www.federalreservehistory.org/essays/subprime-mortgage-crisis
+        filename: subprime-mortgage-crisis.html
+        title: "Subprime Mortgage Crisis"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath
+        filename: great-recession-and-its-aftermath.html
+        title: "The Great Recession and Its Aftermath"
+        episodes: [gfc_2008]
+        period: [2007, 2009]
+    license: Uso con cita de la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1913, 2010]
+      territories: [USA]
+      episodes: []
+    status: active
+    notes: Ensayos breves y revisados sobre episodios de la historia económica de EE. UU.
+
+  - id: keynes_consequences_peace
+    title: The Economic Consequences of the Peace
+    publisher: John Maynard Keynes (1919), edición de Project Gutenberg
+    kind: document
+    format: txt
+    origin: download
+    url: https://gutenberg.pglaf.org/1/5/7/7/15776/15776-0.txt
+    license: Dominio público
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1914, 1919]
+      territories: [DEU, FRA, GBR, USA]
+      episodes: [gold_standard_ww1_interwar]
+    status: active
+    notes: Texto completo en TXT. Reparaciones de guerra y economía europea tras la Primera Guerra Mundial.
+
+  - id: bretton_woods_final_act
+    title: Final Act and Related Documents, United Nations Monetary and Financial Conference
+    publisher: Departamento de Estado de EE. UU. (1944), digitalizado por FRASER
+    kind: document
+    format: pdf
+    origin: download
+    url: https://fraser.stlouisfed.org/files/docs/historical/eccles/036%5F17%5F0004.pdf
+    license: Dominio público
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1944, 1944]
+      territories: []
+      episodes: [bretton_woods_postwar]
+    status: active
+    notes: >-
+      Documento escaneado de 127 páginas con una capa de texto OCR hecha por FRASER.
+      Incluye los convenios constitutivos del FMI y del BIRD. Sirve para comparar OCR.
+
+  - id: fdic_ldc_debt_crisis
+    title: "History of the Eighties: Lessons for the Future, cap. 5: The LDC Debt Crisis"
+    publisher: Federal Deposit Insurance Corporation (1997)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.fdic.gov/bank/historical/history/191_210.pdf
+    license: Dominio público
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1970, 1989]
+      territories: [USA, MEX, BRA, ARG]
+      episodes: [latam_debt_crisis]
+    status: active
+    notes: Capítulo de 20 páginas sobre la crisis de la deuda de los países en desarrollo.
+
+  - id: ec_one_market_one_money
+    title: "One market, one money (European Economy n.º 44)"
+    publisher: Comisión Europea (1990)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://ec.europa.eu/economy_finance/publications/pages/publication7454_en.pdf
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1989, 1999]
+      territories: [EUU]
+      episodes: [globalization_euro]
+    status: active
+    notes: Evaluación de los costes y beneficios de la unión monetaria. 341 páginas escaneadas con capa de texto.
+
+  - id: ec_emu_at_10
+    title: "EMU@10: Successes and challenges after ten years of Economic and Monetary Union"
+    publisher: Comisión Europea (2008)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://ec.europa.eu/economy_finance/publications/pages/publication12682_en.pdf
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1999, 2008]
+      territories: [EMU]
+      episodes: [globalization_euro]
+    status: active
+    notes: Balance de los diez primeros años del euro (352 páginas).
+
+  - id: wto_wtr_2008_globalization
+    title: "World Trade Report 2008, sección B: Globalization and trade"
+    publisher: Organización Mundial del Comercio (2008)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.wto.org/english/res_e/booksp_e/anrep_e/wtr08-2b_e.pdf
+    license: Uso con cita de la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1850, 2008]
+      territories: [WLD]
+      episodes: [globalization_euro]
+    status: active
+    notes: Historia y causas de la globalización comercial.
+
+  - id: ec_greece_programme_2010
+    title: "The Economic Adjustment Programme for Greece (Occasional Papers n.º 61)"
+    publisher: Comisión Europea (2010)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2010/pdf/ocp61_en.pdf
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [2009, 2013]
+      territories: [GRC, EMU]
+      episodes: [euro_debt_crisis]
+    status: active
+    notes: Primer programa de rescate de Grecia.
+
+  - id: ec_spring_forecast_2020
+    title: "European Economic Forecast, Spring 2020 (Institutional Paper n.º 125)"
+    publisher: Comisión Europea (2020)
+    kind: document
+    format: pdf
+    origin: download
+    url: https://economy-finance.ec.europa.eu/system/files/2020-05/ip125_en.pdf
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [2019, 2021]
+      territories: [EUU, EMU, ESP, DEU, FRA, ITA]
+      episodes: [covid19]
+    status: active
+    notes: Previsiones de primavera de 2020, con el primer impacto de la pandemia por país.
+
+  - id: central_bank_speeches
+    title: Discursos y comunicados de bancos centrales
+    publisher: Reserva Federal y Banco Central Europeo
+    kind: document
+    format: html
+    origin: download
+    url: https://www.ecb.europa.eu/press/key/html/index.en.html
+    downloads:
+      - url: https://www.federalreserve.gov/boarddocs/speeches/2002/20021108/
+        filename: bernanke_2002_friedman.html
+        title: "Ben S. Bernanke: On Milton Friedman's Ninetieth Birthday"
+        published: 2002-11-08
+        author: Ben S. Bernanke
+        episodes: [great_depression]
+        period: [1929, 1933]
+      - url: https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html
+        filename: draghi_2012_london.html
+        title: "Mario Draghi: Verbatim of the remarks made at the Global Investment Conference in London"
+        published: 2012-07-26
+        author: Mario Draghi
+        episodes: [euro_debt_crisis]
+        period: [2010, 2012]
+      - url: https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html
+        filename: ecb_2020_pepp.html
+        title: "ECB announces €750 billion Pandemic Emergency Purchase Programme (PEPP)"
+        published: 2020-03-18
+        episodes: [covid19]
+        period: [2020, 2020]
+    license: Uso con cita de la fuente
+    downloaded_at: 2026-11-29
+    coverage:
+      period: [1929, 2020]
+      territories: [USA, EMU]
+      episodes: []
+    status: active
+    notes: Bernanke reconoce el papel de la Fed en la Gran Depresión; Draghi, «whatever it takes»; el BCE lanza el PEPP.
+
+  - id: bde_crisis_2008_2014
+    title: Informe sobre la crisis financiera y bancaria en España, 2008-2014
+    publisher: Banco de España (2017)
+    kind: document
+    format: pdf
+    origin: manual
+    url: https://repositorio.bde.es/handle/123456789/15112
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: null
+    coverage:
+      period: [2000, 2014]
+      territories: [ESP]
+      episodes: [gfc_2008, euro_debt_crisis]
+    status: candidate
+    notes: En español. La web del Banco de España falla con descargas automáticas; hay que bajarlo a mano.
+
+  - id: bde_informe_anual_2020
+    title: Informe Anual 2020
+    publisher: Banco de España (2021)
+    kind: document
+    format: pdf
+    origin: manual
+    url: https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2020.html
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: null
+    coverage:
+      period: [2020, 2021]
+      territories: [ESP]
+      episodes: [covid19]
+    status: candidate
+    notes: En español; el capítulo 1 trata el impacto económico de la pandemia. Descarga manual.
+
+  - id: pactos_moncloa
+    title: Los Pactos de la Moncloa (texto completo)
+    publisher: Presidencia del Gobierno (1977)
+    kind: document
+    format: pdf
+    origin: manual
+    url: https://www.mpr.gob.es/servicios2/publicaciones/vol17/descarga/Coleccion-Informe-17-Los-Pactos-de-la-Moncloa.pdf
+    license: Reutilización autorizada citando la fuente
+    downloaded_at: null
+    coverage:
+      period: [1977, 1978]
+      territories: [ESP]
+      episodes: [oil_crises_stagflation]
+    status: candidate
+    notes: En español. Respuesta española a la crisis del petróleo y la inflación. La web devuelve HTML a las descargas automáticas.

@@ -29,16 +29,18 @@ territories:
     name_es: Zona euro
     type: economic_area
     members: []
-    source_codes: {}
+    source_codes: {eurostat: EA21}
     synonyms_es: [eurozona, zona del euro, area del euro, union monetaria europea, uem]
-    notes: La composición cambia con el tiempo; se fija en la Fase 1.
+    notes: >-
+      Agregados de cada fuente. Eurostat EA21 = composición fija de 2026 (21 países, con
+      Bulgaria); Banco Mundial EMU = zona euro según su clasificación vigente.
   - code: EUU
     name_es: Unión Europea
     type: economic_area
     members: []
-    source_codes: {}
+    source_codes: {eurostat: EU27_2020}
     synonyms_es: [ue]
-    notes: La composición cambia con el tiempo; se fija en la Fase 1.
+    notes: Agregados de cada fuente. Eurostat EU27_2020 = 27 países (sin Reino Unido); Banco Mundial EUU, igual.
   - code: EUROPE
     name_es: Europa
     type: region

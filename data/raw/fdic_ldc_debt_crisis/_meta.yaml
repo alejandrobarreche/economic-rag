@@ -1,0 +1,8 @@
+source_id: fdic_ldc_debt_crisis
+url: https://www.fdic.gov/bank/historical/history/191_210.pdf
+downloaded_at: '2026-11-29T19:32:36.168305Z'
+files:
+- name: 191_210.pdf
+  url: https://www.fdic.gov/bank/historical/history/191_210.pdf
+  sha256: 2f4d434f181784326a96457f1fca352d51a49ae1c603b2736c4d0b2e1c037e06
+  bytes: 312680

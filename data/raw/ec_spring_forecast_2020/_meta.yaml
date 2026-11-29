@@ -1,0 +1,8 @@
+source_id: ec_spring_forecast_2020
+url: https://economy-finance.ec.europa.eu/system/files/2020-05/ip125_en.pdf
+downloaded_at: '2026-11-29T19:34:04.179549Z'
+files:
+- name: ip125_en.pdf
+  url: https://economy-finance.ec.europa.eu/system/files/2020-05/ip125_en.pdf
+  sha256: 4281ffd6b51e89764671f1964544611685dcf3f96d0dbc293250ff8d82f28c9f
+  bytes: 3485301

@@ -1,0 +1,16 @@
+source_id: central_bank_speeches
+url: https://www.ecb.europa.eu/press/key/html/index.en.html
+downloaded_at: '2026-11-29T19:34:08.311778Z'
+files:
+- name: bernanke_2002_friedman.html
+  url: https://www.federalreserve.gov/boarddocs/speeches/2002/20021108/
+  sha256: 93e6146bea1b89690af2c960ce9bc020afd83cf6d5d1d19226aefcbb7a17c48e
+  bytes: 42309
+- name: draghi_2012_london.html
+  url: https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html
+  sha256: a5cb4084f1f6d3c4a8d8fa224e58240a2004b06f46a69eda7f236eaa7cd656cb
+  bytes: 108263
+- name: ecb_2020_pepp.html
+  url: https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html
+  sha256: dfdce62944a3afe03de91d651d755107d8036c38b350e1b6bfbfc1b44ab78c24
+  bytes: 105302
