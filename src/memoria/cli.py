@@ -332,3 +332,32 @@ def diagram(overrides: list[str] | None = SetOption) -> None:
     typer.echo(flow_mermaid(settings), nl=False)
     typical, maximum = llm_calls(settings)
     typer.echo(f"%% Llamadas al LLM: {typical} en el caso normal, hasta {maximum} con reintentos")
+
+
+@app.command()
+def quality() -> None:
+    """Informe de calidad por etapas: bandeja, fuentes, textos, datos, fragmentos e índice."""
+    from memoria.quality.report import build_report
+
+    report = build_report(_settings())
+    colors = {"ok": "green", "info": "blue", "warn": "yellow", "error": "red"}
+    for stage in report.stages:
+        metrics = " · ".join(f"{m.label}: {m.value}" for m in stage.metrics)
+        console.print(f"\n[bold]{stage.title}[/]  {metrics}")
+        for c in stage.checks:
+            if c.severity != "ok":
+                console.print(f"  [{colors[c.severity]}]{c.severity:5}[/] {c.title}: {c.message}")
+    r = report.reviews
+    console.print(f"\nPáginas revisadas a mano: {r.reviewed} de {r.population}")
+
+
+@app.command()
+def panel(port: int = typer.Option(8765, "--port", help="Puerto local")) -> None:
+    """Abre el panel de calidad en http://127.0.0.1:<puerto> (requiere el grupo web)."""
+    try:
+        from memoria.quality.panel import serve
+    except ImportError:
+        _fail('Instala la interfaz web: pip install -e ".[dev,web]"')
+        return
+    console.print(f"Panel de calidad en [bold]http://127.0.0.1:{port}[/] (Ctrl+C para salir)")
+    serve(_settings(), port=port)

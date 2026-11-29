@@ -211,6 +211,8 @@ class ProjectPaths:
     warehouse: Path
     eval: Path
     docs: Path
+    inbox: Path
+    page_reviews: Path
 
     @classmethod
     def from_root(cls, root: Path, data_dir: str = "data") -> ProjectPaths:
@@ -227,6 +229,8 @@ class ProjectPaths:
             warehouse=data / "warehouse.duckdb",
             eval=root / "eval",
             docs=root / "docs",
+            inbox=root / "bandeja",
+            page_reviews=root / "eval" / "page_reviews.jsonl",
         )
 
 

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de calidad</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1d2433; --muted: #657085; --line: #e3e1da;
+  --accent: #1f5fbf; --accent-soft: #e6eefb;
+  --ok: #1e8a4c; --ok-soft: #e3f4ea; --info: #4a6fa5; --info-soft: #e8eef7;
+  --warn: #b26a00; --warn-soft: #fbf0dc; --error: #c0392b; --error-soft: #fbe5e2;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171d; --panel: #1c2028; --ink: #e6e8ec; --muted: #9aa3b2; --line: #2c323d;
+    --accent: #7aa7ee; --accent-soft: #23314a;
+    --ok: #4cc283; --ok-soft: #1c3227; --info: #8fb0de; --info-soft: #222d3d;
+    --warn: #f0b04a; --warn-soft: #3a2f1b; --error: #f07a6c; --error-soft: #3d2220;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel);
+  border-bottom: 1px solid var(--line); padding: 10px 24px; display: flex; gap: 24px;
+  align-items: center; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; white-space: nowrap; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; }
+nav button { border: 0; background: none; color: var(--muted); padding: 7px 12px;
+  border-radius: 8px; font: inherit; cursor: pointer; }
+nav button.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.spacer { flex: 1; }
+.stamp { color: var(--muted); font-size: 13px; }
+button.primary, button.ghost { font: inherit; border-radius: 8px; padding: 6px 12px;
+  cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+section.view { display: none; } section.view.active { display: block; }
+h2 { font-size: 20px; margin: 0 0 4px; } h3 { font-size: 15px; margin: 0 0 8px; }
+p.lead { color: var(--muted); margin: 0 0 20px; max-width: 900px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px; }
+.pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px; margin-bottom: 24px; }
+.stage { position: relative; cursor: pointer; }
+.stage:hover { border-color: var(--accent); }
+.stage .top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.stage .n { color: var(--muted); font-size: 12px; font-weight: 600; }
+.stage dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px;
+  font-size: 13px; }
+.stage dt { color: var(--muted); } .stage dd { margin: 0; text-align: right;
+  font-variant-numeric: tabular-nums; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.sev-ok { background: var(--ok); } .sev-info { background: var(--info); }
+.sev-warn { background: var(--warn); } .sev-error { background: var(--error); }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px;
+  font-weight: 600; white-space: nowrap; }
+.b-ok { background: var(--ok-soft); color: var(--ok); }
+.b-info { background: var(--info-soft); color: var(--info); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-error { background: var(--error-soft); color: var(--error); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px;
+  text-transform: uppercase; letter-spacing: .03em; padding: 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--accent-soft); }
+.steps { display: flex; gap: 3px; }
+.steps span { width: 22px; height: 6px; border-radius: 3px; background: var(--line); }
+.steps span.on { background: var(--ok); }
+.check { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.check summary { display: flex; gap: 10px; align-items: baseline; cursor: pointer;
+  list-style: none; }
+.check summary::-webkit-details-marker { display: none; }
+.check .title { font-weight: 600; min-width: 260px; }
+.check .msg { color: var(--muted); }
+.check .fix { margin: 8px 0 4px 0; font-size: 14px; }
+.check ul { margin: 6px 0 0; padding-left: 18px; font-family: var(--mono); font-size: 12.5px;
+  color: var(--muted); }
+.stagehead { display: flex; align-items: center; gap: 8px; margin: 22px 0 4px; }
+.toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+select, input[type=text] { font: inherit; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .review { grid-template-columns: 1fr; } }
+.pageimg { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+pre.pagetext { white-space: pre-wrap; word-break: break-word; font-family: var(--mono);
+  font-size: 12.5px; margin: 0; max-height: 80vh; overflow: auto; }
+mark.bad { background: var(--error-soft); color: var(--error); border-radius: 2px; }
+.chunk { border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 8px;
+  font-size: 13px; }
+.chunk .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.chunk pre { white-space: pre-wrap; font-family: var(--mono); font-size: 12px; margin: 0;
+  max-height: 180px; overflow: auto; }
+.verdicts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.verdicts button { font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.verdicts button.v-ok:hover, .verdicts button.v-ok.sel { background: var(--ok-soft); border-color: var(--ok); }
+.verdicts button.v-minor:hover, .verdicts button.v-minor.sel { background: var(--warn-soft); border-color: var(--warn); }
+.verdicts button.v-bad:hover, .verdicts button.v-bad.sel { background: var(--error-soft); border-color: var(--error); }
+kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line);
+  border-radius: 4px; padding: 0 4px; color: var(--muted); }
+.big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); } .small { font-size: 13px; }
+.bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; display: flex; }
+.bar span { display: block; height: 100%; }
+svg text { fill: var(--muted); font-size: 11px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 8px; }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+#toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: var(--bg);
+  padding: 10px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Memoria económica · Calidad</h1>
+  <nav id="nav">
+    <button data-view="summary" class="active">Resumen</button>
+    <button data-view="checks">Comprobaciones</button>
+    <button data-view="sources">Fuentes</button>
+    <button data-view="review">Revisar páginas</button>
+    <button data-view="series">Series</button>
+    <button data-view="guide">Qué se puede controlar</button>
+  </nav>
+  <div class="spacer"></div>
+  <span class="stamp" id="stamp"></span>
+  <button class="primary" id="refresh">Actualizar</button>
+</header>
+
+<main>
+<section class="view active" id="v-summary">
+  <h2>Del archivo al índice</h2>
+  <p class="lead">Cada tarjeta es una etapa del flujo, con sus cifras y el peor resultado de sus
+    comprobaciones. Pulsa una tarjeta para ver el detalle.</p>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Fuentes por etapa</h3>
+      <p class="muted small">Registrada → descargada → ingerida → indexada (los datos no se
+        indexan: terminan en el almacén).</p>
+      <table id="funnel"></table>
+    </div>
+    <div class="card" id="reviewcard"></div>
+  </div>
+</section>
+
+<section class="view" id="v-checks">
+  <h2>Comprobaciones automáticas</h2>
+  <p class="lead">Señalan candidatos a revisar, no prueban que algo esté bien o mal. Los avisos
+    (ámbar) y errores (rojo) piden atención; lo azul es informativo.</p>
+  <div class="toolbar">
+    <label><input type="checkbox" id="onlyproblems" checked> Solo lo que no está en verde</label>
+  </div>
+  <div id="checklist"></div>
+</section>
+
+<section class="view" id="v-sources">
+  <h2>Fuentes</h2>
+  <p class="lead">Pulsa una fuente de textos para ver sus documentos y abrir sus páginas.</p>
+  <div class="card"><table id="sourcetable"></table></div>
+  <div class="card" id="sourcedetail" style="margin-top:16px; display:none"></div>
+</section>
+
+<section class="view" id="v-review">
+  <h2>Revisar páginas</h2>
+  <p class="lead">Compara el original con el texto extraído y marca la página. Con una muestra
+    al azar se estima qué parte del corpus está mal extraída. Atajos: <kbd>1</kbd> bien,
+    <kbd>2</kbd> errores menores, <kbd>3</kbd> mal, <kbd>←</kbd> <kbd>→</kbd> página,
+    <kbd>R</kbd> otra al azar.</p>
+  <div class="toolbar">
+    <button class="primary" id="rnd">Página al azar sin revisar</button>
+    <button class="ghost" id="rndocr">Al azar entre las de OCR</button>
+    <span class="muted small" id="pageinfo"></span>
+    <div class="spacer"></div>
+    <button class="ghost" id="prev">← Anterior</button>
+    <select id="pagesel"></select>
+    <button class="ghost" id="next">Siguiente →</button>
+  </div>
+  <div id="reviewbody" class="empty">Elige una página al azar o abre un documento desde «Fuentes».</div>
+</section>
+
+<section class="view" id="v-series">
+  <h2>Series por fuente</h2>
+  <p class="lead">Mismo indicador y territorio, una línea por fuente: se ven a simple vista las
+    discrepancias, los huecos y los saltos de escala.</p>
+  <div class="toolbar">
+    <select id="indsel"></select>
+    <select id="tersel"></select>
+    <label><input type="checkbox" id="logscale"> Escala logarítmica</label>
+    <span class="muted small" id="seriesinfo"></span>
+  </div>
+  <div class="card"><div id="chart" class="empty">Elige indicador y territorio.</div></div>
+</section>
+
+<section class="view" id="v-guide">
+  <h2>Hasta dónde se puede controlar la calidad</h2>
+  <p class="lead">Cuatro niveles, de lo automático y barato a lo manual y fiable.</p>
+  <div class="grid2">
+    <div class="card"><h3>1 · Integridad (automático, exacto)</h3>
+      <p>Que no falte nada y nada se haya alterado: cada fuente activa tiene archivos, su
+      <code>_meta.yaml</code> y la misma huella sha256 que al descargarla; todo lo descargado está
+      ingerido, todo lo ingerido está fragmentado y el índice corresponde a los textos actuales.
+      Si esto está en verde, la cadena está completa.</p></div>
+    <div class="card"><h3>2 · Señales de problema (automático, heurístico)</h3>
+      <p>Páginas vacías, caracteres raros, fragmentos muy cortos o repetidos, índices, valores
+      extremos, saltos de escala, años de proyección, discrepancias entre fuentes. Encuentran
+      candidatos, pero no saben si un salto es la hiperinflación alemana o un error de unidad:
+      eso lo decides tú mirando la serie o la página.</p></div>
+    <div class="card"><h3>3 · Fidelidad (manual, por muestreo)</h3>
+      <p>Si el texto de una página dice lo mismo que el original solo se sabe mirándolo. Revisar
+      todas las páginas es inviable, pero una <b>muestra al azar</b> da una estimación con margen:
+      si revisas 30 páginas y ninguna está mal, la proporción real de páginas mal extraídas es,
+      con un 95 % de confianza, inferior al 11 %; con 60 páginas, inferior al 6 %. Las páginas
+      con OCR merecen una muestra aparte. Las revisiones se guardan en
+      <code>eval/page_reviews.jsonl</code> y se invalidan solas si el texto cambia.</p></div>
+    <div class="card"><h3>4 · Utilidad (automático, con el banco)</h3>
+      <p>Que la evidencia correcta aparezca al preguntar: <code>memoria eval</code> mide en qué
+      porcentaje de preguntas sale la fuente esperada. Es la prueba de extremo a extremo, pero
+      solo cubre lo que pregunta el banco.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Lo que no se puede comprobar aquí</h3>
+    <p>Que una fuente sea fiable o la adecuada (es criterio tuyo al elegirla), que los datos del
+    organismo sean correctos en origen, ni la calidad de las respuestas del LLM, que se mide en la
+    Fase 5 con la verificación y el banco.</p></div>
+</section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => typeof v === "number" ? v.toLocaleString("es-ES") : esc(v);
+const SEV = {ok: "Bien", info: "Info", warn: "Aviso", error: "Error"};
+const ORDER = ["ok", "info", "warn", "error"];
+const STEP = {registered: 1, downloaded: 2, ingested: 3, indexed: 4};
+let report = null, current = null, seriesOptions = [];
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.headers.get("content-type")?.includes("json") ? r.json() : r;
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800); }
+function worst(checks) { return checks.reduce((w, c) => ORDER.indexOf(c.severity) > ORDER.indexOf(w) ? c.severity : w, "ok"); }
+
+function show(view) {
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("active", s.id === "v-" + view));
+  if (view === "series" && !seriesOptions.length) loadSeriesOptions();
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => show(b.dataset.view));
+
+async function load(refresh = false) {
+  $("#refresh").disabled = true; $("#refresh").textContent = "Calculando…";
+  try { report = await api("/api/report" + (refresh ? "?refresh=true" : "")); render(); }
+  catch (e) { toast("Error: " + e.message); }
+  $("#refresh").disabled = false; $("#refresh").textContent = "Actualizar";
+}
+$("#refresh").onclick = () => load(true);
+
+function render() {
+  $("#stamp").textContent = "Calculado " + new Date(report.generated_at).toLocaleString("es-ES");
+  $("#pipeline").innerHTML = report.stages.map((s, i) => {
+    const sev = worst(s.checks);
+    const problems = s.checks.filter(c => c.severity === "warn" || c.severity === "error").length;
+    return `<div class="card stage" data-stage="${s.id}">
+      <div class="top"><span class="dot sev-${sev}"></span><span class="n">${i + 1}</span>
+      <h3 style="margin:0">${esc(s.title)}</h3></div>
+      <dl>${s.metrics.map(m => `<dt title="${esc(m.hint)}">${esc(m.label)}</dt><dd>${fmt(m.value)}</dd>`).join("")}</dl>
+      <div class="small muted" style="margin-top:8px">${problems ? `${problems} comprobaciones con avisos` : "Sin avisos"}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".stage").forEach(el => el.onclick = () => {
+    show("checks"); $("#onlyproblems").checked = false; renderChecks();
+    document.getElementById("st-" + el.dataset.stage)?.scrollIntoView({behavior: "smooth"}); });
+
+  $("#funnel").innerHTML = `<tr><th>Fuente</th><th>Tipo</th><th>Etapa</th><th class="num">Avisos</th></tr>` +
+    report.sources.map(s => {
+      const step = stepOf(s), n = s.kind === "dataset" ? 3 : 4;
+      return `<tr><td>${esc(s.source_id)}</td><td>${s.kind === "dataset" ? "datos" : "texto"}</td>
+        <td><div class="steps">${Array.from({length: n}, (_, i) => `<span class="${i < STEP[step] ? "on" : ""}"></span>`).join("")}</div></td>
+        <td class="num">${s.issues ? `<span class="badge b-warn">${s.issues}</span>` : ""}</td></tr>`;
+    }).join("");
+  renderReviewCard(); renderChecks(); renderSources();
+}
+function stepOf(s) {
+  if (s.kind === "dataset") return s.observations ? "ingested" : s.files ? "downloaded" : "registered";
+  return s.chunks ? "indexed" : s.documents ? "ingested" : s.files ? "downloaded" : "registered";
+}
+
+function renderReviewCard() {
+  const r = report.reviews;
+  const pct = v => v == null ? "—" : (v * 100).toLocaleString("es-ES", {maximumFractionDigits: 1}) + " %";
+  const w = n => r.reviewed ? (100 * n / r.reviewed) + "%" : "0";
+  $("#reviewcard").innerHTML = `<h3>Revisión manual de páginas</h3>
+    <div style="display:flex; gap:28px; align-items:flex-end; margin:6px 0 12px">
+      <div><div class="big">${r.reviewed}</div><div class="muted small">de ${fmt(r.population)} páginas revisadas</div></div>
+      <div><div class="big">${pct(r.bad_rate)}</div><div class="muted small">mal extraídas en la muestra</div></div>
+      <div><div class="big">${r.reviewed ? "≤ " + pct(r.bad_rate_upper) : "—"}</div><div class="muted small">en todo el corpus (95 %)</div></div>
+    </div>
+    <div class="bar"><span style="width:${w(r.ok)}; background:var(--ok)"></span><span style="width:${w(r.minor)}; background:var(--warn)"></span><span style="width:${w(r.bad)}; background:var(--error)"></span></div>
+    <p class="small muted">${r.ok} bien · ${r.minor} con errores menores · ${r.bad} mal${r.stale ? ` · ${r.stale} revisiones caducadas (el texto cambió)` : ""}.
+    ${r.reviewed < 30 ? `Con 30 páginas al azar la estimación ya es útil.` : ""}</p>
+    <button class="primary" onclick="show('review'); randomPage(false)">Revisar una página al azar</button>`;
+}
+
+function renderChecks() {
+  const only = $("#onlyproblems").checked;
+  $("#checklist").innerHTML = report.stages.map(s => {
+    const checks = s.checks.filter(c => !only || c.severity !== "ok");
+    if (!checks.length) return only ? "" : `<div class="stagehead" id="st-${s.id}"><h3 style="margin:0">${esc(s.title)}</h3></div>`;
+    return `<div class="stagehead" id="st-${s.id}"><span class="dot sev-${worst(s.checks)}"></span><h3 style="margin:0">${esc(s.title)}</h3></div>
+      <div class="card">${checks.map(c => `<details class="check"${c.severity === "error" ? " open" : ""}>
+        <summary><span class="badge b-${c.severity}">${SEV[c.severity]}</span>
+        <span class="title">${esc(c.title)}</span><span class="msg">${esc(c.message)}</span></summary>
+        ${c.how_to_fix ? `<div class="fix">→ ${esc(c.how_to_fix)}</div>` : ""}
+        ${c.examples.length ? `<ul>${c.examples.map(e => `<li>${esc(e)}</li>`).join("")}</ul>${c.count > c.examples.length ? `<div class="small muted">… y ${fmt(c.count - c.examples.length)} más</div>` : ""}` : ""}
+      </details>`).join("")}</div>`;
+  }).join("") || `<div class="empty">Todo en verde.</div>`;
+}
+$("#onlyproblems").onchange = renderChecks;
+
+function renderSources() {
+  $("#sourcetable").innerHTML = `<tr><th>Fuente</th><th>Tipo</th><th>Formato</th><th class="num">Archivos</th>
+    <th class="num">MB</th><th class="num">Docs</th><th class="num">Págs.</th><th class="num">OCR</th>
+    <th class="num">Obs.</th><th class="num">Fragm.</th><th>Años</th><th class="num">Avisos</th></tr>` +
+    report.sources.map(s => `<tr class="${s.kind === "document" ? "click" : ""}" data-id="${esc(s.source_id)}" data-kind="${s.kind}">
+      <td><b>${esc(s.source_id)}</b><div class="small muted">${esc(s.title)}</div></td>
+      <td>${s.kind === "dataset" ? "datos" : "texto"}</td><td>${esc(s.format)}</td>
+      <td class="num">${s.files}</td><td class="num">${(s.raw_bytes / 1e6).toFixed(1)}</td>
+      <td class="num">${s.documents || ""}</td><td class="num">${s.pages ? fmt(s.pages) : ""}</td>
+      <td class="num">${s.ocr_pages || ""}</td><td class="num">${s.observations ? fmt(s.observations) : ""}</td>
+      <td class="num">${s.chunks ? fmt(s.chunks) : ""}</td><td>${s.years ? s.years.join("–") : ""}</td>
+      <td class="num">${s.issues ? `<span class="badge b-warn">${s.issues}</span>` : ""}</td></tr>`).join("");
+  document.querySelectorAll("#sourcetable tr.click").forEach(tr => tr.onclick = () => openSource(tr.dataset.id));
+}
+
+async function openSource(id) {
+  const docs = await api(`/api/sources/${encodeURIComponent(id)}/documents`);
+  const box = $("#sourcedetail"); box.style.display = "block";
+  box.innerHTML = `<h3>${esc(id)} · documentos</h3><table><tr><th>Documento</th><th class="num">Págs.</th>
+    <th class="num">Caracteres</th><th class="num">OCR</th><th class="num">«&#xFFFD;» reparados</th><th class="num">Fragm.</th>
+    <th class="num">Revisadas</th><th></th></tr>` +
+    docs.map(d => `<tr><td>${esc(d.title)}<div class="small muted">${esc(d.doc_id)}</div></td>
+      <td class="num">${d.pages}</td><td class="num">${fmt(d.chars)}</td>
+      <td class="num">${d.ocr_pages.length ? d.ocr_pages.join(", ") : ""}</td><td class="num">${d.repaired || ""}</td>
+      <td class="num">${fmt(d.chunks)}</td><td class="num">${d.reviewed || ""}</td>
+      <td>${d.pages ? `<button class="ghost" data-doc="${esc(d.doc_id)}" data-page="${d.ocr_pages[0] || 1}">Abrir</button>` : `<span class="small muted">sin páginas</span>`}</td></tr>`).join("") + `</table>`;
+  box.querySelectorAll("button[data-doc]").forEach(b => b.onclick = () => { show("review"); openPage(b.dataset.doc, +b.dataset.page); });
+  box.scrollIntoView({behavior: "smooth"});
+}
+
+function highlight(text) {
+  return esc(text).replace(/�/g, '<mark class="bad">&#xFFFD;</mark>')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, c => `<mark class="bad" title="carácter de control">\\x${c.charCodeAt(0).toString(16).padStart(2, "0")}</mark>`);
+}
+
+async function openPage(docId, page) {
+  try { current = await api(`/api/documents/${encodeURIComponent(docId)}/pages/${page}`); }
+  catch (e) { toast(e.message); return; }
+  const c = current;
+  $("#pagesel").innerHTML = c.pages.map(p => `<option ${p === c.page ? "selected" : ""}>${p}</option>`).join("");
+  $("#pageinfo").textContent = `${c.source_id} · ${c.title} · página ${c.page} de ${c.pages.length}`;
+  const ext = {text_layer: "capa de texto del PDF", ocr: "OCR", vlm: "modelo de visión"}[c.extraction] || "sin dato";
+  const chars = c.text.replace(/\s/g, "").length;
+  $("#reviewbody").className = "";
+  $("#reviewbody").innerHTML = `<div class="card" style="margin-bottom:16px">
+      <div class="verdicts">
+        <b>¿El texto extraído recoge bien la página?</b>
+        <button class="v-ok ${c.review?.verdict === "ok" ? "sel" : ""}" data-v="ok">Bien <kbd>1</kbd></button>
+        <button class="v-minor ${c.review?.verdict === "minor" ? "sel" : ""}" data-v="minor">Errores menores <kbd>2</kbd></button>
+        <button class="v-bad ${c.review?.verdict === "bad" ? "sel" : ""}" data-v="bad">Mal <kbd>3</kbd></button>
+        <input type="text" id="note" placeholder="Qué falla (opcional)" value="${esc(c.review?.note || "")}" style="flex:1; min-width:200px">
+      </div>
+      <div class="small muted" style="margin-top:6px">Errores menores: un carácter o un guion de más, una tabla algo desordenada. Mal: falta texto, el orden no se entiende o las cifras no coinciden.
+      ${c.review ? ` · Revisada el ${new Date(c.review.reviewed_at).toLocaleDateString("es-ES")}` : ""}</div>
+    </div>
+    <div class="review">
+      <div class="card"><h3>Original</h3>${c.has_pdf ? `<img class="pageimg" src="/api/documents/${encodeURIComponent(c.doc_id)}/pages/${c.page}/image" alt="Página ${c.page} del original">` : `<div class="empty">No hay PDF original (texto plano o web).</div>`}</div>
+      <div class="card"><h3>Texto extraído <span class="badge b-${c.extraction === "ocr" ? "warn" : "info"}">${ext}</span> <span class="small muted">${fmt(chars)} caracteres</span></h3>
+        <pre class="pagetext">${highlight(c.text) || '<span class="muted">(vacía)</span>'}</pre></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Fragmentos que incluyen esta página (${c.chunks.length})</h3>
+      ${c.chunks.map(ch => `<div class="chunk"><div class="meta"><b>${esc(ch.chunk_id)}</b> · ${ch.kind === "table" ? "tabla" : "texto"} · ${fmt(ch.char_count)} car. · págs. ${ch.page_start}${ch.page_end !== ch.page_start ? "–" + ch.page_end : ""}
+        ${ch.years_mentioned.length ? " · años " + ch.years_mentioned.slice(0, 8).join(", ") : ""}${ch.repaired_chars ? ` · ${ch.repaired_chars} «&#xFFFD;» reparados` : ""}</div>
+        <div class="meta">${esc((ch.embed_text || "").split("\n")[0])}</div><pre>${highlight(ch.text)}</pre></div>`).join("") || `<div class="muted small">Ningún fragmento: puede estar vacía o el índice es antiguo.</div>`}
+    </div>`;
+  document.querySelectorAll(".verdicts button").forEach(b => b.onclick = () => saveVerdict(b.dataset.v));
+}
+
+async function saveVerdict(v) {
+  if (!current) return;
+  await api("/api/reviews", {method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({doc_id: current.doc_id, page: current.page, verdict: v, note: $("#note")?.value || ""})});
+  report = await api("/api/report"); renderReviewCard();
+  toast({ok: "Marcada como bien", minor: "Marcada con errores menores", bad: "Marcada como mal"}[v]);
+  randomPage(current.extraction === "ocr" && lastRandomOcr);
+}
+
+let lastRandomOcr = false;
+async function randomPage(ocr) {
+  lastRandomOcr = ocr;
+  try { const p = await api(`/api/pages/random?ocr=${ocr}`); openPage(p.doc_id, p.page); }
+  catch (e) { toast(e.message); }
+}
+$("#rnd").onclick = () => randomPage(false);
+$("#rndocr").onclick = () => randomPage(true);
+function step(d) { if (!current) return; const i = current.pages.indexOf(current.page) + d;
+  if (i >= 0 && i < current.pages.length) openPage(current.doc_id, current.pages[i]); }
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+$("#pagesel").onchange = e => current && openPage(current.doc_id, +e.target.value);
+document.addEventListener("keydown", e => {
+  if (!$("#v-review").classList.contains("active") || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+  else if (e.key === "1") saveVerdict("ok"); else if (e.key === "2") saveVerdict("minor");
+  else if (e.key === "3") saveVerdict("bad"); else if (e.key.toLowerCase() === "r") randomPage(lastRandomOcr);
+});
+
+async function loadSeriesOptions() {
+  seriesOptions = await api("/api/series/options");
+  const inds = [...new Set(seriesOptions.map(o => o.indicator_id))];
+  $("#indsel").innerHTML = inds.map(i => `<option>${esc(i)}</option>`).join("");
+  fillTerritories();
+}
+function fillTerritories() {
+  const ind = $("#indsel").value;
+  const opts = seriesOptions.filter(o => o.indicator_id === ind).sort((a, b) => b.sources - a.sources || a.territory.localeCompare(b.territory));
+  $("#tersel").innerHTML = opts.map(o => `<option value="${esc(o.territory)}">${esc(o.territory)} · ${o.sources} fuente${o.sources > 1 ? "s" : ""}</option>`).join("");
+  drawSeries();
+}
+$("#indsel").onchange = fillTerritories; $("#tersel").onchange = drawSeries; $("#logscale").onchange = drawSeries;
+
+const COLORS = ["#1f5fbf", "#d9822b", "#2e9e5b", "#a63d97", "#c0392b", "#5b6c7d", "#8a6d1f"];
+async function drawSeries() {
+  const ind = $("#indsel").value, ter = $("#tersel").value;
+  if (!ind || !ter) return;
+  const lines = await api(`/api/series?indicator=${encodeURIComponent(ind)}&territory=${encodeURIComponent(ter)}`);
+  const log = $("#logscale").checked;
+  const pts = lines.flatMap(l => l.points);
+  if (!pts.length) { $("#chart").innerHTML = `<div class="empty">Sin datos.</div>`; return; }
+  const usable = log ? pts.filter(p => p.value > 0) : pts;
+  const tf = v => log ? Math.log10(v) : v;
+  const W = 1100, H = 420, L = 64, R = 16, T = 14, B = 34;
+  const x0 = Math.min(...pts.map(p => p.year)), x1 = Math.max(...pts.map(p => p.year));
+  let y0 = Math.min(...usable.map(p => tf(p.value))), y1 = Math.max(...usable.map(p => tf(p.value)));
+  if (!log) { y0 = Math.min(0, y0); } if (y0 === y1) { y1 = y0 + 1; }
+  const sx = v => L + (v - x0) / Math.max(1, x1 - x0) * (W - L - R);
+  const sy = v => T + (1 - (tf(v) - y0) / (y1 - y0)) * (H - T - B);
+  const ticks = 5, yt = Array.from({length: ticks + 1}, (_, i) => y0 + (y1 - y0) * i / ticks);
+  const span = x1 - x0, stepX = span > 120 ? 20 : span > 50 ? 10 : 5;
+  const xt = []; for (let y = Math.ceil(x0 / stepX) * stepX; y <= x1; y += stepX) xt.push(y);
+  const label = v => { const n = log ? 10 ** v : v; return Math.abs(n) >= 1e4 ? n.toExponential(1) : n.toLocaleString("es-ES", {maximumFractionDigits: 1}); };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Serie ${esc(ind)} ${esc(ter)}">`;
+  svg += yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${T + (1 - (v - y0) / (y1 - y0)) * (H - T - B)}" y2="${T + (1 - (v - y0) / (y1 - y0)) * (H - T - B)}" stroke="var(--line)"/><text x="${L - 6}" y="${T + (1 - (v - y0) / (y1 - y0)) * (H - T - B) + 4}" text-anchor="end">${label(v)}</text>`).join("");
+  svg += xt.map(y => `<text x="${sx(y)}" y="${H - 12}" text-anchor="middle">${y}</text>`).join("");
+  lines.forEach((l, i) => {
+    const c = COLORS[i % COLORS.length], ps = l.points.filter(p => !log || p.value > 0);
+    let d = "", prev = null;
+    ps.forEach(p => { d += (prev !== null && p.year === prev + 1 ? "L" : "M") + sx(p.year).toFixed(1) + "," + sy(p.value).toFixed(1); prev = p.year; });
+    svg += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`;
+    svg += ps.map(p => `<circle cx="${sx(p.year)}" cy="${sy(p.value)}" r="${ps.length > 80 ? 1.5 : 2.5}" fill="${c}"><title>${esc(l.source_id)} · ${esc(p.period)}: ${p.value.toLocaleString("es-ES")} ${esc(l.unit)}</title></circle>`).join("");
+  });
+  svg += `</svg>`;
+  const units = [...new Set(lines.map(l => l.unit + (l.base_year ? ` (base ${l.base_year})` : "")))];
+  $("#chart").className = "";
+  $("#chart").innerHTML = svg + `<div class="legend">${lines.map((l, i) => `<span><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(l.source_id)} · ${l.points.length} años · ${l.points[0].year}–${l.points.at(-1).year}</span>`).join("")}</div>
+    <p class="small muted">${units.length > 1 ? "⚠ Unidades distintas: " : "Unidad: "}${units.map(esc).join(" · ")}. Pasa el ratón por un punto para ver su valor.</p>`;
+  $("#seriesinfo").textContent = `${lines.length} fuente${lines.length > 1 ? "s" : ""}`;
+}
+
+load();
+</script>
+</body>
+</html>

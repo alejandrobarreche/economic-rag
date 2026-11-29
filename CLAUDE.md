@@ -48,6 +48,8 @@ memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria coverage                         # Cobertura indicador × territorio × periodo
+memoria quality                          # Informe de calidad por etapas en la terminal
+memoria panel                            # Panel de calidad en http://127.0.0.1:8765 (grupo web)
 memoria docs                             # Regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
 memoria diagram [--set …]                # Diagrama Mermaid del flujo con esa configuración
 pytest                                   # Tests
