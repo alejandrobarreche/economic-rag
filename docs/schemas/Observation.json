@@ -1,0 +1,146 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Frequency": {
+      "description": "Frecuencia: anual, trimestral o mensual.",
+      "enum": [
+        "A",
+        "Q",
+        "M"
+      ],
+      "title": "Frequency",
+      "type": "string"
+    },
+    "Measure": {
+      "description": "Tipo de magnitud.",
+      "enum": [
+        "level",
+        "growth_rate",
+        "ratio",
+        "index"
+      ],
+      "title": "Measure",
+      "type": "string"
+    },
+    "PriceBasis": {
+      "description": "Base de precios.",
+      "enum": [
+        "nominal",
+        "real",
+        "not_applicable"
+      ],
+      "title": "PriceBasis",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Un valor de un indicador para un territorio y un periodo según una fuente.",
+  "properties": {
+    "source_id": {
+      "description": "Fuente registrada",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "series_code": {
+      "description": "Código original de la serie en la fuente",
+      "title": "Series Code",
+      "type": "string"
+    },
+    "indicator_id": {
+      "description": "Id del catálogo de indicadores",
+      "title": "Indicator Id",
+      "type": "string"
+    },
+    "territory": {
+      "description": "Código del catálogo de territorios",
+      "title": "Territory",
+      "type": "string"
+    },
+    "period": {
+      "description": "2015, 2015-Q2 o 2015-03",
+      "title": "Period",
+      "type": "string"
+    },
+    "frequency": {
+      "$ref": "#/$defs/Frequency",
+      "description": "A, Q o M"
+    },
+    "year": {
+      "description": "Año del periodo",
+      "title": "Year",
+      "type": "integer"
+    },
+    "value": {
+      "description": "Valor",
+      "title": "Value",
+      "type": "number"
+    },
+    "unit": {
+      "description": "Unidad",
+      "title": "Unit",
+      "type": "string"
+    },
+    "measure": {
+      "$ref": "#/$defs/Measure",
+      "description": "Tipo de magnitud"
+    },
+    "price_basis": {
+      "$ref": "#/$defs/PriceBasis",
+      "description": "nominal | real | not_applicable"
+    },
+    "base_year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Año base (obligatorio si real)",
+      "title": "Base Year"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Moneda, si aplica",
+      "title": "Currency"
+    },
+    "downloaded_at": {
+      "description": "Fecha de descarga de la fuente",
+      "format": "date",
+      "title": "Downloaded At",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "description": "Notas",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id",
+    "series_code",
+    "indicator_id",
+    "territory",
+    "period",
+    "frequency",
+    "year",
+    "value",
+    "unit",
+    "measure",
+    "price_basis",
+    "downloaded_at"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

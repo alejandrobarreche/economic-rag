@@ -1,0 +1,287 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "Cobertura conocida de una fuente.",
+      "properties": {
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primer y último año",
+          "title": "Period"
+        },
+        "territories": {
+          "description": "Códigos de territorio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Territories",
+          "type": "array"
+        },
+        "episodes": {
+          "description": "Ids de episodio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Episodes",
+          "type": "array"
+        }
+      },
+      "title": "Coverage",
+      "type": "object"
+    },
+    "SourceFormat": {
+      "description": "Formato del archivo original.",
+      "enum": [
+        "pdf",
+        "txt",
+        "md",
+        "html",
+        "csv",
+        "xlsx",
+        "json"
+      ],
+      "title": "SourceFormat",
+      "type": "string"
+    },
+    "SourceKind": {
+      "description": "Tipo de fuente: texto (``document``) o datos (``dataset``).",
+      "enum": [
+        "document",
+        "dataset"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "SourceOrigin": {
+      "description": "Cómo llega el original a ``data/raw/<id>/``.",
+      "enum": [
+        "download",
+        "manual"
+      ],
+      "title": "SourceOrigin",
+      "type": "string"
+    },
+    "SourceStatus": {
+      "description": "Estado de la fuente. Solo se ingieren las ``active``.",
+      "enum": [
+        "candidate",
+        "active"
+      ],
+      "title": "SourceStatus",
+      "type": "string"
+    },
+    "TabularLayout": {
+      "description": "Disposición de una tabla: larga o con un año por columna.",
+      "enum": [
+        "long",
+        "wide_years"
+      ],
+      "title": "TabularLayout",
+      "type": "string"
+    },
+    "TabularMapping": {
+      "additionalProperties": false,
+      "description": "Cómo convertir una tabla original en Observaciones.",
+      "properties": {
+        "layout": {
+          "$ref": "#/$defs/TabularLayout",
+          "description": "long | wide_years"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hoja de Excel, si aplica",
+          "title": "Sheet"
+        },
+        "skip_rows": {
+          "default": 0,
+          "description": "Filas iniciales que se saltan",
+          "minimum": 0,
+          "title": "Skip Rows",
+          "type": "integer"
+        },
+        "columns": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Columnas originales para territory, indicator y, si long, period y value",
+          "title": "Columns",
+          "type": "object"
+        },
+        "indicator_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Código original de la serie → id del catálogo de indicadores",
+          "title": "Indicator Map",
+          "type": "object"
+        },
+        "territory_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Código original del territorio → código del catálogo",
+          "title": "Territory Map",
+          "type": "object"
+        },
+        "unit_overrides": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Id de indicador → unidad que sustituye a la del catálogo",
+          "title": "Unit Overrides",
+          "type": "object"
+        },
+        "base_years": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Id de indicador → año base de la fuente (obligatorio para los reales)",
+          "title": "Base Years",
+          "type": "object"
+        }
+      },
+      "required": [
+        "layout",
+        "columns",
+        "indicator_map"
+      ],
+      "title": "TabularMapping",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Una fuente del inventario.",
+  "properties": {
+    "id": {
+      "description": "Identificador (slug en minúsculas con guiones bajos)",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Título de la fuente",
+      "title": "Title",
+      "type": "string"
+    },
+    "publisher": {
+      "description": "Organismo o autor que la publica",
+      "title": "Publisher",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/SourceKind",
+      "description": "document | dataset"
+    },
+    "format": {
+      "$ref": "#/$defs/SourceFormat",
+      "description": "Formato del original"
+    },
+    "origin": {
+      "$ref": "#/$defs/SourceOrigin",
+      "description": "download | manual"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "URL de origen",
+      "title": "Url"
+    },
+    "license": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Licencia de uso",
+      "title": "License"
+    },
+    "downloaded_at": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fecha de descarga",
+      "title": "Downloaded At"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage",
+      "description": "Cobertura conocida"
+    },
+    "status": {
+      "$ref": "#/$defs/SourceStatus",
+      "description": "candidate | active"
+    },
+    "tabular_mapping": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TabularMapping"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Mapeo a Observaciones (obligatorio en datasets activos)"
+    },
+    "notes": {
+      "default": "",
+      "description": "Notas libres",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "publisher",
+    "kind",
+    "format",
+    "origin",
+    "status"
+  ],
+  "title": "SourceRecord",
+  "type": "object"
+}

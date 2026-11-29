@@ -1,0 +1,93 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "description": "Afirmación del borrador, con marcadores en lugar de cifras.",
+      "properties": {
+        "claim_id": {
+          "description": "c1, c2…",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "section": {
+          "description": "Id de sección de la plantilla",
+          "title": "Section",
+          "type": "string"
+        },
+        "subquestion_id": {
+          "description": "Subpregunta a la que responde",
+          "title": "Subquestion Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto con marcadores {{E<n>:<territorio>:<periodo|estadística>}}",
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "Evidencias citadas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind",
+          "description": "fact | figure | interpretation"
+        }
+      },
+      "required": [
+        "claim_id",
+        "section",
+        "subquestion_id",
+        "text",
+        "evidence_ids",
+        "kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimKind": {
+      "description": "Tipo de afirmación.",
+      "enum": [
+        "fact",
+        "figure",
+        "interpretation"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lo que devuelve el LLM al redactar.",
+  "properties": {
+    "claims": {
+      "description": "Afirmaciones",
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "unknowns": {
+      "description": "«<subquestion_id>: lo que no se puede afirmar»",
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "conflicts_disclosed": {
+      "description": "Ids de evidencias con conflicto mencionadas",
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicts Disclosed",
+      "type": "array"
+    }
+  },
+  "title": "Draft",
+  "type": "object"
+}

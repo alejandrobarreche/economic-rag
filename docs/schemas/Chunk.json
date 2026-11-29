@@ -1,0 +1,120 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "additionalProperties": false,
+  "description": "Fragmento de un documento, unidad de recuperación.",
+  "properties": {
+    "chunk_id": {
+      "description": "<doc_id>:<n>",
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "doc_id": {
+      "description": "Documento de origen",
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Fuente de origen",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "Texto del fragmento",
+      "title": "Text",
+      "type": "string"
+    },
+    "section_path": {
+      "description": "Encabezados que lo contienen",
+      "items": {
+        "type": "string"
+      },
+      "title": "Section Path",
+      "type": "array"
+    },
+    "page_start": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Primera página",
+      "title": "Page Start"
+    },
+    "page_end": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Última página",
+      "title": "Page End"
+    },
+    "episodes": {
+      "description": "Episodios del documento",
+      "items": {
+        "type": "string"
+      },
+      "title": "Episodes",
+      "type": "array"
+    },
+    "period": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Periodo del documento",
+      "title": "Period"
+    },
+    "position": {
+      "description": "Posición dentro del documento",
+      "minimum": 0,
+      "title": "Position",
+      "type": "integer"
+    },
+    "strategy": {
+      "description": "Fragmentador que lo produjo",
+      "title": "Strategy",
+      "type": "string"
+    },
+    "char_count": {
+      "description": "Número de caracteres",
+      "minimum": 0,
+      "title": "Char Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "chunk_id",
+    "doc_id",
+    "source_id",
+    "text",
+    "position",
+    "strategy",
+    "char_count"
+  ],
+  "title": "Chunk",
+  "type": "object"
+}

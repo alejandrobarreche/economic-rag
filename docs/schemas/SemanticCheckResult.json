@@ -1,0 +1,56 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "SemanticVerdict": {
+      "additionalProperties": false,
+      "description": "Juicio sobre una afirmación.",
+      "properties": {
+        "claim_id": {
+          "description": "Afirmación juzgada",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/SemanticVerdictKind",
+          "description": "supported | partial | unsupported"
+        },
+        "reason": {
+          "default": "",
+          "description": "Motivo breve",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "verdict"
+      ],
+      "title": "SemanticVerdict",
+      "type": "object"
+    },
+    "SemanticVerdictKind": {
+      "description": "Juicio del LLM sobre una afirmación frente a su evidencia.",
+      "enum": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "title": "SemanticVerdictKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Respuesta del LLM a la comprobación semántica.",
+  "properties": {
+    "verdicts": {
+      "description": "Juicios",
+      "items": {
+        "$ref": "#/$defs/SemanticVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "title": "SemanticCheckResult",
+  "type": "object"
+}

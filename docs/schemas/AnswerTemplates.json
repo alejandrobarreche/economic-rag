@@ -1,0 +1,64 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "AnswerTemplate": {
+      "additionalProperties": false,
+      "description": "Estructura de la respuesta para un tipo de pregunta.",
+      "properties": {
+        "sections": {
+          "description": "Secciones en orden",
+          "items": {
+            "$ref": "#/$defs/TemplateSection"
+          },
+          "minItems": 1,
+          "title": "Sections",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sections"
+      ],
+      "title": "AnswerTemplate",
+      "type": "object"
+    },
+    "TemplateSection": {
+      "additionalProperties": false,
+      "description": "Sección de una plantilla de respuesta.",
+      "properties": {
+        "id": {
+          "description": "Id estable de la sección",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título en español",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "TemplateSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``config/answer_templates.yaml``.",
+  "properties": {
+    "templates": {
+      "additionalProperties": {
+        "$ref": "#/$defs/AnswerTemplate"
+      },
+      "description": "Tipo de pregunta → plantilla",
+      "title": "Templates",
+      "type": "object"
+    }
+  },
+  "required": [
+    "templates"
+  ],
+  "title": "AnswerTemplates",
+  "type": "object"
+}

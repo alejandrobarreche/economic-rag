@@ -1,0 +1,606 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "description": "Procedencia de una evidencia.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente registrada",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título de la fuente o del documento",
+          "title": "Title",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Editor de la fuente",
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL de origen",
+          "title": "Url"
+        },
+        "downloaded_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fecha de descarga",
+          "title": "Downloaded At"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primera página",
+          "title": "Page Start"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Última página",
+          "title": "Page End"
+        },
+        "section_path": {
+          "description": "Sección del documento",
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "series_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Código(s) de la serie original",
+          "title": "Series Code"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "publisher"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Conflict": {
+      "additionalProperties": false,
+      "description": "Discrepancia entre fuentes para el mismo indicador, territorio y periodo.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "values": {
+          "description": "Valor de cada fuente (sin promediar)",
+          "items": {
+            "$ref": "#/$defs/ConflictValue"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "rel_diff": {
+          "description": "Diferencia relativa (máx − mín) / |media|",
+          "title": "Rel Diff",
+          "type": "number"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "values",
+        "rel_diff"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "ConflictValue": {
+      "additionalProperties": false,
+      "description": "Valor de una fuente dentro de un conflicto.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_id",
+        "value"
+      ],
+      "title": "ConflictValue",
+      "type": "object"
+    },
+    "DataRow": {
+      "additionalProperties": false,
+      "description": "Una fila de datos de una evidencia.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "description": "Unidad",
+          "title": "Unit",
+          "type": "string"
+        },
+        "price_basis": {
+          "$ref": "#/$defs/PriceBasis",
+          "description": "nominal | real | not_applicable"
+        },
+        "base_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Año base",
+          "title": "Base Year"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "value",
+        "unit",
+        "price_basis",
+        "source_id"
+      ],
+      "title": "DataRow",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Una evidencia numerada que el LLM puede citar.",
+      "properties": {
+        "evidence_id": {
+          "description": "E1, E2…",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "description": "text | data"
+        },
+        "subquestion_ids": {
+          "description": "Subpreguntas a las que responde",
+          "items": {
+            "type": "string"
+          },
+          "title": "Subquestion Ids",
+          "type": "array"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation",
+          "description": "Procedencia (para data, una evidencia por fuente)"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Texto del fragmento",
+          "title": "Text"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento de origen",
+          "title": "Chunk Id"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Periodo que cubre",
+          "title": "Period"
+        },
+        "rows": {
+          "description": "Filas de datos",
+          "items": {
+            "$ref": "#/$defs/DataRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "stats": {
+          "description": "Estadísticas por serie",
+          "items": {
+            "$ref": "#/$defs/SeriesStats"
+          },
+          "title": "Stats",
+          "type": "array"
+        },
+        "conflicts": {
+          "description": "Conflictos con otras fuentes",
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Consulta exacta con sus parámetros",
+          "title": "Sql"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Puntuación de recuperación",
+          "title": "Score"
+        },
+        "score_kind": {
+          "$ref": "#/$defs/ScoreKind",
+          "default": "none",
+          "description": "Origen de la puntuación"
+        },
+        "dense_similarity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Similitud densa (coseno) con la subpregunta",
+          "title": "Dense Similarity"
+        },
+        "rerank_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Puntuación del reranker",
+          "title": "Rerank Score"
+        },
+        "aggregation_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Miembros y método del agregado",
+          "title": "Aggregation Note"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "subquestion_ids",
+        "citation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "Tipo de evidencia.",
+      "enum": [
+        "text",
+        "data"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "PriceBasis": {
+      "description": "Base de precios.",
+      "enum": [
+        "nominal",
+        "real",
+        "not_applicable"
+      ],
+      "title": "PriceBasis",
+      "type": "string"
+    },
+    "ScoreKind": {
+      "description": "Origen de la puntuación de la evidencia.",
+      "enum": [
+        "dense",
+        "rerank",
+        "rrf",
+        "none"
+      ],
+      "title": "ScoreKind",
+      "type": "string"
+    },
+    "SeriesStats": {
+      "additionalProperties": false,
+      "description": "Estadísticas de una serie (indicador × territorio × fuente) en el periodo pedido.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "start_period": {
+          "description": "Primer periodo con dato",
+          "title": "Start Period",
+          "type": "string"
+        },
+        "end_period": {
+          "description": "Último periodo con dato",
+          "title": "End Period",
+          "type": "string"
+        },
+        "start": {
+          "description": "Valor inicial",
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "description": "Valor final",
+          "title": "End",
+          "type": "number"
+        },
+        "min": {
+          "description": "Mínimo",
+          "title": "Min",
+          "type": "number"
+        },
+        "min_period": {
+          "description": "Periodo del mínimo",
+          "title": "Min Period",
+          "type": "string"
+        },
+        "max": {
+          "description": "Máximo",
+          "title": "Max",
+          "type": "number"
+        },
+        "max_period": {
+          "description": "Periodo del máximo",
+          "title": "Max Period",
+          "type": "string"
+        },
+        "mean": {
+          "description": "Media",
+          "title": "Mean",
+          "type": "number"
+        },
+        "change_abs": {
+          "description": "Variación absoluta (final − inicial)",
+          "title": "Change Abs",
+          "type": "number"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Variación porcentual",
+          "title": "Change Pct"
+        },
+        "cagr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tasa de crecimiento anual compuesta (%)",
+          "title": "Cagr"
+        },
+        "n": {
+          "description": "Número de observaciones",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "missing_periods": {
+          "description": "Años pedidos sin dato",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Periods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "source_id",
+        "start_period",
+        "end_period",
+        "start",
+        "end",
+        "min",
+        "min_period",
+        "max",
+        "max_period",
+        "mean",
+        "change_abs",
+        "n"
+      ],
+      "title": "SeriesStats",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Evidencias de una pregunta y cobertura por subpregunta.",
+  "properties": {
+    "evidences": {
+      "description": "Evidencias E1…En",
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidences",
+      "type": "array"
+    },
+    "coverage": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "description": "subquestion_id → ids de evidencia",
+      "title": "Coverage",
+      "type": "object"
+    },
+    "gaps": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "subquestion_id → qué falta, en español",
+      "title": "Gaps",
+      "type": "object"
+    }
+  },
+  "title": "EvidenceSet",
+  "type": "object"
+}

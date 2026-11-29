@@ -1,0 +1,77 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "RawFile": {
+      "additionalProperties": false,
+      "description": "Un archivo descargado con su huella.",
+      "properties": {
+        "name": {
+          "description": "Nombre del archivo dentro de data/raw/<id>/",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "Huella sha256 del contenido",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "description": "Tamaño en bytes",
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "RawFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``data/raw/<id>/_meta.yaml``.",
+  "properties": {
+    "source_id": {
+      "description": "Id de la fuente",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "URL de origen (None si se copió a mano)",
+      "title": "Url"
+    },
+    "downloaded_at": {
+      "description": "Fecha y hora de descarga en UTC",
+      "format": "date-time",
+      "title": "Downloaded At",
+      "type": "string"
+    },
+    "files": {
+      "description": "Archivos descargados",
+      "items": {
+        "$ref": "#/$defs/RawFile"
+      },
+      "title": "Files",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source_id",
+    "url",
+    "downloaded_at",
+    "files"
+  ],
+  "title": "RawFileMeta",
+  "type": "object"
+}

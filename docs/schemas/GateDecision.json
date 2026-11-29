@@ -1,0 +1,52 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "GateStatus": {
+      "description": "Resultado de la puerta de suficiencia.",
+      "enum": [
+        "sufficient",
+        "partial",
+        "insufficient"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Decisión de la puerta de suficiencia.",
+  "properties": {
+    "status": {
+      "$ref": "#/$defs/GateStatus",
+      "description": "sufficient | partial | insufficient"
+    },
+    "per_subquestion": {
+      "additionalProperties": {
+        "$ref": "#/$defs/GateStatus"
+      },
+      "description": "Resultado por subpregunta",
+      "title": "Per Subquestion",
+      "type": "object"
+    },
+    "reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Motivo por subpregunta",
+      "title": "Reasons",
+      "type": "object"
+    },
+    "discarded_evidence": {
+      "description": "Fragmentos descartados por no llegar al umbral",
+      "items": {
+        "type": "string"
+      },
+      "title": "Discarded Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "GateDecision",
+  "type": "object"
+}

@@ -1,0 +1,570 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Conflict": {
+      "additionalProperties": false,
+      "description": "Discrepancia entre fuentes para el mismo indicador, territorio y periodo.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "values": {
+          "description": "Valor de cada fuente (sin promediar)",
+          "items": {
+            "$ref": "#/$defs/ConflictValue"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "rel_diff": {
+          "description": "Diferencia relativa (máx − mín) / |media|",
+          "title": "Rel Diff",
+          "type": "number"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "values",
+        "rel_diff"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "ConflictValue": {
+      "additionalProperties": false,
+      "description": "Valor de una fuente dentro de un conflicto.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_id",
+        "value"
+      ],
+      "title": "ConflictValue",
+      "type": "object"
+    },
+    "DataRow": {
+      "additionalProperties": false,
+      "description": "Una fila de datos de una evidencia.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "description": "Unidad",
+          "title": "Unit",
+          "type": "string"
+        },
+        "price_basis": {
+          "$ref": "#/$defs/PriceBasis",
+          "description": "nominal | real | not_applicable"
+        },
+        "base_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Año base",
+          "title": "Base Year"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "value",
+        "unit",
+        "price_basis",
+        "source_id"
+      ],
+      "title": "DataRow",
+      "type": "object"
+    },
+    "EvidenceForLLM": {
+      "additionalProperties": false,
+      "description": "Una evidencia tal como se envía al LLM para redactar.",
+      "properties": {
+        "evidence_id": {
+          "description": "E1, E2…",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "description": "text | data"
+        },
+        "subquestion_ids": {
+          "description": "Subpreguntas a las que responde",
+          "items": {
+            "type": "string"
+          },
+          "title": "Subquestion Ids",
+          "type": "array"
+        },
+        "source": {
+          "description": "Título y editor de la fuente",
+          "title": "Source",
+          "type": "string"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Periodo que cubre",
+          "title": "Period"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Texto del fragmento (evidencias de texto)",
+          "title": "Text"
+        },
+        "rows": {
+          "description": "Filas (evidencias de datos)",
+          "items": {
+            "$ref": "#/$defs/DataRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "stats": {
+          "description": "Estadísticas por serie",
+          "items": {
+            "$ref": "#/$defs/SeriesStats"
+          },
+          "title": "Stats",
+          "type": "array"
+        },
+        "markers": {
+          "description": "Marcadores que el LLM puede usar en lugar de cifras",
+          "items": {
+            "type": "string"
+          },
+          "title": "Markers",
+          "type": "array"
+        },
+        "conflicts": {
+          "description": "Conflictos entre fuentes",
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "aggregation_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Miembros y método",
+          "title": "Aggregation Note"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "subquestion_ids",
+        "source"
+      ],
+      "title": "EvidenceForLLM",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "Tipo de evidencia.",
+      "enum": [
+        "text",
+        "data"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "PriceBasis": {
+      "description": "Base de precios.",
+      "enum": [
+        "nominal",
+        "real",
+        "not_applicable"
+      ],
+      "title": "PriceBasis",
+      "type": "string"
+    },
+    "QuestionType": {
+      "description": "Tipo de pregunta.",
+      "enum": [
+        "qualitative",
+        "quantitative",
+        "comparative",
+        "aggregate",
+        "mixed",
+        "out_of_scope"
+      ],
+      "title": "QuestionType",
+      "type": "string"
+    },
+    "SeriesStats": {
+      "additionalProperties": false,
+      "description": "Estadísticas de una serie (indicador × territorio × fuente) en el periodo pedido.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "start_period": {
+          "description": "Primer periodo con dato",
+          "title": "Start Period",
+          "type": "string"
+        },
+        "end_period": {
+          "description": "Último periodo con dato",
+          "title": "End Period",
+          "type": "string"
+        },
+        "start": {
+          "description": "Valor inicial",
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "description": "Valor final",
+          "title": "End",
+          "type": "number"
+        },
+        "min": {
+          "description": "Mínimo",
+          "title": "Min",
+          "type": "number"
+        },
+        "min_period": {
+          "description": "Periodo del mínimo",
+          "title": "Min Period",
+          "type": "string"
+        },
+        "max": {
+          "description": "Máximo",
+          "title": "Max",
+          "type": "number"
+        },
+        "max_period": {
+          "description": "Periodo del máximo",
+          "title": "Max Period",
+          "type": "string"
+        },
+        "mean": {
+          "description": "Media",
+          "title": "Mean",
+          "type": "number"
+        },
+        "change_abs": {
+          "description": "Variación absoluta (final − inicial)",
+          "title": "Change Abs",
+          "type": "number"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Variación porcentual",
+          "title": "Change Pct"
+        },
+        "cagr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tasa de crecimiento anual compuesta (%)",
+          "title": "Cagr"
+        },
+        "n": {
+          "description": "Número de observaciones",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "missing_periods": {
+          "description": "Años pedidos sin dato",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Periods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "source_id",
+        "start_period",
+        "end_period",
+        "start",
+        "end",
+        "min",
+        "min_period",
+        "max",
+        "max_period",
+        "mean",
+        "change_abs",
+        "n"
+      ],
+      "title": "SeriesStats",
+      "type": "object"
+    },
+    "SubQuestion": {
+      "additionalProperties": false,
+      "description": "Parte de la pregunta que se recupera y se responde por separado.",
+      "properties": {
+        "id": {
+          "description": "q1, q2…",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto de la subpregunta",
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de la subpregunta"
+        },
+        "episodes": {
+          "description": "Ids de episodio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Episodes",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primer y último año",
+          "title": "Period"
+        },
+        "territories": {
+          "description": "Códigos de territorio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Territories",
+          "type": "array"
+        },
+        "indicators": {
+          "description": "Ids de indicador",
+          "items": {
+            "type": "string"
+          },
+          "title": "Indicators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "type"
+      ],
+      "title": "SubQuestion",
+      "type": "object"
+    },
+    "TemplateSection": {
+      "additionalProperties": false,
+      "description": "Sección de una plantilla de respuesta.",
+      "properties": {
+        "id": {
+          "description": "Id estable de la sección",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título en español",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "TemplateSection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Todo lo que se envía al LLM en la etapa de redacción (además del prompt).",
+  "properties": {
+    "question": {
+      "description": "Pregunta del usuario",
+      "title": "Question",
+      "type": "string"
+    },
+    "question_type": {
+      "$ref": "#/$defs/QuestionType",
+      "description": "Tipo de pregunta"
+    },
+    "sections": {
+      "description": "Secciones de la plantilla",
+      "items": {
+        "$ref": "#/$defs/TemplateSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "subquestions": {
+      "description": "Subpreguntas del plan validado",
+      "items": {
+        "$ref": "#/$defs/SubQuestion"
+      },
+      "title": "Subquestions",
+      "type": "array"
+    },
+    "evidences": {
+      "description": "Evidencias numeradas",
+      "items": {
+        "$ref": "#/$defs/EvidenceForLLM"
+      },
+      "title": "Evidences",
+      "type": "array"
+    },
+    "gaps": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Subpreguntas sin evidencia",
+      "title": "Gaps",
+      "type": "object"
+    },
+    "previous_failures": {
+      "description": "Fallos del borrador anterior (solo en reintentos)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Previous Failures",
+      "type": "array"
+    }
+  },
+  "required": [
+    "question",
+    "question_type",
+    "sections",
+    "subquestions",
+    "evidences"
+  ],
+  "title": "DraftInput",
+  "type": "object"
+}

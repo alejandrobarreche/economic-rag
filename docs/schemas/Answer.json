@@ -1,0 +1,276 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "AnswerSection": {
+      "additionalProperties": false,
+      "description": "Sección renderizada de la respuesta.",
+      "properties": {
+        "id": {
+          "description": "Id de la sección",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título en español",
+          "title": "Title",
+          "type": "string"
+        },
+        "paragraphs": {
+          "description": "Párrafos con citas [E1]",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "AnswerSection",
+      "type": "object"
+    },
+    "AnswerStatus": {
+      "description": "Estado de la respuesta.",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient",
+        "evidence_only"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "AnswerTable": {
+      "additionalProperties": false,
+      "description": "Tabla de datos de la respuesta.",
+      "properties": {
+        "title": {
+          "description": "Título",
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "description": "Columnas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "description": "Filas ya formateadas",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "notes": {
+          "description": "Indicador, unidad, nominal/real, año base, fuente y método de agregación",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "columns"
+      ],
+      "title": "AnswerTable",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "description": "Procedencia de una evidencia.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente registrada",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título de la fuente o del documento",
+          "title": "Title",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Editor de la fuente",
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL de origen",
+          "title": "Url"
+        },
+        "downloaded_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fecha de descarga",
+          "title": "Downloaded At"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primera página",
+          "title": "Page Start"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Última página",
+          "title": "Page End"
+        },
+        "section_path": {
+          "description": "Sección del documento",
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "series_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Código(s) de la serie original",
+          "title": "Series Code"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "publisher"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Referencia de una evidencia en la sección de fuentes.",
+      "properties": {
+        "evidence_id": {
+          "description": "E1, E2…",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation",
+          "description": "Procedencia"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "citation"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Respuesta final al usuario.",
+  "properties": {
+    "question": {
+      "description": "Pregunta",
+      "title": "Question",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AnswerStatus",
+      "description": "complete | partial | insufficient | evidence_only"
+    },
+    "sections": {
+      "description": "Secciones",
+      "items": {
+        "$ref": "#/$defs/AnswerSection"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "tables": {
+      "description": "Tablas de datos",
+      "items": {
+        "$ref": "#/$defs/AnswerTable"
+      },
+      "title": "Tables",
+      "type": "array"
+    },
+    "unknowns": {
+      "description": "Lo que no se puede afirmar",
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "sources": {
+      "description": "Fuentes citadas",
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "markdown": {
+      "description": "Respuesta completa en Markdown",
+      "title": "Markdown",
+      "type": "string"
+    },
+    "trace_id": {
+      "description": "Id de la traza",
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question",
+    "status",
+    "markdown",
+    "trace_id"
+  ],
+  "title": "Answer",
+  "type": "object"
+}

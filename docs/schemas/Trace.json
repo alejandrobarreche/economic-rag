@@ -1,0 +1,1411 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "description": "Respuesta final al usuario.",
+      "properties": {
+        "question": {
+          "description": "Pregunta",
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AnswerStatus",
+          "description": "complete | partial | insufficient | evidence_only"
+        },
+        "sections": {
+          "description": "Secciones",
+          "items": {
+            "$ref": "#/$defs/AnswerSection"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "tables": {
+          "description": "Tablas de datos",
+          "items": {
+            "$ref": "#/$defs/AnswerTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        },
+        "unknowns": {
+          "description": "Lo que no se puede afirmar",
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "sources": {
+          "description": "Fuentes citadas",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "markdown": {
+          "description": "Respuesta completa en Markdown",
+          "title": "Markdown",
+          "type": "string"
+        },
+        "trace_id": {
+          "description": "Id de la traza",
+          "title": "Trace Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question",
+        "status",
+        "markdown",
+        "trace_id"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "AnswerSection": {
+      "additionalProperties": false,
+      "description": "Sección renderizada de la respuesta.",
+      "properties": {
+        "id": {
+          "description": "Id de la sección",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título en español",
+          "title": "Title",
+          "type": "string"
+        },
+        "paragraphs": {
+          "description": "Párrafos con citas [E1]",
+          "items": {
+            "type": "string"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "title": "AnswerSection",
+      "type": "object"
+    },
+    "AnswerStatus": {
+      "description": "Estado de la respuesta.",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient",
+        "evidence_only"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "AnswerTable": {
+      "additionalProperties": false,
+      "description": "Tabla de datos de la respuesta.",
+      "properties": {
+        "title": {
+          "description": "Título",
+          "title": "Title",
+          "type": "string"
+        },
+        "columns": {
+          "description": "Columnas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "description": "Filas ya formateadas",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "notes": {
+          "description": "Indicador, unidad, nominal/real, año base, fuente y método de agregación",
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "columns"
+      ],
+      "title": "AnswerTable",
+      "type": "object"
+    },
+    "CheckResult": {
+      "additionalProperties": false,
+      "description": "Resultado de una comprobación.",
+      "properties": {
+        "check": {
+          "description": "Nombre estable de la comprobación",
+          "title": "Check",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmación comprobada",
+          "title": "Claim Id"
+        },
+        "passed": {
+          "description": "Si la comprobación pasa",
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "default": "",
+          "description": "Explicación del fallo",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "passed"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "description": "Procedencia de una evidencia.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente registrada",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "title": {
+          "description": "Título de la fuente o del documento",
+          "title": "Title",
+          "type": "string"
+        },
+        "publisher": {
+          "description": "Editor de la fuente",
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL de origen",
+          "title": "Url"
+        },
+        "downloaded_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fecha de descarga",
+          "title": "Downloaded At"
+        },
+        "page_start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primera página",
+          "title": "Page Start"
+        },
+        "page_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Última página",
+          "title": "Page End"
+        },
+        "section_path": {
+          "description": "Sección del documento",
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "series_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Código(s) de la serie original",
+          "title": "Series Code"
+        }
+      },
+      "required": [
+        "source_id",
+        "title",
+        "publisher"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "Afirmación del borrador, con marcadores en lugar de cifras.",
+      "properties": {
+        "claim_id": {
+          "description": "c1, c2…",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "section": {
+          "description": "Id de sección de la plantilla",
+          "title": "Section",
+          "type": "string"
+        },
+        "subquestion_id": {
+          "description": "Subpregunta a la que responde",
+          "title": "Subquestion Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto con marcadores {{E<n>:<territorio>:<periodo|estadística>}}",
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "description": "Evidencias citadas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind",
+          "description": "fact | figure | interpretation"
+        }
+      },
+      "required": [
+        "claim_id",
+        "section",
+        "subquestion_id",
+        "text",
+        "evidence_ids",
+        "kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "ClaimKind": {
+      "description": "Tipo de afirmación.",
+      "enum": [
+        "fact",
+        "figure",
+        "interpretation"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "Conflict": {
+      "additionalProperties": false,
+      "description": "Discrepancia entre fuentes para el mismo indicador, territorio y periodo.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "values": {
+          "description": "Valor de cada fuente (sin promediar)",
+          "items": {
+            "$ref": "#/$defs/ConflictValue"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "rel_diff": {
+          "description": "Diferencia relativa (máx − mín) / |media|",
+          "title": "Rel Diff",
+          "type": "number"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "values",
+        "rel_diff"
+      ],
+      "title": "Conflict",
+      "type": "object"
+    },
+    "ConflictValue": {
+      "additionalProperties": false,
+      "description": "Valor de una fuente dentro de un conflicto.",
+      "properties": {
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "source_id",
+        "value"
+      ],
+      "title": "ConflictValue",
+      "type": "object"
+    },
+    "DataRow": {
+      "additionalProperties": false,
+      "description": "Una fila de datos de una evidencia.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "period": {
+          "description": "Periodo",
+          "title": "Period",
+          "type": "string"
+        },
+        "value": {
+          "description": "Valor",
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "description": "Unidad",
+          "title": "Unit",
+          "type": "string"
+        },
+        "price_basis": {
+          "$ref": "#/$defs/PriceBasis",
+          "description": "nominal | real | not_applicable"
+        },
+        "base_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Año base",
+          "title": "Base Year"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "period",
+        "value",
+        "unit",
+        "price_basis",
+        "source_id"
+      ],
+      "title": "DataRow",
+      "type": "object"
+    },
+    "Draft": {
+      "additionalProperties": false,
+      "description": "Lo que devuelve el LLM al redactar.",
+      "properties": {
+        "claims": {
+          "description": "Afirmaciones",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "unknowns": {
+          "description": "«<subquestion_id>: lo que no se puede afirmar»",
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "conflicts_disclosed": {
+          "description": "Ids de evidencias con conflicto mencionadas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts Disclosed",
+          "type": "array"
+        }
+      },
+      "title": "Draft",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Una evidencia numerada que el LLM puede citar.",
+      "properties": {
+        "evidence_id": {
+          "description": "E1, E2…",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "description": "text | data"
+        },
+        "subquestion_ids": {
+          "description": "Subpreguntas a las que responde",
+          "items": {
+            "type": "string"
+          },
+          "title": "Subquestion Ids",
+          "type": "array"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation",
+          "description": "Procedencia (para data, una evidencia por fuente)"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Texto del fragmento",
+          "title": "Text"
+        },
+        "chunk_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento de origen",
+          "title": "Chunk Id"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Periodo que cubre",
+          "title": "Period"
+        },
+        "rows": {
+          "description": "Filas de datos",
+          "items": {
+            "$ref": "#/$defs/DataRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "stats": {
+          "description": "Estadísticas por serie",
+          "items": {
+            "$ref": "#/$defs/SeriesStats"
+          },
+          "title": "Stats",
+          "type": "array"
+        },
+        "conflicts": {
+          "description": "Conflictos con otras fuentes",
+          "items": {
+            "$ref": "#/$defs/Conflict"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "sql": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Consulta exacta con sus parámetros",
+          "title": "Sql"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Puntuación de recuperación",
+          "title": "Score"
+        },
+        "score_kind": {
+          "$ref": "#/$defs/ScoreKind",
+          "default": "none",
+          "description": "Origen de la puntuación"
+        },
+        "dense_similarity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Similitud densa (coseno) con la subpregunta",
+          "title": "Dense Similarity"
+        },
+        "rerank_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Puntuación del reranker",
+          "title": "Rerank Score"
+        },
+        "aggregation_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Miembros y método del agregado",
+          "title": "Aggregation Note"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "subquestion_ids",
+        "citation"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "Tipo de evidencia.",
+      "enum": [
+        "text",
+        "data"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "EvidenceSet": {
+      "additionalProperties": false,
+      "description": "Evidencias de una pregunta y cobertura por subpregunta.",
+      "properties": {
+        "evidences": {
+          "description": "Evidencias E1…En",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidences",
+          "type": "array"
+        },
+        "coverage": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "subquestion_id → ids de evidencia",
+          "title": "Coverage",
+          "type": "object"
+        },
+        "gaps": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "subquestion_id → qué falta, en español",
+          "title": "Gaps",
+          "type": "object"
+        }
+      },
+      "title": "EvidenceSet",
+      "type": "object"
+    },
+    "GateDecision": {
+      "additionalProperties": false,
+      "description": "Decisión de la puerta de suficiencia.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/GateStatus",
+          "description": "sufficient | partial | insufficient"
+        },
+        "per_subquestion": {
+          "additionalProperties": {
+            "$ref": "#/$defs/GateStatus"
+          },
+          "description": "Resultado por subpregunta",
+          "title": "Per Subquestion",
+          "type": "object"
+        },
+        "reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Motivo por subpregunta",
+          "title": "Reasons",
+          "type": "object"
+        },
+        "discarded_evidence": {
+          "description": "Fragmentos descartados por no llegar al umbral",
+          "items": {
+            "type": "string"
+          },
+          "title": "Discarded Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "GateDecision",
+      "type": "object"
+    },
+    "GateStatus": {
+      "description": "Resultado de la puerta de suficiencia.",
+      "enum": [
+        "sufficient",
+        "partial",
+        "insufficient"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    },
+    "LLMCall": {
+      "additionalProperties": false,
+      "description": "Registro de una llamada al LLM (sin claves ni contenido sensible).",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/LLMTask",
+          "description": "interpret | draft | semantic_check"
+        },
+        "model": {
+          "description": "Modelo usado",
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_sha256": {
+          "description": "Huella del prompt enviado",
+          "title": "Prompt Sha256",
+          "type": "string"
+        },
+        "input_tokens": {
+          "description": "Tokens de entrada",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "description": "Tokens de salida",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "description": "Latencia",
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "attempt": {
+          "description": "Intento (1 = primero)",
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "task",
+        "model",
+        "prompt_sha256",
+        "input_tokens",
+        "output_tokens",
+        "latency_ms",
+        "attempt"
+      ],
+      "title": "LLMCall",
+      "type": "object"
+    },
+    "LLMTask": {
+      "description": "Tarea de una llamada al LLM.",
+      "enum": [
+        "interpret",
+        "draft",
+        "semantic_check"
+      ],
+      "title": "LLMTask",
+      "type": "string"
+    },
+    "PlanIssue": {
+      "additionalProperties": false,
+      "description": "Problema del plan frente a los catálogos o el alcance.",
+      "properties": {
+        "subquestion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Subpregunta afectada",
+          "title": "Subquestion Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/PlanIssueKind",
+          "description": "Tipo de problema"
+        },
+        "detail": {
+          "description": "Explicación en español",
+          "title": "Detail",
+          "type": "string"
+        },
+        "dropped": {
+          "default": false,
+          "description": "Verdadero si la subpregunta se eliminó por este problema",
+          "title": "Dropped",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "PlanIssue",
+      "type": "object"
+    },
+    "PlanIssueKind": {
+      "description": "Tipo de problema detectado al validar el plan.",
+      "enum": [
+        "unknown_indicator",
+        "unknown_territory",
+        "period_out_of_range",
+        "future_period",
+        "out_of_domain"
+      ],
+      "title": "PlanIssueKind",
+      "type": "string"
+    },
+    "PriceBasis": {
+      "description": "Base de precios.",
+      "enum": [
+        "nominal",
+        "real",
+        "not_applicable"
+      ],
+      "title": "PriceBasis",
+      "type": "string"
+    },
+    "QueryPlan": {
+      "additionalProperties": false,
+      "description": "Interpretación estructurada de la pregunta.",
+      "properties": {
+        "question": {
+          "description": "Pregunta original",
+          "title": "Question",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de pregunta"
+        },
+        "language": {
+          "default": "es",
+          "description": "Idioma de la pregunta",
+          "title": "Language",
+          "type": "string"
+        },
+        "subquestions": {
+          "description": "Subpreguntas",
+          "items": {
+            "$ref": "#/$defs/SubQuestion"
+          },
+          "title": "Subquestions",
+          "type": "array"
+        },
+        "template": {
+          "description": "Clave de config/answer_templates.yaml",
+          "title": "Template",
+          "type": "string"
+        },
+        "out_of_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Motivo si es out_of_scope",
+          "title": "Out Of Scope Reason"
+        }
+      },
+      "required": [
+        "question",
+        "type",
+        "template"
+      ],
+      "title": "QueryPlan",
+      "type": "object"
+    },
+    "QuestionType": {
+      "description": "Tipo de pregunta.",
+      "enum": [
+        "qualitative",
+        "quantitative",
+        "comparative",
+        "aggregate",
+        "mixed",
+        "out_of_scope"
+      ],
+      "title": "QuestionType",
+      "type": "string"
+    },
+    "ScoreKind": {
+      "description": "Origen de la puntuación de la evidencia.",
+      "enum": [
+        "dense",
+        "rerank",
+        "rrf",
+        "none"
+      ],
+      "title": "ScoreKind",
+      "type": "string"
+    },
+    "SeriesStats": {
+      "additionalProperties": false,
+      "description": "Estadísticas de una serie (indicador × territorio × fuente) en el periodo pedido.",
+      "properties": {
+        "indicator_id": {
+          "description": "Indicador",
+          "title": "Indicator Id",
+          "type": "string"
+        },
+        "territory": {
+          "description": "Territorio",
+          "title": "Territory",
+          "type": "string"
+        },
+        "source_id": {
+          "description": "Fuente",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "start_period": {
+          "description": "Primer periodo con dato",
+          "title": "Start Period",
+          "type": "string"
+        },
+        "end_period": {
+          "description": "Último periodo con dato",
+          "title": "End Period",
+          "type": "string"
+        },
+        "start": {
+          "description": "Valor inicial",
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "description": "Valor final",
+          "title": "End",
+          "type": "number"
+        },
+        "min": {
+          "description": "Mínimo",
+          "title": "Min",
+          "type": "number"
+        },
+        "min_period": {
+          "description": "Periodo del mínimo",
+          "title": "Min Period",
+          "type": "string"
+        },
+        "max": {
+          "description": "Máximo",
+          "title": "Max",
+          "type": "number"
+        },
+        "max_period": {
+          "description": "Periodo del máximo",
+          "title": "Max Period",
+          "type": "string"
+        },
+        "mean": {
+          "description": "Media",
+          "title": "Mean",
+          "type": "number"
+        },
+        "change_abs": {
+          "description": "Variación absoluta (final − inicial)",
+          "title": "Change Abs",
+          "type": "number"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Variación porcentual",
+          "title": "Change Pct"
+        },
+        "cagr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tasa de crecimiento anual compuesta (%)",
+          "title": "Cagr"
+        },
+        "n": {
+          "description": "Número de observaciones",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "missing_periods": {
+          "description": "Años pedidos sin dato",
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Periods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "indicator_id",
+        "territory",
+        "source_id",
+        "start_period",
+        "end_period",
+        "start",
+        "end",
+        "min",
+        "min_period",
+        "max",
+        "max_period",
+        "mean",
+        "change_abs",
+        "n"
+      ],
+      "title": "SeriesStats",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Referencia de una evidencia en la sección de fuentes.",
+      "properties": {
+        "evidence_id": {
+          "description": "E1, E2…",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation",
+          "description": "Procedencia"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "citation"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SubQuestion": {
+      "additionalProperties": false,
+      "description": "Parte de la pregunta que se recupera y se responde por separado.",
+      "properties": {
+        "id": {
+          "description": "q1, q2…",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto de la subpregunta",
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de la subpregunta"
+        },
+        "episodes": {
+          "description": "Ids de episodio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Episodes",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primer y último año",
+          "title": "Period"
+        },
+        "territories": {
+          "description": "Códigos de territorio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Territories",
+          "type": "array"
+        },
+        "indicators": {
+          "description": "Ids de indicador",
+          "items": {
+            "type": "string"
+          },
+          "title": "Indicators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "type"
+      ],
+      "title": "SubQuestion",
+      "type": "object"
+    },
+    "ValidatedPlan": {
+      "additionalProperties": false,
+      "description": "Plan corregido y problemas encontrados.",
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/QueryPlan",
+          "description": "Plan limpio: solo ids del catálogo y periodos en alcance"
+        },
+        "issues": {
+          "description": "Problemas detectados",
+          "items": {
+            "$ref": "#/$defs/PlanIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "title": "ValidatedPlan",
+      "type": "object"
+    },
+    "VerificationReport": {
+      "additionalProperties": false,
+      "description": "Resultado de verificar un borrador.",
+      "properties": {
+        "results": {
+          "description": "Comprobaciones",
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "failed_claim_ids": {
+          "description": "Afirmaciones que fallan",
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed Claim Ids",
+          "type": "array"
+        },
+        "passed": {
+          "description": "Verdadero si todo pasa",
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "passed"
+      ],
+      "title": "VerificationReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Todo lo que ocurrió al responder una pregunta. Nunca guarda claves de API.",
+  "properties": {
+    "trace_id": {
+      "description": "Id de la traza",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "created_at": {
+      "description": "Fecha y hora (UTC)",
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "question": {
+      "description": "Pregunta",
+      "title": "Question",
+      "type": "string"
+    },
+    "settings_hash": {
+      "description": "Hash de la configuración",
+      "title": "Settings Hash",
+      "type": "string"
+    },
+    "index_hash": {
+      "description": "Hash del índice",
+      "title": "Index Hash",
+      "type": "string"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/QueryPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Plan de la etapa 1"
+    },
+    "validated_plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ValidatedPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Plan validado"
+    },
+    "evidence_set": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvidenceSet"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Evidencias tras la puerta"
+    },
+    "gate_decision": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GateDecision"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Decisión de la puerta"
+    },
+    "drafts": {
+      "description": "Borradores del LLM",
+      "items": {
+        "$ref": "#/$defs/Draft"
+      },
+      "title": "Drafts",
+      "type": "array"
+    },
+    "verifications": {
+      "description": "Verificación de cada borrador",
+      "items": {
+        "$ref": "#/$defs/VerificationReport"
+      },
+      "title": "Verifications",
+      "type": "array"
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Answer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Respuesta final"
+    },
+    "llm_calls": {
+      "description": "Llamadas al LLM",
+      "items": {
+        "$ref": "#/$defs/LLMCall"
+      },
+      "title": "Llm Calls",
+      "type": "array"
+    },
+    "timings_ms": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Tiempo por etapa",
+      "title": "Timings Ms",
+      "type": "object"
+    },
+    "notes": {
+      "description": "Incidencias del flujo",
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "trace_id",
+    "created_at",
+    "question",
+    "settings_hash",
+    "index_hash"
+  ],
+  "title": "Trace",
+  "type": "object"
+}

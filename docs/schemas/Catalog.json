@@ -1,0 +1,275 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "Aggregation": {
+      "description": "Cómo se agrega el indicador entre territorios.",
+      "enum": [
+        "sum",
+        "weighted_mean",
+        "source_only",
+        "none"
+      ],
+      "title": "Aggregation",
+      "type": "string"
+    },
+    "EpisodeDef": {
+      "additionalProperties": false,
+      "description": "Episodio histórico del catálogo.",
+      "properties": {
+        "id": {
+          "description": "Identificador del episodio",
+          "title": "Id",
+          "type": "string"
+        },
+        "name_es": {
+          "description": "Nombre en español",
+          "title": "Name Es",
+          "type": "string"
+        },
+        "period": {
+          "description": "Primer y último año",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Period",
+          "type": "array"
+        },
+        "synonyms_es": {
+          "description": "Sinónimos en español",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms Es",
+          "type": "array"
+        },
+        "description_es": {
+          "description": "Descripción breve",
+          "title": "Description Es",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name_es",
+        "period",
+        "description_es"
+      ],
+      "title": "EpisodeDef",
+      "type": "object"
+    },
+    "IndicatorDef": {
+      "additionalProperties": false,
+      "description": "Definición de un indicador del catálogo.",
+      "properties": {
+        "id": {
+          "description": "Identificador del indicador",
+          "title": "Id",
+          "type": "string"
+        },
+        "name_es": {
+          "description": "Nombre en español",
+          "title": "Name Es",
+          "type": "string"
+        },
+        "description_es": {
+          "description": "Descripción en español",
+          "title": "Description Es",
+          "type": "string"
+        },
+        "measure": {
+          "$ref": "#/$defs/Measure",
+          "description": "Tipo de magnitud"
+        },
+        "price_basis": {
+          "$ref": "#/$defs/PriceBasis",
+          "description": "nominal | real | not_applicable"
+        },
+        "unit": {
+          "description": "Unidad por defecto",
+          "title": "Unit",
+          "type": "string"
+        },
+        "base_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Año base (lo fija cada fuente)",
+          "title": "Base Year"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/Aggregation",
+          "description": "Método de agregación entre territorios"
+        },
+        "weight_indicator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicador de ponderación (obligatorio si weighted_mean)",
+          "title": "Weight Indicator"
+        },
+        "synonyms_es": {
+          "description": "Sinónimos en español",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms Es",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name_es",
+        "description_es",
+        "measure",
+        "price_basis",
+        "unit",
+        "aggregation"
+      ],
+      "title": "IndicatorDef",
+      "type": "object"
+    },
+    "Measure": {
+      "description": "Tipo de magnitud.",
+      "enum": [
+        "level",
+        "growth_rate",
+        "ratio",
+        "index"
+      ],
+      "title": "Measure",
+      "type": "string"
+    },
+    "PriceBasis": {
+      "description": "Base de precios.",
+      "enum": [
+        "nominal",
+        "real",
+        "not_applicable"
+      ],
+      "title": "PriceBasis",
+      "type": "string"
+    },
+    "TerritoryDef": {
+      "additionalProperties": false,
+      "description": "Definición de un territorio del catálogo.",
+      "properties": {
+        "code": {
+          "description": "Código (ISO3 para países)",
+          "title": "Code",
+          "type": "string"
+        },
+        "name_es": {
+          "description": "Nombre en español",
+          "title": "Name Es",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/TerritoryType",
+          "description": "Tipo de territorio"
+        },
+        "members": {
+          "description": "Miembros para calcular el agregado",
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "source_codes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "source_id → código del agregado en esa fuente",
+          "title": "Source Codes",
+          "type": "object"
+        },
+        "synonyms_es": {
+          "description": "Sinónimos en español",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms Es",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "description": "Notas",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name_es",
+        "type"
+      ],
+      "title": "TerritoryDef",
+      "type": "object"
+    },
+    "TerritoryType": {
+      "description": "Tipo de territorio.",
+      "enum": [
+        "country",
+        "region",
+        "economic_area",
+        "world"
+      ],
+      "title": "TerritoryType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Los tres catálogos con búsqueda por sinónimo (sin tildes y en minúsculas).",
+  "properties": {
+    "indicators": {
+      "description": "Indicadores",
+      "items": {
+        "$ref": "#/$defs/IndicatorDef"
+      },
+      "title": "Indicators",
+      "type": "array"
+    },
+    "territories": {
+      "description": "Territorios",
+      "items": {
+        "$ref": "#/$defs/TerritoryDef"
+      },
+      "title": "Territories",
+      "type": "array"
+    },
+    "episodes": {
+      "description": "Episodios",
+      "items": {
+        "$ref": "#/$defs/EpisodeDef"
+      },
+      "title": "Episodes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "indicators",
+    "territories",
+    "episodes"
+  ],
+  "title": "Catalog",
+  "type": "object"
+}

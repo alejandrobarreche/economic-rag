@@ -1,0 +1,53 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "SemanticClaimInput": {
+      "additionalProperties": false,
+      "description": "Afirmación renderizada y texto de sus evidencias, para la comprobación semántica.",
+      "properties": {
+        "claim_id": {
+          "description": "Afirmación",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto renderizado",
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "Texto o resumen de cada evidencia citada",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "text",
+        "evidence"
+      ],
+      "title": "SemanticClaimInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lo que se envía al LLM en la comprobación semántica.",
+  "properties": {
+    "claims": {
+      "description": "Afirmaciones a juzgar",
+      "items": {
+        "$ref": "#/$defs/SemanticClaimInput"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claims"
+  ],
+  "title": "SemanticCheckInput",
+  "type": "object"
+}

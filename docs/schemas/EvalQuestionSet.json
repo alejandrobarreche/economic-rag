@@ -1,0 +1,138 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "EvalQuestion": {
+      "additionalProperties": false,
+      "description": "Pregunta del banco de evaluación.",
+      "properties": {
+        "id": {
+          "description": "Identificador estable",
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "description": "Pregunta",
+          "title": "Question",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Etiquetas (anexo, trampa…)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "expected_status": {
+          "$ref": "#/$defs/ExpectedStatus",
+          "description": "Estado esperado"
+        },
+        "expected_type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de pregunta esperado"
+        },
+        "expected_indicators": {
+          "description": "Indicadores",
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Indicators",
+          "type": "array"
+        },
+        "expected_territories": {
+          "description": "Territorios",
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Territories",
+          "type": "array"
+        },
+        "expected_period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Periodo",
+          "title": "Expected Period"
+        },
+        "expected_sources": {
+          "description": "Fuentes que deberían aparecer entre las evidencias",
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Sources",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "description": "Notas",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "expected_status",
+        "expected_type"
+      ],
+      "title": "EvalQuestion",
+      "type": "object"
+    },
+    "ExpectedStatus": {
+      "description": "Estado esperado de la respuesta.",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient"
+      ],
+      "title": "ExpectedStatus",
+      "type": "string"
+    },
+    "QuestionType": {
+      "description": "Tipo de pregunta.",
+      "enum": [
+        "qualitative",
+        "quantitative",
+        "comparative",
+        "aggregate",
+        "mixed",
+        "out_of_scope"
+      ],
+      "title": "QuestionType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``eval/questions.yaml``.",
+  "properties": {
+    "questions": {
+      "description": "Preguntas",
+      "items": {
+        "$ref": "#/$defs/EvalQuestion"
+      },
+      "title": "Questions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "questions"
+  ],
+  "title": "EvalQuestionSet",
+  "type": "object"
+}

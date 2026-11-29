@@ -1,0 +1,219 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "PlanIssue": {
+      "additionalProperties": false,
+      "description": "Problema del plan frente a los catálogos o el alcance.",
+      "properties": {
+        "subquestion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Subpregunta afectada",
+          "title": "Subquestion Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/PlanIssueKind",
+          "description": "Tipo de problema"
+        },
+        "detail": {
+          "description": "Explicación en español",
+          "title": "Detail",
+          "type": "string"
+        },
+        "dropped": {
+          "default": false,
+          "description": "Verdadero si la subpregunta se eliminó por este problema",
+          "title": "Dropped",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "PlanIssue",
+      "type": "object"
+    },
+    "PlanIssueKind": {
+      "description": "Tipo de problema detectado al validar el plan.",
+      "enum": [
+        "unknown_indicator",
+        "unknown_territory",
+        "period_out_of_range",
+        "future_period",
+        "out_of_domain"
+      ],
+      "title": "PlanIssueKind",
+      "type": "string"
+    },
+    "QueryPlan": {
+      "additionalProperties": false,
+      "description": "Interpretación estructurada de la pregunta.",
+      "properties": {
+        "question": {
+          "description": "Pregunta original",
+          "title": "Question",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de pregunta"
+        },
+        "language": {
+          "default": "es",
+          "description": "Idioma de la pregunta",
+          "title": "Language",
+          "type": "string"
+        },
+        "subquestions": {
+          "description": "Subpreguntas",
+          "items": {
+            "$ref": "#/$defs/SubQuestion"
+          },
+          "title": "Subquestions",
+          "type": "array"
+        },
+        "template": {
+          "description": "Clave de config/answer_templates.yaml",
+          "title": "Template",
+          "type": "string"
+        },
+        "out_of_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Motivo si es out_of_scope",
+          "title": "Out Of Scope Reason"
+        }
+      },
+      "required": [
+        "question",
+        "type",
+        "template"
+      ],
+      "title": "QueryPlan",
+      "type": "object"
+    },
+    "QuestionType": {
+      "description": "Tipo de pregunta.",
+      "enum": [
+        "qualitative",
+        "quantitative",
+        "comparative",
+        "aggregate",
+        "mixed",
+        "out_of_scope"
+      ],
+      "title": "QuestionType",
+      "type": "string"
+    },
+    "SubQuestion": {
+      "additionalProperties": false,
+      "description": "Parte de la pregunta que se recupera y se responde por separado.",
+      "properties": {
+        "id": {
+          "description": "q1, q2…",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto de la subpregunta",
+          "title": "Text",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/QuestionType",
+          "description": "Tipo de la subpregunta"
+        },
+        "episodes": {
+          "description": "Ids de episodio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Episodes",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Primer y último año",
+          "title": "Period"
+        },
+        "territories": {
+          "description": "Códigos de territorio",
+          "items": {
+            "type": "string"
+          },
+          "title": "Territories",
+          "type": "array"
+        },
+        "indicators": {
+          "description": "Ids de indicador",
+          "items": {
+            "type": "string"
+          },
+          "title": "Indicators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "type"
+      ],
+      "title": "SubQuestion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Plan corregido y problemas encontrados.",
+  "properties": {
+    "plan": {
+      "$ref": "#/$defs/QueryPlan",
+      "description": "Plan limpio: solo ids del catálogo y periodos en alcance"
+    },
+    "issues": {
+      "description": "Problemas detectados",
+      "items": {
+        "$ref": "#/$defs/PlanIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan"
+  ],
+  "title": "ValidatedPlan",
+  "type": "object"
+}

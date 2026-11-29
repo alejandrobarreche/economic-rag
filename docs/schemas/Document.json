@@ -1,0 +1,161 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "PageSpan": {
+      "additionalProperties": false,
+      "description": "Tramo de caracteres de ``text_md`` que corresponde a una página.",
+      "properties": {
+        "page": {
+          "description": "Número de página (desde 1)",
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "char_start": {
+          "description": "Primer carácter (incluido)",
+          "minimum": 0,
+          "title": "Char Start",
+          "type": "integer"
+        },
+        "char_end": {
+          "description": "Último carácter (excluido)",
+          "minimum": 0,
+          "title": "Char End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "page",
+        "char_start",
+        "char_end"
+      ],
+      "title": "PageSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Documento de texto normalizado a Markdown.",
+  "properties": {
+    "doc_id": {
+      "description": "<source_id>:<hash corto>",
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "source_id": {
+      "description": "Fuente registrada en config/sources.yaml",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Título del documento",
+      "title": "Title",
+      "type": "string"
+    },
+    "text_md": {
+      "description": "Texto completo en Markdown",
+      "title": "Text Md",
+      "type": "string"
+    },
+    "published": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fecha de publicación",
+      "title": "Published"
+    },
+    "author": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Autor",
+      "title": "Author"
+    },
+    "language": {
+      "default": "es",
+      "description": "Idioma (es, en…)",
+      "title": "Language",
+      "type": "string"
+    },
+    "episodes": {
+      "description": "Episodios que trata",
+      "items": {
+        "type": "string"
+      },
+      "title": "Episodes",
+      "type": "array"
+    },
+    "period": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Periodo que trata",
+      "title": "Period"
+    },
+    "pages": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Número de páginas, si aplica",
+      "title": "Pages"
+    },
+    "page_spans": {
+      "description": "Páginas, para localizar cada fragmento",
+      "items": {
+        "$ref": "#/$defs/PageSpan"
+      },
+      "title": "Page Spans",
+      "type": "array"
+    },
+    "extra": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Metadatos adicionales",
+      "title": "Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "doc_id",
+    "source_id",
+    "title",
+    "text_md"
+  ],
+  "title": "Document",
+  "type": "object"
+}

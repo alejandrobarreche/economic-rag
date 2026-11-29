@@ -245,3 +245,14 @@ def coverage(
             r.indicator_id, r.territory, str(r.first_year), str(r.last_year), str(r.n), r.sources
         )
     console.print(table)
+
+
+@app.command()
+def docs() -> None:
+    """Regenera docs/fuentes.md, docs/cobertura.md y docs/schemas/."""
+    from memoria.docs_gen import generate_docs
+
+    result = generate_docs(_settings())
+    console.print(f"[green]{len(result.schemas)} esquemas[/] en {result.schemas[0].parent}")
+    console.print(f"[green]{result.sources}[/]")
+    console.print(f"[green]{result.coverage}[/]")

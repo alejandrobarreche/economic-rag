@@ -1,0 +1,371 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "EvalMetrics": {
+      "additionalProperties": false,
+      "description": "Métricas agregadas de una ejecución.",
+      "properties": {
+        "status_accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Estado obtenido igual al esperado",
+          "title": "Status Accuracy"
+        },
+        "type_accuracy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tipo del plan igual al esperado",
+          "title": "Type Accuracy"
+        },
+        "retrieval_hit": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Fuente esperada entre las evidencias",
+          "title": "Retrieval Hit"
+        },
+        "citation_validity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Afirmaciones con citas válidas",
+          "title": "Citation Validity"
+        },
+        "number_verification": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Afirmaciones con cifras verificadas",
+          "title": "Number Verification"
+        },
+        "mean_latency_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Latencia media",
+          "title": "Mean Latency S"
+        },
+        "llm_calls": {
+          "description": "Llamadas al LLM",
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "description": "Tokens de entrada",
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "description": "Tokens de salida",
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status_accuracy",
+        "type_accuracy",
+        "retrieval_hit",
+        "citation_validity",
+        "number_verification",
+        "mean_latency_s",
+        "llm_calls",
+        "input_tokens",
+        "output_tokens"
+      ],
+      "title": "EvalMetrics",
+      "type": "object"
+    },
+    "EvalQuestionResult": {
+      "additionalProperties": false,
+      "description": "Resultado de una pregunta.",
+      "properties": {
+        "id": {
+          "description": "Pregunta",
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "description": "Texto",
+          "title": "Question",
+          "type": "string"
+        },
+        "status": {
+          "description": "Estado obtenido, no_index (sin índice) o error",
+          "title": "Status",
+          "type": "string"
+        },
+        "expected_status": {
+          "$ref": "#/$defs/ExpectedStatus",
+          "description": "Estado esperado"
+        },
+        "status_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Estado correcto (None: sin índice)",
+          "title": "Status Ok"
+        },
+        "plan_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tipo del plan",
+          "title": "Plan Type"
+        },
+        "type_ok": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tipo correcto",
+          "title": "Type Ok"
+        },
+        "retrieval_hit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Alguna fuente esperada entre las evidencias",
+          "title": "Retrieval Hit"
+        },
+        "claims": {
+          "default": 0,
+          "description": "Afirmaciones del primer borrador",
+          "title": "Claims",
+          "type": "integer"
+        },
+        "citation_valid": {
+          "default": 0,
+          "description": "Afirmaciones con citas válidas",
+          "title": "Citation Valid",
+          "type": "integer"
+        },
+        "numbers_valid": {
+          "default": 0,
+          "description": "Afirmaciones con cifras verificadas",
+          "title": "Numbers Valid",
+          "type": "integer"
+        },
+        "latency_s": {
+          "default": 0.0,
+          "description": "Tiempo de respuesta",
+          "title": "Latency S",
+          "type": "number"
+        },
+        "llm_calls": {
+          "default": 0,
+          "description": "Llamadas al LLM",
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Tokens de entrada",
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Tokens de salida",
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Traza",
+          "title": "Trace Id"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Error, si lo hubo",
+          "title": "Error"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "status",
+        "expected_status"
+      ],
+      "title": "EvalQuestionResult",
+      "type": "object"
+    },
+    "ExpectedStatus": {
+      "description": "Estado esperado de la respuesta.",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient"
+      ],
+      "title": "ExpectedStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Ejecución completa de ``memoria eval`` (``eval/runs/<run_id>.json``).",
+  "properties": {
+    "run_id": {
+      "description": "Identificador de la ejecución",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "Fecha y hora UTC (ISO 8601)",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "git_commit": {
+      "description": "Commit del código",
+      "title": "Git Commit",
+      "type": "string"
+    },
+    "settings_hash": {
+      "description": "Hash de la configuración",
+      "title": "Settings Hash",
+      "type": "string"
+    },
+    "index_hash": {
+      "description": "Hash del índice",
+      "title": "Index Hash",
+      "type": "string"
+    },
+    "overrides": {
+      "description": "Sobrescrituras --set",
+      "items": {
+        "type": "string"
+      },
+      "title": "Overrides",
+      "type": "array"
+    },
+    "interpreter": {
+      "description": "Intérprete usado",
+      "title": "Interpreter",
+      "type": "string"
+    },
+    "llm_provider": {
+      "description": "Proveedor del LLM",
+      "title": "Llm Provider",
+      "type": "string"
+    },
+    "llm_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Modelo del LLM",
+      "title": "Llm Model"
+    },
+    "evidence_only": {
+      "description": "Ejecutado sin LLM (--evidence-only)",
+      "title": "Evidence Only",
+      "type": "boolean"
+    },
+    "n_questions": {
+      "description": "Preguntas evaluadas",
+      "title": "N Questions",
+      "type": "integer"
+    },
+    "metrics": {
+      "$ref": "#/$defs/EvalMetrics",
+      "description": "Métricas"
+    },
+    "results": {
+      "description": "Detalle por pregunta",
+      "items": {
+        "$ref": "#/$defs/EvalQuestionResult"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "timestamp",
+    "git_commit",
+    "settings_hash",
+    "index_hash",
+    "interpreter",
+    "llm_provider",
+    "evidence_only",
+    "n_questions",
+    "metrics",
+    "results"
+  ],
+  "title": "EvalRun",
+  "type": "object"
+}

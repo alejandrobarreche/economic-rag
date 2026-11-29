@@ -1,0 +1,76 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "CheckResult": {
+      "additionalProperties": false,
+      "description": "Resultado de una comprobación.",
+      "properties": {
+        "check": {
+          "description": "Nombre estable de la comprobación",
+          "title": "Check",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmación comprobada",
+          "title": "Claim Id"
+        },
+        "passed": {
+          "description": "Si la comprobación pasa",
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "default": "",
+          "description": "Explicación del fallo",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "passed"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Resultado de verificar un borrador.",
+  "properties": {
+    "results": {
+      "description": "Comprobaciones",
+      "items": {
+        "$ref": "#/$defs/CheckResult"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "failed_claim_ids": {
+      "description": "Afirmaciones que fallan",
+      "items": {
+        "type": "string"
+      },
+      "title": "Failed Claim Ids",
+      "type": "array"
+    },
+    "passed": {
+      "description": "Verdadero si todo pasa",
+      "title": "Passed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "passed"
+  ],
+  "title": "VerificationReport",
+  "type": "object"
+}
