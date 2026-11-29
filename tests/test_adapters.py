@@ -137,7 +137,7 @@ def test_ingest_writes_interim_and_warehouse(project_root: Path) -> None:
         assert con.execute("SELECT count(*) FROM observations").fetchone()[0] == 12 + 27 + 3
         assert con.execute("SELECT count(*) FROM documents").fetchone()[0] == 2
         assert con.execute("SELECT count(*) FROM sources").fetchone()[0] == 4
-        assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 12
+        assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 13
         assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 20
     finally:
         con.close()
@@ -436,6 +436,11 @@ def test_tabular_drops_projections(tmp_path: Path, catalog: Catalog) -> None:
     periods = sorted((o.territory, o.period) for o in obs)
     assert ("ESP", "2026") not in periods and ("ESP", "2025") in periods
     assert ("WLD", "2026") in periods  # sin año de corte: se conserva
+    capped = source.model_copy(
+        update={"tabular_mapping": source.tabular_mapping.model_copy(update={"max_year": 2025})}
+    )
+    obs = TabularAdapter(catalog).run(capped, tmp_path).observations
+    assert max(o.period for o in obs if o.territory == "WLD") == "2025"
 
 
 def test_tabular_annual_mean_of_monthly(tmp_path: Path, catalog: Catalog) -> None:

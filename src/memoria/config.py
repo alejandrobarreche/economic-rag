@@ -22,6 +22,7 @@ from memoria.contracts import (
     Catalog,
     EpisodeDef,
     IndicatorDef,
+    Measure,
     PriceBasis,
     SourceRecord,
     TerritoryDef,
@@ -493,7 +494,12 @@ def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> 
                 )
         for ind_id in set(mapping.indicator_map.values()):
             ind = catalog.indicator(ind_id)
-            if ind and ind.price_basis == PriceBasis.real and ind_id not in mapping.base_years:
+            if (
+                ind
+                and ind.price_basis == PriceBasis.real
+                and ind.measure != Measure.growth_rate
+                and ind_id not in mapping.base_years
+            ):
                 problems.append(
                     ConfigProblem(
                         file,

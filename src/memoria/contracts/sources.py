@@ -112,6 +112,9 @@ class TabularMapping(Contract):
     min_year: int | None = Field(
         default=None, description="Descarta las filas anteriores a este año"
     )
+    max_year: int | None = Field(
+        default=None, description="Descarta las filas posteriores a este año (p. ej. proyecciones)"
+    )
     fixed_territory: str | None = Field(
         default=None, description="Territorio de todas las filas si la tabla no tiene columna"
     )

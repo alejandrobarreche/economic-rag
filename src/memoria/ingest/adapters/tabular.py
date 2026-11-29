@@ -131,9 +131,14 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
     long = long.rename(columns={cols["territory"]: "territory", cols["indicator"]: "indicator"})
     long = long[["territory", "indicator", "period", "value"]]
     long["period"] = long["period"].map(lambda p: normalize_period(p, mapping.frequency))
-    if mapping.min_year is not None:
+    if mapping.min_year is not None or mapping.max_year is not None:
         years = pd.to_numeric(long["period"].str.extract(r"^(\d+)")[0], errors="coerce")
-        long = long[years >= mapping.min_year]
+        keep = years.notna()
+        if mapping.min_year is not None:
+            keep &= years >= mapping.min_year
+        if mapping.max_year is not None:
+            keep &= years <= mapping.max_year
+        long = long[keep]
     cleaned = long["value"].astype(str).str.strip().str.replace(",", ".", regex=False)
     long["value"] = pd.to_numeric(cleaned, errors="coerce")
     if mapping.annual_mean:
