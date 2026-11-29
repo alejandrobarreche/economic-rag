@@ -1,0 +1,100 @@
+"""Marcadores ``{{E<n>:<territorio>:<periodo|estadística>}}`` → valores formateados en español."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from memoria.constants import MARKER_STATS
+from memoria.contracts import Claim, Evidence, EvidenceKind, EvidenceSet
+
+MARKER_RE = re.compile(r"\{\{\s*(E\d+)\s*:\s*([^:{}]+?)\s*:\s*([^{}]+?)\s*\}\}")
+PERCENT_STATS = {"change_pct", "cagr"}
+
+
+class MarkerError(ValueError):
+    """Marcador que no corresponde a ningún dato disponible."""
+
+
+@dataclass(frozen=True)
+class ResolvedValue:
+    """Valor de un marcador con su unidad."""
+
+    value: float
+    unit: str
+
+
+def is_percent_unit(unit: str) -> bool:
+    """Unidades en porcentaje o puntos porcentuales."""
+    unit = unit.strip().lower()
+    return unit.startswith("%") or unit.startswith("p. p.") or "por ciento" in unit
+
+
+def format_number(value: float, decimals: int) -> str:
+    """Formato español: punto de miles y coma decimal (``1.234,56``)."""
+    text = f"{value:,.{decimals}f}"
+    return text.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+
+
+def format_value(value: float, unit: str) -> str:
+    """Un decimal para porcentajes, dos para el resto, seguido de la unidad."""
+    decimals = 1 if is_percent_unit(unit) else 2
+    return f"{format_number(value, decimals)} {unit}".strip()
+
+
+def resolve_marker(evidence: Evidence | None, territory: str, key: str) -> ResolvedValue:
+    """Valor de un marcador en una evidencia de datos."""
+    if evidence is None:
+        raise MarkerError("la evidencia no existe")
+    if evidence.kind != EvidenceKind.data:
+        raise MarkerError(f"{evidence.evidence_id} no es una evidencia de datos")
+    rows = [r for r in evidence.rows if r.territory == territory]
+    if not rows:
+        raise MarkerError(f"{evidence.evidence_id} no tiene datos de «{territory}»")
+    unit = rows[0].unit
+    if key in MARKER_STATS:
+        stats = next((s for s in evidence.stats if s.territory == territory), None)
+        value = getattr(stats, key) if stats else None
+        if value is None:
+            raise MarkerError(f"la estadística «{key}» no está disponible para {territory}")
+        if key in PERCENT_STATS:
+            unit = "%"
+        elif key == "change_abs" and is_percent_unit(unit):
+            unit = "p. p."
+        return ResolvedValue(value, unit)
+    row = next((r for r in rows if r.period == key), None)
+    if row is None:
+        raise MarkerError(f"{evidence.evidence_id} no tiene el periodo «{key}» de {territory}")
+    return ResolvedValue(row.value, unit)
+
+
+def markers_for(evidence: Evidence) -> list[str]:
+    """Todos los marcadores válidos de una evidencia de datos."""
+    if evidence.kind != EvidenceKind.data:
+        return []
+    eid = evidence.evidence_id
+    markers = [f"{{{{{eid}:{r.territory}:{r.period}}}}}" for r in evidence.rows]
+    for stats in evidence.stats:
+        markers += [
+            f"{{{{{eid}:{stats.territory}:{key}}}}}"
+            for key in MARKER_STATS
+            if getattr(stats, key) is not None
+        ]
+    return markers
+
+
+def render_text(text: str, evidence_set: EvidenceSet) -> str:
+    """Sustituye cada marcador por su valor formateado. Error si alguno no resuelve."""
+
+    def replace(match: re.Match) -> str:
+        eid, territory, key = match.groups()
+        resolved = resolve_marker(evidence_set.get(eid), territory, key)
+        return format_value(resolved.value, resolved.unit)
+
+    return MARKER_RE.sub(replace, text)
+
+
+def render_claim(claim: Claim, evidence_set: EvidenceSet) -> str:
+    """Texto renderizado con las citas ``[E1][E3]`` al final."""
+    citations = "".join(f"[{eid}]" for eid in claim.evidence_ids)
+    return f"{render_text(claim.text, evidence_set).rstrip()} {citations}".strip()

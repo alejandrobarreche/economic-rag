@@ -1,0 +1,189 @@
+"""Etapa 6 · Verificar: comprobaciones en código sobre el borrador del LLM."""
+
+from __future__ import annotations
+
+import re
+
+from memoria import constants as C
+from memoria.contracts import (
+    CheckResult,
+    Claim,
+    ClaimKind,
+    Draft,
+    EvidenceKind,
+    EvidenceSet,
+    PriceBasis,
+    SemanticVerdictKind,
+    ValidatedPlan,
+    VerificationReport,
+    normalize_text,
+)
+from memoria.pipeline.render import MARKER_RE, MarkerError, resolve_marker
+
+NUMBER_RE = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*(?![\w])")
+YEAR_RE = re.compile(r"^(1[89]\d{2}|20\d{2}|2100)$")
+CITATION_IN_TEXT_RE = re.compile(r"\[?\bE\d+\b\]?")
+REAL_RE = re.compile(
+    r"\breal(?:es)?\b|\bprecios constantes\b|\b(?:euros|dolares|pesetas|moneda) constantes?\b"
+)
+NOMINAL_RE = re.compile(
+    r"\bnominal(?:es)?\b|\bprecios corrientes\b|\b(?:euros|dolares|pesetas|moneda) corrientes?\b"
+)
+
+
+def _literal_in(number: str, text: str) -> bool:
+    return re.search(rf"(?<![\d.,]){re.escape(number)}(?![\d]|[.,]\d)", text) is not None
+
+
+def _plain_text(claim: Claim) -> str:
+    return CITATION_IN_TEXT_RE.sub(" ", MARKER_RE.sub(" ", claim.text))
+
+
+def check_claim(claim: Claim, evidence_set: EvidenceSet) -> list[CheckResult]:
+    """Comprobaciones de una afirmación."""
+    results: list[CheckResult] = []
+
+    def add(check: str, passed: bool, detail: str = "") -> None:
+        results.append(
+            CheckResult(check=check, claim_id=claim.claim_id, passed=passed, detail=detail)
+        )
+
+    cited = [evidence_set.get(eid) for eid in claim.evidence_ids]
+    missing = [eid for eid, ev in zip(claim.evidence_ids, cited, strict=True) if ev is None]
+    add(
+        C.CHECK_CITATIONS_EXIST,
+        not missing,
+        f"cita evidencias inexistentes: {', '.join(missing)}" if missing else "",
+    )
+    cited = [ev for ev in cited if ev is not None]
+    texts = [ev.text or "" for ev in cited if ev.kind == EvidenceKind.text]
+
+    if not claim.evidence_ids:
+        add(C.CHECK_CLAIM_HAS_CITATION, False, "la afirmación no cita ninguna evidencia")
+    elif claim.kind == ClaimKind.interpretation and not texts:
+        add(C.CHECK_CLAIM_HAS_CITATION, False, "una interpretación debe citar un texto que la haga")
+    else:
+        add(C.CHECK_CLAIM_HAS_CITATION, True)
+
+    marker_errors = []
+    for match in MARKER_RE.finditer(claim.text):
+        eid, territory, key = match.groups()
+        if eid not in claim.evidence_ids:
+            marker_errors.append(f"{match.group(0)}: {eid} no está entre las citas")
+            continue
+        try:
+            resolve_marker(evidence_set.get(eid), territory, key)
+        except MarkerError as exc:
+            marker_errors.append(f"{match.group(0)}: {exc}")
+    stray = re.findall(r"\{\{[^}]*\}\}", MARKER_RE.sub("", claim.text))
+    marker_errors += [f"{m}: marcador mal formado" for m in stray]
+    add(C.CHECK_PLACEHOLDERS_RESOLVE, not marker_errors, "; ".join(marker_errors))
+
+    plain = _plain_text(claim)
+    numbers = NUMBER_RE.findall(plain)
+    literal_bad = [
+        n for n in numbers if not YEAR_RE.match(n) and not any(_literal_in(n, t) for t in texts)
+    ]
+    add(
+        C.CHECK_NO_LITERAL_NUMBERS,
+        not literal_bad,
+        f"cifras sin marcador ni texto citado: {', '.join(literal_bad)}" if literal_bad else "",
+    )
+
+    periods = [ev.period for ev in cited if ev.period]
+    years_bad = []
+    for number in numbers:
+        if not YEAR_RE.match(number):
+            continue
+        year = int(number)
+        in_range = any(start <= year <= end for start, end in periods)
+        if not in_range and not any(_literal_in(number, t) for t in texts):
+            years_bad.append(number)
+    add(
+        C.CHECK_YEARS_IN_EVIDENCE_RANGE,
+        not years_bad,
+        f"años fuera del periodo de las evidencias citadas: {', '.join(years_bad)}"
+        if years_bad
+        else "",
+    )
+
+    norm = normalize_text(plain)
+    bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
+    problems = []
+    if bases and REAL_RE.search(norm) and PriceBasis.real not in bases:
+        problems.append("dice «real» o «constantes» pero los datos citados no son reales")
+    if bases and NOMINAL_RE.search(norm) and PriceBasis.nominal not in bases:
+        problems.append("dice «nominal» o «corrientes» pero los datos citados no son nominales")
+    add(C.CHECK_PRICE_BASIS_CONSISTENT, not problems, "; ".join(problems))
+    return results
+
+
+def verify_draft(
+    draft: Draft, vplan: ValidatedPlan, evidence_set: EvidenceSet
+) -> VerificationReport:
+    """Todas las comprobaciones de la sección «Verificar» de docs/flujo-respuesta.md."""
+    results: list[CheckResult] = []
+    disclosed = set(draft.conflicts_disclosed)
+    for claim in draft.claims:
+        results += check_claim(claim, evidence_set)
+        undisclosed = [
+            eid
+            for eid in claim.evidence_ids
+            if (ev := evidence_set.get(eid)) is not None and ev.conflicts and eid not in disclosed
+        ]
+        results.append(
+            CheckResult(
+                check=C.CHECK_CONFLICTS_DISCLOSED,
+                claim_id=claim.claim_id,
+                passed=not undisclosed,
+                detail=f"conflictos no declarados en {', '.join(undisclosed)}"
+                if undisclosed
+                else "",
+            )
+        )
+    for sq in vplan.plan.subquestions:
+        has_claim = any(c.subquestion_id == sq.id for c in draft.claims)
+        has_unknown = any(u.split(":", 1)[0].strip() == sq.id for u in draft.unknowns)
+        results.append(
+            CheckResult(
+                check=C.CHECK_SUBQUESTIONS_COVERED,
+                passed=has_claim or has_unknown,
+                detail="" if has_claim or has_unknown else f"{sq.id} sin afirmaciones ni unknowns",
+            )
+        )
+    return build_report(results)
+
+
+def build_report(results: list[CheckResult]) -> VerificationReport:
+    """Agrega los resultados en un informe."""
+    failed = []
+    for r in results:
+        if not r.passed and r.claim_id and r.claim_id not in failed:
+            failed.append(r.claim_id)
+    return VerificationReport(
+        results=results, failed_claim_ids=failed, passed=all(r.passed for r in results)
+    )
+
+
+def semantic_results(verdicts: dict[str, SemanticVerdictKind]) -> list[CheckResult]:
+    """Resultados de la comprobación semántica: falla lo que el LLM juzga ``unsupported``."""
+    return [
+        CheckResult(
+            check=C.CHECK_SEMANTIC_SUPPORT,
+            claim_id=claim_id,
+            passed=verdict != SemanticVerdictKind.unsupported,
+            detail=""
+            if verdict != SemanticVerdictKind.unsupported
+            else "el LLM no la ve respaldada",
+        )
+        for claim_id, verdict in verdicts.items()
+    ]
+
+
+def failure_messages(report: VerificationReport) -> list[str]:
+    """Fallos legibles para pasárselos al LLM en el reintento."""
+    return [
+        f"{r.check}{f' ({r.claim_id})' if r.claim_id else ''}: {r.detail}"
+        for r in report.results
+        if not r.passed
+    ]

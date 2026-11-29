@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import typer
 from rich.console import Console
+from rich.markdown import Markdown
 from rich.table import Table
 
 from memoria.config import ConfigError, Settings, check_project, get_settings, resolve_root
@@ -142,3 +143,41 @@ def build(
     settings = _settings(overrides)
     _run_ingest(settings, source)
     _run_index(settings, force)
+
+
+STATUS_STYLE = {
+    "complete": "green",
+    "partial": "yellow",
+    "insufficient": "red",
+    "evidence_only": "cyan",
+}
+
+
+@app.command()
+def ask(
+    question: str = typer.Argument(..., help="Pregunta en español"),
+    evidence_only: bool = typer.Option(False, "--evidence-only", help="Solo evidencias, sin LLM"),
+    as_json: bool = typer.Option(False, "--json", help="Imprime el Answer completo en JSON"),
+    overrides: list[str] | None = SetOption,
+) -> None:
+    """Responde una pregunta mostrando las evidencias."""
+    from memoria.data.store import WarehouseNotFoundError
+    from memoria.indexing.embeddings import EmbedderError
+    from memoria.indexing.run import IndexNotFoundError
+    from memoria.llm.base import LLMError
+    from memoria.pipeline.run import answer_question, trace_path
+
+    settings = _settings(overrides)
+    try:
+        answer, trace = answer_question(question, settings, evidence_only=evidence_only)
+    except (LLMError, IndexNotFoundError, WarehouseNotFoundError, EmbedderError) as exc:
+        _fail(str(exc))
+        return
+    if as_json:
+        typer.echo(answer.model_dump_json(indent=2))
+        return
+    style = STATUS_STYLE.get(answer.status.value, "white")
+    console.print(f"[bold {style}]Estado: {answer.status.value}[/]")
+    console.print(Markdown(answer.markdown))
+    if settings.pipeline.save_traces:
+        console.print(f"[dim]Traza: {trace_path(settings, trace)}[/]")

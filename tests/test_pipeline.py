@@ -1,0 +1,161 @@
+"""Flujo completo con FakeLLM sobre el proyecto de test (datos sintéticos)."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from memoria.config import Settings, get_settings
+from memoria.constants import ABSTENTION_MESSAGE
+from memoria.contracts import AnswerStatus, Catalog, Claim, Draft, LLMTask, Trace
+from memoria.llm.base import LLMError
+from memoria.llm.fake import FakeLLM
+from memoria.pipeline.run import answer_question, trace_path
+
+COVERED = "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
+MIXED = (
+    "¿Cómo evolucionó el desempleo en España entre 2008 y 2015 y qué opinaban los sindicatos de "
+    "cada reforma laboral?"
+)
+
+
+def test_complete_answer(settings: Settings, catalog: Catalog) -> None:
+    llm = FakeLLM(settings, catalog=catalog)
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert answer.status == AnswerStatus.complete
+    assert answer.unknowns == []
+    assert "12,0 % de la población activa" in answer.markdown
+    assert "[E1]" in answer.markdown
+    assert answer.tables and answer.tables[0].columns[-1] == "Fuente"
+    assert [c.task for c in trace.llm_calls] == [LLMTask.draft]
+    assert trace.verifications[0].passed
+    assert set(trace.timings_ms) >= {"interpret", "validate", "retrieve", "gate", "assemble"}
+    saved = trace_path(settings, trace)
+    assert saved.exists()
+    assert Trace.model_validate_json(saved.read_text(encoding="utf-8")).trace_id == trace.trace_id
+
+
+def test_qualitative_complete(settings: Settings, catalog: Catalog) -> None:
+    answer, _ = answer_question(
+        "¿Cómo cambió el sistema monetario internacional tras Bretton Woods?",
+        settings,
+        llm=FakeLLM(settings, catalog=catalog),
+        catalog=catalog,
+    )
+    assert answer.status == AnswerStatus.complete
+    assert all(s.citation.source_id == "fx_texts" for s in answer.sources)
+
+
+def test_trap_abstains_without_llm(settings: Settings, catalog: Catalog) -> None:
+    llm = FakeLLM(settings, catalog=catalog)
+    answer, trace = answer_question(
+        "¿Cuál fue la inflación en España en 1850?", settings, llm=llm, catalog=catalog
+    )
+    assert answer.status == AnswerStatus.insufficient
+    first, second = answer.markdown.split("\n", 1)
+    assert first == ABSTENTION_MESSAGE
+    assert second.strip()
+    assert llm.calls == [] and trace.llm_calls == []
+
+
+def test_gate_insufficient_abstains_without_llm(settings: Settings, catalog: Catalog) -> None:
+    llm = FakeLLM(settings, catalog=catalog)
+    answer, _ = answer_question(
+        "¿Cómo evolucionó la deuda pública de Grecia entre 2010 y 2014?",
+        settings,
+        llm=llm,
+        catalog=catalog,
+    )
+    assert answer.markdown.startswith(ABSTENTION_MESSAGE + "\n")
+    assert "Deuda pública sobre el PIB de Grecia" in answer.markdown
+    assert llm.calls == []
+
+
+def test_partial_answer(settings: Settings, catalog: Catalog) -> None:
+    answer, _ = answer_question(
+        MIXED, settings, llm=FakeLLM(settings, catalog=catalog), catalog=catalog
+    )
+    assert answer.status == AnswerStatus.partial
+    assert "Lo que no puedo afirmar con la evidencia disponible" in answer.markdown
+    assert any("sindicatos" in u for u in answer.unknowns)
+    assert "12,0 % de la población activa" in answer.markdown
+
+
+def test_partial_unknown_territory(settings: Settings, catalog: Catalog) -> None:
+    answer, _ = answer_question(
+        "¿Cuál fue el PIB real de España en 2023 y el de Marte?",
+        settings,
+        llm=FakeLLM(settings, catalog=catalog),
+        catalog=catalog,
+    )
+    assert answer.status == AnswerStatus.partial
+    assert any("Marte" in u for u in answer.unknowns)
+
+
+def test_retry_after_invalid_draft(settings: Settings, catalog: Catalog) -> None:
+    bad = Draft(
+        claims=[
+            Claim(claim_id="c1", section="summary", subquestion_id="q1", kind="figure",
+                  text="El paro subió un 9,5 % en 2008.", evidence_ids=["E99"])
+        ]
+    )  # fmt: skip
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.draft: [bad]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert answer.status == AnswerStatus.complete
+    assert [c.attempt for c in trace.llm_calls] == [1, 2]
+    assert not trace.verifications[0].passed and trace.verifications[1].passed
+    assert "9,5 %" not in answer.markdown
+
+
+def test_failing_claims_are_removed_after_retries(settings: Settings, catalog: Catalog) -> None:
+    bad = Draft(
+        claims=[
+            Claim(claim_id="c1", section="summary", subquestion_id="q1", kind="figure",
+                  text="El paro llegó al 30 %.", evidence_ids=["E1"])
+        ]
+    )  # fmt: skip
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.draft: [bad, bad]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert answer.status == AnswerStatus.insufficient
+    assert answer.markdown.startswith(ABSTENTION_MESSAGE)
+    assert len(trace.llm_calls) == 2
+    assert "30 %" not in answer.markdown
+
+
+def test_evidence_only(settings: Settings, catalog: Catalog) -> None:
+    answer, trace = answer_question(COVERED, settings, evidence_only=True, catalog=catalog)
+    assert answer.status == AnswerStatus.evidence_only
+    assert answer.tables and answer.sources
+    assert trace.llm_calls == []
+
+
+def test_no_llm_requires_evidence_only(project_root: Path) -> None:
+    settings = get_settings(["llm.provider=none"], root=project_root)
+    with pytest.raises(LLMError, match="--evidence-only"):
+        answer_question(COVERED, settings)
+
+
+def test_semantic_check_flag(project_root: Path, catalog: Catalog) -> None:
+    settings = get_settings(["pipeline.semantic_check=true"], root=project_root)
+    answer, trace = answer_question(
+        COVERED, settings, llm=FakeLLM(settings, catalog=catalog), catalog=catalog
+    )
+    assert answer.status == AnswerStatus.complete
+    assert [c.task for c in trace.llm_calls] == [LLMTask.draft, LLMTask.semantic_check]
+
+
+def test_numbers_come_from_markers(settings: Settings, catalog: Catalog) -> None:
+    """Toda cifra de la redacción procede de un marcador o de un texto citado."""
+    answer, trace = answer_question(
+        "¿Cómo evolucionó el PIB real de España frente al de la zona euro entre 2019 y 2021?",
+        settings,
+        llm=FakeLLM(settings, catalog=catalog),
+        catalog=catalog,
+    )
+    draft = trace.drafts[-1]
+    for c in draft.claims:
+        plain = re.sub(r"\{\{[^}]+\}\}", "", c.text)
+        assert not re.search(r"\d+[.,]\d+", plain)
+    assert any("Discrepancia" in note for t in answer.tables for note in t.notes)

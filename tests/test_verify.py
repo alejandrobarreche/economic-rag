@@ -1,0 +1,144 @@
+"""Cada comprobación de la verificación, en positivo y en negativo."""
+
+from __future__ import annotations
+
+import pytest
+
+from memoria import constants as C
+from memoria.contracts import (
+    Citation,
+    Claim,
+    Conflict,
+    ConflictValue,
+    DataRow,
+    Draft,
+    Evidence,
+    EvidenceSet,
+    QueryPlan,
+    SemanticVerdictKind,
+    SubQuestion,
+    ValidatedPlan,
+)
+from memoria.data.stats import compute_series_stats
+from memoria.pipeline.verify import check_claim, semantic_results, verify_draft
+
+CIT = Citation(source_id="s", title="T", publisher="P")
+TEXT = Evidence(
+    evidence_id="E1", kind="text", subquestion_ids=["q1"], citation=CIT, period=(1944, 1971),
+    text="En 1944, delegaciones de 44 países se reunieron. En 1973 todo cambió.",
+)  # fmt: skip
+ROWS = [
+    DataRow(indicator_id="gdp_real", territory="ESP", period=str(y), value=v, unit="M€",
+            price_basis="real", base_year=2015, source_id="s")
+    for y, v in [(2019, 100.0), (2020, 90.0)]
+]  # fmt: skip
+DATA = Evidence(
+    evidence_id="E2", kind="data", subquestion_ids=["q2"], citation=CIT, period=(2019, 2020),
+    rows=ROWS, stats=[compute_series_stats(ROWS, (2019, 2020))],
+)  # fmt: skip
+CONFLICTED = DATA.model_copy(
+    update={
+        "evidence_id": "E3",
+        "conflicts": [
+            Conflict(indicator_id="gdp_real", territory="ESP", period="2020", rel_diff=0.05,
+                     values=[ConflictValue(source_id="s", value=90.0),
+                             ConflictValue(source_id="t", value=95.0)])
+        ],
+    }
+)  # fmt: skip
+EVIDENCE = EvidenceSet(evidences=[TEXT, DATA, CONFLICTED])
+
+
+def claim(text: str, ids: list[str], kind: str = "fact", sq: str = "q1") -> Claim:
+    return Claim(
+        claim_id="c1", section="s", subquestion_id=sq, text=text, evidence_ids=ids, kind=kind
+    )
+
+
+def result(c: Claim, check: str) -> bool:
+    return next(r.passed for r in check_claim(c, EVIDENCE) if r.check == check)
+
+
+@pytest.mark.parametrize(
+    ("check", "good", "bad"),
+    [
+        (C.CHECK_CITATIONS_EXIST, claim("Hubo acuerdo.", ["E1"]), claim("Hubo acuerdo.", ["E9"])),
+        (
+            C.CHECK_CLAIM_HAS_CITATION,
+            claim("Fue decisivo.", ["E1"], kind="interpretation"),
+            claim("Fue decisivo.", ["E2"], kind="interpretation"),
+        ),
+        (
+            C.CHECK_PLACEHOLDERS_RESOLVE,
+            claim("Cayó a {{E2:ESP:2020}} ({{E2:ESP:change_pct}}).", ["E2"]),
+            claim("Cayó a {{E2:ESP:2021}}.", ["E2"]),
+        ),
+        (
+            C.CHECK_NO_LITERAL_NUMBERS,
+            claim("Se reunieron 44 países en 1944.", ["E1"]),
+            claim("El PIB cayó un 10 % en 2020.", ["E2"]),
+        ),
+        (
+            C.CHECK_YEARS_IN_EVIDENCE_RANGE,
+            claim("En 1973 todo cambió.", ["E1"]),
+            claim("En 2008 el PIB real cayó.", ["E2"]),
+        ),
+        (
+            C.CHECK_PRICE_BASIS_CONSISTENT,
+            claim("El PIB real cayó a {{E2:ESP:2020}}.", ["E2"]),
+            claim("El PIB nominal cayó a {{E2:ESP:2020}}.", ["E2"]),
+        ),
+    ],
+)
+def test_claim_checks(check: str, good: Claim, bad: Claim) -> None:
+    assert result(good, check)
+    assert not result(bad, check)
+
+
+def test_claim_without_citations_fails() -> None:
+    assert not result(claim("Algo.", []), C.CHECK_CLAIM_HAS_CITATION)
+
+
+def test_marker_must_be_cited() -> None:
+    assert not result(claim("Cayó a {{E2:ESP:2020}}.", ["E1"]), C.CHECK_PLACEHOLDERS_RESOLVE)
+
+
+def _plan() -> ValidatedPlan:
+    return ValidatedPlan(
+        plan=QueryPlan(
+            question="?", type="mixed", template="mixed",
+            subquestions=[SubQuestion(id="q1", text="a", type="qualitative"),
+                          SubQuestion(id="q2", text="b", type="quantitative")],
+        )
+    )  # fmt: skip
+
+
+def test_subquestions_covered() -> None:
+    ok = Draft(claims=[claim("Hubo acuerdo.", ["E1"])], unknowns=["q2: sin datos"])
+    report = verify_draft(ok, _plan(), EVIDENCE)
+    assert report.passed
+    missing = Draft(claims=[claim("Hubo acuerdo.", ["E1"])])
+    report = verify_draft(missing, _plan(), EVIDENCE)
+    covered = [r for r in report.results if r.check == C.CHECK_SUBQUESTIONS_COVERED]
+    assert [r.passed for r in covered] == [True, False]
+    assert not report.passed and report.failed_claim_ids == []
+
+
+def test_conflicts_disclosed() -> None:
+    c = claim("Las fuentes discrepan: {{E3:ESP:2020}}.", ["E3"], sq="q2")
+    bad = verify_draft(Draft(claims=[c], unknowns=["q1: nada"]), _plan(), EVIDENCE)
+    assert not bad.passed and bad.failed_claim_ids == ["c1"]
+    good = verify_draft(
+        Draft(claims=[c], unknowns=["q1: nada"], conflicts_disclosed=["E3"]), _plan(), EVIDENCE
+    )
+    assert good.passed
+
+
+def test_semantic_results() -> None:
+    results = semantic_results(
+        {"c1": SemanticVerdictKind.supported, "c2": SemanticVerdictKind.unsupported}
+    )
+    assert [(r.claim_id, r.passed, r.check) for r in results] == [
+        ("c1", True, C.CHECK_SEMANTIC_SUPPORT),
+        ("c2", False, C.CHECK_SEMANTIC_SUPPORT),
+    ]

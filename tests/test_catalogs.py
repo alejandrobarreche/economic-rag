@@ -58,3 +58,18 @@ def test_check_reports_file_and_field(tmp_path: Path) -> None:
     assert [(p.file, p.field) for p in problems] == [
         ("config/indicators.yaml", "gdp_real_pc.weight_indicator")
     ]
+
+
+def test_check_reports_unregistered_names(tmp_path: Path) -> None:
+    import shutil
+
+    shutil.copytree(REPO_ROOT / "config", tmp_path / "config")
+    path = tmp_path / "config" / "settings.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("strategy: recursive", "strategy: magia"),
+        encoding="utf-8",
+    )
+    problems = check_project(tmp_path)
+    assert [(p.field, "magia" in p.message) for p in problems] == [
+        ("indexing.chunking.strategy", True)
+    ]

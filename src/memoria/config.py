@@ -352,8 +352,9 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
     problems: list[ConfigProblem] = []
 
     settings_file = str(SETTINGS_RELPATH)
+    settings: Settings | None = None
     try:
-        Settings.model_validate(read_yaml(project_root / SETTINGS_RELPATH))
+        settings = Settings.model_validate(read_yaml(project_root / SETTINGS_RELPATH))
     except ValidationError as exc:
         problems += _validation_problems(settings_file, exc)
 
@@ -409,6 +410,8 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
 
     if catalog is not None:
         problems += _cross_reference_problems(catalog, sources)
+    if settings is not None:
+        problems += _registry_problems(settings)
     return problems
 
 

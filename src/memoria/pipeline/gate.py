@@ -9,6 +9,7 @@ from memoria.contracts import (
     EvidenceSet,
     GateDecision,
     GateStatus,
+    SubQuestion,
     ValidatedPlan,
 )
 from memoria.pipeline.retrieve import renumber
@@ -16,6 +17,11 @@ from memoria.pipeline.retrieve import renumber
 
 def _period_text(period: tuple[int, int]) -> str:
     return str(period[0]) if period[0] == period[1] else f"{period[0]}–{period[1]}"
+
+
+def _topic(sq: SubQuestion, catalog: Catalog) -> str:
+    names = [e.name_es for e in (catalog.episode(i) for i in sq.episodes) if e]
+    return ", ".join(names) if names else sq.text.strip("¿?")
 
 
 def apply_gate(
@@ -45,9 +51,10 @@ def apply_gate(
             else:
                 per_sq[sq.id] = GateStatus.insufficient
                 reasons[sq.id] = (
-                    "No hay fragmentos de texto suficientemente relevantes en las fuentes "
-                    "incorporadas."
+                    f"No hay fragmentos de texto suficientemente relevantes sobre "
+                    f"«{_topic(sq, catalog)}» en las fuentes incorporadas."
                 )
+                gaps.pop(sq.id, None)
             continue
 
         data = [e for e in evs if e.kind == EvidenceKind.data]

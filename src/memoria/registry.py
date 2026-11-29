@@ -74,8 +74,4 @@ def _load_builtin_implementations() -> None:
     import importlib
 
     for module in _BUILTIN_MODULES:
-        try:
-            importlib.import_module(module)
-        except ModuleNotFoundError as exc:
-            if not exc.name or not exc.name.startswith("memoria"):
-                raise
+        importlib.import_module(module)
