@@ -1,0 +1,160 @@
+"""Evidencias recuperadas (etapa 3) y decisión de la puerta (etapa 4)."""
+
+from __future__ import annotations
+
+from datetime import date
+from enum import StrEnum
+
+from pydantic import Field
+
+from memoria.contracts.base import Contract
+from memoria.contracts.catalog import PriceBasis
+
+
+class Citation(Contract):
+    """Procedencia de una evidencia."""
+
+    source_id: str = Field(description="Fuente registrada")
+    title: str = Field(description="Título de la fuente o del documento")
+    publisher: str = Field(description="Editor de la fuente")
+    url: str | None = Field(default=None, description="URL de origen")
+    downloaded_at: date | None = Field(default=None, description="Fecha de descarga")
+    page_start: int | None = Field(default=None, description="Primera página")
+    page_end: int | None = Field(default=None, description="Última página")
+    section_path: list[str] = Field(default_factory=list, description="Sección del documento")
+    series_code: str | None = Field(default=None, description="Código(s) de la serie original")
+
+
+class DataRow(Contract):
+    """Una fila de datos de una evidencia."""
+
+    indicator_id: str = Field(description="Indicador")
+    territory: str = Field(description="Territorio")
+    period: str = Field(description="Periodo")
+    value: float = Field(description="Valor")
+    unit: str = Field(description="Unidad")
+    price_basis: PriceBasis = Field(description="nominal | real | not_applicable")
+    base_year: int | None = Field(default=None, description="Año base")
+    source_id: str = Field(description="Fuente")
+
+
+class SeriesStats(Contract):
+    """Estadísticas de una serie (indicador × territorio × fuente) en el periodo pedido."""
+
+    indicator_id: str = Field(description="Indicador")
+    territory: str = Field(description="Territorio")
+    source_id: str = Field(description="Fuente")
+    start_period: str = Field(description="Primer periodo con dato")
+    end_period: str = Field(description="Último periodo con dato")
+    start: float = Field(description="Valor inicial")
+    end: float = Field(description="Valor final")
+    min: float = Field(description="Mínimo")
+    min_period: str = Field(description="Periodo del mínimo")
+    max: float = Field(description="Máximo")
+    max_period: str = Field(description="Periodo del máximo")
+    mean: float = Field(description="Media")
+    change_abs: float = Field(description="Variación absoluta (final − inicial)")
+    change_pct: float | None = Field(default=None, description="Variación porcentual")
+    cagr: float | None = Field(default=None, description="Tasa de crecimiento anual compuesta (%)")
+    n: int = Field(ge=0, description="Número de observaciones")
+    missing_periods: list[str] = Field(default_factory=list, description="Años pedidos sin dato")
+
+
+class ConflictValue(Contract):
+    """Valor de una fuente dentro de un conflicto."""
+
+    source_id: str = Field(description="Fuente")
+    value: float = Field(description="Valor")
+
+
+class Conflict(Contract):
+    """Discrepancia entre fuentes para el mismo indicador, territorio y periodo."""
+
+    indicator_id: str = Field(description="Indicador")
+    territory: str = Field(description="Territorio")
+    period: str = Field(description="Periodo")
+    values: list[ConflictValue] = Field(description="Valor de cada fuente (sin promediar)")
+    rel_diff: float = Field(description="Diferencia relativa (máx − mín) / |media|")
+
+
+class EvidenceKind(StrEnum):
+    """Tipo de evidencia."""
+
+    text = "text"
+    data = "data"
+
+
+class ScoreKind(StrEnum):
+    """Origen de la puntuación de la evidencia."""
+
+    dense = "dense"
+    rerank = "rerank"
+    rrf = "rrf"
+    none = "none"
+
+
+class Evidence(Contract):
+    """Una evidencia numerada que el LLM puede citar."""
+
+    evidence_id: str = Field(description="E1, E2…")
+    kind: EvidenceKind = Field(description="text | data")
+    subquestion_ids: list[str] = Field(description="Subpreguntas a las que responde")
+    citation: Citation = Field(description="Procedencia (para data, una evidencia por fuente)")
+    text: str | None = Field(default=None, description="Texto del fragmento")
+    chunk_id: str | None = Field(default=None, description="Fragmento de origen")
+    period: tuple[int, int] | None = Field(default=None, description="Periodo que cubre")
+    rows: list[DataRow] = Field(default_factory=list, description="Filas de datos")
+    stats: list[SeriesStats] = Field(default_factory=list, description="Estadísticas por serie")
+    conflicts: list[Conflict] = Field(
+        default_factory=list, description="Conflictos con otras fuentes"
+    )
+    sql: str | None = Field(default=None, description="Consulta exacta con sus parámetros")
+    score: float | None = Field(default=None, description="Puntuación de recuperación")
+    score_kind: ScoreKind = Field(default=ScoreKind.none, description="Origen de la puntuación")
+    dense_similarity: float | None = Field(
+        default=None, description="Similitud densa (coseno) con la subpregunta"
+    )
+    rerank_score: float | None = Field(default=None, description="Puntuación del reranker")
+    aggregation_note: str | None = Field(default=None, description="Miembros y método del agregado")
+
+    @property
+    def price_bases(self) -> set[PriceBasis]:
+        """Bases de precios de las filas."""
+        return {row.price_basis for row in self.rows}
+
+
+class EvidenceSet(Contract):
+    """Evidencias de una pregunta y cobertura por subpregunta."""
+
+    evidences: list[Evidence] = Field(default_factory=list, description="Evidencias E1…En")
+    coverage: dict[str, list[str]] = Field(
+        default_factory=dict, description="subquestion_id → ids de evidencia"
+    )
+    gaps: dict[str, str] = Field(
+        default_factory=dict, description="subquestion_id → qué falta, en español"
+    )
+
+    def get(self, evidence_id: str) -> Evidence | None:
+        """Evidencia por id."""
+        return next((e for e in self.evidences if e.evidence_id == evidence_id), None)
+
+
+class GateStatus(StrEnum):
+    """Resultado de la puerta de suficiencia."""
+
+    sufficient = "sufficient"
+    partial = "partial"
+    insufficient = "insufficient"
+
+
+class GateDecision(Contract):
+    """Decisión de la puerta de suficiencia."""
+
+    status: GateStatus = Field(description="sufficient | partial | insufficient")
+    per_subquestion: dict[str, GateStatus] = Field(
+        default_factory=dict, description="Resultado por subpregunta"
+    )
+    reasons: dict[str, str] = Field(default_factory=dict, description="Motivo por subpregunta")
+    discarded_evidence: list[str] = Field(
+        default_factory=list, description="Fragmentos descartados por no llegar al umbral"
+    )

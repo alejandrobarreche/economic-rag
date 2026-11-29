@@ -1,0 +1,131 @@
+"""Borrador del LLM, verificación y respuesta final (etapas 5–7)."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+from pydantic import Field
+
+from memoria.contracts.base import Contract
+from memoria.contracts.evidence import Citation
+
+
+class ClaimKind(StrEnum):
+    """Tipo de afirmación."""
+
+    fact = "fact"
+    figure = "figure"
+    interpretation = "interpretation"
+
+
+class Claim(Contract):
+    """Afirmación del borrador, con marcadores en lugar de cifras."""
+
+    claim_id: str = Field(description="c1, c2…")
+    section: str = Field(description="Id de sección de la plantilla")
+    subquestion_id: str = Field(description="Subpregunta a la que responde")
+    text: str = Field(
+        description="Texto con marcadores {{E<n>:<territorio>:<periodo|estadística>}}"
+    )
+    evidence_ids: list[str] = Field(description="Evidencias citadas")
+    kind: ClaimKind = Field(description="fact | figure | interpretation")
+
+
+class Draft(Contract):
+    """Lo que devuelve el LLM al redactar."""
+
+    claims: list[Claim] = Field(default_factory=list, description="Afirmaciones")
+    unknowns: list[str] = Field(
+        default_factory=list, description="«<subquestion_id>: lo que no se puede afirmar»"
+    )
+    conflicts_disclosed: list[str] = Field(
+        default_factory=list, description="Ids de evidencias con conflicto mencionadas"
+    )
+
+
+class CheckResult(Contract):
+    """Resultado de una comprobación."""
+
+    check: str = Field(description="Nombre estable de la comprobación")
+    claim_id: str | None = Field(default=None, description="Afirmación comprobada")
+    passed: bool = Field(description="Si la comprobación pasa")
+    detail: str = Field(default="", description="Explicación del fallo")
+
+
+class VerificationReport(Contract):
+    """Resultado de verificar un borrador."""
+
+    results: list[CheckResult] = Field(default_factory=list, description="Comprobaciones")
+    failed_claim_ids: list[str] = Field(default_factory=list, description="Afirmaciones que fallan")
+    passed: bool = Field(description="Verdadero si todo pasa")
+
+
+class SemanticVerdictKind(StrEnum):
+    """Juicio del LLM sobre una afirmación frente a su evidencia."""
+
+    supported = "supported"
+    partial = "partial"
+    unsupported = "unsupported"
+
+
+class SemanticVerdict(Contract):
+    """Juicio sobre una afirmación."""
+
+    claim_id: str = Field(description="Afirmación juzgada")
+    verdict: SemanticVerdictKind = Field(description="supported | partial | unsupported")
+    reason: str = Field(default="", description="Motivo breve")
+
+
+class SemanticCheckResult(Contract):
+    """Respuesta del LLM a la comprobación semántica."""
+
+    verdicts: list[SemanticVerdict] = Field(default_factory=list, description="Juicios")
+
+
+class AnswerStatus(StrEnum):
+    """Estado de la respuesta."""
+
+    complete = "complete"
+    partial = "partial"
+    insufficient = "insufficient"
+    evidence_only = "evidence_only"
+
+
+class AnswerSection(Contract):
+    """Sección renderizada de la respuesta."""
+
+    id: str = Field(description="Id de la sección")
+    title: str = Field(description="Título en español")
+    paragraphs: list[str] = Field(default_factory=list, description="Párrafos con citas [E1]")
+
+
+class AnswerTable(Contract):
+    """Tabla de datos de la respuesta."""
+
+    title: str = Field(description="Título")
+    columns: list[str] = Field(description="Columnas")
+    rows: list[list[str]] = Field(default_factory=list, description="Filas ya formateadas")
+    notes: list[str] = Field(
+        default_factory=list,
+        description="Indicador, unidad, nominal/real, año base, fuente y método de agregación",
+    )
+
+
+class SourceRef(Contract):
+    """Referencia de una evidencia en la sección de fuentes."""
+
+    evidence_id: str = Field(description="E1, E2…")
+    citation: Citation = Field(description="Procedencia")
+
+
+class Answer(Contract):
+    """Respuesta final al usuario."""
+
+    question: str = Field(description="Pregunta")
+    status: AnswerStatus = Field(description="complete | partial | insufficient | evidence_only")
+    sections: list[AnswerSection] = Field(default_factory=list, description="Secciones")
+    tables: list[AnswerTable] = Field(default_factory=list, description="Tablas de datos")
+    unknowns: list[str] = Field(default_factory=list, description="Lo que no se puede afirmar")
+    sources: list[SourceRef] = Field(default_factory=list, description="Fuentes citadas")
+    markdown: str = Field(description="Respuesta completa en Markdown")
+    trace_id: str = Field(description="Id de la traza")

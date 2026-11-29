@@ -1,0 +1,177 @@
+"""Catálogos de indicadores, territorios y episodios."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from enum import StrEnum
+
+from pydantic import Field, model_validator
+
+from memoria.contracts.base import Contract
+
+
+def normalize_text(text: str) -> str:
+    """Minúsculas, sin tildes y con espacios simples."""
+    decomposed = unicodedata.normalize("NFKD", text)
+    no_accents = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", no_accents.lower()).strip()
+
+
+class Measure(StrEnum):
+    """Tipo de magnitud."""
+
+    level = "level"
+    growth_rate = "growth_rate"
+    ratio = "ratio"
+    index = "index"
+
+
+class PriceBasis(StrEnum):
+    """Base de precios."""
+
+    nominal = "nominal"
+    real = "real"
+    not_applicable = "not_applicable"
+
+
+class Aggregation(StrEnum):
+    """Cómo se agrega el indicador entre territorios."""
+
+    sum = "sum"
+    weighted_mean = "weighted_mean"
+    source_only = "source_only"
+    none = "none"
+
+
+class IndicatorDef(Contract):
+    """Definición de un indicador del catálogo."""
+
+    id: str = Field(description="Identificador del indicador")
+    name_es: str = Field(description="Nombre en español")
+    description_es: str = Field(description="Descripción en español")
+    measure: Measure = Field(description="Tipo de magnitud")
+    price_basis: PriceBasis = Field(description="nominal | real | not_applicable")
+    unit: str = Field(description="Unidad por defecto")
+    base_year: int | None = Field(default=None, description="Año base (lo fija cada fuente)")
+    aggregation: Aggregation = Field(description="Método de agregación entre territorios")
+    weight_indicator: str | None = Field(
+        default=None, description="Indicador de ponderación (obligatorio si weighted_mean)"
+    )
+    synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+
+    @model_validator(mode="after")
+    def _check_weight(self) -> IndicatorDef:
+        if self.aggregation == Aggregation.weighted_mean and not self.weight_indicator:
+            raise ValueError(f"{self.id}: weighted_mean exige weight_indicator")
+        return self
+
+
+class TerritoryType(StrEnum):
+    """Tipo de territorio."""
+
+    country = "country"
+    region = "region"
+    economic_area = "economic_area"
+    world = "world"
+
+
+class TerritoryDef(Contract):
+    """Definición de un territorio del catálogo."""
+
+    code: str = Field(description="Código (ISO3 para países)")
+    name_es: str = Field(description="Nombre en español")
+    type: TerritoryType = Field(description="Tipo de territorio")
+    members: list[str] = Field(
+        default_factory=list, description="Miembros para calcular el agregado"
+    )
+    source_codes: dict[str, str] = Field(
+        default_factory=dict, description="source_id → código del agregado en esa fuente"
+    )
+    synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    notes: str = Field(default="", description="Notas")
+
+    @property
+    def is_aggregate(self) -> bool:
+        """Verdadero si no es un país."""
+        return self.type != TerritoryType.country
+
+
+class EpisodeDef(Contract):
+    """Episodio histórico del catálogo."""
+
+    id: str = Field(description="Identificador del episodio")
+    name_es: str = Field(description="Nombre en español")
+    period: tuple[int, int] = Field(description="Primer y último año")
+    synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    description_es: str = Field(description="Descripción breve")
+
+
+class Catalog(Contract):
+    """Los tres catálogos con búsqueda por sinónimo (sin tildes y en minúsculas)."""
+
+    indicators: list[IndicatorDef] = Field(description="Indicadores")
+    territories: list[TerritoryDef] = Field(description="Territorios")
+    episodes: list[EpisodeDef] = Field(description="Episodios")
+
+    @model_validator(mode="after")
+    def _check_unique(self) -> Catalog:
+        for kind, entries in self._entries().items():
+            ids: set[str] = set()
+            owner: dict[str, str] = {}
+            for entry_id, terms in entries:
+                if entry_id in ids:
+                    raise ValueError(f"{kind}: id repetido «{entry_id}»")
+                ids.add(entry_id)
+                for term in terms:
+                    key = normalize_text(term)
+                    if key in owner and owner[key] != entry_id:
+                        raise ValueError(
+                            f"{kind}: el sinónimo «{term}» está en «{owner[key]}» y «{entry_id}»"
+                        )
+                    owner[key] = entry_id
+        return self
+
+    def _entries(self) -> dict[str, list[tuple[str, list[str]]]]:
+        return {
+            "indicators": [(i.id, [i.id, i.name_es, *i.synonyms_es]) for i in self.indicators],
+            "territories": [
+                (t.code, [t.code, t.name_es, *t.synonyms_es]) for t in self.territories
+            ],
+            "episodes": [(e.id, [e.id, e.name_es, *e.synonyms_es]) for e in self.episodes],
+        }
+
+    def synonym_index(self, kind: str) -> dict[str, str]:
+        """Sinónimo normalizado → id, para ``indicators``, ``territories`` o ``episodes``."""
+        return {
+            normalize_text(term): entry_id
+            for entry_id, terms in self._entries()[kind]
+            for term in terms
+        }
+
+    def find_indicator(self, term: str) -> IndicatorDef | None:
+        """Indicador por id o sinónimo."""
+        entry_id = self.synonym_index("indicators").get(normalize_text(term))
+        return self.indicator(entry_id) if entry_id else None
+
+    def find_territory(self, term: str) -> TerritoryDef | None:
+        """Territorio por código o sinónimo."""
+        code = self.synonym_index("territories").get(normalize_text(term))
+        return self.territory(code) if code else None
+
+    def find_episode(self, term: str) -> EpisodeDef | None:
+        """Episodio por id o sinónimo."""
+        entry_id = self.synonym_index("episodes").get(normalize_text(term))
+        return self.episode(entry_id) if entry_id else None
+
+    def indicator(self, indicator_id: str) -> IndicatorDef | None:
+        """Indicador por id exacto."""
+        return next((i for i in self.indicators if i.id == indicator_id), None)
+
+    def territory(self, code: str) -> TerritoryDef | None:
+        """Territorio por código exacto."""
+        return next((t for t in self.territories if t.code == code), None)
+
+    def episode(self, episode_id: str) -> EpisodeDef | None:
+        """Episodio por id exacto."""
+        return next((e for e in self.episodes if e.id == episode_id), None)
