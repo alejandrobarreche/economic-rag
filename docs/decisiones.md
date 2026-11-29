@@ -1,6 +1,7 @@
 # Decisiones técnicas
 
 **Finalidad**: justificar cada decisión con su estado actual. Si una cambia, se edita su fila; no se guarda el historial aquí.
+**Stack completo con alternativas**: `docs/stack.md`.
 **Experimentos**: cada comparación de configuración deja una fila en `eval/experiments.csv`.
 
 ## 1. Arquitectura
@@ -24,6 +25,7 @@
 | Verificación en código y, después, comprobación semántica con el LLM (activada) | Las 8 comprobaciones en código detectan errores de forma (citas, cifras, años, base de precios); la semántica detecta afirmaciones bien citadas que la evidencia no dice. Solo se ejecuta si el código da el visto bueno y se apaga con `pipeline.semantic_check: false` | Solo código; solo el LLM |
 | Experimentos con `--set` y `eval/experiments.csv` | Una sola configuración; cada variante se prueba sin editar archivos y deja una fila comparable con su hash | Ramas o copias de la configuración |
 | Índice en `data/index/<hash de indexing>/` | Varias configuraciones de índice conviven y se reutilizan sin reconstruir | Un único índice que se sobrescribe |
+| Interfaz en HTML propio con un backend Python | Libertad total para enseñar evidencias, trazas, gráficos y el PDF citado; Streamlit y similares limitan lo que se puede mostrar | Streamlit, Gradio, Chainlit (descartados) |
 | Conda + pip con `pyproject.toml` (hatchling) | Entorno del curso; las dependencias viven en un solo sitio | uv, poetry |
 
 ## 2. Adaptaciones respecto al encargo de la Fase 0

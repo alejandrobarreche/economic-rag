@@ -2,6 +2,7 @@
 
 **Finalidad**: llevar el proyecto de un repositorio vacío a la demo en directo sin perder de vista qué está hecho y qué falta.
 **Cómo se usa**: cada fase tiene objetivo, tareas y una condición de «terminada». Una fase no empieza hasta cerrar la anterior, salvo las tareas marcadas como paralelas.
+**Stack técnico razonado**: `docs/stack.md`.
 **Fechas**: pendientes. Se añaden a la tabla de resumen cuando se conozca la fecha de la demo.
 **Dónde vive**: `docs/plan.md`. Se actualiza al cerrar cada fase marcando la casilla; no se reescribe la historia.
 
@@ -39,6 +40,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Experimentos | Con `--set clave=valor`, sin ramas; las ramas `exp/…` solo cuando cambia el código |
 | Verificación | 8 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
 | Licencias | Uso privado y no comercial: vale cualquier dato obtenido; la licencia se anota solo como procedencia |
+| Interfaz | HTML propio con un backend Python (propuesta: FastAPI + SSE); sin Streamlit, Gradio ni Chainlit. Detalle en `docs/stack.md` §12 |
 | Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
 
 ## Decisiones pendientes
@@ -49,7 +51,6 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
 | Definición de «Europa» y «Asia» | Fase 1 | Usar agregados de la fuente si existen; si no, lista de miembros y método explícitos |
 | Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
-| Interfaz (Streamlit, Chainlit o Gradio) | Fase 7 | La que muestre mejor las evidencias con menos código |
 
 ## Fase 0 · Cimientos
 
@@ -134,8 +135,10 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 ## Fase 7 · Interfaz
 
 **Tareas**
-1. Chat sencillo con un panel de evidencias por respuesta.
-2. Mostrar el estado (completa, parcial, insuficiente) y las fuentes.
+1. Backend (propuesta: FastAPI) que expone `answer_question` y emite el progreso de cada etapa por SSE.
+2. Página HTML propia: chat, panel de evidencias enlazado a cada `[E3]`, estado (completa, parcial, insuficiente) y fuentes.
+3. Gráficos de las series con fuente y conflictos, PDF abierto por la página citada y la traza como línea de tiempo.
+4. Interruptores de la demo: solo evidencias (plan B) y comprobación semántica.
 
 **Terminada cuando**: una persona ajena hace una pregunta y entiende de dónde sale cada afirmación.
 

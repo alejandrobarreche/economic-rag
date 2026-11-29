@@ -113,4 +113,6 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 
 - Antes de tocar `src/memoria/pipeline/`, lee `docs/flujo-respuesta.md`.
 - Plan de trabajo y fases: `docs/plan.md`.
+- Stack técnico, alternativas y por qué: `docs/stack.md`.
 - Justificación de las decisiones técnicas: `docs/decisiones.md`.
+- Interfaz: HTML propio con backend Python; no uses Streamlit, Gradio ni Chainlit.

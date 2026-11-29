@@ -4,6 +4,7 @@ Asistente RAG que responde preguntas de historia económica (1900–hoy) mostran
 
 - Arquitectura: [`docs/arquitectura.md`](docs/arquitectura.md)
 - Flujo de respuesta y qué se envía al LLM: [`docs/flujo-respuesta.md`](docs/flujo-respuesta.md)
+- Stack técnico y alternativas: [`docs/stack.md`](docs/stack.md)
 - Decisiones y limitaciones: [`docs/decisiones.md`](docs/decisiones.md)
 - Fuentes y cobertura (generados): [`docs/fuentes.md`](docs/fuentes.md), [`docs/cobertura.md`](docs/cobertura.md)
 - Plan de trabajo: [`docs/plan.md`](docs/plan.md)
