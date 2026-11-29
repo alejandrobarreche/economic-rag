@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+.idea/
+data/interim/
+data/index/
+data/traces/
+data/warehouse.duckdb*
+eval/runs/
+# Archivos de data/raw/ de más de 20 MB (los añade `memoria fetch`):

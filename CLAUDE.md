@@ -1,0 +1,115 @@
+# Memoria económica
+
+Asistente RAG que responde preguntas de historia económica (1900–hoy) con evidencias verificables. Python 3.12 en el entorno conda `economic-rag`, DuckDB, Qdrant local, BM25, Docling y un único LLM por API. El enunciado está en `docs/enunciado/`.
+
+## Reglas clave
+
+**Siempre**
+- Pasa los datos entre etapas como modelos de `src/memoria/contracts/`; no uses `dict` sueltos.
+- Si falta evidencia, devuelve `ABSTENTION_MESSAGE` de `src/memoria/constants.py`: «No dispongo de evidencia suficiente para responder».
+- Conserva la procedencia: cada Documento, Fragmento y Observación lleva `source_id` registrado en `config/sources.yaml`.
+- Escribe un test por funcionalidad con `FakeLLM` y `FakeEmbedder`; los tests nunca usan red ni modelos reales.
+
+**Nunca**
+- No uses Dify ni plataformas RAG externas: ingesta, embeddings y recuperación deben estar en este repo.
+- No llames a APIs, web ni herramientas de navegación al responder; descarga solo con `memoria fetch`.
+- No dejes que el LLM escriba SQL ni cifras: rellena parámetros de `src/memoria/data/queries.py` y usa marcadores.
+- No uses más de un LLM ni el LLM en la ingesta; para imágenes y escaneados usa el OCR de Docling.
+- No modifiques `data/raw/`: es de solo lectura; todo lo derivado se regenera.
+- No añadas dependencias sin preguntar.
+
+## Git y commits
+
+Haz commit tú solo cada vez que termines un cambio significativo (una funcionalidad, un arreglo, un refactor), sin preguntar.
+
+- **Formato**: Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
+- **Autoría**: nunca añadas una IA como coautor ni firmas tipo «Generated with…» en commits ni PR.
+- **Antes de cada commit**: `ruff check . && pytest` en verde.
+- **Tamaño**: un commit por cambio lógico; no mezcles refactor y funcionalidad.
+- **Push**: pregunta antes de hacer push.
+- **Ramas**: `main` es la principal. Cambios de código experimentales en `exp/<nombre>`; si se descartan, borra la rama.
+
+## Comandos
+
+Todos los comandos se ejecutan con el entorno activado.
+
+```bash
+conda activate economic-rag              # Siempre antes de cualquier comando
+pip install -e ".[dev]"                  # Base + dev, sin modelos pesados
+pip install -e ".[dev,pdf,embeddings]"   # Completo: Docling (PDF) y sentence-transformers
+memoria check                            # Valida settings y catálogos de config/
+memoria fetch --source <id>              # Descarga a data/raw/<id>/ con _meta.yaml (URL, fecha, sha256)
+memoria ingest [--source <id>]           # data/raw → data/interim + data/warehouse.duckdb
+memoria index                            # Fragmentos, embeddings, Qdrant y BM25 en data/index/<hash>/
+memoria build                            # ingest + index
+memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
+memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
+memoria coverage                         # Cobertura indicador × territorio × periodo
+memoria docs                             # Regenera docs/fuentes.md, docs/cobertura.md y docs/schemas/
+pytest                                   # Tests
+ruff check --fix . && ruff format .      # Lint y formato
+```
+
+`index`, `ask` y `eval` aceptan `--set clave.anidada=valor` para sobrescribir `config/settings.yaml` sin editarlo.
+
+## Arquitectura
+
+La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en formato largo). Las preguntas pasan por 7 etapas en `src/memoria/pipeline/`: interpretar, validar, recuperar, puerta de suficiencia, redactar, verificar y ensamblar. Solo interpretar y redactar llaman al LLM.
+
+| Ruta | Qué contiene |
+|---|---|
+| `config/settings.yaml` | Fragmentación, embeddings, recuperación, umbrales, flujo y LLM |
+| `config/sources.yaml` | Inventario de fuentes con URL, licencia, fecha y cobertura |
+| `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos |
+| `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
+| `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
+| `src/memoria/ingest/adapters/` | Un adaptador por formato |
+| `src/memoria/indexing/` | Fragmentación, embeddings, Qdrant y BM25 |
+| `src/memoria/data/` | DuckDB, plantillas SQL y estadísticas de series |
+| `src/memoria/pipeline/` | Las 7 etapas del flujo de respuesta |
+| `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y proveedores |
+| `eval/` | `questions.yaml` y `experiments.csv` |
+| `data/raw/` | Originales versionados, solo lectura |
+| `data/interim/`, `data/index/`, `data/traces/`, `data/warehouse.duckdb` | Derivados fuera de git |
+
+## Convenciones
+
+- **Idioma**: identificadores, campos JSON y nombres de archivo en inglés; documentación, prompts, mensajes y respuestas en español.
+- **Configuración**: lee todo con `memoria.config.get_settings()`; no hardcodees modelos, umbrales ni rutas.
+- **Alternativas**: adaptadores, fragmentadores, embedders, vector stores, intérpretes y LLM se registran por nombre en `memoria.registry`; una alternativa nueva es una clase registrada, no un `if`.
+- **Índices**: cada índice vive en `data/index/<hash>/`, con el hash de la sección `indexing` de la configuración.
+- **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`.
+- **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio si es `real`.
+- **Discrepancias**: si dos fuentes dan valores distintos para el mismo indicador, territorio y periodo, conserva ambos; nunca promedies.
+- **Fixtures**: los datos sintéticos de test viven en `tests/fixtures/`, nunca en `data/`.
+
+## Flujos habituales
+
+**Añadir una fuente**
+1. Entrada en `config/sources.yaml` (`id`, `format`, `origin`, `url`, licencia, cobertura).
+2. `memoria fetch --source <id>`, o copia el archivo a `data/raw/<id>/` con su `_meta.yaml` si `origin: manual`.
+3. Si es tabular, completa `tabular_mapping` y los indicadores en `config/indicators.yaml`.
+4. `memoria build --source <id>` y `memoria docs`.
+
+**Añadir un formato**: adaptador en `src/memoria/ingest/adapters/` que herede de `BaseAdapter` y devuelva `Document` u `Observation`; ejemplo `text.py`.
+
+**Comparar una alternativa de configuración**
+1. `memoria eval --set indexing.chunking.chunk_size=500`.
+2. Compara la fila nueva de `eval/experiments.csv` con la anterior.
+3. Si mejora, cambia `config/settings.yaml`; si no, no queda nada que limpiar.
+
+## Cuidado con
+
+- El entorno es conda + pip: las dependencias se declaran solo en `pyproject.toml` y se instalan con `pip install -e`; no uses `uv`, `poetry` ni `conda install` para paquetes del proyecto.
+- Cada comando de Claude Code arranca en un shell nuevo sin el entorno activado: ejecuta con `conda run -n economic-rag --no-capture-output <comando>`.
+- `docs/fuentes.md`, `docs/cobertura.md` y `docs/schemas/` se generan: tras cambiar un contrato, un catálogo o una fuente, ejecuta `memoria docs`.
+- Los modelos e5 necesitan los prefijos `query: ` y `passage: `; los aplica `indexing/embeddings.py` desde la configuración.
+- Docling y sentence-transformers descargan modelos de varios cientos de MB la primera vez.
+- Con `llm.provider: none`, `memoria ask` solo funciona con `--evidence-only`.
+- Los archivos de más de 20 MB no se versionan en `data/raw/`: se listan con URL en `config/sources.yaml` y se descargan con `memoria fetch`.
+
+## Más información
+
+- Antes de tocar `src/memoria/pipeline/`, lee `docs/flujo-respuesta.md`.
+- Plan de trabajo y fases: `docs/plan.md`.
+- Justificación de las decisiones técnicas: `docs/decisiones.md`.

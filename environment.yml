@@ -1,0 +1,10 @@
+# Entorno reproducible de «Memoria económica».
+# Las dependencias del proyecto viven solo en pyproject.toml.
+name: economic-rag
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -e .[dev]

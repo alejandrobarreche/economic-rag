@@ -1,0 +1,180 @@
+# Plan de trabajo · Memoria económica
+
+**Finalidad**: llevar el proyecto de un repositorio vacío a la demo en directo sin perder de vista qué está hecho y qué falta.
+**Cómo se usa**: cada fase tiene objetivo, tareas y una condición de «terminada». Una fase no empieza hasta cerrar la anterior, salvo las tareas marcadas como paralelas.
+**Fechas**: pendientes. Se añaden a la tabla de resumen cuando se conozca la fecha de la demo.
+**Dónde vive**: `docs/plan.md`. Se actualiza al cerrar cada fase marcando la casilla; no se reescribe la historia.
+
+## Resumen
+
+| Fase | Objetivo | Terminada cuando | Hecho |
+|---|---|---|---|
+| 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | [ ] |
+| 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | [ ] |
+| 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | [ ] |
+| 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | [ ] |
+| 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | [ ] |
+| 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | [ ] |
+| 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | [ ] |
+| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | [ ] |
+| 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | [ ] |
+
+## Decisiones tomadas
+
+Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la anterior.
+
+| Tema | Decisión |
+|---|---|
+| Plataforma | Todo en código propio, sin Dify ni plataformas RAG externas |
+| Lenguaje y entorno | Python 3.12 en el entorno conda `economic-rag`, instalado con `pip install -e`; CLI `memoria` con Typer |
+| Formatos estándar | Dos salidas de la ingesta: **Documento** (texto) y **Observación** (dato en formato largo) |
+| Datos numéricos | DuckDB; las cifras salen siempre de plantillas SQL, nunca del LLM |
+| Texto | Fragmentos con `RecursiveCharacterTextSplitter`, embeddings locales, Qdrant local y BM25 combinados con RRF |
+| Embeddings | Locales con sentence-transformers (`intfloat/multilingual-e5-base` por defecto) |
+| PDF | Docling, con OCR para escaneados; el LLM no interviene en la ingesta |
+| LLM | Uno solo, detrás de una interfaz; solo interpreta la pregunta y redacta |
+| Cifras en la respuesta | El LLM escribe marcadores `{{E3:ESP:2015}}` y el código pone el valor real |
+| Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
+| Cambios de configuración | Un solo `config/settings.yaml`; cada índice se guarda con el hash de su configuración |
+| Experimentos | Con `--set clave=valor`, sin ramas; las ramas `exp/…` solo cuando cambia el código |
+| Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
+
+## Decisiones pendientes
+
+| Decisión | Se cierra en | Criterio |
+|---|---|---|
+| Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo |
+| Fuentes concretas | Fase 1 | Cobertura del anexo, licencia, procedencia clara |
+| Definición de «Europa» y «Asia» | Fase 1 | Usar agregados de la fuente si existen; si no, lista de miembros y método explícitos |
+| Verificación semántica con una tercera llamada al LLM | Antes de la Fase 5 | Consultar al profesor si encaja en «interpretar y redactar» |
+| Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
+| Interfaz (Streamlit, Chainlit o Gradio) | Fase 7 | La que muestre mejor las evidencias con menos código |
+
+## Fase 0 · Cimientos
+
+**Objetivo**: que todo lo que venga después tenga dónde encajar. La genera `Prompt.md` en una sola sesión de Claude Code.
+
+**Tareas**
+1. Repositorio con `pyproject.toml`, `environment.yml`, `ruff`, `pytest` y `.gitignore`.
+2. Contratos Pydantic: fuentes, catálogos, documentos, fragmentos, observaciones, plan, evidencias, borrador, verificación, respuesta y traza.
+3. `config/settings.yaml` con carga, sobrescritura `--set` y hash de configuración.
+4. Catálogos semilla: fuentes, indicadores, territorios y episodios.
+5. Adaptadores TXT, tabular (CSV, Excel, JSON) y PDF.
+6. Fragmentación, embeddings, Qdrant local, BM25 y DuckDB.
+7. Flujo de respuesta en 7 etapas con `FakeLLM` y modo solo evidencias.
+8. Banco de preguntas v0 (8 del anexo y 10 trampa) y comando `memoria eval`.
+9. Documentación generada (`docs/fuentes.md`, `docs/cobertura.md`, `docs/schemas/`) y escrita (`docs/arquitectura.md`, `docs/flujo-respuesta.md`, `docs/decisiones.md`, `README.md`).
+
+**Terminada cuando**: `pytest` pasa, `memoria check` no da errores y `memoria ask` responde con datos sintéticos y `FakeLLM`.
+
+## Fase 1 · Fuentes
+
+**Objetivo**: decidir qué entra, con licencia y cobertura.
+
+**Tareas**
+1. Datos estadísticos. Candidatas a comprobar: Maddison Project (PIB por habitante a largo plazo), Jordà-Schularick-Taylor Macrohistory (desde 1870, incluye España), Banco Mundial, FMI, Eurostat y FRED.
+2. Textos: uno o dos documentos sólidos por episodio del anexo (informes del FMI, BPI y BCE, ensayos históricos de la Reserva Federal, discursos en TXT).
+3. Alta de cada fuente en `config/sources.yaml` con `status: active`; las descartadas se borran.
+4. Mapeo de series a indicadores en `config/indicators.yaml`.
+5. Definir los agregados de `config/territories.yaml`.
+6. **Paralela**: investigar el LLM con los criterios de «Decisiones pendientes».
+
+**Terminada cuando**: cada episodio y cada indicador del anexo tiene al menos una fuente activa.
+
+## Fase 2 · Recorrido mínimo real
+
+**Objetivo**: comprobar la arquitectura con un PDF y un conjunto de datos reales.
+
+**Tareas**
+1. `memoria fetch`, `memoria ingest` y `memoria index` con esas dos fuentes.
+2. `memoria ask --evidence-only` con una pregunta cualitativa y otra cuantitativa.
+3. Elegir el LLM e implementar su proveedor en `src/memoria/llm/`.
+
+**Terminada cuando**: las dos preguntas devuelven las evidencias correctas con fuente, página o serie, y unidades.
+
+## Fase 3 · Ingesta completa
+
+**Tareas**
+1. Ingerir todas las fuentes activas.
+2. Revisar la calidad de la conversión de los PDF (tablas, OCR, orden de lectura).
+3. Etiquetar fragmentos por episodio y periodo.
+
+**Terminada cuando**: `memoria build` reconstruye todo desde `data/raw/` y `memoria coverage` solo muestra huecos conocidos.
+
+## Fase 4 · Recuperación
+
+**Tareas**
+1. Ajustar la búsqueda híbrida y los filtros por periodo y episodio.
+2. Interpretación con el LLM real (`pipeline.interpreter: llm`), validada contra los catálogos.
+3. Agregados con territorios incluidos y método.
+4. Probar el reranker.
+
+**Terminada cuando**: en el banco, la fuente esperada aparece entre las evidencias en el porcentaje fijado al empezar la fase.
+
+## Fase 5 · Generación con verificación
+
+**Tareas**
+1. Prompts de interpretación y redacción en `config/prompts/`.
+2. Calibrar los umbrales de la puerta de suficiencia.
+3. Respuestas parciales y detección de conflictos entre fuentes.
+4. Decidir la verificación semántica según la respuesta del profesor.
+
+**Terminada cuando**: todas las preguntas trampa devuelven el estado esperado y ninguna cifra sale sin marcador o cita.
+
+## Fase 6 · Evaluación e iteración
+
+**Tareas**
+1. Comparar tamaños de fragmento, modelos de embeddings y `top_k` con `memoria eval --set …`.
+2. Ampliar el banco con preguntas nuevas que no se hayan visto antes.
+3. Volcar las conclusiones en `docs/decisiones.md`.
+
+**Terminada cuando**: cada decisión final está respaldada por una fila de `eval/experiments.csv`.
+
+## Fase 7 · Interfaz
+
+**Tareas**
+1. Chat sencillo con un panel de evidencias por respuesta.
+2. Mostrar el estado (completa, parcial, insuficiente) y las fuentes.
+
+**Terminada cuando**: una persona ajena hace una pregunta y entiende de dónde sale cada afirmación.
+
+## Fase 8 · Entregables y ensayo
+
+**Tareas**
+1. Diagrama de arquitectura final y documentación técnica revisada.
+2. Exportar las 5 respuestas de la demo desde `data/traces/` a la plantilla Excel.
+3. `README.md` con instalación, ejecución y configuración del LLM.
+4. Ensayo con preguntas no preparadas y con el plan B si falla la API.
+
+**Terminada cuando**: el ensayo sale sin fallos y el repositorio se instala desde cero siguiendo el README.
+
+## Durante todo el proyecto
+
+- **Evaluación**: `memoria eval` tras cada cambio importante.
+- **CLAUDE.md**: al cerrar cada fase, revisar que describe el estado actual, sin historial.
+- **Ramas**: `exp/…` solo para cambios de código; si no sirven, se borran.
+- **Plan**: marcar la casilla de la fase al cerrarla.
+
+## Entregables: dónde se produce cada uno
+
+| Entregable del enunciado | Dónde sale |
+|---|---|
+| Aplicación conversacional | `memoria ask` y la interfaz de la Fase 7 |
+| Repositorio con instrucciones y configuración del LLM | `README.md` y sección `llm` de `config/settings.yaml` |
+| Diagrama de arquitectura | `docs/arquitectura.md` |
+| Justificación de decisiones | `docs/decisiones.md` |
+| Inventario de fuentes | `docs/fuentes.md`, generado desde `config/sources.yaml` |
+| Ingesta, recuperación y generación | `docs/arquitectura.md` y `docs/flujo-respuesta.md` |
+| Pruebas y limitaciones | `eval/experiments.csv` y `docs/decisiones.md` |
+| Plantilla Excel | Exportada desde `data/traces/` en la Fase 8 |
+
+## Riesgos
+
+| Riesgo | Mitigación |
+|---|---|
+| La API del LLM falla en la demo | Modo `--evidence-only` como plan B y prueba de la API justo antes |
+| Pregunta fuera de la cobertura | Puerta de suficiencia y frase de abstención exacta |
+| Modelos pesados lentos en el portátil | Embeddings base en vez de large; índices construidos antes de la demo |
+| Agregados mal definidos («Europa») | Agregados de la fuente o miembros explícitos en la respuesta |
+| Cifras nominales y reales mezcladas | `price_basis` y `base_year` obligatorios y comprobados en la verificación |
+| Falta de tiempo | Priorizar las fases 2 y 5; la interfaz puede ser mínima |
