@@ -9,7 +9,7 @@
 
 | Fase | Objetivo | Terminada cuando | Hecho |
 |---|---|---|---|
-| 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | [ ] |
+| 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | [x] |
 | 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | [ ] |
 | 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | [ ] |
 | 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | [ ] |

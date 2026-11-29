@@ -94,6 +94,20 @@ def test_docs_without_data(fresh_project: Path) -> None:
     assert "Sin datos ingeridos todavía." in (fresh_project / "docs" / "cobertura.md").read_text()
 
 
+def test_coverage_without_data(fresh_project: Path) -> None:
+    result = runner.invoke(app, ["coverage"], env=_env(fresh_project))
+    assert result.exit_code == 0
+    assert "Sin datos ingeridos todavía" in result.output
+
+
+def test_ask_abstention_keeps_two_lines(project_copy: Path) -> None:
+    result = runner.invoke(
+        app, ["ask", "¿Cuál fue la inflación en España en 1850?"], env=_env(project_copy)
+    )
+    assert result.exit_code == 0
+    assert f"{ABSTENTION_MESSAGE}\n" in result.output
+
+
 def test_coverage_command(project_copy: Path) -> None:
     result = runner.invoke(app, ["coverage", "--indicator", "gdp_real"], env=_env(project_copy))
     assert result.exit_code == 0, result.output

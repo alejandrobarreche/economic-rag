@@ -178,7 +178,10 @@ def ask(
         return
     style = STATUS_STYLE.get(answer.status.value, "white")
     console.print(f"[bold {style}]Estado: {answer.status.value}[/]")
-    console.print(Markdown(answer.markdown))
+    if answer.status.value == "insufficient":
+        console.print(answer.markdown, markup=False, highlight=False)
+    else:
+        console.print(Markdown(answer.markdown))
     if settings.pipeline.save_traces:
         console.print(f"[dim]Traza: {trace_path(settings, trace)}[/]")
 
@@ -227,8 +230,8 @@ def coverage(
     settings = _settings()
     try:
         con = connect(settings)
-    except WarehouseNotFoundError as exc:
-        _fail(str(exc))
+    except WarehouseNotFoundError:
+        console.print("Sin datos ingeridos todavía (ejecuta `memoria ingest`).")
         return
     try:
         rows = coverage_rows(con, indicator)
