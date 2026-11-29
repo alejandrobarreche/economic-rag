@@ -68,16 +68,17 @@ def fetch(
 
     settings = _settings()
     try:
-        result = fetch_source(source, settings, force=force)
+        results = fetch_source(source, settings, force=force)
     except (FetchError, ConfigError) as exc:
         _fail(str(exc))
         return
-    state = "descargado" if result.changed else "sin cambios"
-    console.print(
-        f"[green]{result.path}[/] ({state}, {result.bytes} bytes, sha256 {result.sha256[:12]})"
-    )
-    for warning in result.warnings:
-        console.print(f"[yellow]Aviso:[/] {warning}")
+    for result in results:
+        state = "descargado" if result.changed else "sin cambios"
+        console.print(
+            f"[green]{result.path}[/] ({state}, {result.bytes} bytes, sha256 {result.sha256[:12]})"
+        )
+        for warning in result.warnings:
+            console.print(f"[yellow]Aviso:[/] {warning}")
 
 
 def _run_ingest(settings: Settings, source: str | None) -> None:

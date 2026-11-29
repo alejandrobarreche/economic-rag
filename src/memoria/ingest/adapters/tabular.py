@@ -1,4 +1,4 @@
-"""Adaptador tabular: CSV, Excel y JSON en formato largo o con años en columnas."""
+"""Adaptador tabular: CSV, Excel y JSON en formato largo, con años o con indicadores en columnas."""
 
 from __future__ import annotations
 
@@ -36,19 +36,49 @@ def read_table(path: Path, source_format: SourceFormat, mapping: TabularMapping)
             keep_default_na=False,
         )
     if source_format == SourceFormat.json:
-        content = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(content, dict):
-            content = content.get("data", content)
-        if not isinstance(content, list):
+        records = json_records(json.loads(path.read_text(encoding="utf-8")))
+        if records is None:
             raise AdapterError(f"{path.name}: se esperaba una lista de registros")
-        frame = pd.DataFrame(content).iloc[mapping.skip_rows :]
+        frame = pd.json_normalize(records).iloc[mapping.skip_rows :]
         return frame.astype(str)
     raise AdapterError(f"Formato tabular no admitido: {source_format}")
 
 
-def normalize_period(raw: str) -> str:
-    """``2015.0`` → ``2015``; ``2015Q2`` → ``2015-Q2``; ``2015M03`` → ``2015-03``."""
+def json_records(content: object) -> list[dict] | None:
+    """Lista de registros de un JSON.
+
+    Admite una lista de registros, ``{"data": [...]}`` y la forma de la API del Banco
+    Mundial, ``[metadatos, [registros]]``. Los campos anidados se aplanan después con
+    puntos (``indicator.id``).
+    """
+    if isinstance(content, dict):
+        content = content.get("data", content)
+    if (
+        isinstance(content, list)
+        and len(content) == 2
+        and isinstance(content[0], dict)
+        and isinstance(content[1], list)
+    ):
+        content = content[1]
+    if not isinstance(content, list) or not all(isinstance(r, dict) for r in content):
+        return None
+    return content
+
+
+def normalize_period(raw: str, frequency: str | None = None) -> str:
+    """``2015.0`` → ``2015``; ``2015Q2`` → ``2015-Q2``; ``2015M03`` → ``2015-03``.
+
+    Una fecha completa (``2015-04-01``, como en FRED) se reduce según ``frequency``:
+    ``annual`` → ``2015``, ``quarterly`` → ``2015-Q2`` y, por defecto, ``2015-04``.
+    """
     value = str(raw).strip()
+    if m := re.fullmatch(r"(\d{4})-(0[1-9]|1[0-2])-\d{2}(?:[ T].*)?", value):
+        year, month = m.group(1), int(m.group(2))
+        if frequency == "annual":
+            return year
+        if frequency == "quarterly":
+            return f"{year}-Q{(month - 1) // 3 + 1}"
+        return f"{year}-{month:02d}"
     if re.fullmatch(r"\d{4}\.0+", value):
         return value.split(".")[0]
     if m := re.fullmatch(r"(\d{4})-?Q([1-4])", value):
@@ -60,11 +90,26 @@ def normalize_period(raw: str) -> str:
 
 def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
     """Devuelve columnas ``territory``, ``indicator``, ``period`` y ``value``."""
-    cols = mapping.columns
-    missing = [c for c in cols.values() if c not in frame.columns]
+    cols = dict(mapping.columns)
+    needed = list(cols.values())
+    if mapping.layout == TabularLayout.wide_indicators:
+        needed += list(mapping.indicator_map)
+    missing = [c for c in needed if c not in frame.columns]
     if missing:
         raise AdapterError(f"faltan columnas {missing}; hay {list(frame.columns)}")
-    if mapping.layout == TabularLayout.wide_years:
+    if mapping.fixed_territory:
+        frame = frame.assign(_territory=mapping.fixed_territory)
+        cols["territory"] = "_territory"
+    if mapping.layout == TabularLayout.wide_indicators:
+        long = frame.melt(
+            id_vars=[cols["territory"], cols["period"]],
+            value_vars=list(mapping.indicator_map),
+            var_name="indicator",
+            value_name="value",
+        )
+        long.columns = [cols["territory"], "period", "indicator", "value"]
+        cols["indicator"] = "indicator"
+    elif mapping.layout == TabularLayout.wide_years:
         year_cols = [c for c in frame.columns if YEAR_COLUMN_RE.match(str(c))]
         if not year_cols:
             raise AdapterError("layout wide_years sin columnas de año")
@@ -79,7 +124,8 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
         long = frame[[cols["territory"], cols["indicator"], cols["period"], cols["value"]]].copy()
         long.columns = [cols["territory"], cols["indicator"], "period", "value"]
     long = long.rename(columns={cols["territory"]: "territory", cols["indicator"]: "indicator"})
-    long["period"] = long["period"].map(normalize_period)
+    long = long[["territory", "indicator", "period", "value"]]
+    long["period"] = long["period"].map(lambda p: normalize_period(p, mapping.frequency))
     cleaned = long["value"].astype(str).str.strip().str.replace(",", ".", regex=False)
     long["value"] = pd.to_numeric(cleaned, errors="coerce")
     return long
@@ -167,7 +213,7 @@ class TabularAdapter(BaseAdapter):
                     period=row.period,
                     frequency=frequency,
                     year=year,
-                    value=float(row.value),
+                    value=float(row.value) * mapping.value_scale.get(indicator_id, 1.0),
                     unit=mapping.unit_overrides.get(indicator_id, indicator.unit),
                     measure=indicator.measure,
                     price_basis=indicator.price_basis,

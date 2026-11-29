@@ -67,6 +67,7 @@ from memoria.contracts.query import (
 )
 from memoria.contracts.sources import (
     Coverage,
+    Download,
     RawFile,
     RawFileMeta,
     SourceFormat,
@@ -124,6 +125,7 @@ __all__ = [
     "Coverage",
     "DataRow",
     "Document",
+    "Download",
     "Draft",
     "DraftInput",
     "EpisodeDef",

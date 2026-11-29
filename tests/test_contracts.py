@@ -54,7 +54,7 @@ def test_source_rejects_unknown_fields() -> None:
 
 
 def test_source_download_requires_url() -> None:
-    with pytest.raises(ValidationError, match="url es obligatoria"):
+    with pytest.raises(ValidationError, match="url o downloads"):
         SourceRecord.model_validate({**BASE_SOURCE, "origin": "download"})
 
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import tempfile
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -16,6 +17,11 @@ import yaml
 from memoria.config import Settings, get_source
 from memoria.constants import MAX_VERSIONED_BYTES, RAW_META_FILENAME
 from memoria.contracts import RawFile, RawFileMeta, SourceOrigin, SourceRecord
+
+# Pausa entre archivos de una misma fuente, para no saturar ni disparar bloqueos.
+DOWNLOAD_PAUSE_S = 1.0
+# Identificación genérica del cliente, sin datos personales.
+USER_AGENT = "Mozilla/5.0 (compatible; memoria-economica/0.1; uso academico)"
 
 
 class FetchError(RuntimeError):
@@ -70,45 +76,39 @@ def _ignore_large_file(root: Path, relpath: str) -> bool:
     return True
 
 
-def fetch_source(
-    source_id: str,
-    settings: Settings,
-    *,
-    force: bool = False,
-    client: httpx.Client | None = None,
-) -> FetchResult:
-    """Descarga la fuente ``source_id`` (solo ``origin: download``)."""
-    source = get_source(source_id, settings.root)
-    if source.origin != SourceOrigin.download or not source.url:
-        raise FetchError(
-            f"«{source_id}» tiene origin: {source.origin}; cópiala a mano a "
-            f"data/raw/{source_id}/ con su {RAW_META_FILENAME}"
-        )
-    raw_dir = settings.paths.raw / source.id
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    own_client = client is None
-    http = client or httpx.Client(follow_redirects=True, timeout=settings.llm.timeout_s * 5)
+def _download(
+    http: httpx.Client, url: str, raw_dir: Path, source: SourceRecord, filename: str | None
+) -> tuple[str, Path, str, int]:
+    """Descarga ``url`` a un temporal y devuelve (nombre, temporal, sha256, bytes)."""
     digest = hashlib.sha256()
     size = 0
     try:
         with (
-            http.stream("GET", source.url) as response,
+            http.stream("GET", url) as response,
             tempfile.NamedTemporaryFile(dir=raw_dir, delete=False, suffix=".part") as tmp,
         ):
             response.raise_for_status()
-            name = _filename(source, response)
+            name = filename or _filename(source, response)
             for block in response.iter_bytes():
                 tmp.write(block)
                 digest.update(block)
                 size += len(block)
             tmp_path = Path(tmp.name)
     except httpx.HTTPError as exc:
-        raise FetchError(f"No se pudo descargar {source.url}: {exc}") from exc
-    finally:
-        if own_client:
-            http.close()
+        raise FetchError(f"No se pudo descargar {url}: {exc}") from exc
+    return name, tmp_path, digest.hexdigest(), size
 
-    sha = digest.hexdigest()
+
+def _store(
+    settings: Settings,
+    source: SourceRecord,
+    raw_dir: Path,
+    url: str,
+    downloaded: tuple[str, Path, str, int],
+    force: bool,
+) -> FetchResult:
+    """Mueve el temporal a su sitio y actualiza ``_meta.yaml``."""
+    name, tmp_path, sha, size = downloaded
     target = raw_dir / name
     previous = read_meta(raw_dir)
     previous_file = next((f for f in previous.files if f.name == name), None) if previous else None
@@ -126,7 +126,7 @@ def fetch_source(
         _ignore_large_file(settings.root, relpath)
         warnings.append(f"{relpath} supera 20 MB: no se versiona (añadido a .gitignore)")
     files = [f for f in (previous.files if previous else []) if f.name != name]
-    files.append(RawFile(name=name, sha256=sha, bytes=size))
+    files.append(RawFile(name=name, url=url, sha256=sha, bytes=size))
     write_meta(
         raw_dir,
         RawFileMeta(
@@ -137,3 +137,42 @@ def fetch_source(
         ),
     )
     return FetchResult(source.id, target, sha, size, changed=True, warnings=warnings)
+
+
+def fetch_source(
+    source_id: str,
+    settings: Settings,
+    *,
+    force: bool = False,
+    client: httpx.Client | None = None,
+) -> list[FetchResult]:
+    """Descarga los archivos de ``source_id`` (solo ``origin: download``).
+
+    Si la fuente tiene ``downloads``, baja cada uno con su nombre; si no, baja ``url``.
+    """
+    source = get_source(source_id, settings.root)
+    if source.origin != SourceOrigin.download:
+        raise FetchError(
+            f"«{source_id}» tiene origin: {source.origin}; cópiala a mano a "
+            f"data/raw/{source_id}/ con su {RAW_META_FILENAME}"
+        )
+    targets = [(d.url, d.filename) for d in source.downloads] or [(source.url, None)]
+    raw_dir = settings.paths.raw / source.id
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    own_client = client is None
+    http = client or httpx.Client(
+        follow_redirects=True,
+        timeout=settings.llm.timeout_s * 5,
+        headers={"User-Agent": USER_AGENT},
+    )
+    results = []
+    try:
+        for i, (url, filename) in enumerate(targets):
+            if i:
+                time.sleep(DOWNLOAD_PAUSE_S)
+            downloaded = _download(http, url, raw_dir, source, filename)
+            results.append(_store(settings, source, raw_dir, url, downloaded, force))
+    finally:
+        if own_client:
+            http.close()
+    return results

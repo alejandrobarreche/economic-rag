@@ -5,12 +5,14 @@ from __future__ import annotations
 import re
 from datetime import date, datetime
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
 
 from memoria.contracts.base import Contract
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_]*$")
+FILENAME_RE = re.compile(r"^[\w][\w.\-]*\.[A-Za-z0-9]+$")
 
 
 class SourceFormat(StrEnum):
@@ -47,10 +49,15 @@ class SourceStatus(StrEnum):
 
 
 class TabularLayout(StrEnum):
-    """Disposición de una tabla: larga o con un año por columna."""
+    """Disposición de una tabla.
+
+    ``long``: una fila por observación. ``wide_years``: un año por columna.
+    ``wide_indicators``: un indicador por columna (filas territorio × periodo).
+    """
 
     long = "long"
     wide_years = "wide_years"
+    wide_indicators = "wide_indicators"
 
 
 class Coverage(Contract):
@@ -61,14 +68,42 @@ class Coverage(Contract):
     episodes: list[str] = Field(default_factory=list, description="Ids de episodio")
 
 
+class Download(Contract):
+    """Un archivo que ``memoria fetch`` descarga, con los metadatos que no lleva dentro."""
+
+    url: str = Field(description="URL del archivo")
+    filename: str = Field(description="Nombre con el que se guarda en data/raw/<id>/")
+    title: str | None = Field(default=None, description="Título del documento")
+    published: date | None = Field(default=None, description="Fecha de publicación")
+    author: str | None = Field(default=None, description="Autor")
+    episodes: list[str] = Field(default_factory=list, description="Ids de episodio que trata")
+    period: tuple[int, int] | None = Field(default=None, description="Periodo que trata")
+
+    @field_validator("filename")
+    @classmethod
+    def _check_filename(cls, value: str) -> str:
+        if not FILENAME_RE.match(value):
+            raise ValueError(f"filename «{value}» debe ser un nombre simple con extensión")
+        return value
+
+
 class TabularMapping(Contract):
     """Cómo convertir una tabla original en Observaciones."""
 
-    layout: TabularLayout = Field(description="long | wide_years")
+    layout: TabularLayout = Field(description="long | wide_years | wide_indicators")
     sheet: str | None = Field(default=None, description="Hoja de Excel, si aplica")
     skip_rows: int = Field(default=0, ge=0, description="Filas iniciales que se saltan")
     columns: dict[str, str] = Field(
-        description="Columnas originales para territory, indicator y, si long, period y value"
+        description=(
+            "Columnas originales: territory, indicator, period y value según el layout "
+            "(wide_indicators solo usa territory y period)"
+        )
+    )
+    frequency: Literal["annual", "quarterly", "monthly"] | None = Field(
+        default=None, description="Frecuencia, si los periodos vienen como fechas completas"
+    )
+    fixed_territory: str | None = Field(
+        default=None, description="Territorio de todas las filas si la tabla no tiene columna"
     )
     indicator_map: dict[str, str] = Field(
         description="Código original de la serie → id del catálogo de indicadores"
@@ -83,16 +118,25 @@ class TabularMapping(Contract):
         default_factory=dict,
         description="Id de indicador → año base de la fuente (obligatorio para los reales)",
     )
+    value_scale: dict[str, float] = Field(
+        default_factory=dict,
+        description="Id de indicador → factor por el que se multiplica el valor (p. ej. 100)",
+    )
 
     @model_validator(mode="after")
     def _check_columns(self) -> TabularMapping:
-        required = {"territory", "indicator"}
-        if self.layout == TabularLayout.long:
-            required |= {"period", "value"}
+        required = {
+            TabularLayout.long: {"territory", "indicator", "period", "value"},
+            TabularLayout.wide_years: {"territory", "indicator"},
+            TabularLayout.wide_indicators: {"territory", "period"},
+        }[self.layout]
+        if self.fixed_territory:
+            required -= {"territory"}
         missing = required - set(self.columns)
         if missing:
             raise ValueError(f"columns debe incluir {sorted(missing)} para layout {self.layout}")
-        unknown = set(self.columns) - {"territory", "indicator", "period", "value"}
+        allowed = required | ({"territory"} if not self.fixed_territory else set())
+        unknown = set(self.columns) - allowed
         if unknown:
             raise ValueError(f"columns tiene claves desconocidas: {sorted(unknown)}")
         return self
@@ -107,7 +151,10 @@ class SourceRecord(Contract):
     kind: SourceKind = Field(description="document | dataset")
     format: SourceFormat = Field(description="Formato del original")
     origin: SourceOrigin = Field(description="download | manual")
-    url: str | None = Field(default=None, description="URL de origen")
+    url: str | None = Field(default=None, description="URL de origen o página de la fuente")
+    downloads: list[Download] = Field(
+        default_factory=list, description="Archivos que descarga memoria fetch (si hay varios)"
+    )
     license: str | None = Field(default=None, description="Licencia de uso")
     downloaded_at: date | None = Field(default=None, description="Fecha de descarga")
     coverage: Coverage = Field(default_factory=Coverage, description="Cobertura conocida")
@@ -126,8 +173,11 @@ class SourceRecord(Contract):
 
     @model_validator(mode="after")
     def _check_rules(self) -> SourceRecord:
-        if self.origin == SourceOrigin.download and not self.url:
-            raise ValueError("url es obligatoria si origin es download")
+        if self.origin == SourceOrigin.download and not (self.url or self.downloads):
+            raise ValueError("url o downloads es obligatorio si origin es download")
+        names = [d.filename for d in self.downloads]
+        if len(names) != len(set(names)):
+            raise ValueError("los filename de downloads deben ser únicos")
         if (
             self.kind == SourceKind.dataset
             and self.status == SourceStatus.active
@@ -143,6 +193,7 @@ class RawFile(Contract):
     """Un archivo descargado con su huella."""
 
     name: str = Field(description="Nombre del archivo dentro de data/raw/<id>/")
+    url: str | None = Field(default=None, description="URL de la que se descargó")
     sha256: str = Field(description="Huella sha256 del contenido")
     bytes: int = Field(ge=0, description="Tamaño en bytes")
 

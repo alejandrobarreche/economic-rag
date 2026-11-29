@@ -48,6 +48,99 @@
       "title": "Coverage",
       "type": "object"
     },
+    "Download": {
+      "additionalProperties": false,
+      "description": "Un archivo que ``memoria fetch`` descarga, con los metadatos que no lleva dentro.",
+      "properties": {
+        "url": {
+          "description": "URL del archivo",
+          "title": "Url",
+          "type": "string"
+        },
+        "filename": {
+          "description": "Nombre con el que se guarda en data/raw/<id>/",
+          "title": "Filename",
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Título del documento",
+          "title": "Title"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fecha de publicación",
+          "title": "Published"
+        },
+        "author": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Autor",
+          "title": "Author"
+        },
+        "episodes": {
+          "description": "Ids de episodio que trata",
+          "items": {
+            "type": "string"
+          },
+          "title": "Episodes",
+          "type": "array"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Periodo que trata",
+          "title": "Period"
+        }
+      },
+      "required": [
+        "url",
+        "filename"
+      ],
+      "title": "Download",
+      "type": "object"
+    },
     "SourceFormat": {
       "description": "Formato del archivo original.",
       "enum": [
@@ -90,10 +183,11 @@
       "type": "string"
     },
     "TabularLayout": {
-      "description": "Disposición de una tabla: larga o con un año por columna.",
+      "description": "Disposición de una tabla.\n\n``long``: una fila por observación. ``wide_years``: un año por columna.\n``wide_indicators``: un indicador por columna (filas territorio × periodo).",
       "enum": [
         "long",
-        "wide_years"
+        "wide_years",
+        "wide_indicators"
       ],
       "title": "TabularLayout",
       "type": "string"
@@ -104,7 +198,7 @@
       "properties": {
         "layout": {
           "$ref": "#/$defs/TabularLayout",
-          "description": "long | wide_years"
+          "description": "long | wide_years | wide_indicators"
         },
         "sheet": {
           "anyOf": [
@@ -130,9 +224,40 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Columnas originales para territory, indicator y, si long, period y value",
+          "description": "Columnas originales: territory, indicator, period y value según el layout (wide_indicators solo usa territory y period)",
           "title": "Columns",
           "type": "object"
+        },
+        "frequency": {
+          "anyOf": [
+            {
+              "enum": [
+                "annual",
+                "quarterly",
+                "monthly"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Frecuencia, si los periodos vienen como fechas completas",
+          "title": "Frequency"
+        },
+        "fixed_territory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Territorio de todas las filas si la tabla no tiene columna",
+          "title": "Fixed Territory"
         },
         "indicator_map": {
           "additionalProperties": {
@@ -164,6 +289,14 @@
           },
           "description": "Id de indicador → año base de la fuente (obligatorio para los reales)",
           "title": "Base Years",
+          "type": "object"
+        },
+        "value_scale": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Id de indicador → factor por el que se multiplica el valor (p. ej. 100)",
+          "title": "Value Scale",
           "type": "object"
         }
       },
@@ -216,8 +349,16 @@
         }
       ],
       "default": null,
-      "description": "URL de origen",
+      "description": "URL de origen o página de la fuente",
       "title": "Url"
+    },
+    "downloads": {
+      "description": "Archivos que descarga memoria fetch (si hay varios)",
+      "items": {
+        "$ref": "#/$defs/Download"
+      },
+      "title": "Downloads",
+      "type": "array"
     },
     "license": {
       "anyOf": [

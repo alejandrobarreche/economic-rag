@@ -12,7 +12,12 @@ import yaml
 
 from memoria import registry
 from memoria.contracts import Document, SourceFormat, SourceRecord
-from memoria.ingest.adapters.base import AdapterError, AdapterOutput, BaseAdapter
+from memoria.ingest.adapters.base import (
+    AdapterError,
+    AdapterOutput,
+    BaseAdapter,
+    file_metadata,
+)
 from memoria.textutils import detect_language, short_hash
 
 FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
@@ -136,6 +141,7 @@ class TextAdapter(BaseAdapter):
             text = normalize_whitespace(body)
             if not text:
                 continue
+            meta = file_metadata(source, path) | {k: v for k, v in meta.items() if v}
             documents.append(self._document(source, path, text, meta))
         return AdapterOutput(documents=documents)
 

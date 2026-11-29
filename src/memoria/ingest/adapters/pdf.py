@@ -7,7 +7,12 @@ from typing import ClassVar
 
 from memoria import registry
 from memoria.contracts import Document, PageSpan, SourceFormat, SourceRecord
-from memoria.ingest.adapters.base import AdapterError, AdapterOutput, BaseAdapter
+from memoria.ingest.adapters.base import (
+    AdapterError,
+    AdapterOutput,
+    BaseAdapter,
+    file_metadata,
+)
 from memoria.ingest.adapters.text import normalize_whitespace
 from memoria.textutils import detect_language, short_hash
 
@@ -68,12 +73,18 @@ class PdfAdapter(BaseAdapter):
             if not text:
                 warnings.append(f"{source.id}/{path.name}: Docling no extrajo texto")
                 continue
+            meta = file_metadata(source, path)
+            default_title = source.title if len(files) == 1 else path.stem
             documents.append(
                 Document(
                     doc_id=f"{source.id}:{short_hash(path.name + text)}",
                     source_id=source.id,
-                    title=source.title if len(files) == 1 else path.stem,
+                    title=meta.get("title", default_title),
                     text_md=text,
+                    published=meta.get("published"),
+                    author=meta.get("author"),
+                    episodes=meta.get("episodes", []),
+                    period=meta.get("period"),
                     language=detect_language(text),
                     pages=n_pages,
                     page_spans=spans,

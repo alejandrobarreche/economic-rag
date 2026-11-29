@@ -10,6 +10,19 @@
           "title": "Name",
           "type": "string"
         },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL de la que se descargó",
+          "title": "Url"
+        },
         "sha256": {
           "description": "Huella sha256 del contenido",
           "title": "Sha256",

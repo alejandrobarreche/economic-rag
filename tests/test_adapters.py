@@ -11,10 +11,10 @@ import httpx
 import pytest
 
 from memoria.config import get_settings, load_sources
-from memoria.contracts import Catalog, PriceBasis, SourceRecord
+from memoria.contracts import Catalog, Download, PriceBasis, SourceRecord, TabularMapping
 from memoria.ingest.adapters.base import AdapterError, adapter_for
 from memoria.ingest.adapters.pdf import pages_to_document_text
-from memoria.ingest.adapters.tabular import TabularAdapter
+from memoria.ingest.adapters.tabular import TabularAdapter, normalize_period
 from memoria.ingest.adapters.text import TextAdapter, html_to_markdown
 from memoria.ingest.fetch import FetchError, fetch_source, read_meta
 from memoria.ingest.run import read_documents
@@ -160,16 +160,16 @@ def _client(content: bytes) -> httpx.Client:
 
 def test_fetch_writes_meta_and_is_idempotent(fresh_project: Path) -> None:
     settings = _download_project(fresh_project)
-    result = fetch_source("fx_download", settings, client=_client(b"hola"))
+    [result] = fetch_source("fx_download", settings, client=_client(b"hola"))
     assert result.changed and result.path.name == "serie.csv"
     meta = read_meta(result.path.parent)
     assert meta.url == "https://example.org/data/serie.csv"
     assert meta.files[0].bytes == 4
-    again = fetch_source("fx_download", settings, client=_client(b"hola"))
+    [again] = fetch_source("fx_download", settings, client=_client(b"hola"))
     assert not again.changed
     with pytest.raises(FetchError, match="--force"):
         fetch_source("fx_download", settings, client=_client(b"adios"))
-    forced = fetch_source("fx_download", settings, force=True, client=_client(b"adios"))
+    [forced] = fetch_source("fx_download", settings, force=True, client=_client(b"adios"))
     assert forced.changed and read_meta(forced.path.parent).files[0].bytes == 5
 
 
@@ -184,6 +184,177 @@ def test_fetch_large_file_is_gitignored(fresh_project: Path, monkeypatch) -> Non
 
     monkeypatch.setattr(fetch_module, "MAX_VERSIONED_BYTES", 3)
     settings = _download_project(fresh_project)
-    result = fetch_source("fx_download", settings, client=_client(b"grande"))
+    [result] = fetch_source("fx_download", settings, client=_client(b"grande"))
     assert result.warnings
     assert "data/raw/fx_download/serie.csv" in (fresh_project / ".gitignore").read_text()
+
+
+def test_fetch_several_downloads(fresh_project: Path, monkeypatch) -> None:
+    import memoria.ingest.fetch as fetch_module
+
+    monkeypatch.setattr(fetch_module, "DOWNLOAD_PAUSE_S", 0)
+    sources = fresh_project / "config" / "sources.yaml"
+    sources.write_text(
+        sources.read_text(encoding="utf-8")
+        + """
+  - id: fx_multi
+    title: Varias descargas
+    publisher: Tests
+    kind: document
+    format: html
+    origin: download
+    url: https://example.org/
+    downloads:
+      - {url: "https://example.org/a?x=1", filename: a.html, title: Ensayo A}
+      - {url: "https://example.org/b?x=1", filename: b.html}
+    status: candidate
+""",
+        encoding="utf-8",
+    )
+    settings = get_settings(root=fresh_project)
+    client = httpx.Client(
+        transport=httpx.MockTransport(lambda req: httpx.Response(200, content=req.url.path))
+    )
+    results = fetch_source("fx_multi", settings, client=client)
+    assert [r.path.name for r in results] == ["a.html", "b.html"]
+    meta = read_meta(results[0].path.parent)
+    assert meta.url == "https://example.org/"
+    assert {f.name: f.url for f in meta.files} == {
+        "a.html": "https://example.org/a?x=1",
+        "b.html": "https://example.org/b?x=1",
+    }
+
+
+def test_download_contract_rules() -> None:
+    base = dict(
+        id="s", title="S", publisher="P", kind="document", format="html", origin="download",
+        status="candidate",
+    )  # fmt: skip
+    with pytest.raises(ValueError, match="url o downloads"):
+        SourceRecord(**base)
+    dup = [{"url": "https://e.org/1", "filename": "a.html"}] * 2
+    with pytest.raises(ValueError, match="únicos"):
+        SourceRecord(**base, downloads=dup)
+    with pytest.raises(ValueError, match="filename"):
+        Download(url="https://e.org/1", filename="../a.html")
+
+
+def _tabular_source(fmt: str, mapping: dict) -> SourceRecord:
+    return SourceRecord(
+        id="t", title="T", publisher="P", kind="dataset", format=fmt, origin="manual",
+        status="active", downloaded_at=date(2026, 11, 29), tabular_mapping=mapping,
+    )  # fmt: skip
+
+
+def test_tabular_wide_indicators_with_scale(tmp_path: Path, catalog: Catalog) -> None:
+    (tmp_path / "jst.csv").write_text(
+        "year,iso,unemp,debtgdp,otra\n2012,ESP,24.8,0.86,1\n2013,ESP,26.1,0.95,2\n",
+        encoding="utf-8",
+    )
+    source = _tabular_source(
+        "csv",
+        {
+            "layout": "wide_indicators",
+            "columns": {"territory": "iso", "period": "year"},
+            "indicator_map": {"unemp": "unemployment_rate", "debtgdp": "public_debt_gdp"},
+            "value_scale": {"public_debt_gdp": 100},
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    values = {(o.indicator_id, o.period): round(o.value, 6) for o in obs}
+    assert values == {
+        ("unemployment_rate", "2012"): 24.8,
+        ("unemployment_rate", "2013"): 26.1,
+        ("public_debt_gdp", "2012"): 86.0,
+        ("public_debt_gdp", "2013"): 95.0,
+    }
+    assert {o.series_code for o in obs} == {"unemp", "debtgdp"}
+
+
+def test_tabular_fixed_territory(tmp_path: Path, catalog: Catalog) -> None:
+    (tmp_path / "fred.csv").write_text(
+        "observation_date,UNRATE\n2009-01-01,7.8\n2009-02-01,8.3\n", encoding="utf-8"
+    )
+    source = _tabular_source(
+        "csv",
+        {
+            "layout": "wide_indicators",
+            "columns": {"period": "observation_date"},
+            "fixed_territory": "USA",
+            "indicator_map": {"UNRATE": "unemployment_rate"},
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    assert [(o.territory, o.period) for o in obs] == [("USA", "2009-01"), ("USA", "2009-02")]
+
+
+def test_normalize_full_dates_by_frequency() -> None:
+    assert normalize_period("1974-07-01") == "1974-07"
+    assert normalize_period("1974-07-01", "annual") == "1974"
+    assert normalize_period("1974-07-01", "quarterly") == "1974-Q3"
+
+
+def test_tabular_mapping_requires_columns_by_layout() -> None:
+    with pytest.raises(ValueError, match="period"):
+        TabularMapping(
+            layout="wide_indicators", columns={"territory": "iso"}, indicator_map={"a": "b"}
+        )
+    TabularMapping(
+        layout="wide_indicators",
+        columns={"period": "date"},
+        fixed_territory="USA",
+        indicator_map={"a": "b"},
+    )
+
+
+def test_tabular_world_bank_json(tmp_path: Path, catalog: Catalog) -> None:
+    payload = [
+        {"page": 1, "pages": 1, "total": 3},
+        [
+            {"indicator": {"id": "NY.GDP.MKTP.KD.ZG"}, "countryiso3code": "ESP",
+             "date": "2020", "value": -10.9},
+            {"indicator": {"id": "NY.GDP.MKTP.KD.ZG"}, "countryiso3code": "WLD",
+             "date": "2020", "value": -2.9},
+            {"indicator": {"id": "NY.GDP.MKTP.KD.ZG"}, "countryiso3code": "ESP",
+             "date": "2025", "value": None},
+        ],
+    ]  # fmt: skip
+    (tmp_path / "growth.json").write_text(json.dumps(payload), encoding="utf-8")
+    source = _tabular_source(
+        "json",
+        {
+            "layout": "long",
+            "columns": {
+                "territory": "countryiso3code",
+                "indicator": "indicator.id",
+                "period": "date",
+                "value": "value",
+            },
+            "indicator_map": {"NY.GDP.MKTP.KD.ZG": "gdp_real_growth"},
+            "base_years": {"gdp_real_growth": 2015},
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    assert sorted((o.territory, o.value) for o in obs) == [("ESP", -10.9), ("WLD", -2.9)]
+
+
+def test_downloaded_html_takes_metadata_from_sources(tmp_path: Path, catalog: Catalog) -> None:
+    (tmp_path / "a.html").write_text("<h1>Oil Shock</h1><p>Texto.</p>", encoding="utf-8")
+    (tmp_path / "b.html").write_text("<h1>Otro</h1><p>Texto.</p>", encoding="utf-8")
+    source = SourceRecord(
+        id="essays", title="Ensayos", publisher="P", kind="document", format="html",
+        origin="download", url="https://e.org/", status="candidate",
+        coverage={"period": [1900, 2020], "episodes": ["great_depression"]},
+        downloads=[
+            {"url": "https://e.org/a", "filename": "a.html", "title": "The Oil Shock",
+             "episodes": ["oil_crises_stagflation"], "period": [1973, 1974]},
+            {"url": "https://e.org/b", "filename": "b.html"},
+        ],
+    )  # fmt: skip
+    docs = {d.extra["file"]: d for d in TextAdapter(catalog).run(source, tmp_path).documents}
+    assert docs["a.html"].title == "The Oil Shock"
+    assert docs["a.html"].episodes == ["oil_crises_stagflation"]
+    assert docs["a.html"].period == (1973, 1974)
+    assert docs["b.html"].title == "Otro"
+    assert docs["b.html"].episodes == ["great_depression"]
+    assert docs["b.html"].period == (1900, 2020)

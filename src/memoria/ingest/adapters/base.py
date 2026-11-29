@@ -52,6 +52,24 @@ class BaseAdapter(ABC):
         return files
 
 
+def file_metadata(source: SourceRecord, path: Path) -> dict:
+    """Metadatos de un archivo descargado: su entrada de ``downloads`` y la cobertura.
+
+    Los archivos de ``data/raw/`` no se modifican, así que el título, la fecha, los
+    episodios y el periodo de cada uno se declaran en ``config/sources.yaml``. Si el
+    archivo no tiene entrada, se usan los episodios y el periodo de la fuente.
+    """
+    entry = next((d for d in source.downloads if d.filename == path.name), None)
+    meta: dict = {
+        "episodes": list(source.coverage.episodes),
+        "period": source.coverage.period,
+    }
+    if entry is not None:
+        fields = ("title", "published", "author", "episodes", "period")
+        meta |= {k: getattr(entry, k) for k in fields if getattr(entry, k)}
+    return {k: v for k, v in meta.items() if v}
+
+
 def adapter_for(source_format: SourceFormat, catalog: Catalog) -> BaseAdapter:
     """Adaptador registrado que admite el formato."""
     for name in registry.adapters.names():
