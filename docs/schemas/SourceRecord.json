@@ -405,6 +405,14 @@
       "title": "Downloads",
       "type": "array"
     },
+    "drop_patterns": {
+      "description": "Expresiones regulares de texto a quitar al fragmentar (sellos, marcas)",
+      "items": {
+        "type": "string"
+      },
+      "title": "Drop Patterns",
+      "type": "array"
+    },
     "license": {
       "anyOf": [
         {

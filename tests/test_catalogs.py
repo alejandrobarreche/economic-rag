@@ -77,7 +77,7 @@ def test_check_reports_unregistered_names(tmp_path: Path) -> None:
     shutil.copytree(REPO_ROOT / "config", tmp_path / "config")
     path = tmp_path / "config" / "settings.yaml"
     path.write_text(
-        path.read_text(encoding="utf-8").replace("strategy: recursive", "strategy: magia"),
+        path.read_text(encoding="utf-8").replace("strategy: structured", "strategy: magia"),
         encoding="utf-8",
     )
     problems = check_project(tmp_path)

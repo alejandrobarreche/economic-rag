@@ -14,7 +14,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from memoria.config import Settings, index_dir, index_hash
+from memoria.config import Settings, index_dir, index_hash, load_sources
 from memoria.contracts import Chunk, Document
 from memoria.indexing.bm25 import BM25Index
 from memoria.indexing.chunking import get_chunker
@@ -68,6 +68,13 @@ def write_chunks(path: Path, chunks: list[Chunk]) -> None:
             ("doc_id", pa.string()),
             ("source_id", pa.string()),
             ("text", pa.string()),
+            ("embed_text", pa.string()),
+            ("doc_title", pa.string()),
+            ("kind", pa.string()),
+            ("language", pa.string()),
+            ("years_mentioned", pa.list_(pa.int32())),
+            ("extraction", pa.list_(pa.string())),
+            ("repaired_chars", pa.int32()),
             ("section_path", pa.list_(pa.string())),
             ("page_start", pa.int32()),
             ("page_end", pa.int32()),
@@ -98,10 +105,11 @@ def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
             return IndexResult(target, int(manifest["n_chunks"]), skipped=True)
 
     documents = load_interim_documents(settings)
-    chunker = get_chunker(settings.indexing.chunking)
+    patterns = {s.id: s.drop_patterns for s in load_sources(settings.root) if s.drop_patterns}
+    chunker = get_chunker(settings.indexing.chunking, patterns)
     chunks = [chunk for doc in documents for chunk in chunker.split(doc)]
     embedder = get_embedder(settings.indexing.embeddings)
-    vectors = embedder.embed_documents([c.text for c in chunks]) if chunks else []
+    vectors = embedder.embed_documents([c.embed_text or c.text for c in chunks]) if chunks else []
 
     target.mkdir(parents=True, exist_ok=True)
     write_chunks(target / CHUNKS_FILE, chunks)
@@ -113,7 +121,9 @@ def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
     )
     if chunks:
         store.upsert(chunks, vectors)
-    BM25Index.build([c.chunk_id for c in chunks], [c.text for c in chunks]).save(target / "bm25")
+    BM25Index.build([c.chunk_id for c in chunks], [c.embed_text or c.text for c in chunks]).save(
+        target / "bm25"
+    )
     manifest = {
         "index_hash": index_hash(settings),
         "indexing": indexing_config,

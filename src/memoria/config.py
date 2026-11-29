@@ -50,9 +50,23 @@ class ProjectSettings(_Section):
 class ChunkingSettings(_Section):
     """Fragmentación del texto."""
 
-    strategy: str = Field(description="Fragmentador registrado: recursive | markdown_sections")
+    strategy: str = Field(
+        description="Fragmentador registrado: structured | markdown_sections | recursive"
+    )
     chunk_size: int = Field(gt=0, description="Tamaño máximo del fragmento en caracteres")
     chunk_overlap: int = Field(ge=0, description="Solapamiento entre fragmentos en caracteres")
+    context_header: bool = Field(
+        default=True, description="Indexar con título, sección y páginas delante del texto"
+    )
+    drop_boilerplate: bool = Field(
+        default=True, description="Quitar líneas que se repiten en muchas páginas (sellos, pies)"
+    )
+    min_section_chars: int = Field(
+        default=300, ge=0, description="Secciones más cortas se unen a la siguiente"
+    )
+    table_max_chars: int = Field(
+        default=3000, gt=0, description="Tablas más largas se parten por filas con su cabecera"
+    )
 
 
 class EmbeddingsSettings(_Section):

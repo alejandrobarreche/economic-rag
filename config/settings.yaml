@@ -4,9 +4,13 @@ project:
 
 indexing:
   chunking:
-    strategy: recursive          # recursive | markdown_sections
+    strategy: structured         # structured | markdown_sections | recursive
     chunk_size: 1000             # caracteres
-    chunk_overlap: 200
+    chunk_overlap: 150
+    context_header: true         # indexar con «título (año) · sección · págs.» delante
+    drop_boilerplate: true       # quitar líneas repetidas en muchas páginas (sellos, pies)
+    min_section_chars: 300       # secciones más cortas se unen a la siguiente
+    table_max_chars: 3000        # tablas más largas se parten por filas con su cabecera
   embeddings:
     provider: sentence_transformers   # sentence_transformers | fake
     model: intfloat/multilingual-e5-base

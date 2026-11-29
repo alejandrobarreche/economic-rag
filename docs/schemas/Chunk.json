@@ -1,5 +1,26 @@
 {
   "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "ChunkKind": {
+      "description": "Tipo de fragmento.",
+      "enum": [
+        "text",
+        "table"
+      ],
+      "title": "ChunkKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "Cómo se obtuvo el texto de una página.",
+      "enum": [
+        "text_layer",
+        "ocr",
+        "vlm"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    }
+  },
   "additionalProperties": false,
   "description": "Fragmento de un documento, unidad de recuperación.",
   "properties": {
@@ -19,9 +40,55 @@
       "type": "string"
     },
     "text": {
-      "description": "Texto del fragmento",
+      "description": "Texto del fragmento, el que se cita",
       "title": "Text",
       "type": "string"
+    },
+    "embed_text": {
+      "default": "",
+      "description": "Texto que se indexa: cabecera de contexto + text",
+      "title": "Embed Text",
+      "type": "string"
+    },
+    "doc_title": {
+      "default": "",
+      "description": "Título del documento",
+      "title": "Doc Title",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ChunkKind",
+      "default": "text",
+      "description": "text | table"
+    },
+    "language": {
+      "default": "es",
+      "description": "Idioma del documento",
+      "title": "Language",
+      "type": "string"
+    },
+    "years_mentioned": {
+      "description": "Años citados dentro del fragmento",
+      "items": {
+        "type": "integer"
+      },
+      "title": "Years Mentioned",
+      "type": "array"
+    },
+    "extraction": {
+      "description": "Métodos de extracción de sus páginas",
+      "items": {
+        "$ref": "#/$defs/ExtractionMethod"
+      },
+      "title": "Extraction",
+      "type": "array"
+    },
+    "repaired_chars": {
+      "default": 0,
+      "description": "Caracteres «�» reparados dentro",
+      "minimum": 0,
+      "title": "Repaired Chars",
+      "type": "integer"
     },
     "section_path": {
       "description": "Encabezados que lo contienen",

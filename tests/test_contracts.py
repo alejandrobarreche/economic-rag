@@ -183,3 +183,17 @@ def test_real_growth_rate_does_not_need_base_year() -> None:
     Observation(**common, indicator_id="gdp_real_growth", unit="%", measure="growth_rate")
     with pytest.raises(ValidationError, match="base_year"):
         Observation(**common, indicator_id="gdp_real", unit="M€", measure="level")
+
+
+def test_drop_patterns_must_be_valid_regex() -> None:
+    import pytest
+    from pydantic import ValidationError
+
+    from memoria.contracts import SourceRecord
+
+    base = {"id": "x", "title": "T", "publisher": "P", "kind": "document", "format": "pdf",
+            "origin": "manual", "url": "https://e.org", "coverage": {"period": [2000, 2001],
+            "territories": [], "episodes": []}, "status": "candidate"}  # fmt: skip
+    assert SourceRecord.model_validate(base | {"drop_patterns": [r"Fundaci[oó]n"]})
+    with pytest.raises(ValidationError, match="expresión regular"):
+        SourceRecord.model_validate(base | {"drop_patterns": ["(sin cerrar"]})

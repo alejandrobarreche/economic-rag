@@ -168,6 +168,10 @@ class SourceRecord(Contract):
     downloads: list[Download] = Field(
         default_factory=list, description="Archivos que descarga memoria fetch (si hay varios)"
     )
+    drop_patterns: list[str] = Field(
+        default_factory=list,
+        description="Expresiones regulares de texto a quitar al fragmentar (sellos, marcas)",
+    )
     license: str | None = Field(default=None, description="Licencia de uso")
     downloaded_at: date | None = Field(default=None, description="Fecha de descarga")
     coverage: Coverage = Field(default_factory=Coverage, description="Cobertura conocida")
@@ -182,6 +186,16 @@ class SourceRecord(Contract):
     def _check_slug(cls, value: str) -> str:
         if not SLUG_RE.match(value):
             raise ValueError(f"id «{value}» no es un slug válido")
+        return value
+
+    @field_validator("drop_patterns")
+    @classmethod
+    def _check_patterns(cls, value: list[str]) -> list[str]:
+        for pattern in value:
+            try:
+                re.compile(pattern)
+            except re.error as exc:
+                raise ValueError(f"expresión regular no válida «{pattern}»: {exc}") from exc
         return value
 
     @model_validator(mode="after")

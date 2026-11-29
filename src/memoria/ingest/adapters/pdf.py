@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import ClassVar
 
 from memoria import registry
-from memoria.contracts import Document, PageSpan, SourceFormat, SourceRecord
+from memoria.contracts import Document, ExtractionMethod, PageSpan, SourceFormat, SourceRecord
 from memoria.ingest.adapters.base import (
     AdapterError,
     AdapterOutput,
@@ -34,7 +34,37 @@ def _converter():
     )
 
 
-def pages_to_document_text(pages: list[tuple[int, str]]) -> tuple[str, list[PageSpan]]:
+TEXT_LAYER_MIN_CHARS = 20
+
+
+def page_extraction(path: Path) -> dict[int, ExtractionMethod]:
+    """Método de extracción de cada página: ``text_layer`` si el PDF trae texto en ella
+    (al menos 20 caracteres) y ``ocr`` si es solo imagen y Docling tuvo que leerla."""
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        return {}
+    pdf = pdfium.PdfDocument(path)
+    methods = {}
+    for i in range(len(pdf)):
+        text = pdf[i].get_textpage().get_text_range()
+        chars = sum(1 for c in text if not c.isspace())
+        methods[i + 1] = (
+            ExtractionMethod.text_layer if chars >= TEXT_LAYER_MIN_CHARS else ExtractionMethod.ocr
+        )
+    return methods
+
+
+def annotate_extraction(doc: Document, path: Path) -> Document:
+    """Añade el método de extracción a cada página de un Documento ya extraído."""
+    methods = page_extraction(path)
+    spans = [s.model_copy(update={"extraction": methods.get(s.page)}) for s in doc.page_spans]
+    return doc.model_copy(update={"page_spans": spans})
+
+
+def pages_to_document_text(
+    pages: list[tuple[int, str]], methods: dict[int, ExtractionMethod] | None = None
+) -> tuple[str, list[PageSpan]]:
     """Une el Markdown de cada página y registra el tramo de caracteres de cada una."""
     parts: list[str] = []
     spans: list[PageSpan] = []
@@ -46,7 +76,14 @@ def pages_to_document_text(pages: list[tuple[int, str]]) -> tuple[str, list[Page
         if parts:
             parts.append("\n\n")
             cursor += 2
-        spans.append(PageSpan(page=page_no, char_start=cursor, char_end=cursor + len(text)))
+        spans.append(
+            PageSpan(
+                page=page_no,
+                char_start=cursor,
+                char_end=cursor + len(text),
+                extraction=(methods or {}).get(page_no),
+            )
+        )
         parts.append(text)
         cursor += len(text)
     return "".join(parts), spans
@@ -69,7 +106,7 @@ class PdfAdapter(BaseAdapter):
             doc = result.document
             n_pages = doc.num_pages()
             pages = [(p, doc.export_to_markdown(page_no=p)) for p in range(1, n_pages + 1)]
-            text, spans = pages_to_document_text(pages)
+            text, spans = pages_to_document_text(pages, page_extraction(path))
             if not text:
                 warnings.append(f"{source.id}/{path.name}: Docling no extrajo texto")
                 continue

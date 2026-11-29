@@ -43,7 +43,7 @@ memoria fetch --source <id>              # Descarga a data/raw/<id>/ con _meta.y
 memoria import --source <id> <archivos>  # Lo mismo con archivos bajados a mano (origin: manual)
 memoria ingest [--source <id>]           # data/raw → data/interim + data/warehouse.duckdb
 memoria repair [--source <id>]           # Repara los «�» del texto ya extraído sin repetir Docling
-memoria index                            # Fragmentos, embeddings, Qdrant y BM25 en data/index/<hash>/
+memoria index                            # Fragmentos (structured), embeddings, Qdrant y BM25 en data/index/<hash>/
 memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv

@@ -44,6 +44,16 @@
       "title": "CharRepair",
       "type": "object"
     },
+    "ExtractionMethod": {
+      "description": "Cómo se obtuvo el texto de una página.",
+      "enum": [
+        "text_layer",
+        "ocr",
+        "vlm"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
     "PageSpan": {
       "additionalProperties": false,
       "description": "Tramo de caracteres de ``text_md`` que corresponde a una página.",
@@ -65,6 +75,18 @@
           "minimum": 0,
           "title": "Char End",
           "type": "integer"
+        },
+        "extraction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "text_layer (texto del PDF) | ocr | vlm (modelo de visión, retirable)"
         }
       },
       "required": [

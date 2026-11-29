@@ -589,6 +589,9 @@ sources:
       period: [1977, 1978]
       territories: [ESP]
       episodes: [oil_crises_stagflation]
+    drop_patterns:                # sello de la fundación que aloja el PDF, en cada página
+      - "Fundaci[oó]n\\s+TRANSICI[OÓ]N\\s+Espa[nñ]ola(?:\\s+TRANSICI[OÓ]N)?"
+      - "(?im)^\\s*(?:fundaci[oó]n|TRANSICI[OÓ]N)\\s*$"
     status: active
     notes: >-
       En español, 46 páginas: criterios del 9 de octubre y acuerdo del 27 de octubre de 1977.

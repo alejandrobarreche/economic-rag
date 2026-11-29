@@ -11,12 +11,31 @@ from pydantic import Field
 from memoria.contracts.base import Contract
 
 
+class ExtractionMethod(StrEnum):
+    """Cómo se obtuvo el texto de una página."""
+
+    text_layer = "text_layer"
+    ocr = "ocr"
+    vlm = "vlm"
+
+
+class ChunkKind(StrEnum):
+    """Tipo de fragmento."""
+
+    text = "text"
+    table = "table"
+
+
 class PageSpan(Contract):
     """Tramo de caracteres de ``text_md`` que corresponde a una página."""
 
     page: int = Field(ge=1, description="Número de página (desde 1)")
     char_start: int = Field(ge=0, description="Primer carácter (incluido)")
     char_end: int = Field(ge=0, description="Último carácter (excluido)")
+    extraction: ExtractionMethod | None = Field(
+        default=None,
+        description="text_layer (texto del PDF) | ocr | vlm (modelo de visión, retirable)",
+    )
 
 
 REPAIR_CHARS = (
@@ -89,7 +108,20 @@ class Chunk(Contract):
     chunk_id: str = Field(description="<doc_id>:<n>")
     doc_id: str = Field(description="Documento de origen")
     source_id: str = Field(description="Fuente de origen")
-    text: str = Field(description="Texto del fragmento")
+    text: str = Field(description="Texto del fragmento, el que se cita")
+    embed_text: str = Field(
+        default="", description="Texto que se indexa: cabecera de contexto + text"
+    )
+    doc_title: str = Field(default="", description="Título del documento")
+    kind: ChunkKind = Field(default=ChunkKind.text, description="text | table")
+    language: str = Field(default="es", description="Idioma del documento")
+    years_mentioned: list[int] = Field(
+        default_factory=list, description="Años citados dentro del fragmento"
+    )
+    extraction: list[ExtractionMethod] = Field(
+        default_factory=list, description="Métodos de extracción de sus páginas"
+    )
+    repaired_chars: int = Field(default=0, ge=0, description="Caracteres «�» reparados dentro")
     section_path: list[str] = Field(
         default_factory=list, description="Encabezados que lo contienen"
     )
