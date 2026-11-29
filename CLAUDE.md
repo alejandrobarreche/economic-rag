@@ -88,7 +88,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 ## Flujos habituales
 
 **Añadir una fuente**
-1. Entrada en `config/sources.yaml` (`id`, `format`, `origin`, `url`, licencia, cobertura).
+1. Entrada en `config/sources.yaml` (`id`, `format`, `origin`, `url`, licencia, cobertura). Si son varios archivos, lista `downloads` con `url`, `filename` y, en textos, `title`, `episodes` y `period`.
 2. `memoria fetch --source <id>`, o copia el archivo a `data/raw/<id>/` con su `_meta.yaml` si `origin: manual`.
 3. Si es tabular, completa `tabular_mapping` y los indicadores en `config/indicators.yaml`.
 4. `memoria build --source <id>` y `memoria docs`.

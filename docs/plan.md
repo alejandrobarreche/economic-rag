@@ -3,22 +3,22 @@
 **Finalidad**: llevar el proyecto de un repositorio vacío a la demo en directo sin perder de vista qué está hecho y qué falta.
 **Cómo se usa**: cada fase tiene objetivo, tareas y una condición de «terminada». Una fase no empieza hasta cerrar la anterior, salvo las tareas marcadas como paralelas.
 **Stack técnico razonado**: `docs/stack.md`.
-**Fechas**: pendientes. Se añaden a la tabla de resumen cuando se conozca la fecha de la demo.
+**Fechas**: demo prevista hacia el 20-12-2026. Las fechas de la tabla son objetivos; si una fase se retrasa, se recorta la Fase 7 antes que las fases 2 y 5.
 **Dónde vive**: `docs/plan.md`. Se actualiza al cerrar cada fase marcando la casilla; no se reescribe la historia.
 
 ## Resumen
 
-| Fase | Objetivo | Terminada cuando | Hecho |
-|---|---|---|---|
-| 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | [x] |
-| 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | [ ] |
-| 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | [ ] |
-| 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | [ ] |
-| 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | [ ] |
-| 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | [ ] |
-| 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | [ ] |
-| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | [ ] |
-| 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | [ ] |
+| Fase | Objetivo | Terminada cuando | Fechas | Hecho |
+|---|---|---|---|---|
+| 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | — | [x] |
+| 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | 29-11 a 01-12 | [ ] |
+| 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | 02-12 a 04-12 | [ ] |
+| 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | 05-12 a 06-12 | [ ] |
+| 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | 07-12 a 09-12 | [ ] |
+| 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | 10-12 a 12-12 | [ ] |
+| 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | 13-12 a 14-12 | [ ] |
+| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 15-12 a 17-12 | [ ] |
+| 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | 18-12 a 20-12 | [ ] |
 
 ## Decisiones tomadas
 
@@ -50,6 +50,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo |
 | Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
 | Definición de «Europa» y «Asia» | Fase 1 | Usar agregados de la fuente si existen; si no, lista de miembros y método explícitos |
+| OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
 | Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
 
 ## Fase 0 · Cimientos
@@ -90,7 +91,10 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 **Tareas**
 1. `memoria fetch`, `memoria ingest` y `memoria index` con esas dos fuentes.
 2. `memoria ask --evidence-only` con una pregunta cualitativa y otra cuantitativa.
-3. Elegir el LLM e implementar su proveedor en `src/memoria/llm/`.
+3. Experimento de PDF: Docling, MinerU y Marker con el Acta Final de Bretton Woods (escaneada), un PDF con tablas y uno normal.
+4. Guardar en cada Documento y Fragmento el método de extracción de cada página (capa de texto, OCR clásico u OCR con modelo de visión), para poder retirar lo hecho con un modelo de visión.
+5. Proveedor de LLM local con Ollama para desarrollar sin claves de API; los proveedores por API se añaden cuando haya claves.
+6. Elegir el LLM con el banco de preguntas.
 
 **Terminada cuando**: las dos preguntas devuelven las evidencias correctas con fuente, página o serie, y unidades.
 
