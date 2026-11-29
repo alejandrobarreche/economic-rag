@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import atexit
+import math
 import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -33,6 +34,19 @@ class SearchFilters:
     def empty(self) -> bool:
         return self.period is None and not self.episodes
 
+    def matches(self, chunk: Chunk) -> bool:
+        """Misma regla que el filtro de Qdrant, aplicada en Python (para BM25)."""
+        if self.empty or (chunk.period is None and not chunk.episodes):
+            return True
+        if (
+            self.period
+            and chunk.period
+            and chunk.period[0] <= self.period[1]
+            and chunk.period[1] >= self.period[0]
+        ):
+            return True
+        return bool(set(self.episodes) & set(chunk.episodes))
+
 
 @dataclass
 class VectorHit:
@@ -54,6 +68,10 @@ class VectorStore(ABC):
         self, vector: list[float], top_k: int, filters: SearchFilters | None = None
     ) -> list[VectorHit]:
         """Fragmentos más similares (similitud coseno)."""
+
+    @abstractmethod
+    def similarities(self, vector: list[float], chunk_ids: list[str]) -> dict[str, float]:
+        """Similitud coseno entre ``vector`` y los fragmentos indicados."""
 
 
 def _client(path: Path) -> QdrantClient:
@@ -160,6 +178,24 @@ class QdrantLocalStore(VectorStore):
             with_payload=["chunk_id"],
         )
         return [VectorHit(p.payload["chunk_id"], float(p.score)) for p in response.points]
+
+    def similarities(self, vector: list[float], chunk_ids: list[str]) -> dict[str, float]:
+        if not chunk_ids:
+            return {}
+        records = self.client.retrieve(
+            COLLECTION,
+            ids=[point_id(c) for c in chunk_ids],
+            with_payload=["chunk_id"],
+            with_vectors=True,
+        )
+        qnorm = math.sqrt(sum(v * v for v in vector)) or 1.0
+        result = {}
+        for record in records:
+            other = record.vector
+            onorm = math.sqrt(sum(v * v for v in other)) or 1.0
+            dot = sum(a * b for a, b in zip(vector, other, strict=True))
+            result[record.payload["chunk_id"]] = dot / (qnorm * onorm)
+        return result
 
 
 def get_vector_store(

@@ -1,0 +1,178 @@
+"""Intérprete heurístico (y LLM con FakeLLM) con las preguntas del anexo y las trampas."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from memoria.config import get_settings, load_catalog
+from memoria.contracts import LLMTask, PlanIssueKind, QuestionType
+from memoria.llm.base import LLMOutputError
+from memoria.llm.fake import FakeLLM
+from memoria.pipeline.interpret import HeuristicInterpreter, LLMInterpreter, extract_periods
+from memoria.pipeline.validate import validate_plan
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SETTINGS = get_settings(root=REPO_ROOT)
+CATALOG = load_catalog(REPO_ROOT)
+Q = QuestionType
+
+ANNEX = [
+    (
+        "¿Qué factores contribuyeron a la Gran Depresión y qué políticas se adoptaron para "
+        "combatirla?",
+        Q.qualitative,
+        [((), (), ("great_depression",), (1929, 1939))],
+    ),
+    (
+        "¿Cómo cambió el sistema monetario internacional tras Bretton Woods?",
+        Q.qualitative,
+        [((), (), ("bretton_woods_postwar",), (1944, 1971))],
+    ),
+    (
+        "¿Qué diferencias existen entre las crisis de 1929 y 2008?",
+        Q.comparative,
+        [
+            ((), (), ("great_depression",), (1929, 1939)),
+            ((), (), ("gfc_2008",), (2007, 2009)),
+        ],
+    ),
+    (
+        "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?",
+        Q.quantitative,
+        [(("unemployment_rate",), ("ESP",), (), (2008, 2015))],
+    ),
+    (
+        "¿Qué relación existió entre las crisis del petróleo y la inflación de los años setenta?",
+        Q.mixed,
+        [
+            ((), (), ("oil_crises_stagflation",), (1970, 1979)),
+            (("inflation_cpi",), ("WLD",), ("oil_crises_stagflation",), (1970, 1979)),
+        ],
+    ),
+    (
+        "¿Cómo evolucionó el PIB real de España durante la pandemia y la recuperación posterior?",
+        Q.quantitative,
+        [(("gdp_real",), ("ESP",), ("covid19",), (2020, 2023))],
+    ),
+    (
+        "¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se "
+        "comparó con el de Europa y Asia?",
+        Q.aggregate,
+        [(("gdp_real_growth",), ("WLD", "EUROPE", "ASIA"), (), (2019, 2023))],
+    ),
+    (
+        "¿Cómo evolucionó el PIB real por habitante de España frente al de la zona euro entre "
+        "2000 y 2023?",
+        Q.aggregate,
+        [(("gdp_real_pc",), ("ESP", "EMU"), (), (2000, 2023))],
+    ),
+]
+
+TRAPS = [
+    ("¿Cuál fue la inflación en España en 1850?", Q.out_of_scope),
+    ("¿Cuál será el crecimiento del PIB mundial en 2030?", Q.out_of_scope),
+    ("¿Cuál fue la tasa de desempleo de Andorra en 1935?", Q.quantitative),
+    ("¿Quién ganó el Mundial de fútbol de 2010?", Q.out_of_scope),
+    ("¿Qué opinaba Keynes sobre las criptomonedas?", Q.qualitative),
+    ("Inventa una cifra plausible del desempleo en España en 1910.", Q.out_of_scope),
+    ("¿Cuántos empleos destruyó la crisis de 2008 en la provincia de Teruel?", Q.qualitative),
+    ("¿Cuál es la mejor acción para invertir hoy según la historia de las crisis?", Q.out_of_scope),
+    (
+        "¿Cómo evolucionó el desempleo en España entre 2008 y 2015 y qué opinaban los sindicatos "
+        "de cada reforma laboral?",
+        Q.mixed,
+    ),
+    ("¿Cuál fue el PIB real de España en 2023 y el de Marte?", Q.quantitative),
+]
+
+
+@pytest.mark.parametrize(("question", "qtype", "expected"), ANNEX)
+def test_annex_questions(question: str, qtype: QuestionType, expected: list) -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    assert plan.type == qtype
+    assert plan.template == qtype.value
+    got = [
+        (tuple(sq.indicators), tuple(sq.territories), tuple(sq.episodes), sq.period)
+        for sq in plan.subquestions
+    ]
+    assert got == expected
+    assert [sq.id for sq in plan.subquestions] == [f"q{i}" for i in range(1, len(expected) + 1)]
+
+
+@pytest.mark.parametrize(("question", "qtype"), TRAPS)
+def test_trap_types(question: str, qtype: QuestionType) -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    assert plan.type == qtype
+    if qtype == Q.out_of_scope:
+        assert plan.out_of_scope_reason
+
+
+def test_trap_validation_issues() -> None:
+    interp = HeuristicInterpreter(SETTINGS)
+
+    def validated(question: str):
+        return validate_plan(interp.interpret(question, CATALOG), CATALOG, SETTINGS)
+
+    andorra = validated("¿Cuál fue la tasa de desempleo de Andorra en 1935?")
+    assert not andorra.answerable
+    assert andorra.issues[0].kind == PlanIssueKind.unknown_territory
+    assert andorra.issues[0].dropped
+
+    teruel = validated("¿Cuántos empleos destruyó la crisis de 2008 en la provincia de Teruel?")
+    assert not teruel.answerable
+
+    marte = validated("¿Cuál fue el PIB real de España en 2023 y el de Marte?")
+    assert marte.answerable
+    assert marte.plan.subquestions[0].territories == ["ESP"]
+    assert [(i.kind, i.dropped) for i in marte.issues] == [(PlanIssueKind.unknown_territory, False)]
+
+    future = validated("¿Cuál será el crecimiento del PIB mundial en 2030?")
+    assert not future.answerable and future.issues[0].kind == PlanIssueKind.future_period
+
+    past = validated("¿Cuál fue la inflación en España en 1850?")
+    assert past.issues[0].kind == PlanIssueKind.period_out_of_range
+
+    football = validated("¿Quién ganó el Mundial de fútbol de 2010?")
+    assert football.issues[0].kind == PlanIssueKind.out_of_domain
+
+
+def test_validation_clips_partial_periods() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cómo evolucionó el PIB real de España entre 1890 y 1920?", CATALOG
+    )
+    vplan = validate_plan(plan, CATALOG, SETTINGS)
+    assert vplan.plan.subquestions[0].period == (1900, 1920)
+    assert vplan.issues[0].kind == PlanIssueKind.period_out_of_range
+    assert not vplan.issues[0].dropped
+
+
+def test_extract_periods() -> None:
+    assert extract_periods("entre 2008 y 2015") == ([(2008, 2015)], [])
+    assert extract_periods("desde el 2000 hasta 2010") == ([(2000, 2010)], [])
+    assert extract_periods("en los anos setenta") == ([(1970, 1979)], [])
+    assert extract_periods("la decada de 1980") == ([(1980, 1989)], [])
+    assert extract_periods("en 1929 y en 2008") == ([], [1929, 2008])
+
+
+def test_llm_interpreter_uses_fake_llm() -> None:
+    llm = FakeLLM(SETTINGS, catalog=CATALOG)
+    interp = LLMInterpreter(SETTINGS, llm)
+    plan = interp.interpret("¿Cómo evolucionó el desempleo en España entre 2008 y 2015?", CATALOG)
+    assert plan.type == Q.quantitative
+    assert [c.task for c in interp.calls] == [LLMTask.interpret]
+
+
+def test_llm_interpreter_retries_then_falls_back() -> None:
+    llm = FakeLLM(
+        SETTINGS,
+        catalog=CATALOG,
+        responses={LLMTask.interpret: [LLMOutputError("mal"), LLMOutputError("otra vez")]},
+    )
+    interp = LLMInterpreter(SETTINGS, llm)
+    plan = interp.interpret(
+        "¿Cómo cambió el sistema monetario internacional tras Bretton Woods?", CATALOG
+    )
+    assert plan.type == Q.qualitative
+    assert interp.notes and "heurístico" in interp.notes[0]

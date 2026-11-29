@@ -1,0 +1,103 @@
+"""Puerta de suficiencia: sufficient, partial e insufficient."""
+
+from __future__ import annotations
+
+from memoria.config import Settings
+from memoria.contracts import (
+    Catalog,
+    Citation,
+    DataRow,
+    Evidence,
+    EvidenceSet,
+    GateStatus,
+    QueryPlan,
+    SubQuestion,
+    ValidatedPlan,
+)
+from memoria.pipeline.gate import apply_gate
+from memoria.pipeline.retrieve import retrieve
+
+CITATION = Citation(source_id="s", title="T", publisher="P")
+
+
+def _text(eid: str, sq: str, sim: float) -> Evidence:
+    return Evidence(
+        evidence_id=eid, kind="text", subquestion_ids=[sq], citation=CITATION, text="x",
+        chunk_id=f"c{eid}", dense_similarity=sim,
+    )  # fmt: skip
+
+
+def _data(eid: str, sq: str, years: range) -> Evidence:
+    rows = [
+        DataRow(indicator_id="unemployment_rate", territory="ESP", period=str(y), value=1.0,
+                unit="%", price_basis="not_applicable", source_id="s")
+        for y in years
+    ]  # fmt: skip
+    return Evidence(
+        evidence_id=eid, kind="data", subquestion_ids=[sq], citation=CITATION, rows=rows
+    )
+
+
+def _plan(*subquestions: SubQuestion) -> ValidatedPlan:
+    return ValidatedPlan(
+        plan=QueryPlan(
+            question="?", type="mixed", template="mixed", subquestions=list(subquestions)
+        )
+    )
+
+
+SQ_TEXT = SubQuestion(id="q1", text="t", type="qualitative")
+SQ_DATA = SubQuestion(
+    id="q2", text="d", type="quantitative", period=(2008, 2015),
+    territories=["ESP"], indicators=["unemployment_rate"],
+)  # fmt: skip
+
+
+def test_sufficient(settings: Settings, catalog: Catalog) -> None:
+    evidence = EvidenceSet(evidences=[_text("E1", "q1", 0.9), _data("E2", "q2", range(2008, 2016))])
+    decision, kept = apply_gate(_plan(SQ_TEXT, SQ_DATA), evidence, settings, catalog)
+    assert decision.status == GateStatus.sufficient
+    assert [e.evidence_id for e in kept.evidences] == ["E1", "E2"]
+    assert kept.gaps == {}
+
+
+def test_partial_discards_weak_text(settings: Settings, catalog: Catalog) -> None:
+    evidence = EvidenceSet(
+        evidences=[_text("E1", "q1", 0.05), _data("E2", "q2", range(2008, 2016))]
+    )
+    decision, kept = apply_gate(_plan(SQ_TEXT, SQ_DATA), evidence, settings, catalog)
+    assert decision.status == GateStatus.partial
+    assert decision.per_subquestion == {"q1": GateStatus.insufficient, "q2": GateStatus.sufficient}
+    assert decision.discarded_evidence == ["cE1"]
+    assert [e.evidence_id for e in kept.evidences] == ["E1"]  # renumerada
+    assert kept.evidences[0].kind == "data"
+    assert "q1" in kept.gaps
+
+
+def test_insufficient_low_period_coverage(settings: Settings, catalog: Catalog) -> None:
+    evidence = EvidenceSet(evidences=[_data("E1", "q2", range(2008, 2010))])  # 2 de 8 años
+    decision, kept = apply_gate(_plan(SQ_DATA), evidence, settings, catalog)
+    assert decision.status == GateStatus.insufficient
+    assert "Tasa de desempleo de España en 2008–2015" in decision.reasons["q2"]
+    assert kept.evidences == []
+
+
+def test_gate_on_real_retrieval(settings: Settings, catalog: Catalog) -> None:
+    plan = _plan(
+        SubQuestion(
+            id="q1", text="¿Cómo cambió el sistema monetario internacional tras Bretton Woods?",
+            type="qualitative", episodes=["bretton_woods_postwar"], period=(1944, 1971),
+        ),
+        SubQuestion(
+            id="q2", text="qué opinaban los sindicatos de cada reforma laboral",
+            type="qualitative", period=(2008, 2015),
+        ),
+    )  # fmt: skip
+    evidence = retrieve(plan, settings, catalog)
+    assert evidence.coverage["q1"]
+    assert all(e.dense_similarity is not None for e in evidence.evidences)
+    decision, kept = apply_gate(plan, evidence, settings, catalog)
+    assert decision.per_subquestion["q1"] == GateStatus.sufficient
+    assert decision.per_subquestion["q2"] == GateStatus.insufficient
+    assert decision.status == GateStatus.partial
+    assert all("q1" in e.subquestion_ids for e in kept.evidences)

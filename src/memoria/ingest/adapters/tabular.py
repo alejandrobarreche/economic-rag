@@ -132,9 +132,13 @@ class TabularAdapter(BaseAdapter):
             )
         long = long[long["indicator"].isin(mapping.indicator_map)]
         known_codes = {t.code for t in self.catalog.territories}
-        long = long.assign(
-            territory_code=long["territory"].map(lambda t: mapping.territory_map.get(t, t))
-        )
+        # Códigos con los que la fuente publica agregados (territories.yaml: source_codes).
+        territory_map = {
+            t.source_codes[source.id]: t.code
+            for t in self.catalog.territories
+            if source.id in t.source_codes
+        } | mapping.territory_map
+        long = long.assign(territory_code=long["territory"].map(lambda t: territory_map.get(t, t)))
         unknown = long[~long["territory_code"].isin(known_codes)]
         if len(unknown):
             names = sorted(unknown["territory"].unique())[:5]

@@ -1,0 +1,221 @@
+"""Plantillas SQL con parámetros enlazados (``?``). El LLM nunca escribe SQL.
+
+Cada función devuelve las filas y el SQL exacto con sus parámetros, para que cualquier
+evidencia de datos se pueda reproducir.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+import duckdb
+
+from memoria.contracts import Aggregation, Catalog, Conflict, ConflictValue, DataRow
+
+SERIES_SQL = """
+SELECT indicator_id, territory, period, value, unit, price_basis, base_year, source_id,
+       series_code
+FROM observations
+WHERE list_contains(CAST(? AS VARCHAR[]), indicator_id)
+  AND list_contains(CAST(? AS VARCHAR[]), territory)
+  AND year >= COALESCE(CAST(? AS INTEGER), year)
+  AND year <= COALESCE(CAST(? AS INTEGER), year)
+  AND (CAST(? AS VARCHAR[]) IS NULL OR list_contains(CAST(? AS VARCHAR[]), source_id))
+ORDER BY indicator_id, territory, source_id, period
+""".strip()
+
+AVAILABLE_SOURCES_SQL = """
+SELECT DISTINCT source_id
+FROM observations
+WHERE indicator_id = ? AND territory = ?
+ORDER BY source_id
+""".strip()
+
+
+@dataclass
+class SeriesRow:
+    """Fila de ``observations`` con el código original de la serie."""
+
+    row: DataRow
+    series_code: str
+
+
+@dataclass
+class QueryResult:
+    """Filas y SQL reproducible."""
+
+    rows: list[SeriesRow] = field(default_factory=list)
+    sql: list[str] = field(default_factory=list)
+    note: str | None = None
+
+
+def render_sql(sql: str, params: list) -> str:
+    """SQL exacto seguido de sus parámetros."""
+    return f"{sql}\n-- parámetros: {json.dumps(params, ensure_ascii=False)}"
+
+
+def series(
+    con: duckdb.DuckDBPyConnection,
+    indicators: list[str],
+    territories: list[str],
+    start: int | None,
+    end: int | None,
+    sources: list[str] | None = None,
+) -> QueryResult:
+    """Observaciones de los indicadores y territorios en ``[start, end]``."""
+    params = [indicators, territories, start, end, sources, sources]
+    records = con.execute(SERIES_SQL, params).fetchall()
+    rows = [
+        SeriesRow(
+            row=DataRow(
+                indicator_id=r[0],
+                territory=r[1],
+                period=r[2],
+                value=r[3],
+                unit=r[4],
+                price_basis=r[5],
+                base_year=r[6],
+                source_id=r[7],
+            ),
+            series_code=r[8],
+        )
+        for r in records
+    ]
+    return QueryResult(rows=rows, sql=[render_sql(SERIES_SQL, params)])
+
+
+def available_sources(con: duckdb.DuckDBPyConnection, indicator: str, territory: str) -> list[str]:
+    """Fuentes con datos del indicador para el territorio."""
+    return [r[0] for r in con.execute(AVAILABLE_SOURCES_SQL, [indicator, territory]).fetchall()]
+
+
+def aggregate(
+    con: duckdb.DuckDBPyConnection,
+    catalog: Catalog,
+    indicator: str,
+    territory_code: str,
+    start: int | None,
+    end: int | None,
+) -> QueryResult:
+    """Serie de un territorio agregado.
+
+    1. Si alguna fuente publica el agregado (``source_codes``), se usa tal cual.
+    2. Si no, se calcula con ``members`` y el método del catálogo, solo para los periodos
+       en que todos los miembros tienen dato en la misma fuente.
+    """
+    territory = catalog.territory(territory_code)
+    ind = catalog.indicator(indicator)
+    if territory is None or ind is None:
+        return QueryResult(note=f"«{territory_code}» o «{indicator}» no están en el catálogo")
+
+    if territory.source_codes:
+        published = series(
+            con, [indicator], [territory_code], start, end, sources=list(territory.source_codes)
+        )
+        if published.rows:
+            used = sorted({r.row.source_id for r in published.rows})
+            codes = ", ".join(f"{s}: {territory.source_codes[s]}" for s in used)
+            published.note = f"{territory.name_es}: agregado publicado por la fuente ({codes})."
+            return published
+
+    if not territory.members:
+        return QueryResult(
+            note=f"{territory.name_es}: ninguna fuente publica el agregado y no tiene miembros "
+            "definidos para calcularlo."
+        )
+    if ind.aggregation in (Aggregation.source_only, Aggregation.none):
+        return QueryResult(
+            note=f"{ind.name_es} no se agrega entre territorios; solo vale el agregado publicado "
+            f"por una fuente, y no hay ninguno para {territory.name_es}."
+        )
+
+    members = territory.members
+    base = series(con, [indicator], members, start, end)
+    weights: dict[tuple[str, str, str], float] = {}
+    any_source_weight: dict[tuple[str, str], float] = {}
+    sql = list(base.sql)
+    if ind.aggregation == Aggregation.weighted_mean:
+        weight_rows = series(con, [ind.weight_indicator], members, start, end)
+        sql += weight_rows.sql
+        for r in weight_rows.rows:
+            weights[(r.row.source_id, r.row.period, r.row.territory)] = r.row.value
+        for r in weight_rows.rows:
+            any_source_weight.setdefault((r.row.period, r.row.territory), r.row.value)
+
+    grouped: dict[tuple[str, str], dict[str, SeriesRow]] = defaultdict(dict)
+    for r in base.rows:
+        grouped[(r.row.source_id, r.row.period)][r.row.territory] = r
+
+    rows: list[SeriesRow] = []
+    for (source_id, period), by_member in sorted(grouped.items()):
+        if set(by_member) != set(members):
+            continue
+        sample = next(iter(by_member.values())).row
+        if any(
+            (r.row.unit, r.row.base_year) != (sample.unit, sample.base_year)
+            for r in by_member.values()
+        ):
+            continue
+        if ind.aggregation == Aggregation.sum:
+            value = sum(r.row.value for r in by_member.values())
+        else:
+            w = [
+                weights.get((source_id, period, m), any_source_weight.get((period, m)))
+                for m in members
+            ]
+            if any(x is None for x in w) or sum(w) == 0:
+                continue
+            value = sum(by_member[m].row.value * wi for m, wi in zip(members, w, strict=True))
+            value /= sum(w)
+        rows.append(
+            SeriesRow(
+                row=sample.model_copy(update={"territory": territory_code, "value": value}),
+                series_code="+".join(sorted({r.series_code for r in by_member.values()})),
+            )
+        )
+    method = {
+        Aggregation.sum: "suma",
+        Aggregation.weighted_mean: f"media ponderada por {ind.weight_indicator}",
+    }[ind.aggregation]
+    note = (
+        f"{territory.name_es}: agregado calculado con {len(members)} miembros "
+        f"({', '.join(members)}) por {method}; solo periodos con dato de todos los miembros "
+        "en la misma fuente."
+    )
+    return QueryResult(rows=rows, sql=sql, note=note)
+
+
+def detect_conflicts(rows: list[DataRow], rel_tolerance: float) -> list[Conflict]:
+    """Discrepancias entre fuentes para el mismo indicador, territorio y periodo."""
+    grouped: dict[tuple[str, str, str], dict[str, float]] = defaultdict(dict)
+    for row in rows:
+        grouped[(row.indicator_id, row.territory, row.period)].setdefault(row.source_id, row.value)
+    conflicts = []
+    for (indicator_id, territory, period), by_source in sorted(grouped.items()):
+        if len(by_source) < 2:
+            continue
+        values = list(by_source.values())
+        mean = sum(values) / len(values)
+        spread = max(values) - min(values)
+        rel_diff = spread / abs(mean) if mean else (float("inf") if spread else 0.0)
+        if rel_diff > rel_tolerance:
+            conflicts.append(
+                Conflict(
+                    indicator_id=indicator_id,
+                    territory=territory,
+                    period=period,
+                    values=[ConflictValue(source_id=s, value=v) for s, v in by_source.items()],
+                    rel_diff=rel_diff,
+                )
+            )
+    return conflicts
+
+
+DOCUMENT_TITLES_SQL = "SELECT doc_id, title FROM documents"
+
+
+def document_titles(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
+    """Título de cada documento ingerido."""
+    return dict(con.execute(DOCUMENT_TITLES_SQL).fetchall())

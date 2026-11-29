@@ -1,0 +1,100 @@
+"""Series, estadísticas, conflictos, agregados con miembros y SQL guardado."""
+
+from __future__ import annotations
+
+import math
+
+import duckdb
+import pytest
+
+from memoria.config import Settings
+from memoria.contracts import Catalog, DataRow, SubQuestion
+from memoria.data import queries
+from memoria.data.stats import compute_series_stats
+from memoria.data.store import connect
+from memoria.pipeline.data_tool import collect_data_evidence
+
+
+@pytest.fixture
+def con(settings: Settings):
+    connection = connect(settings)
+    yield connection
+    connection.close()
+
+
+def test_series_with_bound_parameters(con: duckdb.DuckDBPyConnection) -> None:
+    result = queries.series(con, ["unemployment_rate"], ["ESP"], 2008, 2015)
+    assert [r.row.period for r in result.rows] == [str(y) for y in range(2008, 2016)]
+    assert result.rows[0].series_code == "UNEMP"
+    assert "?" in result.sql[0] and "-- parámetros:" in result.sql[0]
+    assert '["unemployment_rate"]' in result.sql[0]
+
+
+def test_saved_sql_reproduces_rows(con: duckdb.DuckDBPyConnection) -> None:
+    result = queries.series(con, ["gdp_real"], ["ESP"], 2019, 2021)
+    sql, params_line = result.sql[0].split("\n-- parámetros: ")
+    import json
+
+    again = con.execute(sql, json.loads(params_line)).fetchall()
+    assert len(again) == len(result.rows) == 6  # dos fuentes × tres años
+
+
+def test_available_sources(con: duckdb.DuckDBPyConnection) -> None:
+    assert queries.available_sources(con, "gdp_real", "ESP") == ["fx_gdp", "fx_gdp_alt"]
+
+
+def test_stats() -> None:
+    rows = [
+        DataRow(indicator_id="x", territory="ESP", period=str(y), value=v, unit="u",
+                price_basis="nominal", source_id="s")
+        for y, v in [(2000, 100.0), (2001, 50.0), (2003, 121.0)]
+    ]  # fmt: skip
+    stats = compute_series_stats(rows, (2000, 2003))
+    assert (stats.start, stats.end, stats.min, stats.max) == (100.0, 121.0, 50.0, 121.0)
+    assert (stats.min_period, stats.max_period) == ("2001", "2003")
+    assert math.isclose(stats.change_abs, 21.0)
+    assert math.isclose(stats.change_pct, 21.0)
+    assert math.isclose(stats.cagr, (1.21 ** (1 / 3) - 1) * 100)
+    assert stats.missing_periods == ["2002"]
+    assert stats.n == 3
+
+
+def test_conflicts_respect_tolerance(con: duckdb.DuckDBPyConnection) -> None:
+    rows = [r.row for r in queries.series(con, ["gdp_real"], ["ESP"], 2019, 2021).rows]
+    conflicts = queries.detect_conflicts(rows, rel_tolerance=0.01)
+    assert [c.period for c in conflicts] == ["2020"]  # 2019 igual; 2021 difiere un 0,5 %
+    assert {v.source_id for v in conflicts[0].values} == {"fx_gdp", "fx_gdp_alt"}
+    assert conflicts[0].rel_diff > 0.01
+
+
+def test_aggregate_with_members(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
+    result = queries.aggregate(con, catalog, "gdp_real", "EMU", 2015, 2016)
+    by_period = {r.row.period: r.row.value for r in result.rows}
+    assert math.isclose(by_period["2015"], 1000.0 + 3000.0 + 2200.0)
+    assert all(r.row.territory == "EMU" for r in result.rows)
+    assert "ESP, DEU, FRA" in result.note and "suma" in result.note
+    # Agregado sin miembros ni fuente: no se inventa.
+    empty = queries.aggregate(con, catalog, "gdp_real", "ASIA", 2015, 2016)
+    assert empty.rows == [] and "miembros" in empty.note
+    # Indicadores source_only no se calculan.
+    only = queries.aggregate(con, catalog, "unemployment_rate", "EMU", 2015, 2016)
+    assert only.rows == [] and "no se agrega" in only.note
+
+
+def test_collect_data_evidence(
+    con: duckdb.DuckDBPyConnection, catalog: Catalog, settings: Settings
+) -> None:
+    sq = SubQuestion(
+        id="q1", text="PIB", type="aggregate", period=(2019, 2021),
+        territories=["ESP", "EMU"], indicators=["gdp_real"],
+    )  # fmt: skip
+    result = collect_data_evidence(sq, con, catalog, {}, settings)
+    by_source = {e.citation.source_id: e for e in result.evidences}
+    assert set(by_source) == {"fx_gdp", "fx_gdp_alt"}
+    main = by_source["fx_gdp"]
+    assert {s.territory for s in main.stats} == {"ESP", "EMU"}
+    assert main.conflicts and main.conflicts[0].period == "2020"
+    assert main.sql.count("-- parámetros:") == 2  # serie de ESP + agregado de EMU
+    assert "agregado calculado" in main.aggregation_note
+    assert main.citation.series_code == "GDPR"
+    assert by_source["fx_gdp_alt"].conflicts

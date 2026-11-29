@@ -7,7 +7,14 @@ from enum import StrEnum
 from pydantic import Field
 
 from memoria.contracts.base import Contract
-from memoria.contracts.evidence import Citation
+from memoria.contracts.evidence import (
+    Citation,
+    Conflict,
+    DataRow,
+    EvidenceKind,
+    SeriesStats,
+)
+from memoria.contracts.query import QuestionType, SubQuestion
 
 
 class ClaimKind(StrEnum):
@@ -60,6 +67,71 @@ class VerificationReport(Contract):
     passed: bool = Field(description="Verdadero si todo pasa")
 
 
+class TemplateSection(Contract):
+    """Sección de una plantilla de respuesta."""
+
+    id: str = Field(description="Id estable de la sección")
+    title: str = Field(description="Título en español")
+
+
+class AnswerTemplate(Contract):
+    """Estructura de la respuesta para un tipo de pregunta."""
+
+    sections: list[TemplateSection] = Field(min_length=1, description="Secciones en orden")
+
+
+class AnswerTemplates(Contract):
+    """Contenido de ``config/answer_templates.yaml``."""
+
+    templates: dict[str, AnswerTemplate] = Field(description="Tipo de pregunta → plantilla")
+
+
+class EvidenceForLLM(Contract):
+    """Una evidencia tal como se envía al LLM para redactar."""
+
+    evidence_id: str = Field(description="E1, E2…")
+    kind: EvidenceKind = Field(description="text | data")
+    subquestion_ids: list[str] = Field(description="Subpreguntas a las que responde")
+    source: str = Field(description="Título y editor de la fuente")
+    period: tuple[int, int] | None = Field(default=None, description="Periodo que cubre")
+    text: str | None = Field(default=None, description="Texto del fragmento (evidencias de texto)")
+    rows: list[DataRow] = Field(default_factory=list, description="Filas (evidencias de datos)")
+    stats: list[SeriesStats] = Field(default_factory=list, description="Estadísticas por serie")
+    markers: list[str] = Field(
+        default_factory=list, description="Marcadores que el LLM puede usar en lugar de cifras"
+    )
+    conflicts: list[Conflict] = Field(default_factory=list, description="Conflictos entre fuentes")
+    aggregation_note: str | None = Field(default=None, description="Miembros y método")
+
+
+class DraftInput(Contract):
+    """Todo lo que se envía al LLM en la etapa de redacción (además del prompt)."""
+
+    question: str = Field(description="Pregunta del usuario")
+    question_type: QuestionType = Field(description="Tipo de pregunta")
+    sections: list[TemplateSection] = Field(description="Secciones de la plantilla")
+    subquestions: list[SubQuestion] = Field(description="Subpreguntas del plan validado")
+    evidences: list[EvidenceForLLM] = Field(description="Evidencias numeradas")
+    gaps: dict[str, str] = Field(default_factory=dict, description="Subpreguntas sin evidencia")
+    previous_failures: list[str] = Field(
+        default_factory=list, description="Fallos del borrador anterior (solo en reintentos)"
+    )
+
+
+class SemanticClaimInput(Contract):
+    """Afirmación renderizada y texto de sus evidencias, para la comprobación semántica."""
+
+    claim_id: str = Field(description="Afirmación")
+    text: str = Field(description="Texto renderizado")
+    evidence: list[str] = Field(description="Texto o resumen de cada evidencia citada")
+
+
+class SemanticCheckInput(Contract):
+    """Lo que se envía al LLM en la comprobación semántica."""
+
+    claims: list[SemanticClaimInput] = Field(description="Afirmaciones a juzgar")
+
+
 class SemanticVerdictKind(StrEnum):
     """Juicio del LLM sobre una afirmación frente a su evidencia."""
 
@@ -80,25 +152,6 @@ class SemanticCheckResult(Contract):
     """Respuesta del LLM a la comprobación semántica."""
 
     verdicts: list[SemanticVerdict] = Field(default_factory=list, description="Juicios")
-
-
-class TemplateSection(Contract):
-    """Sección de una plantilla de respuesta."""
-
-    id: str = Field(description="Id estable de la sección")
-    title: str = Field(description="Título en español")
-
-
-class AnswerTemplate(Contract):
-    """Estructura de la respuesta para un tipo de pregunta."""
-
-    sections: list[TemplateSection] = Field(min_length=1, description="Secciones en orden")
-
-
-class AnswerTemplates(Contract):
-    """Contenido de ``config/answer_templates.yaml``."""
-
-    templates: dict[str, AnswerTemplate] = Field(description="Tipo de pregunta → plantilla")
 
 
 class AnswerStatus(StrEnum):
