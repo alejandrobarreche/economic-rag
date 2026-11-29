@@ -101,3 +101,30 @@ def test_gate_on_real_retrieval(settings: Settings, catalog: Catalog) -> None:
     assert decision.per_subquestion["q2"] == GateStatus.insufficient
     assert decision.status == GateStatus.partial
     assert all("q1" in e.subquestion_ids for e in kept.evidences)
+
+
+def _rows(territory: str, years: range) -> list[DataRow]:
+    return [
+        DataRow(indicator_id="gdp_real_growth", territory=territory, period=str(y), value=1.0,
+                unit="%", price_basis="real", source_id="s")
+        for y in years
+    ]  # fmt: skip
+
+
+def test_region_is_covered_by_its_components(settings: Settings, catalog: Catalog) -> None:
+    sq = SubQuestion(
+        id="q1", text="d", type="quantitative", period=(2019, 2023),
+        territories=["EUROPE"], indicators=["gdp_real_growth"],
+    )  # fmt: skip
+    both = _rows("EMU", range(2019, 2024)) + _rows("EMDE_EUROPE", range(2019, 2024))
+    evidence = EvidenceSet(
+        evidences=[Evidence(evidence_id="E1", kind="data", subquestion_ids=["q1"],
+                            citation=CITATION, rows=both)]
+    )  # fmt: skip
+    decision, _ = apply_gate(_plan(sq), evidence, settings, catalog)
+    assert decision.status == GateStatus.sufficient
+    only_emu = evidence.model_copy(
+        update={"evidences": [evidence.evidences[0].model_copy(update={"rows": both[:5]})]}
+    )
+    decision, _ = apply_gate(_plan(sq), only_emu, settings, catalog)
+    assert decision.status == GateStatus.partial

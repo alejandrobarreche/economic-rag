@@ -430,12 +430,22 @@ def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> 
                     f"«{ind.weight_indicator}» no existe",
                 )
             )
+    composite = {t.code for t in catalog.territories if t.components}
     for ter in catalog.territories:
         for member in ter.members:
             if member not in territory_codes:
                 problems.append(
                     ConfigProblem(
                         "config/territories.yaml", f"{ter.code}.members", f"«{member}» no existe"
+                    )
+                )
+        for comp in ter.components:
+            if comp not in territory_codes or comp in composite:
+                problems.append(
+                    ConfigProblem(
+                        "config/territories.yaml",
+                        f"{ter.code}.components",
+                        f"«{comp}» no existe o también tiene componentes",
                     )
                 )
     for ep in catalog.episodes:

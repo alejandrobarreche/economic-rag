@@ -59,8 +59,9 @@ def apply_gate(
 
         data = [e for e in evs if e.kind == EvidenceKind.data]
         pairs_ok, pairs_missing = [], []
+        territories = [t for code in sq.territories for t in catalog.expand(code)]
         for indicator in sq.indicators:
-            for territory in sq.territories:
+            for territory in territories:
                 years = {
                     int(r.period[:4])
                     for e in data

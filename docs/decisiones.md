@@ -35,6 +35,7 @@ Decisiones del encargo que se han ajustado al implementarlas.
 | Decisión | Motivo | Alternativas valoradas |
 |---|---|---|
 | `TabularMapping.base_years` (indicador → año base) | `IndicatorDef.base_year` es nulo y cada fuente fija su año base; sin este campo las observaciones reales no validan | Poner el año base en el catálogo |
+| Europa y Asia con agregados del FMI (`components` en `territories.yaml`) | Ninguna fuente publica «Europa» ni «Asia». El FMI separa avanzadas y emergentes, que crecieron de forma muy distinta en 2022-2023; los componentes se muestran por separado, sin inventar una suma, y la nota dice qué países quedan fuera | Agregados del Banco Mundial (Europa y Asia Central incluye Rusia y Asia Central); un agregado propio con pesos elegidos por nosotros |
 | Año base opcional en tasas de crecimiento real | Un nivel real no se entiende sin año base, pero una tasa de crecimiento no depende de uno único: el FMI calcula la de cada país con su año base nacional. El enunciado pide el año base «cuando proceda» | Exigirlo siempre e inventar uno para el FMI |
 | `tabular_mapping` obligatorio solo en datasets `active` | Las candidatas de la Fase 1 no tienen mapeo todavía y no se deben inventar columnas | Mapeos de relleno |
 | Campos añadidos: `PlanIssue.dropped`, `Evidence.chunk_id/period/dense_similarity/rerank_score`, `Trace.notes` | Saber qué subpreguntas se eliminan, guardar la similitud que usa la puerta y anotar incidencias (p. ej., vuelta al intérprete heurístico) | Deducirlo de otros campos |
@@ -87,7 +88,6 @@ Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba 
 | Intérprete | Reglas sobre el catálogo | `type_accuracy` con `--set pipeline.interpreter=llm` | Fase 4 |
 | Comprobación semántica | Activada | Afirmaciones rechazadas por `semantic_support` en las trazas, revisadas a mano: ¿rechazos correctos? Latencia y coste añadidos | Fase 5 |
 | Proveedor del LLM | Sin elegir (`none`) | Criterios de `docs/plan.md` | Fase 2 |
-| «Europa» y «Asia» | Sin definir | Agregados de la fuente o miembros explícitos | Fase 1 |
 
 ## 4. Limitaciones conocidas
 

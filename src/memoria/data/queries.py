@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import duckdb
 
-from memoria.contracts import Aggregation, Catalog, Conflict, ConflictValue, DataRow
+from memoria.contracts import Aggregation, Catalog, Conflict, ConflictValue, DataRow, TerritoryDef
 
 SERIES_SQL = """
 SELECT indicator_id, territory, period, value, unit, price_basis, base_year, source_id,
@@ -109,6 +109,8 @@ def aggregate(
     ind = catalog.indicator(indicator)
     if territory is None or ind is None:
         return QueryResult(note=f"«{territory_code}» o «{indicator}» no están en el catálogo")
+    if territory.components:
+        return _components(con, catalog, indicator, territory, start, end)
 
     if territory.source_codes:
         published = series(
@@ -185,6 +187,31 @@ def aggregate(
         "en la misma fuente."
     )
     return QueryResult(rows=rows, sql=sql, note=note)
+
+
+def _components(
+    con: duckdb.DuckDBPyConnection,
+    catalog: Catalog,
+    indicator: str,
+    territory: TerritoryDef,
+    start: int | None,
+    end: int | None,
+) -> QueryResult:
+    """Territorio sin agregado propio: devuelve cada componente por separado."""
+    parts = [aggregate(con, catalog, indicator, c, start, end) for c in territory.components]
+    names = [catalog.territory(c).name_es for c in territory.components]
+    note = (
+        f"{territory.name_es}: ninguna fuente publica este agregado; se muestran por separado, "
+        f"sin combinarlos, {' y '.join(names)}."
+    )
+    if territory.notes:
+        note += f" {territory.notes}"
+    details = [p.note for p in parts if p.note]
+    return QueryResult(
+        rows=[r for p in parts for r in p.rows],
+        sql=[s for p in parts for s in p.sql],
+        note=" ".join([note, *details]),
+    )
 
 
 def detect_conflicts(rows: list[DataRow], rel_tolerance: float) -> list[Conflict]:

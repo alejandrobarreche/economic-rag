@@ -98,7 +98,7 @@
         }
       ],
       "default": null,
-      "description": "Año base (obligatorio si real)",
+      "description": "Año base (obligatorio en niveles e índices reales)",
       "title": "Base Year"
     },
     "currency": {

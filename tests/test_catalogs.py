@@ -84,3 +84,18 @@ def test_check_reports_unregistered_names(tmp_path: Path) -> None:
     assert [(p.field, "magia" in p.message) for p in problems] == [
         ("indexing.chunking.strategy", True)
     ]
+
+
+def test_check_reports_bad_components(tmp_path: Path) -> None:
+    import shutil
+
+    shutil.copytree(REPO_ROOT / "config", tmp_path / "config")
+    path = tmp_path / "config" / "territories.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "components: [EMDE_ASIA]", "components: [EMDE_ASIA, EUROPE]"
+        ),
+        encoding="utf-8",
+    )
+    problems = check_project(tmp_path)
+    assert [(p.file, p.field) for p in problems] == [("config/territories.yaml", "ASIA.components")]

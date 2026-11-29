@@ -78,9 +78,10 @@ def collect_data_evidence(
             by_territory: dict[str, list] = defaultdict(list)
             for row in rows:
                 by_territory[row.territory].append(row)
+            expanded = [t for code in sq.territories for t in catalog.expand(code)]
             stats = [
                 compute_series_stats(by_territory[t], sq.period)
-                for t in sq.territories
+                for t in dict.fromkeys(expanded)
                 if t in by_territory
             ]
             years = [int(r.period[:4]) for r in rows]

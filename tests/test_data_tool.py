@@ -83,6 +83,17 @@ def test_conflicts_ignore_different_units() -> None:
     assert [{v.source_id for v in c.values} for c in conflicts] == [{"eurostat", "eurostat_bis"}]
 
 
+def test_territory_with_components(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
+    assert catalog.expand("EUROPE") == ["EMU", "EMDE_EUROPE"]
+    assert catalog.expand("ESP") == ["ESP"]
+    result = queries.aggregate(con, catalog, "gdp_real", "EUROPE", 2015, 2016)
+    assert {r.row.territory for r in result.rows} == {"EMU"}  # se muestra, no se combina
+    assert "Europa: ninguna fuente publica este agregado" in result.note
+    assert "Zona euro y Europa emergente y en desarrollo" in result.note
+    assert "Reino Unido" in result.note  # lo que queda fuera
+    assert "Europa emergente y en desarrollo: ninguna fuente publica" in result.note
+
+
 def test_aggregate_with_members(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
     result = queries.aggregate(con, catalog, "gdp_real", "EMU", 2015, 2016)
     by_period = {r.row.period: r.row.value for r in result.rows}

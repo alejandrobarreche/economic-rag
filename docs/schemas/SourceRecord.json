@@ -246,6 +246,51 @@
           "description": "Frecuencia, si los periodos vienen como fechas completas",
           "title": "Frequency"
         },
+        "last_actual_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Columna con el último año de dato real; los posteriores son proyecciones",
+          "title": "Last Actual Column"
+        },
+        "annual_mean": {
+          "default": false,
+          "description": "Convierte series mensuales en medias anuales (años completos)",
+          "title": "Annual Mean",
+          "type": "boolean"
+        },
+        "min_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Descarta las filas anteriores a este año",
+          "title": "Min Year"
+        },
+        "max_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Descarta las filas posteriores a este año (p. ej. proyecciones)",
+          "title": "Max Year"
+        },
         "fixed_territory": {
           "anyOf": [
             {

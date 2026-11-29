@@ -22,14 +22,14 @@ territories:
     name_es: Mundo
     type: world
     members: []
-    source_codes: {imf_weo: G001}
+    source_codes: {imf_weo: G001, wb_wdi: WLD}
     synonyms_es: [mundial, economia mundial, el mundo, global]
     notes: ""
   - code: EMU
     name_es: Zona euro
     type: economic_area
     members: []
-    source_codes: {eurostat: EA21, imf_weo: G163}
+    source_codes: {eurostat: EA21, imf_weo: G163, wb_wdi: EMU}
     synonyms_es: [eurozona, zona del euro, area del euro, union monetaria europea, uem]
     notes: >-
       Agregados de cada fuente. Eurostat EA21 = composición fija de 2026 (21 países, con
@@ -38,7 +38,7 @@ territories:
     name_es: Unión Europea
     type: economic_area
     members: []
-    source_codes: {eurostat: EU27_2020, imf_weo: G998}
+    source_codes: {eurostat: EU27_2020, imf_weo: G998, wb_wdi: EUU}
     synonyms_es: [ue]
     notes: Agregados de cada fuente. Eurostat EU27_2020 = 27 países (sin Reino Unido); Banco Mundial EUU, igual.
   - code: EUROPE
@@ -46,12 +46,32 @@ territories:
     type: region
     members: []
     source_codes: {}
-    synonyms_es: []
-    notes: Definición pendiente de la Fase 1.
+    components: [EMU, EMDE_EUROPE]
+    synonyms_es: [continente europeo, economias europeas]
+    notes: >-
+      Definición tomada de los agregados del FMI (WEO). Quedan fuera las economías
+      avanzadas europeas que no usan el euro, como Reino Unido, Suiza, Suecia o Noruega.
   - code: ASIA
     name_es: Asia
     type: region
     members: []
     source_codes: {}
-    synonyms_es: []
-    notes: Definición pendiente de la Fase 1.
+    components: [EMDE_ASIA]
+    synonyms_es: [continente asiatico, economias asiaticas]
+    notes: >-
+      Definición tomada de los agregados del FMI (WEO), que no publica uno de toda Asia.
+      Quedan fuera las economías avanzadas asiáticas, como Japón, Corea del Sur o Singapur.
+  - code: EMDE_EUROPE
+    name_es: Europa emergente y en desarrollo
+    type: region
+    members: []
+    source_codes: {imf_weo: G903}
+    synonyms_es: [europa emergente, europa del este, economias emergentes de europa]
+    notes: Agregado del FMI (WEO), con Turquía, Polonia, Hungría, Rusia y Ucrania entre otros.
+  - code: EMDE_ASIA
+    name_es: Asia emergente y en desarrollo
+    type: region
+    members: []
+    source_codes: {imf_weo: G505}
+    synonyms_es: [asia emergente, asia en desarrollo, economias emergentes de asia]
+    notes: Agregado del FMI (WEO), con China, India y los países de la ASEAN entre otros.

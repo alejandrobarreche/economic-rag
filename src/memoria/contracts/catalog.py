@@ -88,6 +88,13 @@ class TerritoryDef(Contract):
     source_codes: dict[str, str] = Field(
         default_factory=dict, description="source_id → código del agregado en esa fuente"
     )
+    components: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Agregados con los que se representa cuando ninguna fuente lo publica; "
+            "se muestran por separado, sin combinarlos"
+        ),
+    )
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
     notes: str = Field(default="", description="Notas")
 
@@ -179,6 +186,11 @@ class Catalog(Contract):
     def territory(self, code: str) -> TerritoryDef | None:
         """Territorio por código exacto."""
         return next((t for t in self.territories if t.code == code), None)
+
+    def expand(self, code: str) -> list[str]:
+        """Territorios cuyos datos representan a ``code``: sus componentes o él mismo."""
+        territory = self.territory(code)
+        return list(territory.components) if territory and territory.components else [code]
 
     def episode(self, episode_id: str) -> EpisodeDef | None:
         """Episodio por id exacto."""

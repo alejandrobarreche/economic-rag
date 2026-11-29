@@ -41,6 +41,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Verificación | 8 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
 | Licencias | Uso privado y no comercial: vale cualquier dato obtenido; la licencia se anota solo como procedencia |
 | Interfaz | HTML propio con un backend Python (propuesta: FastAPI + SSE); sin Streamlit, Gradio ni Chainlit. Detalle en `docs/stack.md` §12 |
+| Europa y Asia | Agregados del FMI (WEO), mostrados por separado: Europa = zona euro + Europa emergente y en desarrollo; Asia = Asia emergente y en desarrollo. La respuesta dice qué queda fuera |
 | Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
 
 ## Decisiones pendientes
@@ -49,7 +50,6 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 |---|---|---|
 | Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo |
 | Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
-| Definición de «Europa» y «Asia» | Fase 1 | Usar agregados de la fuente si existen; si no, lista de miembros y método explícitos |
 | OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
 | Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
 
