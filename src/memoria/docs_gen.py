@@ -10,6 +10,7 @@ from memoria.config import Settings, load_sources
 from memoria.contracts import PUBLIC_MODELS, SourceRecord
 from memoria.data.queries import coverage
 from memoria.data.store import WarehouseNotFoundError, connect
+from memoria.diagrams import flow_markdown, flow_mermaid
 
 GENERATED_NOTICE = "Archivo generado por `memoria docs`; no editar a mano."
 
@@ -21,6 +22,7 @@ class DocsResult:
     schemas: list[Path]
     sources: Path
     coverage: Path
+    diagrams: list[Path]
 
 
 def _cell(value: object) -> str:
@@ -115,10 +117,22 @@ def write_coverage(settings: Settings) -> Path:
     return path
 
 
+def write_diagrams(settings: Settings) -> list[Path]:
+    """``docs/diagramas/flujo-respuesta.md`` y ``.mmd`` con la configuración actual."""
+    target = settings.paths.docs / "diagramas"
+    target.mkdir(parents=True, exist_ok=True)
+    md = target / "flujo-respuesta.md"
+    md.write_text(flow_markdown(settings, GENERATED_NOTICE), encoding="utf-8")
+    mmd = target / "flujo-respuesta.mmd"
+    mmd.write_text(f"%% {GENERATED_NOTICE}\n{flow_mermaid(settings)}", encoding="utf-8")
+    return [md, mmd]
+
+
 def generate_docs(settings: Settings) -> DocsResult:
     """Regenera toda la documentación generada."""
     return DocsResult(
         schemas=write_schemas(settings),
         sources=write_sources(settings),
         coverage=write_coverage(settings),
+        diagrams=write_diagrams(settings),
     )

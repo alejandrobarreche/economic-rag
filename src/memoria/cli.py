@@ -252,10 +252,21 @@ def coverage(
 
 @app.command()
 def docs() -> None:
-    """Regenera docs/fuentes.md, docs/cobertura.md y docs/schemas/."""
+    """Regenera docs/fuentes.md, docs/cobertura.md, docs/schemas/ y docs/diagramas/."""
     from memoria.docs_gen import generate_docs
 
     result = generate_docs(_settings())
     console.print(f"[green]{len(result.schemas)} esquemas[/] en {result.schemas[0].parent}")
-    console.print(f"[green]{result.sources}[/]")
-    console.print(f"[green]{result.coverage}[/]")
+    for path in (result.sources, result.coverage, *result.diagrams):
+        console.print(f"[green]{path}[/]")
+
+
+@app.command()
+def diagram(overrides: list[str] | None = SetOption) -> None:
+    """Imprime el diagrama Mermaid del flujo con la configuración (y los --set) dados."""
+    from memoria.diagrams import flow_mermaid, llm_calls
+
+    settings = _settings(overrides)
+    typer.echo(flow_mermaid(settings), nl=False)
+    typical, maximum = llm_calls(settings)
+    typer.echo(f"%% Llamadas al LLM: {typical} en el caso normal, hasta {maximum} con reintentos")

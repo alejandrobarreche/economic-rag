@@ -88,6 +88,26 @@ def test_docs(project_copy: Path) -> None:
     assert "| unemployment_rate | ESP | 2005 | 2016 | 12 |" in coverage
 
 
+def test_docs_diagram_follows_settings(project_copy: Path) -> None:
+    runner.invoke(app, ["docs"], env=_env(project_copy))
+    page = (project_copy / "docs" / "diagramas" / "flujo-respuesta.md").read_text()
+    assert page.startswith(GENERATED_NOTICE)
+    assert "class VS llm" in page and "class IL off" in page
+    assert "**2** en el caso normal" in page
+    assert (project_copy / "docs" / "diagramas" / "flujo-respuesta.mmd").exists()
+
+
+def test_diagram_command_with_override(project_copy: Path) -> None:
+    result = runner.invoke(
+        app, ["diagram", "--set", "pipeline.semantic_check=false"], env=_env(project_copy)
+    )
+    assert result.exit_code == 0, result.output
+    assert result.output.startswith("flowchart TD")
+    assert "class VS off" in result.output
+    assert "apagado: pipeline.semantic_check: false" in result.output
+    assert "1 en el caso normal, hasta 2" in result.output
+
+
 def test_docs_without_data(fresh_project: Path) -> None:
     result = runner.invoke(app, ["docs"], env=_env(fresh_project))
     assert result.exit_code == 0, result.output
