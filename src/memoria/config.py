@@ -74,9 +74,14 @@ class EmbeddingsSettings(_Section):
 
     provider: str = Field(description="Embedder registrado: sentence_transformers | fake")
     model: str = Field(description="Nombre del modelo de embeddings")
-    query_prefix: str = Field(default="", description="Prefijo para las consultas (e5)")
+    query_prefix: str = Field(
+        default="", description="Prefijo o instrucción para las consultas (e5, Qwen3)"
+    )
     passage_prefix: str = Field(default="", description="Prefijo para los pasajes (e5)")
     batch_size: int = Field(default=32, gt=0, description="Tamaño de lote")
+    max_seq_length: int | None = Field(
+        default=None, gt=0, description="Tokens máximos por texto; None = el del modelo"
+    )
     normalize: bool = Field(default=True, description="Normalizar los vectores a norma 1")
 
 

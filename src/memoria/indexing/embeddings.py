@@ -38,7 +38,8 @@ class Embedder(ABC):
 
 @registry.embedders.register("sentence_transformers")
 class SentenceTransformersEmbedder(Embedder):
-    """Modelo local de sentence-transformers con los prefijos de la configuración (e5)."""
+    """Modelo local de sentence-transformers con los prefijos o la instrucción de la
+    configuración (``passage: `` de e5, ``Instruct: …`` de Qwen3)."""
 
     def __init__(self, settings: EmbeddingsSettings) -> None:
         super().__init__(settings)
@@ -49,6 +50,8 @@ class SentenceTransformersEmbedder(Embedder):
                 'sentence-transformers no está instalado: ejecuta pip install -e ".[embeddings]"'
             ) from exc
         self.model = SentenceTransformer(settings.model)
+        if settings.max_seq_length:
+            self.model.max_seq_length = settings.max_seq_length
 
     @property
     def dimension(self) -> int:

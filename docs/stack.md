@@ -55,7 +55,7 @@ Estados: **Firme** (no se espera cambiarlo), **A medir** (punto de partida; se d
 | Pieza | Qué usamos | Estado | Alternativa principal |
 |---|---|---|---|
 | LLM | Por elegir (ver 5) | A medir, Fase 2 | — |
-| Modelo de embeddings | `multilingual-e5-base` como punto de partida | A medir, Fase 4 | Qwen3-Embedding, bge-m3 |
+| Modelo de embeddings | `Qwen3-Embedding-0.6B` | Velocidad medida; calidad, con el banco en la Fase 4 | Qwen3-Embedding-4B, bge-m3 |
 | Base de datos vectorial | Qdrant en modo local | Firme, con un riesgo (ver 7) | LanceDB |
 | Búsqueda léxica | bm25s | A medir | BM25 dentro de Qdrant |
 | Fusión de resultados | RRF propia | Firme | La RRF de Qdrant |
@@ -120,13 +120,13 @@ Se compara cuántos borradores pasan la verificación a la primera, cuántas res
 
 **Qué hace**: convierte cada fragmento y cada pregunta en un vector para la búsqueda densa. De él depende que se encuentre el fragmento correcto aunque use otras palabras que la pregunta.
 
-**Qué usamos**: `intfloat/multilingual-e5-base`, en el portátil. Se eligió por ligero, multilingüe y estable. Es un punto de partida para comparar, no el mejor modelo disponible hoy.
+**Qué usamos**: `Qwen/Qwen3-Embedding-0.6B`, en el portátil. Medido con 300 fragmentos reales en el M4: indexa los 9.318 fragmentos en unos 10 minutos con 3,4 GB de memoria. El 4B tardaría unos 62 minutos y ocupa 12,8 GB, demasiado para tenerlo cargado junto al LLM local. Script: `experiments/embeddings/speed.py`.
 
 | Modelo | Tamaño | ¿Cabe en el portátil? | Notas |
 |---|---|---|---|
-| multilingual-e5-base (actual) | 1,1 GB | Sí | Punto de partida |
-| Qwen3-Embedding-0.6B | 1,2 GB | Sí | Mismo tamaño y bastante mejor en los rankings |
-| Qwen3-Embedding-4B | 8 GB | Sí | Probablemente el mejor equilibrio para 24 GB |
+| multilingual-e5-base | 1,1 GB | Sí | Primer punto de partida; recorta a 512 tokens |
+| Qwen3-Embedding-0.6B (actual) | 1,2 GB | Sí | 14,9 fragmentos/s en el M4; admite textos largos |
+| Qwen3-Embedding-4B | 8 GB | Sí | 2,5 fragmentos/s y 12,8 GB en el M4: índice en unos 62 min |
 | Qwen3-Embedding-8B | 16 GB | Justo | De los mejores abiertos; indexar sería lento |
 | BAAI/bge-m3 | 2,2 GB | Sí | Da a la vez el vector denso y uno disperso: podría sustituir a BM25 |
 | Granite Embedding multilingüe R2 | 0,6 GB | Sí | De los mejores entre los pequeños |
@@ -272,7 +272,7 @@ De LangChain solo usamos los fragmentadores (`langchain-text-splitters`), no el 
 |---|---|---|
 | Interfaz HTML con FastAPI y SSE | 7 | — (dependencias ya añadidas) |
 | Probar proveedores de LLM con el banco | 2 | Claves de API |
-| Comparar Qwen3-Embedding y bge-m3 con e5-base | 4 | Instalar el grupo `embeddings` |
+| Comparar Qwen3-Embedding-0.6B con el 4B y bge-m3 usando el banco | 4 | Instalar el grupo `embeddings` |
 | Comparar Qwen3-Reranker con bge-reranker-v2-m3 | 4 | — |
 | Comparar Docling, MinerU y Marker con PDF reales | 2 | Aprobar MinerU y Marker si se prueban |
 | Hacer que el proveedor de Claude ignore `temperature` | 2 | — |

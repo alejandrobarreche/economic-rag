@@ -13,10 +13,11 @@ indexing:
     table_max_chars: 3000        # tablas más largas se parten por filas con su cabecera
   embeddings:
     provider: sentence_transformers   # sentence_transformers | fake
-    model: intfloat/multilingual-e5-base
-    query_prefix: "query: "
-    passage_prefix: "passage: "
-    batch_size: 32
+    model: Qwen/Qwen3-Embedding-0.6B  # medido frente al 4B: docs/decisiones.md
+    query_prefix: "Instruct: Given a question about economic history, retrieve passages that answer it\nQuery: "
+    passage_prefix: ""                # Qwen3 no lleva prefijo en los pasajes
+    batch_size: 16
+    max_seq_length: 1024              # los fragmentos más largos (3.000 caracteres) caben
     normalize: true
   vector_store:
     provider: qdrant_local
@@ -30,7 +31,7 @@ retrieval:
     enabled: false
     model: BAAI/bge-reranker-v2-m3
   gate:
-    min_dense_similarity: 0.80    # provisional: se calibra en la Fase 6
+    min_dense_similarity: 0.58    # Qwen3-0.6B: con respuesta 0,65–0,79, sin ella 0,33–0,52 (experiments/embeddings/similarity.py); se afina en la Fase 6
     min_rerank_score: 0.30        # solo si el reranker está activo
     min_evidence_per_subquestion: 1
     min_period_coverage: 0.8      # fracción de años pedidos con dato

@@ -107,7 +107,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - El entorno es conda + pip: las dependencias se declaran solo en `pyproject.toml` y se instalan con `pip install -e`; no uses `uv`, `poetry` ni `conda install` para paquetes del proyecto.
 - Cada comando de Claude Code arranca en un shell nuevo sin el entorno activado: ejecuta con `conda run -n economic-rag --no-capture-output <comando>`.
 - `docs/fuentes.md`, `docs/cobertura.md`, `docs/schemas/` y `docs/diagramas/` se generan: tras cambiar un contrato, un catálogo, una fuente o `settings.yaml`, ejecuta `memoria docs`.
-- Los modelos e5 necesitan los prefijos `query: ` y `passage: `; los aplica `indexing/embeddings.py` desde la configuración.
+- El modelo de embeddings (Qwen3-Embedding-0.6B) lleva una instrucción delante de cada pregunta (`query_prefix`) y nada en los pasajes; la aplica `indexing/embeddings.py` desde la configuración. Si cambias de modelo, revisa los prefijos y recalibra `min_dense_similarity`.
 - Docling y sentence-transformers descargan modelos de varios cientos de MB la primera vez.
 - Con `llm.provider: none`, `memoria ask` solo funciona con `--evidence-only`.
 - Los archivos de más de 20 MB no se versionan en `data/raw/`: se listan con URL en `config/sources.yaml` y se descargan con `memoria fetch`.
