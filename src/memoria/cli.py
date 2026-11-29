@@ -106,3 +106,39 @@ def ingest_command(
 ) -> None:
     """data/raw → data/interim + data/warehouse.duckdb."""
     _run_ingest(_settings(), source)
+
+
+def _run_index(settings: Settings, force: bool) -> None:
+    from memoria.indexing.embeddings import EmbedderError
+    from memoria.indexing.run import build_index
+
+    try:
+        result = build_index(settings, force=force)
+    except EmbedderError as exc:
+        _fail(str(exc))
+        return
+    if result.skipped:
+        console.print(f"Índice al día: {result.path} ({result.n_chunks} fragmentos). Usa --force.")
+    else:
+        console.print(f"[green]Índice creado[/] en {result.path} ({result.n_chunks} fragmentos)")
+
+
+@app.command()
+def index(
+    force: bool = typer.Option(False, "--force", help="Reconstruye aunque no haya cambios"),
+    overrides: list[str] | None = SetOption,
+) -> None:
+    """Fragmentos, embeddings, Qdrant y BM25 en data/index/<hash>/."""
+    _run_index(_settings(overrides), force)
+
+
+@app.command()
+def build(
+    source: str | None = typer.Option(None, "--source", help="Solo esta fuente"),
+    force: bool = typer.Option(False, "--force", help="Reconstruye el índice"),
+    overrides: list[str] | None = SetOption,
+) -> None:
+    """ingest + index."""
+    settings = _settings(overrides)
+    _run_ingest(settings, source)
+    _run_index(settings, force)

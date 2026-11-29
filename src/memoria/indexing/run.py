@@ -1,0 +1,172 @@
+"""Indexación (``memoria index``): fragmentos, embeddings, Qdrant y BM25.
+
+Todo se escribe en ``data/index/<hash>/``, con el hash de la sección ``indexing``.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from memoria.config import Settings, index_dir, index_hash
+from memoria.contracts import Chunk, Document
+from memoria.indexing.bm25 import BM25Index
+from memoria.indexing.chunking import get_chunker
+from memoria.indexing.embeddings import Embedder, get_embedder
+from memoria.indexing.vector_store import VectorStore, close_clients, get_vector_store
+from memoria.ingest.run import read_documents
+
+CHUNKS_FILE = "chunks.parquet"
+MANIFEST_FILE = "manifest.json"
+
+
+class IndexNotFoundError(FileNotFoundError):
+    """No existe el índice para la configuración actual."""
+
+
+@dataclass
+class IndexResult:
+    """Resultado de ``memoria index``."""
+
+    path: Path
+    n_chunks: int
+    skipped: bool
+
+
+def interim_fingerprint(settings: Settings) -> str:
+    """Huella de los documentos de ``data/interim/documents/``."""
+    digest = hashlib.sha256()
+    for path in sorted((settings.paths.interim / "documents").glob("*.jsonl")):
+        digest.update(path.name.encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def load_interim_documents(settings: Settings) -> list[Document]:
+    """Todos los documentos ingeridos."""
+    return [
+        doc
+        for path in sorted((settings.paths.interim / "documents").glob("*.jsonl"))
+        for doc in read_documents(path)
+    ]
+
+
+def write_chunks(path: Path, chunks: list[Chunk]) -> None:
+    """Guarda los fragmentos en Parquet."""
+    rows = [c.model_dump(mode="json") for c in chunks]
+    for row in rows:
+        row["period"] = list(row["period"]) if row["period"] else None
+    schema = pa.schema(
+        [
+            ("chunk_id", pa.string()),
+            ("doc_id", pa.string()),
+            ("source_id", pa.string()),
+            ("text", pa.string()),
+            ("section_path", pa.list_(pa.string())),
+            ("page_start", pa.int32()),
+            ("page_end", pa.int32()),
+            ("episodes", pa.list_(pa.string())),
+            ("period", pa.list_(pa.int32())),
+            ("position", pa.int32()),
+            ("strategy", pa.string()),
+            ("char_count", pa.int32()),
+        ]
+    )
+    pq.write_table(pa.Table.from_pylist(rows, schema=schema), path)
+
+
+def read_chunks(path: Path) -> list[Chunk]:
+    """Lee los fragmentos de Parquet."""
+    return [Chunk.model_validate(row) for row in pq.read_table(path).to_pylist()]
+
+
+def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
+    """Fragmenta, calcula embeddings y escribe el índice si ha cambiado algo."""
+    target = index_dir(settings)
+    fingerprint = interim_fingerprint(settings)
+    manifest_path = target / MANIFEST_FILE
+    indexing_config = settings.indexing.model_dump(mode="json")
+    if manifest_path.exists() and not force:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("indexing") == indexing_config and manifest.get("interim") == fingerprint:
+            return IndexResult(target, int(manifest["n_chunks"]), skipped=True)
+
+    documents = load_interim_documents(settings)
+    chunker = get_chunker(settings.indexing.chunking)
+    chunks = [chunk for doc in documents for chunk in chunker.split(doc)]
+    embedder = get_embedder(settings.indexing.embeddings)
+    vectors = embedder.embed_documents([c.text for c in chunks]) if chunks else []
+
+    target.mkdir(parents=True, exist_ok=True)
+    write_chunks(target / CHUNKS_FILE, chunks)
+    store = get_vector_store(
+        settings.indexing.vector_store.provider,
+        target / "qdrant",
+        embedder.dimension,
+        create=True,
+    )
+    if chunks:
+        store.upsert(chunks, vectors)
+    BM25Index.build([c.chunk_id for c in chunks], [c.text for c in chunks]).save(target / "bm25")
+    manifest = {
+        "index_hash": index_hash(settings),
+        "indexing": indexing_config,
+        "interim": fingerprint,
+        "n_chunks": len(chunks),
+        "n_documents": len(documents),
+        "created_at": datetime.now(UTC).isoformat(),
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    return IndexResult(target, len(chunks), skipped=False)
+
+
+@dataclass
+class LoadedIndex:
+    """Índice listo para buscar."""
+
+    path: Path
+    chunks: dict[str, Chunk]
+    embedder: Embedder
+    vector_store: VectorStore
+    bm25: BM25Index
+
+
+_LOADED: dict[tuple[Path, str], LoadedIndex] = {}
+
+
+def load_index(settings: Settings) -> LoadedIndex:
+    """Carga (y guarda en memoria) el índice de la configuración actual."""
+    target = index_dir(settings)
+    manifest_path = target / MANIFEST_FILE
+    if not manifest_path.exists():
+        raise IndexNotFoundError(
+            f"No hay índice en {target} para esta configuración: ejecuta `memoria index`"
+        )
+    stamp = manifest_path.read_text(encoding="utf-8")
+    key = (target.resolve(), hashlib.sha256(stamp.encode()).hexdigest())
+    if key not in _LOADED:
+        embedder = get_embedder(settings.indexing.embeddings)
+        _LOADED[key] = LoadedIndex(
+            path=target,
+            chunks={c.chunk_id: c for c in read_chunks(target / CHUNKS_FILE)},
+            embedder=embedder,
+            vector_store=get_vector_store(
+                settings.indexing.vector_store.provider, target / "qdrant", embedder.dimension
+            ),
+            bm25=BM25Index.load(target / "bm25"),
+        )
+    return _LOADED[key]
+
+
+def release_index(settings: Settings) -> None:
+    """Libera el índice cargado y su cliente Qdrant."""
+    target = index_dir(settings).resolve()
+    for key in [k for k in _LOADED if k[0] == target]:
+        del _LOADED[key]
+    close_clients(target / "qdrant")

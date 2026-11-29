@@ -9,15 +9,17 @@ from helpers import make_project
 
 from memoria.config import Settings, get_settings, load_catalog
 from memoria.contracts import Catalog
+from memoria.indexing.run import build_index
 from memoria.ingest.run import ingest
 
 
 @pytest.fixture(scope="session")
 def project_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """Proyecto de test construido (ingesta) una vez por sesión. No modificar."""
+    """Proyecto de test con ingesta e índice construidos una vez por sesión. No modificar."""
     root = make_project(tmp_path_factory.mktemp("memoria"))
     settings = get_settings(root=root)
     ingest(settings)
+    build_index(settings)
     return root
 
 
