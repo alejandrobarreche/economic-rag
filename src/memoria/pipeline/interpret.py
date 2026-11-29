@@ -165,9 +165,16 @@ def analyze(norm: str, catalog: Catalog) -> Features:
     """Episodios, indicadores, territorios y periodos de un texto ya normalizado."""
     text = _strip_phrases(norm)
     ranges, years = extract_periods(text)
+    events, text = match_terms(text, catalog.match_terms("events"))
     episodes, text = match_terms(text, catalog.match_terms("episodes"))
     indicators, text = match_terms(text, catalog.match_terms("indicators"))
     territories, _ = match_terms(text, catalog.match_terms("territories"))
+    for event_id in events:  # un hecho aporta su episodio, territorio y fechas
+        episode, event = catalog.event(event_id)
+        episodes += [episode.id] if episode.id not in episodes else []
+        territories += [t for t in event.territories if t not in territories]
+        if not ranges and not years:
+            ranges.append(event.period)
     return Features(episodes, indicators, territories, ranges, years)
 
 
@@ -175,7 +182,7 @@ def unknown_places(question: str, catalog: Catalog) -> list[str]:
     """Nombres propios tras «de/en» que no están en ningún catálogo (p. ej. «Andorra»)."""
     known_terms = [
         term
-        for kind in ("territories", "episodes", "indicators")
+        for kind in ("territories", "episodes", "events", "indicators")
         for term in catalog.synonym_index(kind)
     ]
     names = []

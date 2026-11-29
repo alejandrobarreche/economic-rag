@@ -16,13 +16,17 @@ episodes:
     name_es: Bretton Woods y reconstrucción de posguerra
     period: [1944, 1971]
     description_es: Sistema de tipos de cambio fijos ligados al dólar, reconstrucción y crecimiento de posguerra.
-    synonyms_es: [bretton woods, sistema de bretton woods, reconstruccion de posguerra, plan marshall, posguerra, edad de oro del capitalismo]
+    synonyms_es: [bretton woods, sistema de bretton woods, reconstruccion de posguerra, posguerra, edad de oro del capitalismo]
+    events:
+      - {id: marshall_plan, name_es: Plan Marshall, period: [1948, 1952], synonyms_es: [programa de recuperacion europea]}
 
   - id: oil_crises_stagflation
     name_es: Crisis del petróleo y estanflación
     period: [1973, 1982]
     description_es: Choques del precio del petróleo de 1973 y 1979, inflación alta con estancamiento.
     synonyms_es: [crisis del petroleo, crisis petroleras, estanflacion, choque del petroleo, shock del petroleo, crisis de la opep]
+    events:
+      - {id: moncloa_pacts, name_es: Pactos de la Moncloa, period: [1977, 1978], territories: [ESP], synonyms_es: [acuerdos de la moncloa]}
 
   - id: latam_debt_crisis
     name_es: Crisis de la deuda latinoamericana
@@ -40,13 +44,17 @@ episodes:
     name_es: Crisis financiera de 2008
     period: [2007, 2009]
     description_es: Crisis de las hipotecas subprime, quiebra de Lehman Brothers y Gran Recesión.
-    synonyms_es: [crisis financiera de 2008, crisis de 2008, gran recesion, crisis de las subprime, crisis subprime, quiebra de lehman brothers, crisis financiera global]
+    synonyms_es: [crisis financiera de 2008, crisis de 2008, gran recesion, crisis de las subprime, crisis subprime, crisis financiera global]
+    events:
+      - {id: lehman_collapse, name_es: Quiebra de Lehman Brothers, period: [2008, 2008], territories: [USA], synonyms_es: [caida de lehman brothers, quiebra de lehman]}
 
   - id: euro_debt_crisis
     name_es: Crisis de deuda europea
     period: [2010, 2014]
     description_es: Crisis de deuda soberana en la zona euro, rescates y políticas de austeridad.
-    synonyms_es: [crisis de deuda europea, crisis de la deuda europea, crisis del euro, crisis de la deuda soberana, rescate de grecia]
+    synonyms_es: [crisis de deuda europea, crisis de la deuda europea, crisis del euro, crisis de la deuda soberana]
+    events:
+      - {id: greek_bailout, name_es: Rescate de Grecia, period: [2010, 2018], territories: [GRC], synonyms_es: [rescates de grecia, programa de ajuste de grecia]}
 
   - id: covid19
     name_es: Pandemia de COVID-19

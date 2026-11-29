@@ -99,3 +99,18 @@ def test_check_reports_bad_components(tmp_path: Path) -> None:
     )
     problems = check_project(tmp_path)
     assert [(p.file, p.field) for p in problems] == [("config/territories.yaml", "ASIA.components")]
+
+
+def test_check_reports_bad_event_territory(tmp_path: Path) -> None:
+    import shutil
+
+    shutil.copytree(REPO_ROOT / "config", tmp_path / "config")
+    path = tmp_path / "config" / "episodes.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("territories: [ESP]", "territories: [XXX]"),
+        encoding="utf-8",
+    )
+    problems = check_project(tmp_path)
+    assert [(p.file, p.field) for p in problems] == [
+        ("config/episodes.yaml", "oil_crises_stagflation.events.moncloa_pacts.territories")
+    ]

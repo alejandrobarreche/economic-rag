@@ -104,6 +104,19 @@ class TerritoryDef(Contract):
         return self.type != TerritoryType.country
 
 
+class EventDef(Contract):
+    """Hecho concreto dentro de un episodio, con su territorio y fechas (p. ej. los Pactos
+    de la Moncloa): al nombrarlo, la pregunta hereda episodio, territorio y periodo."""
+
+    id: str = Field(description="Identificador del hecho")
+    name_es: str = Field(description="Nombre en español")
+    period: tuple[int, int] = Field(description="Primer y último año")
+    territories: list[str] = Field(
+        default_factory=list, description="Territorios a los que se refiere (vacío: varios)"
+    )
+    synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+
+
 class EpisodeDef(Contract):
     """Episodio histórico del catálogo."""
 
@@ -112,6 +125,7 @@ class EpisodeDef(Contract):
     period: tuple[int, int] = Field(description="Primer y último año")
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
     description_es: str = Field(description="Descripción breve")
+    events: list[EventDef] = Field(default_factory=list, description="Hechos concretos")
 
 
 class Catalog(Contract):
@@ -146,6 +160,11 @@ class Catalog(Contract):
                 (t.code, [t.code, t.name_es, *t.synonyms_es]) for t in self.territories
             ],
             "episodes": [(e.id, [e.id, e.name_es, *e.synonyms_es]) for e in self.episodes],
+            "events": [
+                (ev.id, [ev.id, ev.name_es, *ev.synonyms_es])
+                for e in self.episodes
+                for ev in e.events
+            ],
         }
 
     def match_terms(self, kind: str) -> dict[str, str]:
@@ -195,3 +214,7 @@ class Catalog(Contract):
     def episode(self, episode_id: str) -> EpisodeDef | None:
         """Episodio por id exacto."""
         return next((e for e in self.episodes if e.id == episode_id), None)
+
+    def event(self, event_id: str) -> tuple[EpisodeDef, EventDef] | None:
+        """Hecho por id exacto, con el episodio al que pertenece."""
+        return next(((e, ev) for e in self.episodes for ev in e.events if ev.id == event_id), None)

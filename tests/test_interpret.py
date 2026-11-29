@@ -176,3 +176,23 @@ def test_llm_interpreter_retries_then_falls_back() -> None:
     )
     assert plan.type == Q.qualitative
     assert interp.notes and "heurístico" in interp.notes[0]
+
+
+def test_event_brings_episode_territory_and_period() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Qué medidas se acordaron en los Pactos de la Moncloa para frenar la inflación?", CATALOG
+    )
+    assert [sq.type for sq in plan.subquestions] == [Q.qualitative, Q.quantitative]
+    for sq in plan.subquestions:
+        assert sq.episodes == ["oil_crises_stagflation"]
+        assert sq.territories == ["ESP"]
+        assert sq.period == (1977, 1978)
+    assert plan.subquestions[1].indicators == ["inflation_cpi"]
+
+
+def test_explicit_years_win_over_event_period() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cómo evolucionó la inflación en España tras los Pactos de la Moncloa, entre 1977 y 1982?",
+        CATALOG,
+    )
+    assert plan.subquestions[-1].period == (1977, 1982)

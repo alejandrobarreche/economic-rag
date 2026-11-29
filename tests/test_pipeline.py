@@ -193,3 +193,24 @@ def test_numbers_come_from_markers(settings: Settings, catalog: Catalog) -> None
         plain = re.sub(r"\{\{[^}]+\}\}", "", c.text)
         assert not re.search(r"\d+[.,]\d+", plain)
     assert any("Discrepancia" in note for t in answer.tables for note in t.notes)
+
+
+def test_conflict_notes_are_grouped() -> None:
+    from memoria.contracts import Conflict, ConflictValue
+    from memoria.pipeline.assemble import conflict_notes
+
+    def conflict(year: int) -> Conflict:
+        values = [
+            ConflictValue(source_id="a", value=1.0 + year),
+            ConflictValue(source_id="b", value=2.0),
+        ]
+        return Conflict(
+            indicator_id="x", territory="WLD", period=str(year), values=values, rel_diff=0.5
+        )
+
+    from types import SimpleNamespace
+
+    evidence = SimpleNamespace(rows=[], conflicts=[conflict(y) for y in (2001, 2000, 2002)])
+    notes = conflict_notes(evidence)
+    assert len(notes) == 1
+    assert "3 periodos entre 2000 y 2002" in notes[0] and "(a, b)" in notes[0]

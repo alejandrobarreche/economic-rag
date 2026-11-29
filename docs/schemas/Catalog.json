@@ -53,6 +53,14 @@
           "description": "Descripción breve",
           "title": "Description Es",
           "type": "string"
+        },
+        "events": {
+          "description": "Hechos concretos",
+          "items": {
+            "$ref": "#/$defs/EventDef"
+          },
+          "title": "Events",
+          "type": "array"
         }
       },
       "required": [
@@ -62,6 +70,60 @@
         "description_es"
       ],
       "title": "EpisodeDef",
+      "type": "object"
+    },
+    "EventDef": {
+      "additionalProperties": false,
+      "description": "Hecho concreto dentro de un episodio, con su territorio y fechas (p. ej. los Pactos\nde la Moncloa): al nombrarlo, la pregunta hereda episodio, territorio y periodo.",
+      "properties": {
+        "id": {
+          "description": "Identificador del hecho",
+          "title": "Id",
+          "type": "string"
+        },
+        "name_es": {
+          "description": "Nombre en español",
+          "title": "Name Es",
+          "type": "string"
+        },
+        "period": {
+          "description": "Primer y último año",
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Period",
+          "type": "array"
+        },
+        "territories": {
+          "description": "Territorios a los que se refiere (vacío: varios)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Territories",
+          "type": "array"
+        },
+        "synonyms_es": {
+          "description": "Sinónimos en español",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms Es",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name_es",
+        "period"
+      ],
+      "title": "EventDef",
       "type": "object"
     },
     "IndicatorDef": {

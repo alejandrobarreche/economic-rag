@@ -11,6 +11,7 @@ from memoria.contracts import (
     AnswerTemplate,
     Catalog,
     Citation,
+    Conflict,
     Draft,
     Evidence,
     EvidenceKind,
@@ -53,6 +54,33 @@ def _citation_text(citation: Citation) -> str:
     return ". ".join(parts) + "."
 
 
+def conflict_notes(evidence: Evidence) -> list[str]:
+    """Una nota por territorio y fuentes en discrepancia: los años y un ejemplo, en vez de
+    una línea por año (los valores de cada fuente ya están en sus tablas)."""
+    unit = evidence.rows[0].unit if evidence.rows else ""
+    groups: dict[tuple[str, tuple[str, ...]], list[Conflict]] = {}
+    for conflict in evidence.conflicts:
+        key = (conflict.territory, tuple(sorted(v.source_id for v in conflict.values)))
+        groups.setdefault(key, []).append(conflict)
+    notes = []
+    for (territory, sources), conflicts in groups.items():
+        first = conflicts[0]
+        values = "; ".join(f"{v.source_id}: {format_value(v.value, unit)}" for v in first.values)
+        if len(conflicts) == 1:
+            when = f"{first.period} ({values})"
+        else:
+            periods = sorted(c.period for c in conflicts)
+            when = (
+                f"{len(conflicts)} periodos entre {periods[0]} y {periods[-1]}; "
+                f"p. ej., {first.period}: {values}"
+            )
+        notes.append(
+            f"Discrepancia entre fuentes ({', '.join(sources)}) en {territory}: {when}. "
+            "Se muestran todas, sin promediar."
+        )
+    return notes
+
+
 def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
     """Tabla de una evidencia de datos con todas las columnas obligatorias."""
     rows = []
@@ -77,13 +105,7 @@ def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
         notes.append(f"Serie original: {evidence.citation.series_code}.")
     if evidence.aggregation_note:
         notes.append(evidence.aggregation_note)
-    for conflict in evidence.conflicts:
-        unit = evidence.rows[0].unit if evidence.rows else ""
-        values = "; ".join(f"{v.source_id}: {format_value(v.value, unit)}" for v in conflict.values)
-        notes.append(
-            f"Discrepancia entre fuentes en {conflict.territory} {conflict.period} ({values}); "
-            "se muestran ambas, sin promediar."
-        )
+    notes += conflict_notes(evidence)
     ind_names = sorted(
         {
             ind.name_es if (ind := catalog.indicator(r.indicator_id)) else r.indicator_id

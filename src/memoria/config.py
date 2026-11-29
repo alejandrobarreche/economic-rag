@@ -491,6 +491,19 @@ def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> 
     for ep in catalog.episodes:
         if ep.period[0] > ep.period[1]:
             problems.append(ConfigProblem("config/episodes.yaml", f"{ep.id}.period", "invertido"))
+        for ev in ep.events:
+            where = f"{ep.id}.events.{ev.id}"
+            if ev.period[0] > ev.period[1]:
+                problems.append(
+                    ConfigProblem("config/episodes.yaml", f"{where}.period", "invertido")
+                )
+            for code in ev.territories:
+                if catalog.territory(code) is None:
+                    problems.append(
+                        ConfigProblem(
+                            "config/episodes.yaml", f"{where}.territories", f"«{code}» no existe"
+                        )
+                    )
     file = "config/sources.yaml"
     source_ids = {s.id for s in sources}
     for ter in catalog.territories:
