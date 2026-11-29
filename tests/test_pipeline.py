@@ -9,7 +9,17 @@ import pytest
 
 from memoria.config import Settings, get_settings
 from memoria.constants import ABSTENTION_MESSAGE
-from memoria.contracts import AnswerStatus, Catalog, Claim, Draft, LLMTask, Trace
+from memoria.contracts import (
+    AnswerStatus,
+    Catalog,
+    Claim,
+    Draft,
+    LLMTask,
+    SemanticCheckResult,
+    SemanticVerdict,
+    SemanticVerdictKind,
+    Trace,
+)
 from memoria.llm.base import LLMError
 from memoria.llm.fake import FakeLLM
 from memoria.pipeline.run import answer_question, trace_path
@@ -29,7 +39,7 @@ def test_complete_answer(settings: Settings, catalog: Catalog) -> None:
     assert "12,0 % de la población activa" in answer.markdown
     assert "[E1]" in answer.markdown
     assert answer.tables and answer.tables[0].columns[-1] == "Fuente"
-    assert [c.task for c in trace.llm_calls] == [LLMTask.draft]
+    assert [c.task for c in trace.llm_calls] == [LLMTask.draft, LLMTask.semantic_check]
     assert trace.verifications[0].passed
     assert set(trace.timings_ms) >= {"interpret", "validate", "retrieve", "gate", "assemble"}
     saved = trace_path(settings, trace)
@@ -104,7 +114,11 @@ def test_retry_after_invalid_draft(settings: Settings, catalog: Catalog) -> None
     llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.draft: [bad]})
     answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
     assert answer.status == AnswerStatus.complete
-    assert [c.attempt for c in trace.llm_calls] == [1, 2]
+    assert [(c.task, c.attempt) for c in trace.llm_calls] == [
+        (LLMTask.draft, 1),
+        (LLMTask.draft, 2),
+        (LLMTask.semantic_check, 2),
+    ]
     assert not trace.verifications[0].passed and trace.verifications[1].passed
     assert "9,5 %" not in answer.markdown
 
@@ -137,13 +151,33 @@ def test_no_llm_requires_evidence_only(project_root: Path) -> None:
         answer_question(COVERED, settings)
 
 
-def test_semantic_check_flag(project_root: Path, catalog: Catalog) -> None:
-    settings = get_settings(["pipeline.semantic_check=true"], root=project_root)
+def test_semantic_check_can_be_switched_off(project_root: Path, catalog: Catalog) -> None:
+    settings = get_settings(["pipeline.semantic_check=false"], root=project_root)
     answer, trace = answer_question(
         COVERED, settings, llm=FakeLLM(settings, catalog=catalog), catalog=catalog
     )
     assert answer.status == AnswerStatus.complete
-    assert [c.task for c in trace.llm_calls] == [LLMTask.draft, LLMTask.semantic_check]
+    assert [c.task for c in trace.llm_calls] == [LLMTask.draft]
+
+
+def test_semantic_unsupported_triggers_retry(settings: Settings, catalog: Catalog) -> None:
+    """La comprobación semántica rechaza el primer borrador y obliga a reescribirlo."""
+    first = FakeLLM(settings, catalog=catalog)
+    _, ok_trace = answer_question(COVERED, settings, llm=first, catalog=catalog)
+    claim_ids = [c.claim_id for c in ok_trace.drafts[0].claims]
+    rejected = SemanticCheckResult(
+        verdicts=[SemanticVerdict(claim_id=claim_ids[0], verdict=SemanticVerdictKind.unsupported)]
+    )
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.semantic_check: [rejected]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert [c.task for c in trace.llm_calls] == [
+        LLMTask.draft,
+        LLMTask.semantic_check,
+        LLMTask.draft,
+        LLMTask.semantic_check,
+    ]
+    assert not trace.verifications[0].passed and trace.verifications[1].passed
+    assert answer.status == AnswerStatus.complete
 
 
 def test_numbers_come_from_markers(settings: Settings, catalog: Catalog) -> None:

@@ -36,7 +36,7 @@ retrieval:
 pipeline:
   interpreter: heuristic          # heuristic | llm
   max_draft_retries: 1
-  semantic_check: false           # tercera llamada al LLM; pendiente de confirmar con el profesor
+  semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true
 
 llm:

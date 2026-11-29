@@ -86,7 +86,7 @@ def _draft_with_verification(
         trace.drafts.append(draft)
         report = verify_draft(draft, vplan, evidence_set)
         if report.passed and settings.pipeline.semantic_check and draft.claims:
-            verdicts, sem_call = request_semantic_check(llm, draft.claims, evidence_set)
+            verdicts, sem_call = request_semantic_check(llm, draft.claims, evidence_set, attempt)
             trace.llm_calls.append(sem_call)
             report = build_report(report.results + semantic_results(verdicts))
         trace.verifications.append(report)

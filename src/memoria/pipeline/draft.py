@@ -85,9 +85,9 @@ SEMANTIC_SYSTEM = (
 
 
 def request_semantic_check(
-    llm: LLMClient, claims: list[Claim], evidence_set: EvidenceSet
+    llm: LLMClient, claims: list[Claim], evidence_set: EvidenceSet, attempt: int = 1
 ) -> tuple[dict[str, SemanticVerdictKind], LLMCall]:
-    """Tercera llamada opcional (``pipeline.semantic_check``)."""
+    """Tercera llamada (``pipeline.semantic_check``); ``attempt`` es el borrador que revisa."""
     payload = SemanticCheckInput(
         claims=[
             SemanticClaimInput(
@@ -108,5 +108,6 @@ def request_semantic_check(
         f"{SEMANTIC_SYSTEM}\n\n{schema_text(SemanticCheckResult)}",
         payload.model_dump_json(),
         SemanticCheckResult,
+        attempt=attempt,
     )
     return {v.claim_id: v.verdict for v in result.verdicts}, call
