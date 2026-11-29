@@ -102,6 +102,13 @@ class TabularMapping(Contract):
     frequency: Literal["annual", "quarterly", "monthly"] | None = Field(
         default=None, description="Frecuencia, si los periodos vienen como fechas completas"
     )
+    last_actual_column: str | None = Field(
+        default=None,
+        description="Columna con el último año de dato real; los posteriores son proyecciones",
+    )
+    annual_mean: bool = Field(
+        default=False, description="Convierte series mensuales en medias anuales (años completos)"
+    )
     min_year: int | None = Field(
         default=None, description="Descarta las filas anteriores a este año"
     )

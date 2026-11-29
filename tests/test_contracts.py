@@ -173,3 +173,13 @@ def test_all_public_models_have_json_schema_with_descriptions() -> None:
         assert model.__doc__
         for name, prop in schema["properties"].items():
             assert "description" in prop, f"{model.__name__}.{name} sin description"
+
+
+def test_real_growth_rate_does_not_need_base_year() -> None:
+    common = dict(
+        source_id="s", series_code="x", territory="ESP", period="2020", frequency="A",
+        year=2020, value=-10.9, price_basis="real", downloaded_at="2026-11-29",
+    )  # fmt: skip
+    Observation(**common, indicator_id="gdp_real_growth", unit="%", measure="growth_rate")
+    with pytest.raises(ValidationError, match="base_year"):
+        Observation(**common, indicator_id="gdp_real", unit="M€", measure="level")

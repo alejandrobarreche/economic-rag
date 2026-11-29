@@ -16,7 +16,7 @@ from memoria.ingest.adapters.base import AdapterError, adapter_for
 from memoria.ingest.adapters.pdf import pages_to_document_text
 from memoria.ingest.adapters.tabular import TabularAdapter, normalize_period
 from memoria.ingest.adapters.text import TextAdapter, html_to_markdown
-from memoria.ingest.fetch import FetchError, fetch_source, read_meta
+from memoria.ingest.fetch import FetchError, fetch_source, import_files, read_meta
 from memoria.ingest.run import read_documents
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -393,3 +393,65 @@ def test_fetch_failure_leaves_no_partial_file(fresh_project: Path) -> None:
     with pytest.raises(FetchError, match="No se pudo descargar"):
         fetch_source("fx_download", settings, client=failing)
     assert not list((settings.paths.raw / "fx_download").glob("*.part"))
+
+
+def test_import_manual_file(fresh_project: Path, tmp_path: Path) -> None:
+    settings = get_settings(root=fresh_project)
+    downloaded = tmp_path / "nuevo.txt"
+    downloaded.write_text("Texto descargado a mano", encoding="utf-8")
+    [result] = import_files("fx_texts", settings, [downloaded])
+    assert result.changed and result.path == settings.paths.raw / "fx_texts" / "nuevo.txt"
+    meta = read_meta(result.path.parent)
+    entry = next(f for f in meta.files if f.name == "nuevo.txt")
+    assert entry.bytes == downloaded.stat().st_size
+    assert not list(result.path.parent.glob("*.part"))
+    [again] = import_files("fx_texts", settings, [downloaded])
+    assert not again.changed
+
+
+def test_import_rejects_download_sources(fresh_project: Path, tmp_path: Path) -> None:
+    settings = _download_project(fresh_project)
+    (tmp_path / "a.txt").write_text("x", encoding="utf-8")
+    with pytest.raises(FetchError, match="memoria fetch"):
+        import_files("fx_download", settings, [tmp_path / "a.txt"])
+
+
+def test_tabular_drops_projections(tmp_path: Path, catalog: Catalog) -> None:
+    (tmp_path / "weo.csv").write_text(
+        "COUNTRY.ID,INDICATOR.ID,LATEST_ACTUAL_ANNUAL_DATA,2024,2025,2026\n"
+        "ESP,LUR,2025,11.4,10.5,10.2\nG001,LUR,,5.0,5.1,5.2\n",
+        encoding="utf-8",
+    )
+    source = _tabular_source(
+        "csv",
+        {
+            "layout": "wide_years",
+            "columns": {"territory": "COUNTRY.ID", "indicator": "INDICATOR.ID"},
+            "last_actual_column": "LATEST_ACTUAL_ANNUAL_DATA",
+            "indicator_map": {"LUR": "unemployment_rate"},
+            "territory_map": {"G001": "WLD"},
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    periods = sorted((o.territory, o.period) for o in obs)
+    assert ("ESP", "2026") not in periods and ("ESP", "2025") in periods
+    assert ("WLD", "2026") in periods  # sin año de corte: se conserva
+
+
+def test_tabular_annual_mean_of_monthly(tmp_path: Path, catalog: Catalog) -> None:
+    rows = [f"1974-{m:02d}-01,{10 + m}" for m in range(1, 13)] + ["1975-01-01,30"]
+    (tmp_path / "fred.csv").write_text(
+        "observation_date,CPIAUCNS\n" + "\n".join(rows) + "\n", encoding="utf-8"
+    )
+    source = _tabular_source(
+        "csv",
+        {
+            "layout": "wide_indicators",
+            "columns": {"period": "observation_date"},
+            "fixed_territory": "USA",
+            "annual_mean": True,
+            "indicator_map": {"CPIAUCNS": "cpi_index"},
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    assert [(o.period, o.value, o.frequency) for o in obs] == [("1974", 16.5, "A")]

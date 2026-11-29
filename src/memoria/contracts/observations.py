@@ -49,14 +49,22 @@ class Observation(Contract):
     unit: str = Field(description="Unidad")
     measure: Measure = Field(description="Tipo de magnitud")
     price_basis: PriceBasis = Field(description="nominal | real | not_applicable")
-    base_year: int | None = Field(default=None, description="Año base (obligatorio si real)")
+    base_year: int | None = Field(
+        default=None, description="Año base (obligatorio en niveles e índices reales)"
+    )
     currency: str | None = Field(default=None, description="Moneda, si aplica")
     downloaded_at: date = Field(description="Fecha de descarga de la fuente")
     notes: str = Field(default="", description="Notas")
 
     @model_validator(mode="after")
     def _check_rules(self) -> Observation:
-        if self.price_basis == PriceBasis.real and self.base_year is None:
+        # Una tasa de crecimiento real no depende de un año base único (cada país usa el
+        # suyo); un nivel real sí, y sin él la cifra no se puede interpretar.
+        if (
+            self.price_basis == PriceBasis.real
+            and self.measure != Measure.growth_rate
+            and self.base_year is None
+        ):
             raise ValueError("base_year es obligatorio si price_basis es real")
         freq, year = parse_period(self.period)
         if freq != self.frequency:

@@ -35,6 +35,7 @@ Decisiones del encargo que se han ajustado al implementarlas.
 | Decisión | Motivo | Alternativas valoradas |
 |---|---|---|
 | `TabularMapping.base_years` (indicador → año base) | `IndicatorDef.base_year` es nulo y cada fuente fija su año base; sin este campo las observaciones reales no validan | Poner el año base en el catálogo |
+| Año base opcional en tasas de crecimiento real | Un nivel real no se entiende sin año base, pero una tasa de crecimiento no depende de uno único: el FMI calcula la de cada país con su año base nacional. El enunciado pide el año base «cuando proceda» | Exigirlo siempre e inventar uno para el FMI |
 | `tabular_mapping` obligatorio solo en datasets `active` | Las candidatas de la Fase 1 no tienen mapeo todavía y no se deben inventar columnas | Mapeos de relleno |
 | Campos añadidos: `PlanIssue.dropped`, `Evidence.chunk_id/period/dense_similarity/rerank_score`, `Trace.notes` | Saber qué subpreguntas se eliminan, guardar la similitud que usa la puerta y anotar incidencias (p. ej., vuelta al intérprete heurístico) | Deducirlo de otros campos |
 | Contratos añadidos: `DraftInput`, `EvidenceForLLM`, `SemanticCheckInput`, `AnswerTemplates` y los de evaluación | Lo que se envía al LLM y el banco de preguntas también son JSON con esquema publicado en `docs/schemas/` | `dict` sueltos |

@@ -113,13 +113,18 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
         year_cols = [c for c in frame.columns if YEAR_COLUMN_RE.match(str(c))]
         if not year_cols:
             raise AdapterError("layout wide_years sin columnas de año")
+        id_vars = [cols["territory"], cols["indicator"]]
+        if mapping.last_actual_column:
+            if mapping.last_actual_column not in frame.columns:
+                raise AdapterError(f"falta la columna {mapping.last_actual_column}")
+            id_vars.append(mapping.last_actual_column)
         long = frame.melt(
-            id_vars=[cols["territory"], cols["indicator"]],
-            value_vars=year_cols,
-            var_name="period",
-            value_name="value",
+            id_vars=id_vars, value_vars=year_cols, var_name="period", value_name="value"
         )
         long["period"] = long["period"].map(lambda c: YEAR_COLUMN_RE.match(str(c)).group(1))
+        if mapping.last_actual_column:
+            last = pd.to_numeric(long[mapping.last_actual_column], errors="coerce")
+            long = long[last.isna() | (long["period"].astype(int) <= last)]
     else:
         long = frame[[cols["territory"], cols["indicator"], cols["period"], cols["value"]]].copy()
         long.columns = [cols["territory"], cols["indicator"], "period", "value"]
@@ -131,7 +136,26 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
         long = long[years >= mapping.min_year]
     cleaned = long["value"].astype(str).str.strip().str.replace(",", ".", regex=False)
     long["value"] = pd.to_numeric(cleaned, errors="coerce")
+    if mapping.annual_mean:
+        long = annual_means(long)
     return long
+
+
+def annual_means(long: pd.DataFrame) -> pd.DataFrame:
+    """Media anual de series mensuales; solo años con los 12 meses."""
+    monthly = long.dropna(subset=["value"])
+    monthly = monthly[monthly["period"].str.fullmatch(r"\d{4}-\d{2}")]
+    monthly = monthly.assign(year=monthly["period"].str[:4])
+    grouped = monthly.groupby(["territory", "indicator", "year"])["value"].agg(["mean", "count"])
+    grouped = grouped[grouped["count"] == 12].reset_index()
+    return pd.DataFrame(
+        {
+            "territory": grouped["territory"],
+            "indicator": grouped["indicator"],
+            "period": grouped["year"],
+            "value": grouped["mean"],
+        }
+    )
 
 
 @registry.adapters.register("tabular")

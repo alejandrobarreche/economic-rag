@@ -176,3 +176,32 @@ def fetch_source(
         if own_client:
             http.close()
     return results
+
+
+def import_files(
+    source_id: str, settings: Settings, files: list[Path], *, force: bool = False
+) -> list[FetchResult]:
+    """Copia a ``data/raw/<id>/`` archivos descargados a mano (``origin: manual``).
+
+    Registra en ``_meta.yaml`` la URL de la fuente, la fecha de importación y la huella.
+    """
+    source = get_source(source_id, settings.root)
+    if source.origin != SourceOrigin.manual:
+        raise FetchError(f"«{source_id}» tiene origin: {source.origin}; usa memoria fetch")
+    raw_dir = settings.paths.raw / source.id
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    for path in files:
+        if not path.is_file():
+            raise FetchError(f"No existe el archivo {path}")
+        digest = hashlib.sha256()
+        with (
+            path.open("rb") as src,
+            tempfile.NamedTemporaryFile(dir=raw_dir, delete=False, suffix=".part") as tmp,
+        ):
+            for block in iter(lambda: src.read(1 << 20), b""):
+                tmp.write(block)
+                digest.update(block)
+        downloaded = (path.name, Path(tmp.name), digest.hexdigest(), path.stat().st_size)
+        results.append(_store(settings, source, raw_dir, source.url, downloaded, force))
+    return results

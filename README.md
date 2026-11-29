@@ -35,6 +35,7 @@ Las dependencias se declaran solo en `pyproject.toml`. No uses `conda install` p
 ```bash
 memoria check                                   # valida config/settings.yaml y los catálogos
 memoria fetch --source <id>                     # descarga una fuente (origin: download)
+memoria import --source <id> <archivo>          # registra un archivo bajado a mano (origin: manual)
 memoria build                                   # ingest + index
 memoria ask "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
 memoria ask "…" --evidence-only                 # solo evidencias, sin LLM

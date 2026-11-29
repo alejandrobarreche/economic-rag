@@ -40,6 +40,7 @@ pip install -e ".[dev,pdf,embeddings]"   # Completo: Docling (PDF) y sentence-tr
 pip install -e ".[dev,web]"              # Interfaz web: FastAPI y Uvicorn
 memoria check                            # Valida settings y catálogos de config/
 memoria fetch --source <id>              # Descarga a data/raw/<id>/ con _meta.yaml (URL, fecha, sha256)
+memoria import --source <id> <archivos>  # Lo mismo con archivos bajados a mano (origin: manual)
 memoria ingest [--source <id>]           # data/raw → data/interim + data/warehouse.duckdb
 memoria index                            # Fragmentos, embeddings, Qdrant y BM25 en data/index/<hash>/
 memoria build                            # ingest + index
@@ -81,7 +82,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - **Alternativas**: adaptadores, fragmentadores, embedders, vector stores, intérpretes y LLM se registran por nombre en `memoria.registry`; una alternativa nueva es una clase registrada, no un `if`.
 - **Índices**: cada índice vive en `data/index/<hash>/`, con el hash de la sección `indexing` de la configuración.
 - **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`.
-- **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio si es `real`.
+- **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio en niveles e índices reales; opcional en tasas de crecimiento real (cada país usa su año base).
 - **Discrepancias**: si dos fuentes dan valores distintos para el mismo indicador, territorio y periodo, conserva ambos; nunca promedies.
 - **Fixtures**: los datos sintéticos de test viven en `tests/fixtures/`, nunca en `data/`.
 
@@ -89,7 +90,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 
 **Añadir una fuente**
 1. Entrada en `config/sources.yaml` (`id`, `format`, `origin`, `url`, licencia, cobertura). Si son varios archivos, lista `downloads` con `url`, `filename` y, en textos, `title`, `episodes` y `period`.
-2. `memoria fetch --source <id>`, o copia el archivo a `data/raw/<id>/` con su `_meta.yaml` si `origin: manual`.
+2. `memoria fetch --source <id>`, o `memoria import --source <id> <archivo>` si `origin: manual`.
 3. Si es tabular, completa `tabular_mapping` y los indicadores en `config/indicators.yaml`.
 4. `memoria build --source <id>` y `memoria docs`.
 

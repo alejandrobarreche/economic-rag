@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import typer
 from rich.console import Console
 from rich.markdown import Markdown
@@ -77,6 +79,28 @@ def fetch(
         console.print(
             f"[green]{result.path}[/] ({state}, {result.bytes} bytes, sha256 {result.sha256[:12]})"
         )
+        for warning in result.warnings:
+            console.print(f"[yellow]Aviso:[/] {warning}")
+
+
+@app.command("import")
+def import_cmd(
+    files: list[Path] = typer.Argument(..., help="Archivos descargados a mano"),
+    source: str = typer.Option(..., "--source", help="Id de la fuente (origin: manual)"),
+    force: bool = typer.Option(False, "--force", help="Sobrescribe si el archivo ha cambiado"),
+) -> None:
+    """Copia archivos descargados a mano a data/raw/<id>/ con su _meta.yaml."""
+    from memoria.ingest.fetch import FetchError, import_files
+
+    settings = _settings()
+    try:
+        results = import_files(source, settings, files, force=force)
+    except (FetchError, ConfigError) as exc:
+        _fail(str(exc))
+        return
+    for result in results:
+        state = "importado" if result.changed else "sin cambios"
+        console.print(f"[green]{result.path}[/] ({state}, {result.bytes} bytes)")
         for warning in result.warnings:
             console.print(f"[yellow]Aviso:[/] {warning}")
 
