@@ -22,14 +22,14 @@ territories:
     name_es: Mundo
     type: world
     members: []
-    source_codes: {}
+    source_codes: {imf_weo: G001}
     synonyms_es: [mundial, economia mundial, el mundo, global]
     notes: ""
   - code: EMU
     name_es: Zona euro
     type: economic_area
     members: []
-    source_codes: {eurostat: EA21}
+    source_codes: {eurostat: EA21, imf_weo: G163}
     synonyms_es: [eurozona, zona del euro, area del euro, union monetaria europea, uem]
     notes: >-
       Agregados de cada fuente. Eurostat EA21 = composición fija de 2026 (21 países, con
@@ -38,7 +38,7 @@ territories:
     name_es: Unión Europea
     type: economic_area
     members: []
-    source_codes: {eurostat: EU27_2020}
+    source_codes: {eurostat: EU27_2020, imf_weo: G998}
     synonyms_es: [ue]
     notes: Agregados de cada fuente. Eurostat EU27_2020 = 27 países (sin Reino Unido); Banco Mundial EUU, igual.
   - code: EUROPE

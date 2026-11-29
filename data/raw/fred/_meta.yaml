@@ -1,0 +1,8 @@
+source_id: fred
+url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC,CPIAUCNS
+downloaded_at: '2026-11-29T19:54:22.729834Z'
+files:
+- name: fredgraph.csv
+  url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC,CPIAUCNS
+  sha256: 947b894986a2cd8c5f612bb009573f9d90ed96ba288f976b3863db15fbfe26a8
+  bytes: 32002

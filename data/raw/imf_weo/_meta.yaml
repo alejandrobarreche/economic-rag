@@ -1,0 +1,8 @@
+source_id: imf_weo
+url: https://data.imf.org/en/datasets/IMF.RES:WEO
+downloaded_at: '2026-11-29T19:54:21.064167Z'
+files:
+- name: dataset_2026-11-29T19_46_46.009487014Z_DEFAULT_INTEGRATION_IMF.RES_WEO_9.0.0.csv
+  url: https://data.imf.org/en/datasets/IMF.RES:WEO
+  sha256: c9bd75de9f17fe2b8495e88a9893ae4bb45f3556b183f4121623857b2f3f71c6
+  bytes: 54983604

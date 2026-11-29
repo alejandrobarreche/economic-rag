@@ -122,6 +122,17 @@ indicators:
     weight_indicator: null
     synonyms_es: [comercio exterior, comercio internacional, apertura comercial, grado de apertura]
 
+  - id: oil_price
+    name_es: Precio del petróleo
+    description_es: Precio del barril de crudo WTI (West Texas Intermediate) en dólares corrientes.
+    measure: level
+    price_basis: nominal
+    unit: dólares por barril
+    base_year: null
+    aggregation: source_only
+    weight_indicator: null
+    synonyms_es: [precio del petroleo, petroleo, crudo, barril de petroleo, wti]
+
   - id: population
     name_es: Población
     description_es: Población total residente.

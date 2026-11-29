@@ -218,18 +218,41 @@ sources:
     kind: dataset
     format: csv
     origin: manual
-    url: https://data.imf.org/datasets/WEO
-    license: Uso con cita de la fuente
-    downloaded_at: null
+    url: https://data.imf.org/en/datasets/IMF.RES:WEO
+    license: © Fondo Monetario Internacional; uso con cita de la fuente
+    downloaded_at: 2026-11-29
     coverage:
       period: [1980, 2025]
-      territories: []
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, WLD, EMU, EUU]
       episodes: []
-    status: candidate
+    status: active
+    tabular_mapping:
+      layout: wide_years
+      columns: {territory: COUNTRY.ID, indicator: INDICATOR.ID}
+      last_actual_column: LATEST_ACTUAL_ANNUAL_DATA
+      max_year: 2025
+      indicator_map:
+        NGDP_RPCH: gdp_real_growth
+        NGDPD: gdp_nominal
+        NGDPRPPPPC: gdp_real_pc
+        PCPIPCH: inflation_cpi
+        LUR: unemployment_rate
+        GGXWDG_NGDP: public_debt_gdp
+      unit_overrides:
+        gdp_nominal: millones de dólares corrientes
+        gdp_real_pc: dólares internacionales de 2021 (PPA) por habitante
+        public_debt_gdp: "% del PIB (deuda bruta de las administraciones públicas)"
+      base_years:
+        gdp_real_pc: 2021
+      value_scale:
+        gdp_nominal: 1000
     notes: >-
-      La web del FMI bloquea las descargas automáticas: hay que bajarlo a mano desde el
-      portal de datos. Aporta los agregados del FMI (zona euro, Asia emergente y en
-      desarrollo, Europa emergente). Incluye proyecciones: se excluyen los años futuros.
+      Descargado a mano desde el portal de datos del FMI (edición de octubre de 2026).
+      Se descartan las proyecciones: por país, los años posteriores a
+      LATEST_ACTUAL_ANNUAL_DATA; en los grupos, que no traen ese dato, los posteriores a
+      2025. Grupos: G001 mundo, G163 zona euro, G998 UE y, a la espera de definir Europa
+      y Asia, G903 Europa emergente y en desarrollo y G505 Asia emergente y en desarrollo.
+      Pesa 55 MB: no se versiona.
 
   - id: fred
     title: FRED (precio del petróleo WTI e IPC de EE. UU.)
@@ -239,16 +262,26 @@ sources:
     origin: manual
     url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTISPLC,CPIAUCNS
     license: Dominio público (series de fuentes oficiales de EE. UU.)
-    downloaded_at: null
+    downloaded_at: 2026-11-29
     coverage:
       period: [1913, 2025]
       territories: [USA]
       episodes: [oil_crises_stagflation]
-    status: candidate
+    status: active
+    tabular_mapping:
+      layout: wide_indicators
+      columns: {period: observation_date}
+      fixed_territory: USA
+      annual_mean: true
+      indicator_map:
+        WTISPLC: oil_price
+        CPIAUCNS: cpi_index
+      unit_overrides:
+        cpi_index: índice (1982-1984 = 100)
     notes: >-
-      FRED no responde a descargas automáticas desde este equipo: hay que bajar el CSV
-      a mano. WTISPLC (petróleo WTI, mensual, desde 1946) y CPIAUCNS (IPC, mensual,
-      desde 1913). Falta en el catálogo un indicador de precio del petróleo.
+      Descargado a mano: FRED no responde a descargas automáticas desde este equipo.
+      Series mensuales convertidas en medias anuales (solo años completos): WTISPLC,
+      petróleo WTI desde 1946, y CPIAUCNS, IPC urbano sin desestacionalizar desde 1913.
 
   # ── Textos ─────────────────────────────────────────────────────────────────
 
@@ -535,13 +568,13 @@ sources:
     origin: manual
     url: https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/informe-anual/informe-anual-2020.html
     license: Reutilización autorizada citando la fuente
-    downloaded_at: null
+    downloaded_at: 2026-11-29
     coverage:
       period: [2020, 2021]
       territories: [ESP]
       episodes: [covid19]
-    status: candidate
-    notes: En español; el capítulo 1 trata el impacto económico de la pandemia. Descarga manual.
+    status: active
+    notes: En español, 322 páginas; el capítulo 1 trata el impacto económico de la pandemia. Descargado a mano.
 
   - id: pactos_moncloa
     title: Los Pactos de la Moncloa (texto completo)

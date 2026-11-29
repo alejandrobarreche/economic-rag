@@ -11,4 +11,6 @@ data/index/
 data/traces/
 data/warehouse.duckdb*
 eval/runs/
+bandeja/
 # Archivos de data/raw/ de más de 20 MB (los añade `memoria fetch`):
+data/raw/imf_weo/dataset_2026-11-29T19_46_46.009487014Z_DEFAULT_INTEGRATION_IMF.RES_WEO_9.0.0.csv
