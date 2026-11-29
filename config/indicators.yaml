@@ -56,6 +56,17 @@ indicators:
     weight_indicator: null
     synonyms_es: [inflacion, tasa de inflacion, ipc, indice de precios al consumo, subida de precios]
 
+  - id: cpi_index
+    name_es: Nivel del índice de precios
+    description_es: Nivel del índice de precios al consumo; su variación anual es la inflación.
+    measure: index
+    price_basis: not_applicable
+    unit: índice
+    base_year: null
+    aggregation: source_only
+    weight_indicator: null
+    synonyms_es: [nivel de precios, nivel general de precios]
+
   - id: unemployment_rate
     name_es: Tasa de desempleo
     description_es: Porcentaje de la población activa sin empleo.
@@ -99,6 +110,17 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [importaciones, importaciones de bienes y servicios, compras al exterior]
+
+  - id: trade_gdp
+    name_es: Comercio exterior sobre el PIB
+    description_es: Suma de exportaciones e importaciones de bienes y servicios en porcentaje del PIB.
+    measure: ratio
+    price_basis: not_applicable
+    unit: "% del PIB"
+    base_year: null
+    aggregation: source_only
+    weight_indicator: null
+    synonyms_es: [comercio exterior, comercio internacional, apertura comercial, grado de apertura]
 
   - id: population
     name_es: Población

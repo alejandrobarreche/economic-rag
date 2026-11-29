@@ -67,6 +67,22 @@ def test_conflicts_respect_tolerance(con: duckdb.DuckDBPyConnection) -> None:
     assert conflicts[0].rel_diff > 0.01
 
 
+def test_conflicts_ignore_different_units() -> None:
+    def row(source: str, value: float, unit: str, base: int) -> DataRow:
+        return DataRow(
+            indicator_id="gdp_real_pc", territory="ESP", period="2020", value=value,
+            unit=unit, price_basis="real", base_year=base, source_id=source,
+        )  # fmt: skip
+
+    rows = [
+        row("maddison", 16390.0, "dólares internacionales de 2011", 2011),
+        row("eurostat", 23640.0, "euros de 2020", 2020),
+        row("eurostat_bis", 25000.0, "euros de 2020", 2020),
+    ]
+    conflicts = queries.detect_conflicts(rows, rel_tolerance=0.01)
+    assert [{v.source_id for v in c.values} for c in conflicts] == [{"eurostat", "eurostat_bis"}]
+
+
 def test_aggregate_with_members(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
     result = queries.aggregate(con, catalog, "gdp_real", "EMU", 2015, 2016)
     by_period = {r.row.period: r.row.value for r in result.rows}

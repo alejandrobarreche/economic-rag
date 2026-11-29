@@ -42,7 +42,11 @@ def normalize_whitespace(text: str) -> str:
 
 
 class _HTMLToMarkdown(HTMLParser):
-    """Convierte HTML a texto plano conservando los títulos como encabezados Markdown."""
+    """Convierte HTML a texto plano conservando los títulos como encabezados Markdown.
+
+    Guarda aparte lo que está dentro de ``<main>``: en las páginas web es el contenido
+    sin menús, buscadores ni avisos de cookies.
+    """
 
     BLOCK: ClassVar[set[str]] = {
         "p",
@@ -56,43 +60,73 @@ class _HTMLToMarkdown(HTMLParser):
         "ol",
         "blockquote",
     }
-    SKIP: ClassVar[set[str]] = {"script", "style", "head", "nav", "footer", "noscript"}
+    SKIP: ClassVar[set[str]] = {
+        "script",
+        "style",
+        "head",
+        "nav",
+        "footer",
+        "noscript",
+        "aside",
+        "form",
+        "button",
+        "svg",
+        "select",
+        "template",
+    }
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
+        self.main_parts: list[str] = []
         self._skip = 0
+        self._main = 0
+
+    def _emit(self, text: str) -> None:
+        self.parts.append(text)
+        if self._main:
+            self.main_parts.append(text)
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag == "main":
+            self._main += 1
         if tag in self.SKIP:
             self._skip += 1
         elif re.fullmatch(r"h[1-6]", tag):
-            self.parts.append("\n\n" + "#" * int(tag[1]) + " ")
+            self._emit("\n\n" + "#" * int(tag[1]) + " ")
         elif tag == "li":
-            self.parts.append("\n- ")
+            self._emit("\n- ")
         elif tag in self.BLOCK:
-            self.parts.append("\n\n" if tag != "br" else "\n")
+            self._emit("\n\n" if tag != "br" else "\n")
 
     def handle_endtag(self, tag: str) -> None:
         if tag in self.SKIP:
             self._skip = max(0, self._skip - 1)
         elif re.fullmatch(r"h[1-6]", tag) or tag in self.BLOCK:
-            self.parts.append("\n\n")
+            self._emit("\n\n")
+        if tag == "main":
+            self._main = max(0, self._main - 1)
 
     def handle_data(self, data: str) -> None:
         if not self._skip:
-            self.parts.append(re.sub(r"\s+", " ", data))
+            self._emit(re.sub(r"\s+", " ", data))
 
     def text(self) -> str:
-        return "".join(self.parts)
+        main = "".join(self.main_parts)
+        return main if main.strip() else "".join(self.parts)
+
+
+# Líneas que quedan vacías al quitar menús: viñetas o encabezados sin texto.
+EMPTY_LINE_RE = re.compile(r"^\s*(?:-|#{1,6}|×)\s*$")
 
 
 def html_to_markdown(html: str) -> str:
-    """HTML → texto con encabezados Markdown."""
+    """HTML → texto con encabezados Markdown; solo el ``<main>`` si la página lo tiene."""
     parser = _HTMLToMarkdown()
     parser.feed(html)
     parser.close()
-    return parser.text()
+    lines = [line for line in parser.text().split("\n") if not EMPTY_LINE_RE.match(line)]
+    return "\n".join(lines)
 
 
 def split_front_matter(text: str) -> tuple[dict, str]:

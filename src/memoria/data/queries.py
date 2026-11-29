@@ -188,12 +188,18 @@ def aggregate(
 
 
 def detect_conflicts(rows: list[DataRow], rel_tolerance: float) -> list[Conflict]:
-    """Discrepancias entre fuentes para el mismo indicador, territorio y periodo."""
-    grouped: dict[tuple[str, str, str], dict[str, float]] = defaultdict(dict)
+    """Discrepancias entre fuentes para el mismo indicador, territorio y periodo.
+
+    Solo se comparan valores con la misma unidad y el mismo año base: dos fuentes que
+    publican el PIB por habitante en dólares de 2011 y en euros de 2020 no discrepan,
+    miden cosas distintas.
+    """
+    grouped: dict[tuple, dict[str, float]] = defaultdict(dict)
     for row in rows:
-        grouped[(row.indicator_id, row.territory, row.period)].setdefault(row.source_id, row.value)
+        key = (row.indicator_id, row.territory, row.period, row.unit, row.base_year or 0)
+        grouped[key].setdefault(row.source_id, row.value)
     conflicts = []
-    for (indicator_id, territory, period), by_source in sorted(grouped.items()):
+    for (indicator_id, territory, period, _unit, _base), by_source in sorted(grouped.items()):
         if len(by_source) < 2:
             continue
         values = list(by_source.values())

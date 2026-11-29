@@ -49,6 +49,16 @@ def test_html_to_markdown_keeps_headings() -> None:
     assert "alert" not in text and "x{}" not in text
 
 
+def test_html_to_markdown_prefers_main() -> None:
+    text = html_to_markdown(
+        "<body><div>Menú<ul><li></li><li>Inicio</li></ul></div><main><h1>Ensayo</h1>"
+        "<h5></h5><p>Contenido.</p><form>Buscar</form></main><div>Cookies</div></body>"
+    )
+    assert "# Ensayo" in text and "Contenido." in text
+    assert "Menú" not in text and "Cookies" not in text and "Buscar" not in text
+    assert not [line for line in text.splitlines() if line.strip() in {"-", "#####"}]
+
+
 def test_text_adapter_latin1(tmp_path: Path, catalog: Catalog) -> None:
     (tmp_path / "a.txt").write_bytes("Política económica\r\n\r\n\r\n\r\nfin".encode("latin-1"))
     source = SourceRecord(
@@ -127,7 +137,7 @@ def test_ingest_writes_interim_and_warehouse(project_root: Path) -> None:
         assert con.execute("SELECT count(*) FROM observations").fetchone()[0] == 12 + 27 + 3
         assert con.execute("SELECT count(*) FROM documents").fetchone()[0] == 2
         assert con.execute("SELECT count(*) FROM sources").fetchone()[0] == 4
-        assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 10
+        assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 12
         assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 20
     finally:
         con.close()

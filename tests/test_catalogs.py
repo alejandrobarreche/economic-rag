@@ -10,7 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def test_real_catalog_loads() -> None:
     catalog = load_catalog(REPO_ROOT)
-    assert len(catalog.indicators) == 10
+    assert len(catalog.indicators) == 12
     assert {"ESP", "WLD", "EMU", "EUU", "EUROPE", "ASIA"} <= {t.code for t in catalog.territories}
     assert len(catalog.episodes) == 9
     assert catalog.find_indicator("renta por habitante").id == "gdp_real_pc"
