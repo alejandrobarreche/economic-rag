@@ -32,7 +32,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Datos numéricos | DuckDB; las cifras salen siempre de plantillas SQL, nunca del LLM |
 | Texto | Fragmentos con `RecursiveCharacterTextSplitter`, embeddings locales, Qdrant local y BM25 combinados con RRF |
 | Embeddings | Locales con sentence-transformers (`intfloat/multilingual-e5-base` por defecto) |
-| PDF | Docling, con OCR para escaneados; el LLM no interviene en la ingesta |
+| PDF | Docling, con OCR para escaneados; comparado con Marker y MinerU en `docs/experimentos/pdf-extractores.md` |
 | LLM | Uno solo, detrás de una interfaz; solo interpreta la pregunta y redacta |
 | Cifras en la respuesta | El LLM escribe marcadores `{{E3:ESP:2015}}` y el código pone el valor real |
 | Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
