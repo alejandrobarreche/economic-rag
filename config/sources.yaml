@@ -516,16 +516,16 @@ sources:
     publisher: Banco de España (2017)
     kind: document
     format: pdf
-    origin: manual
-    url: https://repositorio.bde.es/handle/123456789/15112
+    origin: download
+    url: https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/InformacionInteres/ReestructuracionSectorFinanciero/Arc/Fic/InformeCrisis_Completo_web.pdf
     license: Reutilización autorizada citando la fuente
-    downloaded_at: null
+    downloaded_at: 2026-11-29
     coverage:
       period: [2000, 2014]
       territories: [ESP]
       episodes: [gfc_2008, euro_debt_crisis]
-    status: candidate
-    notes: En español. La web del Banco de España falla con descargas automáticas; hay que bajarlo a mano.
+    status: active
+    notes: En español. Antecedentes (2000-2007), inicio (2008-2011), agravamiento (2012-2013) y normalización (2014).
 
   - id: bde_informe_anual_2020
     title: Informe Anual 2020
@@ -548,13 +548,16 @@ sources:
     publisher: Presidencia del Gobierno (1977)
     kind: document
     format: pdf
-    origin: manual
-    url: https://www.mpr.gob.es/servicios2/publicaciones/vol17/descarga/Coleccion-Informe-17-Los-Pactos-de-la-Moncloa.pdf
-    license: Reutilización autorizada citando la fuente
-    downloaded_at: null
+    origin: download
+    url: https://transicion.org/60hitos/TextoIntegroPactosMoncloa.pdf
+    license: Texto oficial de 1977 reproducido por la Fundación Transición Española
+    downloaded_at: 2026-11-29
     coverage:
       period: [1977, 1978]
       territories: [ESP]
       episodes: [oil_crises_stagflation]
-    status: candidate
-    notes: En español. Respuesta española a la crisis del petróleo y la inflación. La web devuelve HTML a las descargas automáticas.
+    status: active
+    notes: >-
+      En español, 46 páginas: criterios del 9 de octubre y acuerdo del 27 de octubre de 1977.
+      Respuesta española a la crisis del petróleo y la inflación. Copia de la Fundación
+      Transición Española; la edición de la Biblioteca Cervantes bloquea las descargas automáticas.
