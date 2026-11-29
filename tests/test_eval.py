@@ -1,0 +1,60 @@
+"""``memoria eval`` sobre el proyecto de test."""
+
+from __future__ import annotations
+
+import csv
+import shutil
+from pathlib import Path
+
+from memoria.config import get_settings
+from memoria.contracts import EvalRun
+from memoria.eval.metrics import status_matches
+from memoria.eval.run import run_eval
+
+
+def _copy_project(project_root: Path, tmp_path: Path) -> Path:
+    target = tmp_path / "copia"
+    shutil.copytree(project_root, target, ignore=shutil.ignore_patterns("traces"))
+    return target
+
+
+def test_eval_appends_row(project_root: Path, tmp_path: Path) -> None:
+    root = _copy_project(project_root, tmp_path)
+    settings = get_settings(["pipeline.save_traces=false"], root=root)
+    run = run_eval(settings, overrides=["pipeline.save_traces=false"])
+    assert run.n_questions == 18
+    assert run.metrics.type_accuracy == 1.0
+    traps = {r.id: r for r in run.results if r.id.startswith("trampa")}
+    assert traps["trampa_01"].status == "insufficient" and traps["trampa_01"].llm_calls == 0
+    assert traps["trampa_09"].status == "partial"
+    assert traps["trampa_10"].status == "partial"
+    assert run.metrics.citation_validity == 1.0 and run.metrics.number_verification == 1.0
+
+    rows = list(csv.DictReader((root / "eval" / "experiments.csv").open(encoding="utf-8")))
+    assert len(rows) == 1
+    assert rows[0]["run_id"] == run.run_id
+    assert rows[0]["overrides"] == "pipeline.save_traces=false"
+    assert rows[0]["llm_provider"] == "fake"
+    detail = root / "eval" / "runs" / f"{run.run_id}.json"
+    assert EvalRun.model_validate_json(detail.read_text(encoding="utf-8")).run_id == run.run_id
+
+    run_eval(settings, subset="trampa")
+    rows = list(csv.DictReader((root / "eval" / "experiments.csv").open(encoding="utf-8")))
+    assert len(rows) == 2 and rows[1]["n_questions"] == "10"
+
+
+def test_eval_without_index(fresh_project: Path) -> None:
+    settings = get_settings(["llm.provider=none", "pipeline.save_traces=false"], root=fresh_project)
+    run = run_eval(settings)
+    by_id = {r.id: r for r in run.results}
+    assert by_id["trampa_01"].status == "insufficient"
+    assert by_id["trampa_01"].status_ok
+    assert by_id["anexo_04"].status == "no_index"
+    assert by_id["anexo_04"].type_ok
+    assert run.evidence_only
+
+
+def test_status_matches_evidence_only() -> None:
+    assert status_matches("evidence_only", "complete")
+    assert status_matches("evidence_only", "partial")
+    assert not status_matches("evidence_only", "insufficient")

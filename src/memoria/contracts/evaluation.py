@@ -1,0 +1,97 @@
+"""Banco de preguntas (``eval/questions.yaml``) y resultados de ``memoria eval``."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+from pydantic import Field
+
+from memoria.contracts.base import Contract
+from memoria.contracts.query import QuestionType
+
+
+class ExpectedStatus(StrEnum):
+    """Estado esperado de la respuesta."""
+
+    complete = "complete"
+    partial = "partial"
+    insufficient = "insufficient"
+
+
+class EvalQuestion(Contract):
+    """Pregunta del banco de evaluación."""
+
+    id: str = Field(description="Identificador estable")
+    question: str = Field(description="Pregunta")
+    tags: list[str] = Field(default_factory=list, description="Etiquetas (anexo, trampa…)")
+    expected_status: ExpectedStatus = Field(description="Estado esperado")
+    expected_type: QuestionType = Field(description="Tipo de pregunta esperado")
+    expected_indicators: list[str] = Field(default_factory=list, description="Indicadores")
+    expected_territories: list[str] = Field(default_factory=list, description="Territorios")
+    expected_period: tuple[int, int] | None = Field(default=None, description="Periodo")
+    expected_sources: list[str] = Field(
+        default_factory=list, description="Fuentes que deberían aparecer entre las evidencias"
+    )
+    notes: str = Field(default="", description="Notas")
+
+
+class EvalQuestionSet(Contract):
+    """Contenido de ``eval/questions.yaml``."""
+
+    questions: list[EvalQuestion] = Field(description="Preguntas")
+
+
+class EvalQuestionResult(Contract):
+    """Resultado de una pregunta."""
+
+    id: str = Field(description="Pregunta")
+    question: str = Field(description="Texto")
+    status: str = Field(description="Estado obtenido, no_index (sin índice) o error")
+    expected_status: ExpectedStatus = Field(description="Estado esperado")
+    status_ok: bool | None = Field(default=None, description="Estado correcto (None: sin índice)")
+    plan_type: str | None = Field(default=None, description="Tipo del plan")
+    type_ok: bool | None = Field(default=None, description="Tipo correcto")
+    retrieval_hit: bool | None = Field(
+        default=None, description="Alguna fuente esperada entre las evidencias"
+    )
+    claims: int = Field(default=0, description="Afirmaciones del primer borrador")
+    citation_valid: int = Field(default=0, description="Afirmaciones con citas válidas")
+    numbers_valid: int = Field(default=0, description="Afirmaciones con cifras verificadas")
+    latency_s: float = Field(default=0.0, description="Tiempo de respuesta")
+    llm_calls: int = Field(default=0, description="Llamadas al LLM")
+    input_tokens: int = Field(default=0, description="Tokens de entrada")
+    output_tokens: int = Field(default=0, description="Tokens de salida")
+    trace_id: str | None = Field(default=None, description="Traza")
+    error: str | None = Field(default=None, description="Error, si lo hubo")
+
+
+class EvalMetrics(Contract):
+    """Métricas agregadas de una ejecución."""
+
+    status_accuracy: float | None = Field(description="Estado obtenido igual al esperado")
+    type_accuracy: float | None = Field(description="Tipo del plan igual al esperado")
+    retrieval_hit: float | None = Field(description="Fuente esperada entre las evidencias")
+    citation_validity: float | None = Field(description="Afirmaciones con citas válidas")
+    number_verification: float | None = Field(description="Afirmaciones con cifras verificadas")
+    mean_latency_s: float | None = Field(description="Latencia media")
+    llm_calls: int = Field(description="Llamadas al LLM")
+    input_tokens: int = Field(description="Tokens de entrada")
+    output_tokens: int = Field(description="Tokens de salida")
+
+
+class EvalRun(Contract):
+    """Ejecución completa de ``memoria eval`` (``eval/runs/<run_id>.json``)."""
+
+    run_id: str = Field(description="Identificador de la ejecución")
+    timestamp: str = Field(description="Fecha y hora UTC (ISO 8601)")
+    git_commit: str = Field(description="Commit del código")
+    settings_hash: str = Field(description="Hash de la configuración")
+    index_hash: str = Field(description="Hash del índice")
+    overrides: list[str] = Field(default_factory=list, description="Sobrescrituras --set")
+    interpreter: str = Field(description="Intérprete usado")
+    llm_provider: str = Field(description="Proveedor del LLM")
+    llm_model: str | None = Field(default=None, description="Modelo del LLM")
+    evidence_only: bool = Field(description="Ejecutado sin LLM (--evidence-only)")
+    n_questions: int = Field(description="Preguntas evaluadas")
+    metrics: EvalMetrics = Field(description="Métricas")
+    results: list[EvalQuestionResult] = Field(description="Detalle por pregunta")

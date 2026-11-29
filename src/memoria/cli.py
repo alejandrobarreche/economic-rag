@@ -181,3 +181,67 @@ def ask(
     console.print(Markdown(answer.markdown))
     if settings.pipeline.save_traces:
         console.print(f"[dim]Traza: {trace_path(settings, trace)}[/]")
+
+
+@app.command(name="eval")
+def eval_command(
+    subset: str | None = typer.Option(None, "--subset", help="Solo preguntas con esta etiqueta"),
+    overrides: list[str] | None = SetOption,
+) -> None:
+    """Banco de preguntas; añade una fila a eval/experiments.csv."""
+    from memoria.eval.run import run_eval
+
+    settings = _settings(overrides)
+    run = run_eval(settings, subset=subset, overrides=overrides)
+    metrics = Table(title=f"Evaluación {run.run_id} ({run.n_questions} preguntas)")
+    metrics.add_column("Métrica")
+    metrics.add_column("Valor", justify="right")
+    for name, value in run.metrics.model_dump().items():
+        metrics.add_row(name, "—" if value is None else str(value))
+    console.print(metrics)
+    if run.evidence_only:
+        console.print("[yellow]Sin LLM: ejecutado en modo --evidence-only.[/]")
+    failing = [r for r in run.results if r.status_ok is False or r.type_ok is False]
+    pending = [r for r in run.results if r.status == "no_index"]
+    if failing:
+        table = Table(title="Preguntas que fallan")
+        for col in ("Id", "Estado", "Esperado", "Tipo", "Tipo OK"):
+            table.add_column(col)
+        for r in failing:
+            table.add_row(
+                r.id, r.status, r.expected_status.value, r.plan_type or "—", str(r.type_ok)
+            )
+        console.print(table)
+    if pending:
+        console.print(f"[yellow]Sin índice:[/] {', '.join(r.id for r in pending)}")
+
+
+@app.command()
+def coverage(
+    indicator: str | None = typer.Option(None, "--indicator", help="Solo este indicador"),
+) -> None:
+    """Cobertura indicador × territorio: primer y último año, observaciones y fuentes."""
+    from memoria.data.queries import coverage as coverage_rows
+    from memoria.data.store import WarehouseNotFoundError, connect
+
+    settings = _settings()
+    try:
+        con = connect(settings)
+    except WarehouseNotFoundError as exc:
+        _fail(str(exc))
+        return
+    try:
+        rows = coverage_rows(con, indicator)
+    finally:
+        con.close()
+    if not rows:
+        console.print("Sin datos ingeridos todavía.")
+        return
+    table = Table(title="Cobertura")
+    for col in ("Indicador", "Territorio", "Desde", "Hasta", "Obs.", "Fuentes"):
+        table.add_column(col)
+    for r in rows:
+        table.add_row(
+            r.indicator_id, r.territory, str(r.first_year), str(r.last_year), str(r.n), r.sources
+        )
+    console.print(table)

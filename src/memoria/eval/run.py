@@ -1,0 +1,122 @@
+"""``memoria eval``: ejecuta el banco de preguntas y registra el experimento."""
+
+from __future__ import annotations
+
+import csv
+import subprocess
+import time
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+
+import yaml
+
+from memoria.config import Settings, index_hash, load_catalog, settings_hash
+from memoria.contracts import EvalQuestion, EvalQuestionResult, EvalQuestionSet, EvalRun
+from memoria.data.store import WarehouseNotFoundError
+from memoria.eval.metrics import NO_INDEX, aggregate_metrics, question_result
+from memoria.indexing.run import IndexNotFoundError
+from memoria.pipeline.interpret import HeuristicInterpreter
+from memoria.pipeline.run import answer_question
+
+CSV_COLUMNS = [
+    "run_id", "timestamp", "git_commit", "settings_hash", "index_hash", "overrides",
+    "interpreter", "llm_provider", "llm_model", "n_questions", "status_accuracy",
+    "type_accuracy", "retrieval_hit", "citation_validity", "number_verification",
+    "mean_latency_s", "llm_calls", "input_tokens", "output_tokens",
+]  # fmt: skip
+
+
+def load_questions(settings: Settings, subset: str | None = None) -> list[EvalQuestion]:
+    """Preguntas de ``eval/questions.yaml``, opcionalmente filtradas por etiqueta."""
+    path = settings.paths.eval / "questions.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    questions = EvalQuestionSet.model_validate(data).questions
+    return [q for q in questions if subset is None or subset in q.tags]
+
+
+def git_commit(root: Path) -> str:
+    """Commit corto actual, o cadena vacía si no hay repositorio."""
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return out.stdout.strip()
+
+
+def run_eval(
+    settings: Settings, *, subset: str | None = None, overrides: list[str] | None = None
+) -> EvalRun:
+    """Ejecuta el banco. Sin LLM (``llm.provider: none``) usa el modo solo evidencias."""
+    catalog = load_catalog(settings.root)
+    evidence_only = settings.llm.provider == "none"
+    results: list[EvalQuestionResult] = []
+    for question in load_questions(settings, subset):
+        start = time.perf_counter()
+        try:
+            _, trace = answer_question(
+                question.question, settings, evidence_only=evidence_only, catalog=catalog
+            )
+        except (IndexNotFoundError, WarehouseNotFoundError) as exc:
+            plan = HeuristicInterpreter(settings).interpret(question.question, catalog)
+            results.append(
+                EvalQuestionResult(
+                    id=question.id,
+                    question=question.question,
+                    status=NO_INDEX,
+                    expected_status=question.expected_status,
+                    plan_type=plan.type.value,
+                    type_ok=plan.type == question.expected_type,
+                    error=str(exc),
+                )
+            )
+            continue
+        results.append(question_result(question, trace, time.perf_counter() - start))
+
+    now = datetime.now(UTC)
+    run = EvalRun(
+        run_id=f"{now:%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}",
+        timestamp=now.isoformat(timespec="seconds"),
+        git_commit=git_commit(settings.root),
+        settings_hash=settings_hash(settings),
+        index_hash=index_hash(settings),
+        overrides=list(overrides or []),
+        interpreter=settings.pipeline.interpreter,
+        llm_provider=settings.llm.provider,
+        llm_model=settings.llm.model,
+        evidence_only=evidence_only,
+        n_questions=len(results),
+        metrics=aggregate_metrics(results),
+        results=results,
+    )
+    save_run(settings, run)
+    return run
+
+
+def save_run(settings: Settings, run: EvalRun) -> Path:
+    """Guarda el detalle en ``eval/runs/`` y añade una fila a ``eval/experiments.csv``."""
+    runs_dir = settings.paths.eval / "runs"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    detail = runs_dir / f"{run.run_id}.json"
+    detail.write_text(run.model_dump_json(indent=2), encoding="utf-8")
+
+    csv_path = settings.paths.eval / "experiments.csv"
+    new_file = not csv_path.exists() or csv_path.stat().st_size == 0
+    row = {
+        **run.model_dump(include=set(CSV_COLUMNS)),
+        **run.metrics.model_dump(),
+        "overrides": ";".join(run.overrides),
+        "llm_model": run.llm_model or "",
+    }
+    with csv_path.open("a", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+        if new_file:
+            writer.writeheader()
+        writer.writerow({k: "" if row.get(k) is None else row[k] for k in CSV_COLUMNS})
+    return detail

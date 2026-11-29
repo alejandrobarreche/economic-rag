@@ -35,6 +35,14 @@ from memoria.contracts.catalog import (
     normalize_text,
 )
 from memoria.contracts.documents import Chunk, Document, PageSpan
+from memoria.contracts.evaluation import (
+    EvalMetrics,
+    EvalQuestion,
+    EvalQuestionResult,
+    EvalQuestionSet,
+    EvalRun,
+    ExpectedStatus,
+)
 from memoria.contracts.evidence import (
     Citation,
     Conflict,
@@ -91,6 +99,8 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     SemanticCheckResult,
     Answer,
     Trace,
+    EvalQuestionSet,
+    EvalRun,
 )
 
 __all__ = [
@@ -117,10 +127,16 @@ __all__ = [
     "Draft",
     "DraftInput",
     "EpisodeDef",
+    "EvalMetrics",
+    "EvalQuestion",
+    "EvalQuestionResult",
+    "EvalQuestionSet",
+    "EvalRun",
     "Evidence",
     "EvidenceForLLM",
     "EvidenceKind",
     "EvidenceSet",
+    "ExpectedStatus",
     "Frequency",
     "GateDecision",
     "GateStatus",

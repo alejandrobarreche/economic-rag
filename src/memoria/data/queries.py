@@ -219,3 +219,32 @@ DOCUMENT_TITLES_SQL = "SELECT doc_id, title FROM documents"
 def document_titles(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
     """Título de cada documento ingerido."""
     return dict(con.execute(DOCUMENT_TITLES_SQL).fetchall())
+
+
+COVERAGE_SQL = """
+SELECT indicator_id, territory, min(year) AS first_year, max(year) AS last_year,
+       count(*) AS n, string_agg(DISTINCT source_id, ', ' ORDER BY source_id) AS sources
+FROM observations
+WHERE (CAST(? AS VARCHAR) IS NULL OR indicator_id = CAST(? AS VARCHAR))
+GROUP BY indicator_id, territory
+ORDER BY indicator_id, territory
+""".strip()
+
+
+@dataclass
+class CoverageRow:
+    """Cobertura de un indicador en un territorio."""
+
+    indicator_id: str
+    territory: str
+    first_year: int
+    last_year: int
+    n: int
+    sources: str
+
+
+def coverage(con: duckdb.DuckDBPyConnection, indicator: str | None = None) -> list[CoverageRow]:
+    """Indicador × territorio con primer y último año, observaciones y fuentes."""
+    return [
+        CoverageRow(*row) for row in con.execute(COVERAGE_SQL, [indicator, indicator]).fetchall()
+    ]
