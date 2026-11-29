@@ -111,6 +111,8 @@ sources:
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=5000&date=1960:2025", filename: sl_uem_totl_zs.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
     license: CC BY 4.0
     downloaded_at: 2026-11-29
@@ -135,11 +137,15 @@ sources:
         SL.UEM.TOTL.ZS: unemployment_rate
         GC.DOD.TOTL.GD.ZS: public_debt_gdp
         NE.TRD.GNFS.ZS: trade_gdp
+        NE.EXP.GNFS.CD: exports_gs
+        NE.IMP.GNFS.CD: imports_gs
         SP.POP.TOTL: population
       unit_overrides:
         gdp_nominal: millones de dólares corrientes
         gdp_real: millones de dólares constantes de 2015
         gdp_real_pc: dólares constantes de 2015 por habitante
+        exports_gs: millones de dólares corrientes
+        imports_gs: millones de dólares corrientes
         unemployment_rate: "% de la población activa (estimación de la OIT)"
         public_debt_gdp: "% del PIB (deuda del gobierno central)"
       base_years:
@@ -149,6 +155,8 @@ sources:
       value_scale:
         gdp_nominal: 0.000001
         gdp_real: 0.000001
+        exports_gs: 0.000001
+        imports_gs: 0.000001
         population: 0.001
     notes: >-
       API v2 del Banco Mundial, un archivo por indicador. Incluye los agregados WLD

@@ -1,6 +1,6 @@
 source_id: wb_wdi
 url: https://datatopics.worldbank.org/world-development-indicators/
-downloaded_at: '2026-11-29T19:28:18.378406Z'
+downloaded_at: '2026-11-29T19:38:53.301473Z'
 files:
 - name: ny_gdp_mktp_cd.json
   url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025
@@ -38,3 +38,11 @@ files:
   url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025
   sha256: 9b1c39b6324bb0fb70a4c622629985a124ee00f188cf7c41fc49891e8b737690
   bytes: 289297
+- name: ne_exp_gnfs_cd.json
+  url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025
+  sha256: 6d04b937befc7707c79ae3ab707b1df0baf0d945a7756e9330a5c7b30056991b
+  bytes: 339976
+- name: ne_imp_gnfs_cd.json
+  url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025
+  sha256: 121d134ade317c66f72d4ae942a9aaeec720f42adc3b83a4eede6dfb1f64cb8f
+  bytes: 339947
