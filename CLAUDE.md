@@ -45,16 +45,17 @@ memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria coverage                         # Cobertura indicador × territorio × periodo
-memoria docs                             # Regenera docs/fuentes.md, docs/cobertura.md y docs/schemas/
+memoria docs                             # Regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
+memoria diagram [--set …]                # Diagrama Mermaid del flujo con esa configuración
 pytest                                   # Tests
 ruff check --fix . && ruff format .      # Lint y formato
 ```
 
-`index`, `ask` y `eval` aceptan `--set clave.anidada=valor` para sobrescribir `config/settings.yaml` sin editarlo.
+`index`, `ask`, `eval` y `diagram` aceptan `--set clave.anidada=valor` para sobrescribir `config/settings.yaml` sin editarlo.
 
 ## Arquitectura
 
-La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en formato largo). Las preguntas pasan por 7 etapas en `src/memoria/pipeline/`: interpretar, validar, recuperar, puerta de suficiencia, redactar, verificar y ensamblar. Solo interpretar y redactar llaman al LLM.
+La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en formato largo). Las preguntas pasan por 7 etapas en `src/memoria/pipeline/`: interpretar, validar, recuperar, puerta de suficiencia, redactar, verificar y ensamblar. Llaman al LLM: redactar, la comprobación semántica de verificar (`pipeline.semantic_check`, activada) e interpretar solo con `pipeline.interpreter: llm`.
 
 | Ruta | Qué contiene |
 |---|---|
@@ -102,7 +103,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 
 - El entorno es conda + pip: las dependencias se declaran solo en `pyproject.toml` y se instalan con `pip install -e`; no uses `uv`, `poetry` ni `conda install` para paquetes del proyecto.
 - Cada comando de Claude Code arranca en un shell nuevo sin el entorno activado: ejecuta con `conda run -n economic-rag --no-capture-output <comando>`.
-- `docs/fuentes.md`, `docs/cobertura.md` y `docs/schemas/` se generan: tras cambiar un contrato, un catálogo o una fuente, ejecuta `memoria docs`.
+- `docs/fuentes.md`, `docs/cobertura.md`, `docs/schemas/` y `docs/diagramas/` se generan: tras cambiar un contrato, un catálogo, una fuente o `settings.yaml`, ejecuta `memoria docs`.
 - Los modelos e5 necesitan los prefijos `query: ` y `passage: `; los aplica `indexing/embeddings.py` desde la configuración.
 - Docling y sentence-transformers descargan modelos de varios cientos de MB la primera vez.
 - Con `llm.provider: none`, `memoria ask` solo funciona con `--evidence-only`.

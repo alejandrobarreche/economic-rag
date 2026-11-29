@@ -37,6 +37,8 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
 | Cambios de configuración | Un solo `config/settings.yaml`; cada índice se guarda con el hash de su configuración |
 | Experimentos | Con `--set clave=valor`, sin ramas; las ramas `exp/…` solo cuando cambia el código |
+| Verificación | 8 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
+| Licencias | Uso privado y no comercial: vale cualquier dato obtenido; la licencia se anota solo como procedencia |
 | Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
 
 ## Decisiones pendientes
@@ -44,9 +46,8 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Decisión | Se cierra en | Criterio |
 |---|---|---|
 | Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo |
-| Fuentes concretas | Fase 1 | Cobertura del anexo, licencia, procedencia clara |
+| Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
 | Definición de «Europa» y «Asia» | Fase 1 | Usar agregados de la fuente si existen; si no, lista de miembros y método explícitos |
-| Verificación semántica con una tercera llamada al LLM | Antes de la Fase 5 | Consultar al profesor si encaja en «interpretar y redactar» |
 | Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
 | Interfaz (Streamlit, Chainlit o Gradio) | Fase 7 | La que muestre mejor las evidencias con menos código |
 
@@ -69,7 +70,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 
 ## Fase 1 · Fuentes
 
-**Objetivo**: decidir qué entra, con licencia y cobertura.
+**Objetivo**: decidir qué entra, con su procedencia y cobertura.
 
 **Tareas**
 1. Datos estadísticos. Candidatas a comprobar: Maddison Project (PIB por habitante a largo plazo), Jordà-Schularick-Taylor Macrohistory (desde 1870, incluye España), Banco Mundial, FMI, Eurostat y FRED.
@@ -117,7 +118,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 1. Prompts de interpretación y redacción en `config/prompts/`.
 2. Calibrar los umbrales de la puerta de suficiencia.
 3. Respuestas parciales y detección de conflictos entre fuentes.
-4. Decidir la verificación semántica según la respuesta del profesor.
+4. Medir la comprobación semántica: cuántas afirmaciones rechaza, si los rechazos son correctos y cuánto añade de latencia.
 
 **Terminada cuando**: todas las preguntas trampa devuelven el estado esperado y ninguna cifra sale sin marcador o cita.
 

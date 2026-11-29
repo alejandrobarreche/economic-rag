@@ -55,18 +55,20 @@ flowchart TD
     G -->|insufficient: 0 llamadas| A
     G -->|--evidence-only| A
     G --> D[5 · Redactar<br/>Draft con marcadores]
-    D --> VE[6 · Verificar<br/>8 comprobaciones]
+    D --> VE[6a · Verificar en código<br/>8 comprobaciones]
     VE -->|falla: 1 reintento| D
-    VE --> A[7 · Ensamblar<br/>Answer + Trace]
+    VE -->|pasa| VS[6b · Comprobación semántica<br/>¿la evidencia respalda cada afirmación?]
+    VS -->|unsupported: reintento| D
+    VS --> A[7 · Ensamblar<br/>Answer + Trace]
     A --> OUT([Respuesta con citas, tablas,<br/>huecos y fuentes])
 
     classDef llm fill:#fde2c8,stroke:#c46a1b,color:#000;
     classDef code fill:#dbe9f6,stroke:#2b6cb0,color:#000;
-    class D llm;
+    class D,VS llm;
     class I,V,R,G,VE,A code;
 ```
 
-En naranja, la única etapa que siempre usa el LLM (redactar). La interpretación usa reglas en código salvo que se elija `pipeline.interpreter: llm`. El resto es código. Detalle de cada etapa, contratos y ejemplo completo en [`flujo-respuesta.md`](flujo-respuesta.md).
+En naranja, las llamadas al LLM: redactar y la comprobación semántica (`pipeline.semantic_check`, activada; se puede apagar). La interpretación usa reglas en código salvo que se elija `pipeline.interpreter: llm`. El resto es código. El diagrama que sigue la configuración real, con los pasos apagados en gris, está en [`diagramas/flujo-respuesta.md`](diagramas/flujo-respuesta.md). Detalle de cada etapa, contratos y ejemplo completo en [`flujo-respuesta.md`](flujo-respuesta.md).
 
 ## 3. Componentes
 
@@ -80,9 +82,10 @@ En naranja, la única etapa que siempre usa el LLM (redactar). La interpretació
 | Herramienta de datos | `pipeline/data_tool.py`, `data/queries.py` | Plantillas SQL con parámetros enlazados, agregados (de la fuente o calculados con miembros y método), estadísticas y **detección de conflictos** entre fuentes |
 | Puerta de suficiencia | `pipeline/gate.py` | **Condición de parada**: sin evidencia suficiente no se llama al LLM y se responde con la frase de abstención |
 | Redacción | `pipeline/draft.py`, `pipeline/render.py` | El LLM escribe marcadores `{{E3:ESP:2015}}`; el código pone el valor real con formato español y añade las citas |
-| Verificación | `pipeline/verify.py` | **Validación del contexto**: citas existentes, marcadores resolubles, sin cifras literales, años y base de precios coherentes, subpreguntas cubiertas y conflictos declarados |
+| Verificación | `pipeline/verify.py`, `pipeline/draft.py` | **Validación del contexto**: citas existentes, marcadores resolubles, sin cifras literales, años y base de precios coherentes, subpreguntas cubiertas y conflictos declarados; después, el LLM juzga si la evidencia citada respalda cada afirmación |
 | Ensamblado | `pipeline/assemble.py` | Estado (`complete`, `partial`, `insufficient`, `evidence_only`), tablas con indicador, unidad, nominal/real, año base y fuente, «Lo que no puedo afirmar…» y «Fuentes» |
 | Trazas | `contracts/trace.py`, `pipeline/run.py` | Plan, evidencias, decisión de la puerta, borradores, verificaciones, llamadas al LLM (sin claves) y tiempos en `data/traces/` |
+| Diagramas | `diagrams.py` | Flujo en Mermaid generado desde `settings.yaml` (`memoria docs`, `memoria diagram`) |
 | Evaluación | `eval/`, `src/memoria/eval/` | Banco de preguntas (anexo y trampas), métricas y una fila por ejecución en `eval/experiments.csv` |
 
 ## 4. Trazabilidad

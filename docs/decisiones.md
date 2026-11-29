@@ -17,10 +17,11 @@
 | DuckDB para las cifras | SQL analítico embebido sobre Parquet, reproducible y con parámetros enlazados | SQLite, pandas en memoria, Postgres |
 | Docling para PDF, con OCR y sin LLM | Conserva estructura y páginas; OCR para escaneados. El enunciado prohíbe usar el LLM en la ingesta | PyMuPDF, pdfplumber, LLM multimodal |
 | De LangChain, solo los fragmentadores (`langchain-text-splitters`) | Fragmentadores probados sin arrastrar el resto del marco; el flujo queda explícito en nuestro código | LangChain completo, LlamaIndex |
+| Cualquier fuente de datos, sin filtrar por licencia | Uso privado y académico, nunca comercial; la licencia se anota en `sources.yaml` solo como procedencia | Limitarse a fuentes abiertas |
 | Sin Dify ni plataformas RAG externas | Requisito: ingesta, embeddings y recuperación deben estar en el repositorio y ser revisables | Dify, Flowise |
 | Marcadores `{{E3:ESP:2015}}` en lugar de cifras escritas por el LLM | Ninguna cifra procede del LLM: el código sustituye el valor real y la verificación rechaza cifras literales | Pedir al LLM que copie las cifras y comprobarlas después |
 | Puerta de suficiencia antes de llamar al LLM | Abstención fiable y barata (0 llamadas) cuando no hay evidencia | Dejar que el LLM decida si sabe responder |
-| Verificación en código; verificación semántica desactivada | Las 8 comprobaciones son deterministas. La semántica sería una tercera llamada: pendiente de confirmar con el profesor si encaja en «interpretar y redactar» | Verificación solo con el LLM |
+| Verificación en código y, después, comprobación semántica con el LLM (activada) | Las 8 comprobaciones en código detectan errores de forma (citas, cifras, años, base de precios); la semántica detecta afirmaciones bien citadas que la evidencia no dice. Solo se ejecuta si el código da el visto bueno y se apaga con `pipeline.semantic_check: false` | Solo código; solo el LLM |
 | Experimentos con `--set` y `eval/experiments.csv` | Una sola configuración; cada variante se prueba sin editar archivos y deja una fila comparable con su hash | Ramas o copias de la configuración |
 | Índice en `data/index/<hash de indexing>/` | Varias configuraciones de índice conviven y se reutilizan sin reconstruir | Un único índice que se sobrescribe |
 | Conda + pip con `pyproject.toml` (hatchling) | Entorno del curso; las dependencias viven en un solo sitio | uv, poetry |
@@ -43,19 +44,56 @@ Decisiones del encargo que se han ajustado al implementarlas.
 | `claim_has_citation` exige que una interpretación cite una evidencia de texto | Regla del prompt «las interpretaciones deben citar una fuente que las haga», comprobable en código | Sin comprobación |
 | Sin territorio en una pregunta con cifras se usa `WLD`; «PIB» a secas se interpreta como PIB real | Respuesta útil por defecto; los dos supuestos quedan visibles en el plan | Abstenerse |
 | `memoria eval` con `llm.provider: none` usa `--evidence-only`; `evidence_only` cuenta como `complete` o `partial` | El banco debe poder ejecutarse sin API | Exigir un LLM |
-| Coste por pregunta: 1 llamada en el caso normal con intérprete heurístico (2 con intérprete LLM) | Consecuencia de usar el intérprete heurístico por defecto | — |
+| Coste por pregunta: 2 llamadas en el caso normal (redactar y comprobar), 3 con intérprete LLM | Intérprete heurístico por defecto y comprobación semántica activada | — |
+| Diagrama del flujo generado desde `settings.yaml` (`docs/diagramas/`, `memoria diagram`) | Muestra en su sitio cada paso opcional, encendido o apagado, y cuántas llamadas al LLM supone; no se queda desfasado | Diagrama solo a mano |
 | JSON Schema con `"$comment"` como aviso de archivo generado | JSON no admite una línea de texto inicial | Archivo de aviso aparte |
 | Adaptador PDF escrito contra el código de Docling 2.154 (`PdfPipelineOptions(do_ocr=True)`, `export_to_markdown(page_no=…)`), sin ejecutarlo | Docling es un extra pesado (torch) no instalado en el entorno base; su test usa `importorskip` | Instalar Docling en la Fase 0 |
 | Ruff ignora `RUF001-003` (caracteres ambiguos en textos en español), `B008` (opciones de Typer) y `SIM905` | Falsos positivos para este proyecto | — |
 
-## 3. Limitaciones conocidas
+## 3. Decisiones a validar durante el trabajo
+
+Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba diga lo contrario. Cuando una se confirma o se cambia, se edita su fila, se mueve a la sección 1 y se apunta la fila de `eval/experiments.csv` que la respalda.
+
+### 3.1 Embeddings y almacenamiento
+
+| Tema | Punto de partida | Qué puede fallar | Cómo se comprueba | Cuándo | Si no sirve |
+|---|---|---|---|---|---|
+| Modelo que genera los embeddings | `intfloat/multilingual-e5-base`, local con sentence-transformers: 768 dimensiones, unos 1,1 GB la primera vez, en CPU o en la GPU del Mac (MPS). Prefijos `query: ` y `passage: `, vectores normalizados | Recuperación pobre cuando la pregunta es en español y el texto en inglés; indexación lenta | `retrieval_hit` del banco y tiempo de `memoria index`; `memoria eval --set indexing.embeddings.model=<otro>` | Fases 2, 4 y 6 | `multilingual-e5-large` (mejor y más lento), `BAAI/bge-m3`, o `multilingual-e5-small` si va lento |
+| Dónde se guardan los embeddings | En la colección de Qdrant local, en `data/index/<hash>/qdrant/`: un punto por fragmento con su vector y la procedencia como payload (fuente, documento, página, episodios, periodo). Al lado, `bm25/` (índice léxico), `chunks.parquet` (texto de los fragmentos) y `manifest.json`. Todo fuera de git y regenerable con `memoria index` | Que ocupe demasiado o tarde en reconstruirse | Tamaño de la carpeta y tiempo de `memoria index` con todas las fuentes | Fase 3 | Modelo más pequeño; no hace falta cambiar de base de datos |
+| Base de datos vectorial | Qdrant embebido (`QdrantClient(path=…)`), sin servidor | Qdrant local bloquea la carpeta para un solo proceso: la interfaz de la Fase 7 y la CLI no pueden abrirla a la vez | Abrir la interfaz y lanzar `memoria ask` en paralelo | Fase 7 | Qdrant en Docker como alternativa registrada en `vector_stores` (el resto del código no cambia) |
+| Cifras | DuckDB en `data/warehouse.duckdb`, regenerado desde `data/interim/` | Ninguno previsto con este volumen | Latencia de la herramienta de datos en la traza | Fase 3 | — |
+
+### 3.2 PDF
+
+| Tema | Punto de partida | Qué puede fallar | Cómo se comprueba | Cuándo | Si no sirve |
+|---|---|---|---|---|---|
+| PDF digitalizado sin capa de texto | Docling con `do_ocr=True`: detecta las páginas o zonas que son imagen y las pasa por OCR. Sin LLM | Motor de OCR por defecto poco preciso, idioma sin configurar, columnas y notas al pie desordenadas, lentitud | Con un PDF escaneado real: revisar el Markdown página a página en `data/interim/documents/` y buscar páginas con poco texto o palabras rotas | Fase 2 | Forzar OCR de página completa, cambiar de motor (Tesseract con `spa+eng`, EasyOCR, ocrmac en macOS) o buscar una edición del documento con texto |
+| Configuración del OCR | Opciones por defecto de Docling, fijadas en el código | No poder probar motores ni idiomas con `--set` | — | Fase 2, al instalar Docling y comprobar su API | Añadir una sección `ingest.pdf` (motor, idiomas, OCR forzado) a `settings.yaml` |
+| Tablas dentro de un PDF | Docling las exporta como tablas Markdown dentro del texto; se pueden citar como texto, pero no son Observaciones | Que una cifra importante solo exista en una tabla de un PDF | Revisar los PDF que traen tablas con datos del anexo | Fase 3 | Pasar esa tabla a CSV a mano como fuente tabular `manual`, con su `_meta.yaml` |
+| Docling en el portátil | Extra `pdf`, descarga modelos la primera vez | Instalación pesada (torch) o conversión muy lenta | Tiempo de `memoria ingest` por página | Fase 2 | Ajustar opciones de Docling; como último recurso, otro adaptador PDF registrado |
+
+### 3.3 Recuperación y generación
+
+| Tema | Punto de partida | Cómo se comprueba | Cuándo |
+|---|---|---|---|
+| Fragmentación | `recursive`, 1.000 caracteres con 200 de solapamiento | `memoria eval --set indexing.chunking.chunk_size=500` y `strategy=markdown_sections` | Fase 6 |
+| Búsqueda híbrida | Top 20 denso + top 20 BM25, RRF `k = 60`, top 8 final | `retrieval_hit` con distintos `top_k` | Fases 4 y 6 |
+| Idioma de los textos | Mezcla de español e inglés; e5 es multilingüe pero BM25 no cruza idiomas | `retrieval_hit` de las preguntas cuyos textos están en inglés | Fase 4 |
+| Reranker | Apagado | `--set retrieval.reranker.enabled=true`: mejora frente a latencia | Fase 4 |
+| Umbral de la puerta | `min_dense_similarity: 0.80` provisional | Similitudes reales de preguntas con y sin respuesta en las trazas | Fase 5 |
+| Intérprete | Reglas sobre el catálogo | `type_accuracy` con `--set pipeline.interpreter=llm` | Fase 4 |
+| Comprobación semántica | Activada | Afirmaciones rechazadas por `semantic_support` en las trazas, revisadas a mano: ¿rechazos correctos? Latencia y coste añadidos | Fase 5 |
+| Proveedor del LLM | Sin elegir (`none`) | Criterios de `docs/plan.md` | Fase 2 |
+| «Europa» y «Asia» | Sin definir | Agregados de la fuente o miembros explícitos | Fase 1 |
+
+## 4. Limitaciones conocidas
 
 - **Sin datos reales todavía**: todo se ha probado con datos sintéticos (`tests/fixtures/`). Las fuentes de `config/sources.yaml` son candidatas sin URL.
 - **Umbrales provisionales**: `min_dense_similarity: 0.80` está pensado para e5 y se calibrará en la Fase 6; los tests usan 0,15 con `FakeEmbedder`.
 - **Intérprete heurístico**: reconoce sinónimos del catálogo, años, rangos y décadas, pero no paráfrasis complejas, negaciones ni territorios fuera del catálogo salvo nombres propios tras «de/en». Detecta temas ajenos con listas de términos.
 - **Agregados sin definir**: `WLD`, `EMU`, `EUU`, `EUROPE` y `ASIA` no tienen miembros ni códigos de fuente hasta la Fase 1; hasta entonces la puerta se abstiene en esas preguntas.
 - **Sin proveedor de LLM real**: solo `FakeLLM`; el proveedor se elige al final de la Fase 2.
-- **PDF sin probar de punta a punta**: el adaptador Docling no se ha ejecutado en este entorno.
+- **PDF sin probar de punta a punta**: el adaptador Docling no se ha ejecutado en este entorno; el OCR usa las opciones por defecto de Docling.
 - **Qdrant local** admite un solo proceso por carpeta de índice; no sirve para varios usuarios a la vez.
 - **Cobertura temporal por años**: la puerta mide años con dato también en series trimestrales o mensuales.
 - **Estimación de tokens** de `FakeLLM` aproximada (4 caracteres por token).

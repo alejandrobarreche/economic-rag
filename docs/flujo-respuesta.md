@@ -12,7 +12,7 @@
 | 3 | Recuperar | `retrieve.py`, `data_tool.py` | `ValidatedPlan` | `EvidenceSet` (evidencias `E1…En`) | No |
 | 4 | Puerta de suficiencia | `gate.py` | `EvidenceSet` | `GateDecision` + `EvidenceSet` filtrado | No |
 | 5 | Redactar | `draft.py`, `render.py` | `DraftInput` (pregunta, plan, plantilla, evidencias, marcadores, huecos) | `Draft` | **Sí** |
-| 6 | Verificar | `verify.py` | `Draft` + `EvidenceSet` | `VerificationReport` | No (salvo `semantic_check`, desactivado) |
+| 6 | Verificar | `verify.py` | `Draft` + `EvidenceSet` | `VerificationReport` | 6a en código; 6b con el LLM (`semantic_check`, activada) |
 | 7 | Ensamblar | `assemble.py` | Todo lo anterior | `Answer` + `Trace` | No |
 
 `pipeline/run.py` encadena las etapas en `answer_question(question, settings, evidence_only=False)` y mide el tiempo de cada una en `Trace.timings_ms`.
@@ -86,7 +86,7 @@ Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes
 | `price_basis_consistent` | El texto dice «real», «nominal», «a precios constantes» o «corrientes» y contradice el `price_basis` citado |
 | `subquestions_covered` | Una subpregunta con evidencia no tiene afirmaciones ni entrada en `unknowns` |
 | `conflicts_disclosed` | Se cita una evidencia con conflicto que no está en `conflicts_disclosed` |
-| `semantic_support` | Solo con `pipeline.semantic_check`: el LLM juzga la afirmación `unsupported` |
+| `semantic_support` | Con `pipeline.semantic_check` (activada): el LLM juzga la afirmación `unsupported`. Solo se ejecuta si el borrador ha pasado las comprobaciones en código; si falla, se reintenta la redacción como con cualquier otra comprobación |
 
 ## 4. Estados de la respuesta
 
@@ -115,9 +115,12 @@ Siempre se añaden al final «Fuentes» y, si hay huecos, «Lo que no puedo afir
 |---|---|
 | Fuera de alcance o puerta `insufficient` | 0 |
 | `--evidence-only` | 0 |
-| Normal (intérprete heurístico) | 1 (redactar) |
-| Normal con `pipeline.interpreter: llm` | 2 (interpretar + redactar) |
-| Con reintento de redacción y comprobación semántica | Hasta 4 (o 5 si el intérprete LLM también reintenta) |
+| Normal (intérprete heurístico, comprobación semántica activada) | 2 (redactar + comprobar) |
+| Normal con `pipeline.semantic_check: false` | 1 (redactar) |
+| Normal con `pipeline.interpreter: llm` | 3 (interpretar + redactar + comprobar) |
+| Con un reintento de redacción | Hasta 4 (6 si además el intérprete LLM reintenta) |
+
+El diagrama con la configuración actual, con cada paso opcional encendido o apagado en su sitio, se genera en [`diagramas/flujo-respuesta.md`](diagramas/flujo-respuesta.md) (`memoria docs`). Para ver una variante: `memoria diagram --set pipeline.semantic_check=false`.
 
 ## 7. Ejemplo completo
 

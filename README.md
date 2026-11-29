@@ -39,7 +39,8 @@ memoria ask "…" --evidence-only                 # solo evidencias, sin LLM
 memoria ask "…" --json                          # Answer completo en JSON
 memoria eval                                    # banco de preguntas → eval/experiments.csv
 memoria coverage                                # indicador × territorio × periodo
-memoria docs                                    # regenera docs/fuentes.md, cobertura.md y schemas/
+memoria docs                                    # regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
+memoria diagram --set pipeline.semantic_check=false   # diagrama Mermaid de una variante
 pytest                                          # tests (sin red ni modelos)
 ```
 
@@ -69,7 +70,7 @@ LLM_API_KEY=...
 
 - `none`: sin LLM. `memoria ask` solo funciona con `--evidence-only` y `memoria eval` se ejecuta en ese modo.
 - `fake`: `FakeLLM`, determinista, para tests y demostraciones sin API.
-- Las llamadas posibles son `interpret` (solo con `pipeline.interpreter: llm`), `draft` y `semantic_check` (desactivada). Ver [`docs/flujo-respuesta.md`](docs/flujo-respuesta.md).
+- Las llamadas posibles son `interpret` (solo con `pipeline.interpreter: llm`), `draft` y `semantic_check` (activada; `pipeline.semantic_check: false` la apaga). Ver [`docs/flujo-respuesta.md`](docs/flujo-respuesta.md) y el diagrama generado [`docs/diagramas/flujo-respuesta.md`](docs/diagramas/flujo-respuesta.md).
 
 ### Cómo añadir un proveedor
 
@@ -106,6 +107,10 @@ LLM_API_KEY=...
 2. Añade el módulo a `_BUILTIN_MODULES` en `src/memoria/registry.py`.
 3. Configura `llm.provider: mi_proveedor` y `llm.model` en `config/settings.yaml`.
 4. `memoria check` comprueba que el nombre esté registrado.
+
+## Ver los diagramas en PyCharm
+
+Los diagramas están en Mermaid (`docs/arquitectura.md`, `docs/diagramas/`). Para verlos en PyCharm, instala el plugin **Mermaid** de JetBrains (Settings › Plugins › Marketplace). Con él, la vista previa de Markdown dibuja los bloques ` ```mermaid ` y los archivos `.mmd` se abren con vista previa. GitHub también los dibuja.
 
 ## Estructura
 
