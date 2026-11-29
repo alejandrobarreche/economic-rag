@@ -1,0 +1,18 @@
+---
+title: El sistema de Bretton Woods (texto sintético)
+period: [1944, 1971]
+episodes: [bretton_woods_postwar]
+---
+# El sistema de Bretton Woods
+
+TEXTO SINTÉTICO DE PRUEBA. Su contenido es inventado y solo sirve para los tests.
+
+En 1944, delegaciones de 44 países se reunieron en Bretton Woods para diseñar un sistema monetario internacional de posguerra. El acuerdo fijó tipos de cambio ajustables respecto al dólar, y el dólar quedó vinculado al oro a un precio oficial.
+
+## Instituciones
+
+El sistema monetario internacional creó el Fondo Monetario Internacional para vigilar los tipos de cambio y prestar a los países con desequilibrios de balanza de pagos. También nació el Banco Mundial para financiar la reconstrucción de las economías europeas.
+
+## El final del sistema
+
+Durante los años sesenta crecieron las dudas sobre la convertibilidad del dólar en oro. En 1971 Estados Unidos suspendió la convertibilidad y el sistema de tipos de cambio fijos dio paso a tipos flotantes, lo que cambió el sistema monetario internacional.

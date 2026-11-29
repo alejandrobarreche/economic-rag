@@ -1,0 +1,8 @@
+# Metadatos de datos SINTÉTICOS de test.
+source_id: fx_gdp_alt
+url: null
+downloaded_at: '2026-01-15T10:00:00Z'
+files:
+- name: gdp_long_alt.csv
+  sha256: a908d1686c067c9b971dad28b2a01302ceff4c3bda14752490f1b62e68539981
+  bytes: 87

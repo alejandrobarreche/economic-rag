@@ -1,0 +1,8 @@
+# Metadatos de datos SINTÉTICOS de test.
+source_id: fx_unemployment
+url: null
+downloaded_at: '2026-01-15T10:00:00Z'
+files:
+- name: unemployment_wide.csv
+  sha256: 235447f86092aa0075ccab573419facd76f35e0aebeca8c2d3e5370a5a2b91e1
+  bytes: 209

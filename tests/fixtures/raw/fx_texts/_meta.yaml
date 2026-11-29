@@ -1,0 +1,11 @@
+# Metadatos de datos SINTÉTICOS de test.
+source_id: fx_texts
+url: null
+downloaded_at: '2026-01-15T10:00:00Z'
+files:
+- name: bretton_woods.txt
+  sha256: d41c18f1083f2da23e8c101b97df14980ac84a58684a990948139cbc62e98a34
+  bytes: 1053
+- name: crisis_2008.txt
+  sha256: 0dbf257305652ab0d32eecd74043b2c8a871c04083b6e9a47ed73e822c9139b0
+  bytes: 662

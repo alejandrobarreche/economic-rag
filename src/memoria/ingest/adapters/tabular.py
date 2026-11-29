@@ -1,0 +1,174 @@
+"""Adaptador tabular: CSV, Excel y JSON en formato largo o con años en columnas."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import ClassVar
+
+import pandas as pd
+
+from memoria import registry
+from memoria.contracts import (
+    Observation,
+    SourceFormat,
+    SourceRecord,
+    TabularLayout,
+    TabularMapping,
+    parse_period,
+)
+from memoria.ingest.adapters.base import AdapterError, AdapterOutput, BaseAdapter
+
+YEAR_COLUMN_RE = re.compile(r"^\s*(\d{4})(?:\.0)?\s*$")
+
+
+def read_table(path: Path, source_format: SourceFormat, mapping: TabularMapping) -> pd.DataFrame:
+    """Lee la tabla original como texto (los valores se convierten después)."""
+    if source_format == SourceFormat.csv:
+        return pd.read_csv(path, skiprows=mapping.skip_rows, dtype=str, keep_default_na=False)
+    if source_format == SourceFormat.xlsx:
+        return pd.read_excel(
+            path,
+            sheet_name=mapping.sheet if mapping.sheet is not None else 0,
+            skiprows=mapping.skip_rows,
+            dtype=str,
+            keep_default_na=False,
+        )
+    if source_format == SourceFormat.json:
+        content = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(content, dict):
+            content = content.get("data", content)
+        if not isinstance(content, list):
+            raise AdapterError(f"{path.name}: se esperaba una lista de registros")
+        frame = pd.DataFrame(content).iloc[mapping.skip_rows :]
+        return frame.astype(str)
+    raise AdapterError(f"Formato tabular no admitido: {source_format}")
+
+
+def normalize_period(raw: str) -> str:
+    """``2015.0`` → ``2015``; ``2015Q2`` → ``2015-Q2``; ``2015M03`` → ``2015-03``."""
+    value = str(raw).strip()
+    if re.fullmatch(r"\d{4}\.0+", value):
+        return value.split(".")[0]
+    if m := re.fullmatch(r"(\d{4})-?Q([1-4])", value):
+        return f"{m.group(1)}-Q{m.group(2)}"
+    if m := re.fullmatch(r"(\d{4})-?M?(0[1-9]|1[0-2])", value):
+        return f"{m.group(1)}-{m.group(2)}"
+    return value
+
+
+def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
+    """Devuelve columnas ``territory``, ``indicator``, ``period`` y ``value``."""
+    cols = mapping.columns
+    missing = [c for c in cols.values() if c not in frame.columns]
+    if missing:
+        raise AdapterError(f"faltan columnas {missing}; hay {list(frame.columns)}")
+    if mapping.layout == TabularLayout.wide_years:
+        year_cols = [c for c in frame.columns if YEAR_COLUMN_RE.match(str(c))]
+        if not year_cols:
+            raise AdapterError("layout wide_years sin columnas de año")
+        long = frame.melt(
+            id_vars=[cols["territory"], cols["indicator"]],
+            value_vars=year_cols,
+            var_name="period",
+            value_name="value",
+        )
+        long["period"] = long["period"].map(lambda c: YEAR_COLUMN_RE.match(str(c)).group(1))
+    else:
+        long = frame[[cols["territory"], cols["indicator"], cols["period"], cols["value"]]].copy()
+        long.columns = [cols["territory"], cols["indicator"], "period", "value"]
+    long = long.rename(columns={cols["territory"]: "territory", cols["indicator"]: "indicator"})
+    long["period"] = long["period"].map(normalize_period)
+    cleaned = long["value"].astype(str).str.strip().str.replace(",", ".", regex=False)
+    long["value"] = pd.to_numeric(cleaned, errors="coerce")
+    return long
+
+
+@registry.adapters.register("tabular")
+class TabularAdapter(BaseAdapter):
+    """Aplica el ``tabular_mapping`` de la fuente y produce Observaciones."""
+
+    formats: ClassVar[tuple[SourceFormat, ...]] = (
+        SourceFormat.csv,
+        SourceFormat.xlsx,
+        SourceFormat.json,
+    )
+    extensions: ClassVar[dict[SourceFormat, tuple[str, ...]]] = {
+        SourceFormat.csv: (".csv",),
+        SourceFormat.xlsx: (".xlsx", ".xls"),
+        SourceFormat.json: (".json",),
+    }
+
+    def run(self, source: SourceRecord, raw_dir: Path) -> AdapterOutput:
+        mapping = source.tabular_mapping
+        if mapping is None:
+            raise AdapterError(f"{source.id}: falta tabular_mapping")
+        if source.downloaded_at is None:
+            raise AdapterError(f"{source.id}: falta downloaded_at")
+        observations: list[Observation] = []
+        warnings: list[str] = []
+        for path in self.files(source, raw_dir):
+            try:
+                long = to_long(read_table(path, source.format, mapping), mapping)
+            except AdapterError as exc:
+                raise AdapterError(f"{source.id}/{path.name}: {exc}") from exc
+            obs, warns = self._observations(source, mapping, long, path.name)
+            observations += obs
+            warnings += warns
+        return AdapterOutput(observations=observations, warnings=warnings)
+
+    def _observations(
+        self, source: SourceRecord, mapping: TabularMapping, long: pd.DataFrame, filename: str
+    ) -> tuple[list[Observation], list[str]]:
+        warnings: list[str] = []
+        long = long.dropna(subset=["value"])
+        unmapped = long[~long["indicator"].isin(mapping.indicator_map)]
+        if len(unmapped):
+            n_series = unmapped["indicator"].nunique()
+            warnings.append(
+                f"{source.id}/{filename}: {n_series} series sin indicator_map ignoradas "
+                f"({len(unmapped)} filas)"
+            )
+        long = long[long["indicator"].isin(mapping.indicator_map)]
+        known_codes = {t.code for t in self.catalog.territories}
+        long = long.assign(
+            territory_code=long["territory"].map(lambda t: mapping.territory_map.get(t, t))
+        )
+        unknown = long[~long["territory_code"].isin(known_codes)]
+        if len(unknown):
+            names = sorted(unknown["territory"].unique())[:5]
+            warnings.append(
+                f"{source.id}/{filename}: {len(unknown)} filas de territorios fuera del catálogo "
+                f"ignoradas (p. ej. {names})"
+            )
+        long = long[long["territory_code"].isin(known_codes)]
+
+        observations = []
+        for row in long.itertuples(index=False):
+            indicator_id = mapping.indicator_map[row.indicator]
+            indicator = self.catalog.indicator(indicator_id)
+            if indicator is None:
+                raise AdapterError(f"{source.id}: indicador «{indicator_id}» fuera del catálogo")
+            try:
+                frequency, year = parse_period(row.period)
+            except ValueError as exc:
+                raise AdapterError(f"{source.id}/{filename}: {exc}") from exc
+            observations.append(
+                Observation(
+                    source_id=source.id,
+                    series_code=str(row.indicator),
+                    indicator_id=indicator_id,
+                    territory=row.territory_code,
+                    period=row.period,
+                    frequency=frequency,
+                    year=year,
+                    value=float(row.value),
+                    unit=mapping.unit_overrides.get(indicator_id, indicator.unit),
+                    measure=indicator.measure,
+                    price_basis=indicator.price_basis,
+                    base_year=mapping.base_years.get(indicator_id, indicator.base_year),
+                    downloaded_at=source.downloaded_at,
+                )
+            )
+        return observations, warnings

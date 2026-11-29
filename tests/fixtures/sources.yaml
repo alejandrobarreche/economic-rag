@@ -1,0 +1,82 @@
+# Inventario SINTÉTICO de test. No son fuentes reales.
+sources:
+  - id: fx_texts
+    title: Textos sintéticos de prueba
+    publisher: Tests de Memoria económica
+    kind: document
+    format: txt
+    origin: manual
+    url: null
+    license: Datos sintéticos
+    downloaded_at: 2026-01-15
+    coverage:
+      period: [1944, 2009]
+      territories: []
+      episodes: []
+    status: active
+    notes: Datos sintéticos.
+
+  - id: fx_unemployment
+    title: Desempleo sintético (CSV ancho)
+    publisher: Tests de Memoria económica
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: Datos sintéticos
+    downloaded_at: 2026-01-15
+    coverage:
+      period: [2005, 2016]
+      territories: [ESP]
+      episodes: []
+    status: active
+    tabular_mapping:
+      layout: wide_years
+      columns: {territory: geo, indicator: series}
+      indicator_map: {UNEMP: unemployment_rate}
+      territory_map: {ES: ESP}
+    notes: Datos sintéticos.
+
+  - id: fx_gdp
+    title: PIB real sintético (CSV largo)
+    publisher: Tests de Memoria económica
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: Datos sintéticos
+    downloaded_at: 2026-01-15
+    coverage:
+      period: [2015, 2023]
+      territories: [ESP, DEU, FRA]
+      episodes: []
+    status: active
+    tabular_mapping:
+      layout: long
+      columns: {territory: country, indicator: code, period: year, value: value}
+      indicator_map: {GDPR: gdp_real}
+      unit_overrides: {gdp_real: millones de euros de 2015}
+      base_years: {gdp_real: 2015}
+    notes: Datos sintéticos.
+
+  - id: fx_gdp_alt
+    title: PIB real sintético alternativo (CSV largo)
+    publisher: Tests de Memoria económica (alternativa)
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: Datos sintéticos
+    downloaded_at: 2026-01-20
+    coverage:
+      period: [2019, 2021]
+      territories: [ESP]
+      episodes: []
+    status: active
+    tabular_mapping:
+      layout: long
+      columns: {territory: country, indicator: code, period: year, value: value}
+      indicator_map: {GDPR: gdp_real}
+      unit_overrides: {gdp_real: millones de euros de 2015}
+      base_years: {gdp_real: 2015}
+    notes: Datos sintéticos que discrepan de fx_gdp a propósito.

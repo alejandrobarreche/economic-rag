@@ -1,0 +1,14 @@
+---
+title: La crisis financiera de 2008 (texto sintético)
+period: [2007, 2009]
+episodes: [gfc_2008]
+---
+# La crisis financiera de 2008
+
+TEXTO SINTÉTICO DE PRUEBA. Su contenido es inventado y solo sirve para los tests.
+
+La crisis financiera comenzó con el impago de hipotecas de alto riesgo en Estados Unidos. Los bancos que habían comprado productos ligados a esas hipotecas sufrieron grandes pérdidas y el crédito interbancario se congeló.
+
+## Respuesta de los bancos centrales
+
+Los bancos centrales bajaron los tipos de interés y compraron activos para inyectar liquidez. Los gobiernos rescataron entidades financieras y aprobaron estímulos fiscales.
