@@ -1,0 +1,55 @@
+# Catálogo de territorios (TerritoryDef). Los agregados se completan en la Fase 1:
+#   members       Países con los que se calcula el agregado si la fuente no lo publica.
+#   source_codes  source_id → código del agregado en esa fuente.
+territories:
+  - {code: ESP, name_es: España, type: country, synonyms_es: [espana]}
+  - {code: DEU, name_es: Alemania, type: country, synonyms_es: []}
+  - {code: FRA, name_es: Francia, type: country, synonyms_es: []}
+  - {code: ITA, name_es: Italia, type: country, synonyms_es: []}
+  - {code: PRT, name_es: Portugal, type: country, synonyms_es: []}
+  - {code: GRC, name_es: Grecia, type: country, synonyms_es: []}
+  - {code: IRL, name_es: Irlanda, type: country, synonyms_es: []}
+  - {code: GBR, name_es: Reino Unido, type: country, synonyms_es: [gran bretana]}
+  - {code: USA, name_es: Estados Unidos, type: country, synonyms_es: [eeuu, ee. uu., ee.uu.]}
+  - {code: JPN, name_es: Japón, type: country, synonyms_es: []}
+  - {code: CHN, name_es: China, type: country, synonyms_es: []}
+  - {code: IND, name_es: India, type: country, synonyms_es: []}
+  - {code: BRA, name_es: Brasil, type: country, synonyms_es: []}
+  - {code: ARG, name_es: Argentina, type: country, synonyms_es: []}
+  - {code: MEX, name_es: México, type: country, synonyms_es: [mejico]}
+
+  - code: WLD
+    name_es: Mundo
+    type: world
+    members: []
+    source_codes: {}
+    synonyms_es: [mundial, economia mundial, el mundo, global]
+    notes: ""
+  - code: EMU
+    name_es: Zona euro
+    type: economic_area
+    members: []
+    source_codes: {}
+    synonyms_es: [eurozona, zona del euro, area del euro, union monetaria europea, uem]
+    notes: La composición cambia con el tiempo; se fija en la Fase 1.
+  - code: EUU
+    name_es: Unión Europea
+    type: economic_area
+    members: []
+    source_codes: {}
+    synonyms_es: [ue]
+    notes: La composición cambia con el tiempo; se fija en la Fase 1.
+  - code: EUROPE
+    name_es: Europa
+    type: region
+    members: []
+    source_codes: {}
+    synonyms_es: []
+    notes: Definición pendiente de la Fase 1.
+  - code: ASIA
+    name_es: Asia
+    type: region
+    members: []
+    source_codes: {}
+    synonyms_es: []
+    notes: Definición pendiente de la Fase 1.

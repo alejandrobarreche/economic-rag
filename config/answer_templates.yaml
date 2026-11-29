@@ -1,0 +1,32 @@
+# Estructura de la respuesta por tipo de pregunta. El código añade siempre al final
+# «Fuentes» y, si hay huecos, «Lo que no puedo afirmar con la evidencia disponible».
+templates:
+  qualitative:
+    sections:
+      - {id: context, title: Contexto}
+      - {id: causes, title: Causas}
+      - {id: policy_responses, title: Respuestas de política económica}
+      - {id: consequences, title: Consecuencias}
+  quantitative:
+    sections:
+      - {id: summary, title: Resumen}
+      - {id: data, title: Datos}
+      - {id: data_notes, title: Notas sobre los datos}
+  comparative:
+    sections:
+      - {id: origin, title: Origen}
+      - {id: transmission, title: Transmisión}
+      - {id: monetary_policy, title: Política monetaria}
+      - {id: fiscal_policy, title: Política fiscal}
+      - {id: impact, title: Impacto}
+      - {id: summary, title: Síntesis}
+  aggregate:
+    sections:
+      - {id: summary, title: Resumen}
+      - {id: data, title: Datos}
+      - {id: aggregation_method, title: Método de agregación}
+  mixed:
+    sections:
+      - {id: explanation, title: Explicación}
+      - {id: data, title: Datos}
+      - {id: data_notes, title: Notas sobre los datos}

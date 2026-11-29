@@ -82,6 +82,25 @@ class SemanticCheckResult(Contract):
     verdicts: list[SemanticVerdict] = Field(default_factory=list, description="Juicios")
 
 
+class TemplateSection(Contract):
+    """Sección de una plantilla de respuesta."""
+
+    id: str = Field(description="Id estable de la sección")
+    title: str = Field(description="Título en español")
+
+
+class AnswerTemplate(Contract):
+    """Estructura de la respuesta para un tipo de pregunta."""
+
+    sections: list[TemplateSection] = Field(min_length=1, description="Secciones en orden")
+
+
+class AnswerTemplates(Contract):
+    """Contenido de ``config/answer_templates.yaml``."""
+
+    templates: dict[str, AnswerTemplate] = Field(description="Tipo de pregunta → plantilla")
+
+
 class AnswerStatus(StrEnum):
     """Estado de la respuesta."""
 

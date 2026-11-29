@@ -5,6 +5,8 @@ from memoria.contracts.answer import (
     AnswerSection,
     AnswerStatus,
     AnswerTable,
+    AnswerTemplate,
+    AnswerTemplates,
     CheckResult,
     Claim,
     ClaimKind,
@@ -13,6 +15,7 @@ from memoria.contracts.answer import (
     SemanticVerdict,
     SemanticVerdictKind,
     SourceRef,
+    TemplateSection,
     VerificationReport,
 )
 from memoria.contracts.base import Contract
@@ -90,6 +93,8 @@ __all__ = [
     "AnswerSection",
     "AnswerStatus",
     "AnswerTable",
+    "AnswerTemplate",
+    "AnswerTemplates",
     "Catalog",
     "CheckResult",
     "Chunk",
@@ -137,6 +142,7 @@ __all__ = [
     "SubQuestion",
     "TabularLayout",
     "TabularMapping",
+    "TemplateSection",
     "TerritoryDef",
     "TerritoryType",
     "Trace",

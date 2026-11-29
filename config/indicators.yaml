@@ -1,0 +1,112 @@
+# Catálogo de indicadores (IndicatorDef). base_year se deja en null: lo fija cada
+# fuente en sus observaciones (tabular_mapping.base_years).
+indicators:
+  - id: gdp_nominal
+    name_es: PIB nominal
+    description_es: Producto interior bruto a precios corrientes.
+    measure: level
+    price_basis: nominal
+    unit: millones de moneda nacional corriente
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [pib nominal, pib a precios corrientes, producto interior bruto nominal, pib corriente]
+
+  - id: gdp_real
+    name_es: PIB real
+    description_es: Producto interior bruto a precios constantes de un año base.
+    measure: level
+    price_basis: real
+    unit: millones de moneda nacional constante
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [pib real, pib a precios constantes, producto interior bruto real, pib, producto interior bruto]
+
+  - id: gdp_real_growth
+    name_es: Crecimiento del PIB real
+    description_es: Variación porcentual anual del PIB a precios constantes.
+    measure: growth_rate
+    price_basis: real
+    unit: "%"
+    base_year: null
+    aggregation: weighted_mean
+    weight_indicator: gdp_real
+    synonyms_es: [crecimiento del pib real, crecimiento del pib, crecimiento real del pib, tasa de crecimiento del pib, crecimiento economico, variacion del pib]
+
+  - id: gdp_real_pc
+    name_es: PIB real por habitante
+    description_es: PIB a precios constantes dividido entre la población.
+    measure: level
+    price_basis: real
+    unit: moneda constante por habitante
+    base_year: null
+    aggregation: weighted_mean
+    weight_indicator: population
+    synonyms_es: [pib real per capita, pib real por habitante, renta por habitante, pib per capita, pib por habitante, renta per capita]
+
+  - id: inflation_cpi
+    name_es: Inflación (IPC)
+    description_es: Variación porcentual anual del índice de precios al consumo.
+    measure: growth_rate
+    price_basis: not_applicable
+    unit: "%"
+    base_year: null
+    aggregation: source_only
+    weight_indicator: null
+    synonyms_es: [inflacion, tasa de inflacion, ipc, indice de precios al consumo, subida de precios]
+
+  - id: unemployment_rate
+    name_es: Tasa de desempleo
+    description_es: Porcentaje de la población activa sin empleo.
+    measure: ratio
+    price_basis: not_applicable
+    unit: "% de la población activa"
+    base_year: null
+    aggregation: source_only
+    weight_indicator: null
+    synonyms_es: [desempleo, tasa de desempleo, paro, tasa de paro, desocupacion]
+
+  - id: public_debt_gdp
+    name_es: Deuda pública sobre el PIB
+    description_es: Deuda bruta de las administraciones públicas en porcentaje del PIB.
+    measure: ratio
+    price_basis: not_applicable
+    unit: "% del PIB"
+    base_year: null
+    aggregation: weighted_mean
+    weight_indicator: gdp_nominal
+    synonyms_es: [deuda publica, deuda publica sobre el pib, deuda publica en porcentaje del pib, endeudamiento publico, deuda del estado]
+
+  - id: exports_gs
+    name_es: Exportaciones de bienes y servicios
+    description_es: Valor de las exportaciones de bienes y servicios a precios corrientes.
+    measure: level
+    price_basis: nominal
+    unit: millones de moneda nacional corriente
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [exportaciones, exportaciones de bienes y servicios, ventas al exterior]
+
+  - id: imports_gs
+    name_es: Importaciones de bienes y servicios
+    description_es: Valor de las importaciones de bienes y servicios a precios corrientes.
+    measure: level
+    price_basis: nominal
+    unit: millones de moneda nacional corriente
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [importaciones, importaciones de bienes y servicios, compras al exterior]
+
+  - id: population
+    name_es: Población
+    description_es: Población total residente.
+    measure: level
+    price_basis: not_applicable
+    unit: miles de personas
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [poblacion, numero de habitantes, poblacion total]

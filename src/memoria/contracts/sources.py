@@ -113,7 +113,7 @@ class SourceRecord(Contract):
     coverage: Coverage = Field(default_factory=Coverage, description="Cobertura conocida")
     status: SourceStatus = Field(description="candidate | active")
     tabular_mapping: TabularMapping | None = Field(
-        default=None, description="Mapeo a Observaciones (obligatorio si kind es dataset)"
+        default=None, description="Mapeo a Observaciones (obligatorio en datasets activos)"
     )
     notes: str = Field(default="", description="Notas libres")
 
@@ -128,8 +128,12 @@ class SourceRecord(Contract):
     def _check_rules(self) -> SourceRecord:
         if self.origin == SourceOrigin.download and not self.url:
             raise ValueError("url es obligatoria si origin es download")
-        if self.kind == SourceKind.dataset and self.tabular_mapping is None:
-            raise ValueError("tabular_mapping es obligatorio si kind es dataset")
+        if (
+            self.kind == SourceKind.dataset
+            and self.status == SourceStatus.active
+            and self.tabular_mapping is None
+        ):
+            raise ValueError("tabular_mapping es obligatorio si kind es dataset y está active")
         if self.status == SourceStatus.active and self.downloaded_at is None:
             raise ValueError("una fuente active exige downloaded_at")
         return self

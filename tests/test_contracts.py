@@ -60,7 +60,17 @@ def test_source_download_requires_url() -> None:
 
 def test_source_dataset_requires_mapping() -> None:
     with pytest.raises(ValidationError, match="tabular_mapping"):
-        SourceRecord.model_validate({**BASE_SOURCE, "kind": "dataset", "format": "csv"})
+        SourceRecord.model_validate(
+            {
+                **BASE_SOURCE,
+                "kind": "dataset",
+                "format": "csv",
+                "status": "active",
+                "downloaded_at": "2026-01-01",
+            }
+        )
+    # Una candidata puede no tener mapeo todavía.
+    SourceRecord.model_validate({**BASE_SOURCE, "kind": "dataset", "format": "csv"})
 
 
 def test_source_active_requires_downloaded_at() -> None:

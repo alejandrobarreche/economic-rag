@@ -141,6 +141,14 @@ class Catalog(Contract):
             "episodes": [(e.id, [e.id, e.name_es, *e.synonyms_es]) for e in self.episodes],
         }
 
+    def match_terms(self, kind: str) -> dict[str, str]:
+        """Nombre o sinónimo normalizado → id, sin los códigos (para buscar en preguntas)."""
+        return {
+            normalize_text(term): entry_id
+            for entry_id, terms in self._entries()[kind]
+            for term in terms[1:]
+        }
+
     def synonym_index(self, kind: str) -> dict[str, str]:
         """Sinónimo normalizado → id, para ``indicators``, ``territories`` o ``episodes``."""
         return {

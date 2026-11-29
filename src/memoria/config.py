@@ -15,7 +15,17 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
+
+from memoria.contracts import (
+    AnswerTemplates,
+    Catalog,
+    EpisodeDef,
+    IndicatorDef,
+    PriceBasis,
+    SourceRecord,
+    TerritoryDef,
+)
 
 ROOT_ENV_VAR = "MEMORIA_ROOT"
 SETTINGS_RELPATH = Path("config") / "settings.yaml"
@@ -264,3 +274,259 @@ def index_hash(settings: Settings) -> str:
 def index_dir(settings: Settings) -> Path:
     """Carpeta del índice correspondiente a la configuración."""
     return settings.paths.index_root / index_hash(settings)
+
+
+# --- Catálogos, fuentes y plantillas -------------------------------------------------
+
+CATALOG_FILES = {
+    "indicators": "indicators.yaml",
+    "territories": "territories.yaml",
+    "episodes": "episodes.yaml",
+}
+
+
+def _config_path(root: Path | str | None, filename: str) -> Path:
+    return resolve_root(root) / "config" / filename
+
+
+def load_catalog(root: Path | str | None = None) -> Catalog:
+    """Carga los catálogos de indicadores, territorios y episodios."""
+    data: dict[str, Any] = {}
+    for key, filename in CATALOG_FILES.items():
+        content = read_yaml(_config_path(root, filename)) or {}
+        data[key] = content.get(key, [])
+    return Catalog.model_validate(data)
+
+
+def load_sources(root: Path | str | None = None) -> list[SourceRecord]:
+    """Carga el inventario de ``config/sources.yaml``."""
+    content = read_yaml(_config_path(root, "sources.yaml")) or {}
+    return [SourceRecord.model_validate(item) for item in content.get("sources") or []]
+
+
+def get_source(source_id: str, root: Path | str | None = None) -> SourceRecord:
+    """Fuente por id; error claro si no existe."""
+    for source in load_sources(root):
+        if source.id == source_id:
+            return source
+    raise ConfigError(f"La fuente «{source_id}» no está en config/sources.yaml")
+
+
+def load_templates(root: Path | str | None = None) -> AnswerTemplates:
+    """Carga ``config/answer_templates.yaml``."""
+    return AnswerTemplates.model_validate(read_yaml(_config_path(root, "answer_templates.yaml")))
+
+
+def load_prompt(name: str, root: Path | str | None = None) -> str:
+    """Texto de ``config/prompts/<name>.md``."""
+    path = resolve_root(root) / "config" / "prompts" / f"{name}.md"
+    if not path.is_file():
+        raise ConfigError(f"No existe el prompt {path}")
+    return path.read_text(encoding="utf-8")
+
+
+# --- Comprobación del proyecto (memoria check) ---------------------------------------
+
+
+@dataclass(frozen=True)
+class ConfigProblem:
+    """Error de configuración localizado en un archivo y un campo."""
+
+    file: str
+    field: str
+    message: str
+
+
+def _validation_problems(file: str, exc: ValidationError, prefix: str = "") -> list[ConfigProblem]:
+    problems = []
+    for err in exc.errors():
+        loc = ".".join(str(p) for p in err["loc"])
+        field = f"{prefix}.{loc}" if prefix and loc else (prefix or loc or "(raíz)")
+        problems.append(ConfigProblem(file, field, err["msg"]))
+    return problems
+
+
+def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
+    """Valida settings, catálogos, fuentes, plantillas y prompts, y sus referencias cruzadas."""
+    project_root = resolve_root(root)
+    problems: list[ConfigProblem] = []
+
+    settings_file = str(SETTINGS_RELPATH)
+    try:
+        Settings.model_validate(read_yaml(project_root / SETTINGS_RELPATH))
+    except ValidationError as exc:
+        problems += _validation_problems(settings_file, exc)
+
+    catalog: Catalog | None = None
+    parts: dict[str, list[Any]] = {}
+    for key, filename in CATALOG_FILES.items():
+        file = f"config/{filename}"
+        try:
+            content = read_yaml(project_root / "config" / filename) or {}
+        except (ConfigError, yaml.YAMLError) as exc:
+            problems.append(ConfigProblem(file, "(archivo)", str(exc)))
+            continue
+        model = {"indicators": IndicatorDef, "territories": TerritoryDef, "episodes": EpisodeDef}
+        valid = []
+        for i, item in enumerate(content.get(key) or []):
+            try:
+                valid.append(model[key].model_validate(item))
+            except ValidationError as exc:
+                problems += _validation_problems(file, exc, f"{key}[{i}]")
+        parts[key] = valid
+    if len(parts) == len(CATALOG_FILES):
+        try:
+            catalog = Catalog.model_validate(parts)
+        except ValidationError as exc:
+            problems += _validation_problems("config/(catálogos)", exc)
+
+    sources: list[SourceRecord] = []
+    sources_file = "config/sources.yaml"
+    try:
+        content = read_yaml(project_root / "config" / "sources.yaml") or {}
+        seen: set[str] = set()
+        for i, item in enumerate(content.get("sources") or []):
+            try:
+                source = SourceRecord.model_validate(item)
+            except ValidationError as exc:
+                problems += _validation_problems(sources_file, exc, f"sources[{i}]")
+                continue
+            if source.id in seen:
+                problems.append(ConfigProblem(sources_file, f"sources[{i}].id", "id repetido"))
+            seen.add(source.id)
+            sources.append(source)
+    except (ConfigError, yaml.YAMLError) as exc:
+        problems.append(ConfigProblem(sources_file, "(archivo)", str(exc)))
+
+    try:
+        load_templates(project_root)
+    except (ConfigError, ValidationError, yaml.YAMLError) as exc:
+        problems.append(ConfigProblem("config/answer_templates.yaml", "(archivo)", str(exc)))
+
+    for prompt in ("interpret", "draft"):
+        if not (project_root / "config" / "prompts" / f"{prompt}.md").is_file():
+            problems.append(ConfigProblem(f"config/prompts/{prompt}.md", "(archivo)", "no existe"))
+
+    if catalog is not None:
+        problems += _cross_reference_problems(catalog, sources)
+    return problems
+
+
+def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> list[ConfigProblem]:
+    problems: list[ConfigProblem] = []
+    indicator_ids = {i.id for i in catalog.indicators}
+    territory_codes = {t.code for t in catalog.territories}
+    episode_ids = {e.id for e in catalog.episodes}
+    for ind in catalog.indicators:
+        if ind.weight_indicator and ind.weight_indicator not in indicator_ids:
+            problems.append(
+                ConfigProblem(
+                    "config/indicators.yaml",
+                    f"{ind.id}.weight_indicator",
+                    f"«{ind.weight_indicator}» no existe",
+                )
+            )
+    for ter in catalog.territories:
+        for member in ter.members:
+            if member not in territory_codes:
+                problems.append(
+                    ConfigProblem(
+                        "config/territories.yaml", f"{ter.code}.members", f"«{member}» no existe"
+                    )
+                )
+    for ep in catalog.episodes:
+        if ep.period[0] > ep.period[1]:
+            problems.append(ConfigProblem("config/episodes.yaml", f"{ep.id}.period", "invertido"))
+    file = "config/sources.yaml"
+    source_ids = {s.id for s in sources}
+    for ter in catalog.territories:
+        for sid in ter.source_codes:
+            if sid not in source_ids:
+                problems.append(
+                    ConfigProblem(
+                        "config/territories.yaml",
+                        f"{ter.code}.source_codes",
+                        f"fuente «{sid}» no existe",
+                    )
+                )
+    for src in sources:
+        for code in src.coverage.territories:
+            if code not in territory_codes:
+                problems.append(
+                    ConfigProblem(file, f"{src.id}.coverage.territories", f"«{code}» no existe")
+                )
+        for ep_id in src.coverage.episodes:
+            if ep_id not in episode_ids:
+                problems.append(
+                    ConfigProblem(file, f"{src.id}.coverage.episodes", f"«{ep_id}» no existe")
+                )
+        mapping = src.tabular_mapping
+        if mapping is None:
+            continue
+        for code, ind_id in mapping.indicator_map.items():
+            if ind_id not in indicator_ids:
+                problems.append(
+                    ConfigProblem(
+                        file,
+                        f"{src.id}.tabular_mapping.indicator_map.{code}",
+                        f"indicador «{ind_id}» no existe",
+                    )
+                )
+        for code, ter_code in mapping.territory_map.items():
+            if ter_code not in territory_codes:
+                problems.append(
+                    ConfigProblem(
+                        file,
+                        f"{src.id}.tabular_mapping.territory_map.{code}",
+                        f"territorio «{ter_code}» no existe",
+                    )
+                )
+        for ind_id in mapping.unit_overrides | mapping.base_years:
+            if ind_id not in indicator_ids:
+                problems.append(
+                    ConfigProblem(
+                        file, f"{src.id}.tabular_mapping", f"indicador «{ind_id}» no existe"
+                    )
+                )
+        for ind_id in set(mapping.indicator_map.values()):
+            ind = catalog.indicator(ind_id)
+            if ind and ind.price_basis == PriceBasis.real and ind_id not in mapping.base_years:
+                problems.append(
+                    ConfigProblem(
+                        file,
+                        f"{src.id}.tabular_mapping.base_years",
+                        f"falta el año base de «{ind_id}» (indicador real)",
+                    )
+                )
+    return problems
+
+
+def _registry_problems(settings: Settings) -> list[ConfigProblem]:
+    from memoria import registry
+
+    file = str(SETTINGS_RELPATH)
+    checks = [
+        ("indexing.chunking.strategy", settings.indexing.chunking.strategy, registry.chunkers),
+        ("indexing.embeddings.provider", settings.indexing.embeddings.provider, registry.embedders),
+        (
+            "indexing.vector_store.provider",
+            settings.indexing.vector_store.provider,
+            registry.vector_stores,
+        ),
+        ("pipeline.interpreter", settings.pipeline.interpreter, registry.interpreters),
+    ]
+    problems = [
+        ConfigProblem(file, field, f"«{value}» no está registrado ({', '.join(reg.names())})")
+        for field, value, reg in checks
+        if value not in reg.names()
+    ]
+    llm_names = ["none", *registry.llm_providers.names()]
+    if settings.llm.provider not in llm_names:
+        problems.append(
+            ConfigProblem(
+                file,
+                "llm.provider",
+                f"«{settings.llm.provider}» no está registrado ({', '.join(llm_names)})",
+            )
+        )
+    return problems

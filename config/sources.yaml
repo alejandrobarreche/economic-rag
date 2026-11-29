@@ -1,0 +1,120 @@
+# Inventario de fuentes de «Memoria económica».
+#
+# Cada entrada es un SourceRecord (src/memoria/contracts/sources.py):
+#   id               Identificador (slug): da nombre a data/raw/<id>/.
+#   title            Título de la fuente.
+#   publisher        Organismo o autor que la publica.
+#   kind             document (texto) | dataset (datos).
+#   format           pdf | txt | md | html | csv | xlsx | json.
+#   origin           download (se baja con `memoria fetch`) | manual (se copia a mano
+#                    a data/raw/<id>/ junto con su _meta.yaml).
+#   url              URL de origen; obligatoria si origin es download.
+#   license          Licencia de uso.
+#   downloaded_at    Fecha de descarga (AAAA-MM-DD); obligatoria si status es active.
+#   coverage         Cobertura conocida: period [inicio, fin], territories (códigos de
+#                    config/territories.yaml) y episodes (ids de config/episodes.yaml).
+#                    Lo que no se conoce con seguridad se deja vacío.
+#   status           candidate (en estudio, no se ingiere) | active (se ingiere).
+#   tabular_mapping  Solo datasets; obligatorio al activarlos. Columnas, layout
+#                    (long | wide_years), indicator_map, territory_map, unit_overrides
+#                    y base_years.
+#   notes            Notas libres.
+#
+# Las candidatas no llevan URL hasta que se confirme en la Fase 1.
+
+sources:
+  - id: maddison_project
+    title: Maddison Project Database
+    publisher: Groningen Growth and Development Centre, Universidad de Groningen
+    kind: dataset
+    format: xlsx
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: []
+      episodes: []
+    status: candidate
+    notes: PIB real por habitante y población a muy largo plazo. Versión y URL por confirmar en la Fase 1.
+
+  - id: jst_macrohistory
+    title: Jordà-Schularick-Taylor Macrohistory Database
+    publisher: Òscar Jordà, Moritz Schularick y Alan M. Taylor
+    kind: dataset
+    format: xlsx
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: [ESP, DEU, FRA, ITA, PRT, IRL, GBR, USA, JPN]
+      episodes: []
+    status: candidate
+    notes: Series macrofinancieras anuales de economías avanzadas desde 1870. Versión y URL por confirmar.
+
+  - id: wb_wdi
+    title: World Development Indicators
+    publisher: Banco Mundial
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: []
+      episodes: []
+    status: candidate
+    notes: Indicadores anuales por país y agregados (mundo, zona euro, UE). Series y URL por confirmar.
+
+  - id: imf_weo
+    title: World Economic Outlook database
+    publisher: Fondo Monetario Internacional
+    kind: dataset
+    format: xlsx
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: []
+      episodes: []
+    status: candidate
+    notes: Incluye proyecciones; habrá que excluir los años futuros. Edición y URL por confirmar.
+
+  - id: eurostat
+    title: Eurostat
+    publisher: Oficina Estadística de la Unión Europea
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: []
+      episodes: []
+    status: candidate
+    notes: Tablas concretas por elegir en la Fase 1.
+
+  - id: fred
+    title: FRED
+    publisher: Banco de la Reserva Federal de St. Louis
+    kind: dataset
+    format: csv
+    origin: manual
+    url: null
+    license: null
+    downloaded_at: null
+    coverage:
+      period: null
+      territories: []
+      episodes: []
+    status: candidate
+    notes: Series concretas por elegir en la Fase 1.

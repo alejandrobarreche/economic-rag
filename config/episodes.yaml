@@ -1,0 +1,55 @@
+# Catálogo de episodios históricos (EpisodeDef).
+episodes:
+  - id: gold_standard_ww1_interwar
+    name_es: Patrón oro, Primera Guerra Mundial y entreguerras
+    period: [1900, 1928]
+    description_es: Funcionamiento y crisis del patrón oro, economía de guerra y reconstrucción de los años veinte.
+    synonyms_es: [patron oro, primera guerra mundial, gran guerra, entreguerras, periodo de entreguerras, felices anos veinte]
+
+  - id: great_depression
+    name_es: Gran Depresión
+    period: [1929, 1939]
+    description_es: Crac bursátil de 1929, crisis bancarias, deflación y desempleo masivo de los años treinta.
+    synonyms_es: [gran depresion, crac del 29, crack del 29, crac de 1929, crisis de 1929, depresion de los anos treinta]
+
+  - id: bretton_woods_postwar
+    name_es: Bretton Woods y reconstrucción de posguerra
+    period: [1944, 1971]
+    description_es: Sistema de tipos de cambio fijos ligados al dólar, reconstrucción y crecimiento de posguerra.
+    synonyms_es: [bretton woods, sistema de bretton woods, reconstruccion de posguerra, plan marshall, posguerra, edad de oro del capitalismo]
+
+  - id: oil_crises_stagflation
+    name_es: Crisis del petróleo y estanflación
+    period: [1973, 1982]
+    description_es: Choques del precio del petróleo de 1973 y 1979, inflación alta con estancamiento.
+    synonyms_es: [crisis del petroleo, crisis petroleras, estanflacion, choque del petroleo, shock del petroleo, crisis de la opep]
+
+  - id: latam_debt_crisis
+    name_es: Crisis de la deuda latinoamericana
+    period: [1982, 1989]
+    description_es: Suspensiones de pagos de deuda externa en América Latina y la «década perdida».
+    synonyms_es: [crisis de la deuda latinoamericana, crisis de deuda latinoamericana, decada perdida, crisis de la deuda externa]
+
+  - id: globalization_euro
+    name_es: Globalización e integración europea
+    period: [1990, 2006]
+    description_es: Apertura comercial y financiera, Tratado de Maastricht y creación del euro.
+    synonyms_es: [globalizacion, integracion europea, creacion del euro, nacimiento del euro, tratado de maastricht, gran moderacion]
+
+  - id: gfc_2008
+    name_es: Crisis financiera de 2008
+    period: [2007, 2009]
+    description_es: Crisis de las hipotecas subprime, quiebra de Lehman Brothers y Gran Recesión.
+    synonyms_es: [crisis financiera de 2008, crisis de 2008, gran recesion, crisis de las subprime, crisis subprime, quiebra de lehman brothers, crisis financiera global]
+
+  - id: euro_debt_crisis
+    name_es: Crisis de deuda europea
+    period: [2010, 2014]
+    description_es: Crisis de deuda soberana en la zona euro, rescates y políticas de austeridad.
+    synonyms_es: [crisis de deuda europea, crisis de la deuda europea, crisis del euro, crisis de la deuda soberana, rescate de grecia]
+
+  - id: covid19
+    name_es: Pandemia de COVID-19
+    period: [2020, 2023]
+    description_es: Caída de la actividad por la pandemia, respuestas fiscales y monetarias y recuperación posterior.
+    synonyms_es: [pandemia, covid, covid-19, coronavirus, crisis del covid, crisis sanitaria]
