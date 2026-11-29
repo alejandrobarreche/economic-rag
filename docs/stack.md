@@ -247,7 +247,7 @@ Se decide pasando el banco con cada opción, por ejemplo `memoria eval --set ind
 - Ver la traza como una línea de tiempo: etapas, tiempos, llamadas al LLM y comprobaciones.
 - Activar o apagar desde la página la revisión del LLM y el modo solo evidencias.
 
-**Dependencias nuevas**: `fastapi`, `uvicorn` (el servidor que ejecuta FastAPI) y quizá `jinja2` (plantillas HTML), en un grupo opcional `web`. Las librerías de JavaScript se guardan en el repositorio para que la demo no dependa de internet. Pendiente de tu aprobación.
+**Dependencias**: `fastapi` y `uvicorn` (el servidor que ejecuta FastAPI), en el grupo opcional `web`: `pip install -e ".[dev,web]"`. Las librerías de JavaScript se guardan en el repositorio para que la demo no dependa de internet.
 
 ## 13. Lenguaje, entorno y herramientas de base (firme)
 
@@ -270,7 +270,7 @@ De LangChain solo usamos los fragmentadores (`langchain-text-splitters`), no el 
 
 | Paso | Fase | Qué hace falta |
 |---|---|---|
-| Interfaz HTML con FastAPI y SSE | 7 | Aprobar `fastapi` y `uvicorn` |
+| Interfaz HTML con FastAPI y SSE | 7 | — (dependencias ya añadidas) |
 | Probar proveedores de LLM con el banco | 2 | Claves de API |
 | Comparar Qwen3-Embedding y bge-m3 con e5-base | 4 | Instalar el grupo `embeddings` |
 | Comparar Qwen3-Reranker con bge-reranker-v2-m3 | 4 | — |

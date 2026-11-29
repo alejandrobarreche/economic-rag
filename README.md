@@ -25,6 +25,7 @@ conda activate economic-rag
 conda activate economic-rag
 pip install -e ".[dev]"                   # base + tests, sin modelos pesados
 pip install -e ".[dev,pdf,embeddings]"    # completo: Docling (PDF) y sentence-transformers
+pip install -e ".[dev,web]"               # interfaz web: FastAPI y Uvicorn
 ```
 
 Las dependencias se declaran solo en `pyproject.toml`. No uses `conda install` para paquetes del proyecto.

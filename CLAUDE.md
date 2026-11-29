@@ -37,6 +37,7 @@ Todos los comandos se ejecutan con el entorno activado.
 conda activate economic-rag              # Siempre antes de cualquier comando
 pip install -e ".[dev]"                  # Base + dev, sin modelos pesados
 pip install -e ".[dev,pdf,embeddings]"   # Completo: Docling (PDF) y sentence-transformers
+pip install -e ".[dev,web]"              # Interfaz web: FastAPI y Uvicorn
 memoria check                            # Valida settings y catálogos de config/
 memoria fetch --source <id>              # Descarga a data/raw/<id>/ con _meta.yaml (URL, fecha, sha256)
 memoria ingest [--source <id>]           # data/raw → data/interim + data/warehouse.duckdb

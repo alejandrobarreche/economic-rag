@@ -28,6 +28,7 @@ dependencies = [
 dev = ["pytest>=8.0", "ruff>=0.5"]
 pdf = ["docling>=2.0"]
 embeddings = ["sentence-transformers>=3.0"]
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30"]
 
 [project.scripts]
 memoria = "memoria.cli:app"
