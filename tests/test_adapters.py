@@ -281,6 +281,23 @@ def test_tabular_wide_indicators_with_scale(tmp_path: Path, catalog: Catalog) ->
     assert {o.series_code for o in obs} == {"unemp", "debtgdp"}
 
 
+def test_tabular_min_year_drops_ancient_rows(tmp_path: Path, catalog: Catalog) -> None:
+    (tmp_path / "mpd.csv").write_text(
+        "countrycode,year,pop\nESP,1,4500\nESP,730,4000\nESP,1900,18600\n", encoding="utf-8"
+    )
+    source = _tabular_source(
+        "csv",
+        {
+            "layout": "wide_indicators",
+            "columns": {"territory": "countrycode", "period": "year"},
+            "indicator_map": {"pop": "population"},
+            "min_year": 1800,
+        },
+    )
+    obs = TabularAdapter(catalog).run(source, tmp_path).observations
+    assert [o.period for o in obs] == ["1900"]
+
+
 def test_tabular_fixed_territory(tmp_path: Path, catalog: Catalog) -> None:
     (tmp_path / "fred.csv").write_text(
         "observation_date,UNRATE\n2009-01-01,7.8\n2009-02-01,8.3\n", encoding="utf-8"
@@ -368,3 +385,11 @@ def test_downloaded_html_takes_metadata_from_sources(tmp_path: Path, catalog: Ca
     assert docs["b.html"].title == "Otro"
     assert docs["b.html"].episodes == ["great_depression"]
     assert docs["b.html"].period == (1900, 2020)
+
+
+def test_fetch_failure_leaves_no_partial_file(fresh_project: Path) -> None:
+    settings = _download_project(fresh_project)
+    failing = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(500)))
+    with pytest.raises(FetchError, match="No se pudo descargar"):
+        fetch_source("fx_download", settings, client=failing)
+    assert not list((settings.paths.raw / "fx_download").glob("*.part"))

@@ -1,9 +1,11 @@
 """Los catálogos reales de config/ validan."""
 
+import hashlib
 from pathlib import Path
 
 from memoria.config import check_project, load_catalog, load_sources, load_templates
 from memoria.contracts import QuestionType, SourceStatus
+from memoria.ingest.fetch import read_meta
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,13 +27,22 @@ def test_synonyms_not_repeated_within_kind() -> None:
         assert terms  # el validador de Catalog ya impide repetidos
 
 
-def test_real_sources_are_candidates_without_url() -> None:
-    sources = load_sources(REPO_ROOT)
-    ids = {s.id for s in sources}
-    assert {"maddison_project", "jst_macrohistory", "wb_wdi", "imf_weo", "eurostat", "fred"} <= ids
-    for source in sources:
-        assert source.status == SourceStatus.candidate
-        assert source.url is None
+def test_active_sources_have_their_raw_files() -> None:
+    """Cada fuente activa tiene sus originales en data/raw/ con la huella de _meta.yaml."""
+    ignored = set((REPO_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines())
+    for source in load_sources(REPO_ROOT):
+        if source.status != SourceStatus.active:
+            continue
+        raw_dir = REPO_ROOT / "data" / "raw" / source.id
+        meta = read_meta(raw_dir)
+        assert meta is not None, f"{source.id}: falta data/raw/{source.id}/_meta.yaml"
+        expected = {d.filename for d in source.downloads}
+        assert expected <= {f.name for f in meta.files}, source.id
+        for file in meta.files:
+            path = raw_dir / file.name
+            if f"data/raw/{source.id}/{file.name}" in ignored and not path.exists():
+                continue  # más de 20 MB: se descarga con memoria fetch
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == file.sha256, path
 
 
 def test_templates_cover_answerable_types() -> None:

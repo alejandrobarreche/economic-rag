@@ -41,7 +41,15 @@ def make_project(base: Path) -> Path:
 
     territories_path = root / "config" / "territories.yaml"
     territories = yaml.safe_load(territories_path.read_text(encoding="utf-8"))
+    fixture_ids = {
+        s["id"]
+        for s in yaml.safe_load((FIXTURES / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    }
     for ter in territories["territories"]:
+        # Los códigos de agregado de las fuentes reales no existen en el inventario sintético.
+        ter["source_codes"] = {
+            k: v for k, v in (ter.get("source_codes") or {}).items() if k in fixture_ids
+        }
         if ter["code"] == "EMU":
             ter["members"] = list(TEST_EMU_MEMBERS)
     territories_path.write_text(yaml.safe_dump(territories, allow_unicode=True), encoding="utf-8")

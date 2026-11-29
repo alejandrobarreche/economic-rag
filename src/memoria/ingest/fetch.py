@@ -82,20 +82,20 @@ def _download(
     """Descarga ``url`` a un temporal y devuelve (nombre, temporal, sha256, bytes)."""
     digest = hashlib.sha256()
     size = 0
-    try:
-        with (
-            http.stream("GET", url) as response,
-            tempfile.NamedTemporaryFile(dir=raw_dir, delete=False, suffix=".part") as tmp,
-        ):
-            response.raise_for_status()
-            name = filename or _filename(source, response)
-            for block in response.iter_bytes():
-                tmp.write(block)
-                digest.update(block)
-                size += len(block)
-            tmp_path = Path(tmp.name)
-    except httpx.HTTPError as exc:
-        raise FetchError(f"No se pudo descargar {url}: {exc}") from exc
+    with tempfile.NamedTemporaryFile(dir=raw_dir, delete=False, suffix=".part") as tmp:
+        tmp_path = Path(tmp.name)
+        try:
+            with http.stream("GET", url) as response:
+                response.raise_for_status()
+                name = filename or _filename(source, response)
+                for block in response.iter_bytes():
+                    tmp.write(block)
+                    digest.update(block)
+                    size += len(block)
+        except httpx.HTTPError as exc:
+            tmp.close()
+            tmp_path.unlink(missing_ok=True)
+            raise FetchError(f"No se pudo descargar {url}: {exc}") from exc
     return name, tmp_path, digest.hexdigest(), size
 
 

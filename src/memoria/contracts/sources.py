@@ -102,6 +102,9 @@ class TabularMapping(Contract):
     frequency: Literal["annual", "quarterly", "monthly"] | None = Field(
         default=None, description="Frecuencia, si los periodos vienen como fechas completas"
     )
+    min_year: int | None = Field(
+        default=None, description="Descarta las filas anteriores a este año"
+    )
     fixed_territory: str | None = Field(
         default=None, description="Territorio de todas las filas si la tabla no tiene columna"
     )
