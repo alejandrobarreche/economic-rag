@@ -1,249 +1,292 @@
 # Stack técnico
 
-**Finalidad**: cada pieza del sistema, por qué está, qué alternativas hay y qué nos haría cambiarla.
-**Revisado**: 29-11-2026. El ecosistema cambia cada pocos meses: revisa este documento al empezar cada fase.
-**Estados**: ✅ firme · 🧪 punto de partida, se decide midiendo · 🔁 cambio propuesto · ❓ depende de una consulta.
-**Relación con otros documentos**: aquí se razona el stack; `docs/decisiones.md` recoge el estado de cada decisión y `eval/experiments.csv`, las mediciones que la respaldan.
+**Finalidad**: explicar cada pieza del sistema: qué hace, qué usamos, por qué, qué alternativas hay y qué nos haría cambiarla.
+**Cómo leerlo**: empieza por el glosario (1) y el resumen (3). Cada sección posterior se lee por separado.
+**Revisado**: 29-11-2026. Este campo cambia rápido: revisa el documento al empezar cada fase.
+**Relación con otros documentos**: aquí se razona el stack. `docs/decisiones.md` dice en qué estado está cada decisión y `eval/experiments.csv` guarda las mediciones que la respaldan.
 
-## 0. Lo que condiciona todo
+## 1. Glosario
 
-| Condición | Origen | Consecuencia |
+Términos técnicos que aparecen en el documento, en el orden en que se usan al responder una pregunta.
+
+| Término | Qué significa |
+|---|---|
+| **LLM** | Modelo de lenguaje grande, como Claude, GPT o Gemini. Recibe texto y genera texto. En este proyecto solo interpreta la pregunta, redacta la respuesta y revisa que la respuesta se apoye en las evidencias. |
+| **Token** | Trozo de palabra con el que trabaja un LLM. Un token equivale más o menos a 0,75 palabras. Las API cobran por millón de tokens. |
+| **API** | Servicio en internet al que el programa envía una petición y del que recibe una respuesta. «LLM por API» significa que el modelo corre en los servidores del proveedor. |
+| **Fragmento** (*chunk*) | Trozo de un documento, de unos cientos de palabras. Se busca por fragmentos y no por documentos enteros porque así la evidencia es precisa. |
+| **Embedding** | Lista de números (un vector) que representa el significado de un texto. Dos textos con significado parecido tienen vectores cercanos, aunque no compartan palabras. |
+| **Modelo de embeddings** | Modelo que convierte un texto en su embedding. No genera texto: solo calcula vectores. Corre en el portátil. |
+| **Búsqueda densa** o **semántica** | Buscar los fragmentos cuyo embedding está más cerca del embedding de la pregunta. Encuentra sinónimos y paráfrasis. |
+| **Base de datos vectorial** | Base de datos que guarda los embeddings y encuentra rápido los más cercanos a uno dado. La nuestra es Qdrant. |
+| **Búsqueda léxica** o **BM25** | Buscar por palabras exactas, dando más peso a las palabras raras. Encuentra nombres propios, siglas y cifras que la búsqueda densa puede pasar por alto. |
+| **Vector denso / disperso** | Denso: unos cientos de números, casi todos distintos de cero (embeddings). Disperso: tan largo como el vocabulario, casi todo ceros, un número por palabra presente (BM25). |
+| **Búsqueda híbrida** | Hacer las dos búsquedas, densa y léxica, y combinar los resultados. |
+| **RRF** (*Reciprocal Rank Fusion*) | Forma sencilla de combinar dos listas ordenadas: cada fragmento suma puntos según su posición en cada lista. Solo usa posiciones, así que no hace falta que las puntuaciones de las dos búsquedas sean comparables. |
+| **Reranker** | Modelo que recibe la pregunta y cada fragmento candidato y les da una puntuación de relevancia más fina. Reordena los 20–50 primeros resultados. No genera texto. |
+| **Ranking de modelos** (MTEB, MMTEB) | Tablas públicas que comparan modelos de embeddings en muchas tareas e idiomas. Sirven para elegir candidatos, no para decidir: hay que medir con nuestras preguntas. |
+| **OCR** | Reconocimiento óptico de caracteres: convierte la imagen de una página escaneada en texto. |
+| **Modelo de visión-lenguaje** (VLM) | Modelo generativo que «mira» una imagen y escribe texto. Es muy bueno leyendo páginas difíciles, pero es un tipo de LLM. |
+| **Salida estructurada** | Opción de la API del LLM que obliga a responder con un JSON que cumple un esquema dado. Evita respuestas mal formadas. |
+| **Pydantic** | Librería de Python que define la forma de los datos (los «contratos») y comprueba que lo que llega la cumple. |
+| **Puerta de suficiencia** | Etapa de nuestro flujo que decide, sin LLM, si hay evidencia suficiente para responder. Usa un umbral de similitud que depende del modelo de embeddings. |
+| **Backend / frontend** | Backend: el programa en Python que hace el trabajo y responde peticiones. Frontend: la página web que ve el usuario. |
+| **SSE** (*Server-Sent Events*) | Forma estándar de que el servidor envíe mensajes a la página mientras trabaja. Sirve para mostrar el progreso etapa a etapa. |
+| **Latencia** | Tiempo que tarda una respuesta. |
+| ***Preview*** | Versión preliminar de un modelo: puede cambiar o desaparecer sin aviso. |
+
+## 2. Lo que condiciona las elecciones
+
+| Condición | De dónde viene | Qué implica |
 |---|---|---|
-| Un único LLM en todo el flujo, solo para interpretar y redactar | Enunciado | Embeddings, reranker y OCR no pueden ser «otro LLM» generativo; todo lo demás es código |
-| Sin APIs para recuperar información, sin búsqueda web | Enunciado | Embeddings y búsqueda locales: vectorizar la pregunta con una API de embeddings al responder sería una llamada externa de recuperación |
-| Ingesta sin LLM | Enunciado y `CLAUDE.md` | PDF escaneados con OCR clásico, no con un modelo de visión generativo (ver §10) |
-| Uso privado, académico y nunca comercial | Equipo | La licencia de datos y modelos no limita la elección; se anota solo como procedencia |
-| Portátil Apple M4 Pro con 24 GB de memoria unificada | Equipo | Modelos locales de hasta ~8 GB con margen; los de 16 GB o más van justos |
-| Demo en directo | Enunciado | Latencia baja, plan B si falla la API, nada que dependa de una descarga en el momento |
+| Un único LLM, solo para interpretar y redactar | Enunciado | El modelo de embeddings, el reranker y el OCR no pueden ser modelos que generan texto. Todo lo demás es código. |
+| No usar API ni web para recuperar información | Enunciado | Los embeddings se calculan en el portátil. Calcular el embedding de la pregunta con una API sería una llamada externa al buscar. |
+| No usar el LLM en la ingesta | Enunciado y `CLAUDE.md` | Los PDF escaneados se leen con OCR clásico, no con un modelo de visión-lenguaje (ver 10). |
+| Uso privado, académico y nunca comercial | Equipo | La licencia de datos y modelos no limita la elección. Se anota solo para saber de dónde viene cada cosa. |
+| Portátil Apple M4 Pro con 24 GB de memoria | Equipo | Caben modelos locales de hasta unos 8 GB con holgura. Los de 16 GB o más van justos. |
+| Demostración en directo | Enunciado | Hace falta latencia baja, un plan B si falla la API y nada que tenga que descargarse en el momento. |
 
-> **Aviso de sesgo**: este documento lo ha escrito Claude, que es uno de los LLM candidatos. Por eso la elección del LLM se decide con el banco de preguntas y no con esta opinión.
+**Aviso**: este documento lo ha escrito Claude, que es uno de los LLM candidatos. Por eso el LLM se elige con el banco de preguntas y no por esta opinión.
 
-## 1. Resumen
+## 3. Resumen
 
-| Capa | Elección actual | Estado | Alternativa principal |
+Estados: **Firme** (no se espera cambiarlo), **A medir** (punto de partida; se decide con el banco de preguntas), **Cambio propuesto** y **Pendiente de consulta**.
+
+| Pieza | Qué usamos | Estado | Alternativa principal |
 |---|---|---|---|
-| Lenguaje y entorno | Python 3.12, conda + pip, `pyproject.toml` (hatchling) | ✅ | uv |
-| Contratos y configuración | Pydantic v2, YAML, `--set` y hash | ✅ | dataclasses + attrs |
-| CLI | Typer + Rich | ✅ | Click |
-| LLM | Por elegir; candidatos en §4 | 🧪 Fase 2 | — |
-| Embeddings | `intfloat/multilingual-e5-base` (línea base) | 🧪 Fase 4 | Qwen3-Embedding 0.6B/4B, bge-m3 |
-| Base vectorial | Qdrant local embebido | ✅ con un riesgo (§6) | LanceDB |
-| Búsqueda léxica | bm25s | 🧪 | Vectores dispersos en Qdrant |
-| Fusión | RRF propia, `k = 60` | ✅ | Fusión RRF de Qdrant |
-| Reranker | Apagado; `bge-reranker-v2-m3` configurado | 🔁 Fase 4 | Qwen3-Reranker 0.6B/4B |
-| Cifras | DuckDB + Parquet | ✅ | SQLite, Polars |
-| PDF y OCR | Docling con OCR | 🧪 Fase 2 | MinerU, Marker, PaddleOCR |
-| Fragmentación | `langchain-text-splitters` | 🧪 Fase 6 | `HybridChunker` de Docling |
-| Descargas | httpx | ✅ | requests |
-| Interfaz | **HTML propio** sobre un backend Python | 🔁 Fase 7 | — (Streamlit, Gradio y Chainlit descartados) |
-| Evaluación | Banco propio + `experiments.csv` | ✅ | Ragas, DeepEval |
-| Trazas | JSON propio en `data/traces/` | ✅ | Langfuse, Arize Phoenix |
-| Orquestación | Código propio, 7 etapas | ✅ | LangChain, LlamaIndex, Haystack |
-| Calidad | ruff + pytest | ✅ | + pyright y CI |
+| LLM | Por elegir (ver 5) | A medir, Fase 2 | — |
+| Modelo de embeddings | `multilingual-e5-base` como punto de partida | A medir, Fase 4 | Qwen3-Embedding, bge-m3 |
+| Base de datos vectorial | Qdrant en modo local | Firme, con un riesgo (ver 7) | LanceDB |
+| Búsqueda léxica | bm25s | A medir | BM25 dentro de Qdrant |
+| Fusión de resultados | RRF propia | Firme | La RRF de Qdrant |
+| Reranker | Apagado; `bge-reranker-v2-m3` configurado | Cambio propuesto, Fase 4 | Qwen3-Reranker |
+| Cifras | DuckDB | Firme | SQLite |
+| PDF y OCR | Docling | A medir, Fase 2 | MinerU, Marker |
+| Fragmentación | Corte por tamaño (`langchain-text-splitters`) | A medir, Fase 6 | Corte por estructura de Docling |
+| Interfaz | Página HTML propia con FastAPI | Cambio propuesto, Fase 7 | — |
+| Lenguaje y entorno | Python 3.12, conda + pip | Firme | uv |
+| Orquestación | Código propio en 7 etapas | Firme | LangChain, LlamaIndex |
+| Evaluación y trazas | Banco de preguntas propio y JSON por pregunta | Firme | Ragas, Langfuse |
 
-## 2. Lenguaje, entorno y contratos ✅
+## 4. Dónde actúa cada pieza
 
-| Pieza | Elección | Por qué | Alternativas |
+Para situar las secciones siguientes, este es el camino de una pregunta:
+
+1. **Ingesta** (una vez, antes de preguntar): los PDF y textos se convierten en texto (Docling y OCR), se cortan en fragmentos y cada fragmento se convierte en un embedding. Los embeddings se guardan en Qdrant y el texto en el índice BM25. Las series de datos van a DuckDB.
+2. **Interpretar**: se identifica qué indicador, país y periodo pide la pregunta. Lo hace código; el LLM solo si se activa.
+3. **Recuperar**: búsqueda densa en Qdrant y léxica con BM25, combinadas con RRF y, si está activo, reordenadas con el reranker. Las cifras salen de DuckDB.
+4. **Puerta de suficiencia**: si la evidencia no basta, se responde «No dispongo de evidencia suficiente para responder» sin llamar al LLM.
+5. **Redactar**: el LLM escribe la respuesta usando solo las evidencias.
+6. **Verificar**: el código comprueba cifras y citas; después el LLM revisa si cada afirmación se apoya en su evidencia.
+7. **Ensamblar** y mostrar en la interfaz.
+
+## 5. LLM (se decide al final de la Fase 2)
+
+**Qué tiene que hacer**: redactar en español a partir de las evidencias, devolver un JSON con la forma que pide el contrato `Draft` y revisar si cada afirmación se apoya en su evidencia. Opcionalmente, interpretar la pregunta. Cada llamada envía unos 3.000–6.000 tokens y recibe menos de 1.500.
+
+**Qué importa, por orden**:
+1. Que devuelva un JSON válido a la primera.
+2. Que use solo las evidencias y no invente cifras.
+3. Que escriba bien en español.
+4. Que sea estable y rápido en directo.
+5. El precio.
+
+| Candidato | Precio por millón de tokens (entrada / salida) | A favor | En contra |
 |---|---|---|---|
-| Lenguaje | Python 3.12 | Todo el ecosistema (Docling, sentence-transformers, Qdrant, DuckDB) es Python primero; 3.12 tiene ruedas binarias para todo | 3.13: alguna dependencia pesada (torch, Docling) puede ir por detrás |
-| Entorno | Conda + `pip install -e` | Entorno del curso; dependencias en un solo sitio (`pyproject.toml`) | **uv**: mucho más rápido y con lockfile, pero rompe con el entorno del curso |
-| Empaquetado | hatchling, layout `src/` | Estándar, sin magia | setuptools, poetry |
-| Contratos | Pydantic v2 | Valida todo lo que entra y sale (incluida la salida JSON del LLM) y genera los JSON Schema de `docs/schemas/` | dataclasses o attrs: sin validación ni esquemas |
-| Configuración | YAML + `--set` + hash por sección | Una sola configuración; cada variante se prueba sin editar archivos y el índice se guarda con el hash | Hydra: potente pero excesivo; pydantic-settings: pensado para variables de entorno |
-| CLI | Typer + Rich | Comandos tipados con poco código; tablas y colores legibles | Click (Typer está construido encima) |
+| Claude Sonnet 5.5 | 2 $ / 10 $ | Buen equilibrio entre calidad y precio; salida estructurada | Más lento que un modelo pequeño |
+| Claude Opus 5.5 | 4 $ / 20 $ | El más capaz a un precio razonable; útil si Sonnet falla al revisar | Cuesta el doble que Sonnet |
+| Claude Haiku 5.5 | 0,10 $ / 0,50 $ | Muy barato y rápido | Puede seguir peor las reglas de citas |
+| GPT-5.5 (OpenAI) | Por confirmar | Salida estructurada muy probada | Sin comprobar todavía |
+| Gemini 3.1 Pro | 2 $ / 12 $ | Precio parecido a Sonnet | En *preview* |
+| Gemini 3 Flash | 0,25 $ / 1,50 $ | Barato | En *preview* |
+| Modelo local (Qwen 3.6 35B-A3B o Gemma 4 26B) | 0 $ | Funciona sin internet | Muy justo en 24 GB, más lento, calidad sin comprobar |
 
-## 3. Orquestación: código propio ✅
+**Coste por pregunta**: con dos llamadas (redactar y revisar), unos 6.000 tokens de entrada y 2.000 de salida en total. Sonnet cuesta unos 0,03 $ por pregunta, Opus 0,06 $ y Haiku 0,002 $. Pasar el banco entero (18 preguntas) cuesta céntimos con cualquiera, así que el precio no decide.
+
+**Cómo se decide**: se programan dos o tres proveedores y se pasa el banco con cada uno:
+
+```bash
+memoria eval --set llm.provider=<proveedor> --set llm.model=<modelo>
+```
+
+Se compara cuántos borradores pasan la verificación a la primera, cuántas respuestas acaban en el estado correcto, cuántas afirmaciones se rechazan y cuánto tarda cada pregunta.
+
+**A tener en cuenta**:
+- **Salida estructurada**: se usa la del proveedor además de la validación con Pydantic. Así hay menos reintentos.
+- **Claude y `temperature`**: la API actual de Claude rechaza el parámetro `temperature`. El proveedor de Claude debe ignorar `llm.temperature` de `settings.yaml`. La profundidad de razonamiento se regula con otro parámetro, `effort`.
+- **Modelo local**: si sustituye a la API, sigue habiendo un solo LLM. Aun así, el plan B más seguro para la demo es `--evidence-only`, que no usa LLM.
+
+## 6. Modelo de embeddings (se decide en la Fase 4)
+
+**Qué hace**: convierte cada fragmento y cada pregunta en un vector para la búsqueda densa. De él depende que se encuentre el fragmento correcto aunque use otras palabras que la pregunta.
+
+**Qué usamos**: `intfloat/multilingual-e5-base`, en el portátil. Se eligió por ligero, multilingüe y estable. Es un punto de partida para comparar, no el mejor modelo disponible hoy.
+
+| Modelo | Tamaño | ¿Cabe en el portátil? | Notas |
+|---|---|---|---|
+| multilingual-e5-base (actual) | 1,1 GB | Sí | Punto de partida |
+| Qwen3-Embedding-0.6B | 1,2 GB | Sí | Mismo tamaño y bastante mejor en los rankings |
+| Qwen3-Embedding-4B | 8 GB | Sí | Probablemente el mejor equilibrio para 24 GB |
+| Qwen3-Embedding-8B | 16 GB | Justo | De los mejores abiertos; indexar sería lento |
+| BAAI/bge-m3 | 2,2 GB | Sí | Da a la vez el vector denso y uno disperso: podría sustituir a BM25 |
+| Granite Embedding multilingüe R2 | 0,6 GB | Sí | De los mejores entre los pequeños |
+| Harrier-OSS-v1 27B | 54 GB | No | Primero en el ranking multilingüe, pero no cabe |
+| Embeddings por API (OpenAI, Gemini, Voyage) | — | — | Descartados: calcular el embedding de la pregunta al buscar sería usar una API |
+
+**Cómo se decide**: se pasa el banco con cada modelo. Cada modelo crea su propio índice, así que no se pisan.
+
+```bash
+memoria eval --set indexing.embeddings.model=<modelo>
+```
+
+Se compara cuántas preguntas encuentran el fragmento esperado (`retrieval_hit`) y cuánto tardan.
+
+**A tener en cuenta**: el umbral de la puerta de suficiencia (`min_dense_similarity`) depende del modelo. Cada vez que se cambia de modelo hay que volver a ajustarlo.
+
+## 7. Base de datos vectorial (firme, con un riesgo)
+
+**Qué hace**: guarda el embedding de cada fragmento junto con su procedencia (fuente, documento, página) y devuelve los más cercanos a la pregunta.
+
+**Qué usamos**: Qdrant en modo local. Funciona dentro de nuestro programa, sin servidor aparte, y guarda los datos en `data/index/<hash>/qdrant/`.
+
+**Comprobado**: el modo local permite búsqueda híbrida (densa y léxica) con fusión RRF en una sola consulta.
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **Código propio (actual)** | Cada etapa se lee, se prueba con fakes y se explica en la defensa; control total de la puerta y la verificación | Más código que mantener |
-| LangChain / LangGraph | Muchas integraciones | Capas de abstracción que ocultan lo que el enunciado pide ver; cambia rápido |
-| LlamaIndex | Muy orientado a RAG | Mismo problema; nuestro flujo de datos (SQL, marcadores) no encaja en su modelo |
-| Haystack | Pipelines claros | Otra abstracción encima de algo que ya está escrito |
-| DSPy | Optimiza prompts automáticamente | Interesante en la Fase 6, no como base |
+| Qdrant local (actual) | Filtra por procedencia, hace búsqueda híbrida y usa el mismo código que la versión servidor | Solo un programa puede abrirlo a la vez |
+| Qdrant servidor (con Docker) | Varios programas a la vez, mismo código | Hay que tener Docker en marcha en la demo |
+| LanceDB | Local y en disco; varios programas pueden leer a la vez; búsqueda híbrida | Habría que rehacer el almacén |
+| Chroma | Muy sencillo | Búsqueda híbrida limitada en local |
+| DuckDB con vectores | Una sola base para cifras y vectores | Esa función aún es experimental |
+| Postgres con pgvector | SQL completo | Un servidor más que mantener |
 
-De LangChain solo usamos los fragmentadores (`langchain-text-splitters`), sin el resto del marco.
+**Riesgo y solución**: la interfaz web y la línea de comandos no pueden abrir el índice a la vez. En la Fase 7, el backend web será el único programa que lo abra. Si aun así molesta, se cambia a Qdrant servidor; el código ya permite registrar otro almacén.
 
-## 4. LLM 🧪 (se decide al final de la Fase 2)
+## 8. Búsqueda léxica, fusión y reranker
 
-**Qué le pedimos**: interpretar (opcional), redactar en español con marcadores `{{E3:ESP:2015}}` y citas, devolviendo JSON que valida contra `Draft`, y juzgar si la evidencia respalda cada afirmación. Contexto por llamada: unos 3.000–6.000 tokens de entrada y menos de 1.500 de salida. El mismo modelo hace las tres tareas.
+**Qué hacen**: la búsqueda léxica encuentra palabras exactas (nombres, siglas, años). La fusión combina sus resultados con los de la búsqueda densa. El reranker reordena los mejores candidatos con más precisión.
 
-**Qué importa**, por orden: (1) JSON válido a la primera; (2) obedecer «solo con las evidencias» y no inventar cifras; (3) buen español; (4) estabilidad y latencia en directo; (5) coste.
-
-| Candidato | Precio entrada / salida por millón de tokens | A favor | En contra |
+| Pieza | Qué usamos | Estado | Alternativas |
 |---|---|---|---|
-| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2 $ / 10 $ | Buen equilibrio calidad–coste; salida estructurada con esquema JSON | Latencia mayor que un modelo pequeño |
-| Claude Opus 5.5 (`claude-opus-5-5`) | 4 $ / 20 $ | El más capaz de los razonables en precio; útil si Sonnet falla en la verificación semántica | El doble de caro; razona siempre (se regula con `effort`) |
-| Claude Haiku 5.5 (`claude-haiku-5-5`) | 0,10 $ / 0,50 $ | Muy barato y rápido | Puede obedecer peor las reglas de citas y marcadores |
-| GPT-5.5 (OpenAI) | Por confirmar en la página oficial | Salida estructurada `json_schema` estricta madura | No verificado aún |
-| Gemini 3.1 Pro (preview) | 2 $ / 12 $ (≤200k tokens) | Precio parecido a Sonnet | En *preview*: puede cambiar y tiene límites más estrictos |
-| Gemini 3 Flash (preview) | 0,25 $ / 1,50 $ | Barato | *Preview* |
-| Local: Qwen 3.6 35B-A3B o Gemma 4 26B con Ollama/MLX | 0 $ | Sin API: funciona sin internet en la demo | En 24 GB va muy justo; JSON y español sin verificar; más lento |
+| Búsqueda léxica | bm25s, con palabras vacías del español | A medir | Guardar BM25 como vectores dispersos en Qdrant (todo en una base); el vector disperso de bge-m3 |
+| Fusión | RRF propia | Firme | La RRF de Qdrant, si la búsqueda léxica pasa a Qdrant |
+| Reranker | Apagado; configurado `bge-reranker-v2-m3` | Cambio propuesto | Qwen3-Reranker-0.6B o 4B (más reciente y mejor en los rankings); mxbai-rerank-large-v2; jina-reranker-v3 |
 
-**Coste orientativo por pregunta** (2 llamadas: redactar + comprobar, ~6.000 tokens de entrada y ~2.000 de salida en total): Sonnet 5.5 ≈ 0,03 $, Opus 5.5 ≈ 0,06 $, Haiku 5.5 ≈ 0,002 $. Una ejecución completa del banco (18 preguntas) cuesta céntimos con cualquiera: el coste no decide.
+**Propuesta**: en la Fase 4, pasar el banco sin reranker, con bge-reranker-v2-m3 y con Qwen3-Reranker-0.6B. Se mide cuánto mejora la búsqueda y cuánto tiempo añade.
 
-**Cómo se decide**: implementar dos o tres proveedores, ejecutar `memoria eval --set llm.provider=… --set llm.model=…` con el banco y comparar el porcentaje de borradores que pasan la verificación a la primera, los estados correctos, las afirmaciones rechazadas y la latencia.
+```bash
+memoria eval --set retrieval.reranker.enabled=true --set retrieval.reranker.model=<modelo>
+```
 
-**Detalles técnicos a tener en cuenta**:
+## 9. Cifras: DuckDB (firme)
 
-- Usar la **salida estructurada nativa** del proveedor (esquema JSON) además de nuestra validación con Pydantic: reduce los reintentos.
-- En la API actual de Claude, `temperature` ya no se acepta y los modelos 5.x razonan siempre (la profundidad se controla con `effort`). El campo `llm.temperature` de `settings.yaml` debe ignorarse o retirarse en el proveedor de Claude.
-- Un LLM local no es un «segundo LLM» si se usa **en lugar de** la API: el enunciado exige uno solo a la vez, no uno para siempre. Como plan B de la demo, `--evidence-only` sigue siendo más seguro.
+**Qué hace**: guarda las series de datos (PIB, paro, inflación…) y responde consultas SQL. El LLM nunca escribe SQL: el código rellena plantillas fijas con los parámetros de la pregunta.
 
-## 5. Embeddings 🧪 (se decide en la Fase 4)
-
-**Elección actual**: `intfloat/multilingual-e5-base`, local con sentence-transformers. Es una línea base prudente (ligera, multilingüe, estable), **no** el mejor modelo disponible hoy.
-
-| Modelo | Tamaño aprox. | En tu Mac | Notas |
-|---|---|---|---|
-| multilingual-e5-base (actual) | ~1,1 GB | ✅ | Línea base. Prefijos `query: ` y `passage: ` |
-| **Qwen3-Embedding-0.6B** | ~1,2 GB | ✅ | Mismo tamaño y bastante mejor en los rankings; instrucción solo en la pregunta |
-| **Qwen3-Embedding-4B** | ~8 GB | ✅ | Probablemente el mejor equilibrio para 24 GB |
-| Qwen3-Embedding-8B | ~16 GB | Justo | De los mejores abiertos en multilingüe; indexar sería lento |
-| **BAAI/bge-m3** | ~2,2 GB | ✅ | Da vector denso **y** disperso con un solo modelo: podría sustituir a BM25 |
-| Granite-embedding multilingual R2 (311M) | ~0,6 GB | ✅ | Entre los mejores de menos de 500M |
-| Harrier-OSS-v1 27B (Microsoft) | ~54 GB | ❌ | Encabeza el MMTEB multilingüe; no cabe. Hay variantes pequeñas por evaluar |
-| Embeddings por API (OpenAI, Gemini, Voyage) | — | — | Descartados: vectorizar la pregunta al responder sería una API de recuperación |
-
-**Cómo se decide**: `memoria eval --set indexing.embeddings.model=… --set indexing.embeddings.query_prefix=…` (cada modelo tiene su propio índice en `data/index/<hash>/`). Se compara `retrieval_hit` y la latencia de cada pregunta.
-
-**Ojo**: el umbral de la puerta (`min_dense_similarity`) depende del modelo. Cada cambio de modelo exige recalibrarlo. Qwen3-Embedding pide versiones recientes de transformers y sentence-transformers.
-
-## 6. Base de datos vectorial ✅ (con un riesgo)
-
-**Elección**: Qdrant local embebido (`QdrantClient(path=…)`), un punto por fragmento con su vector y la procedencia como payload, en `data/index/<hash>/qdrant/`.
-
-**Comprobado en el entorno (qdrant-client 1.20)**: el modo local admite vectores dispersos con modificador IDF, consultas con varios `prefetch` y fusión RRF en una sola llamada. La búsqueda BM25 «servidor» (`Qdrant/bm25`) necesita `fastembed`, que no está instalado.
+**Por qué DuckDB**: es una base de datos analítica que funciona dentro del programa, sin servidor. Es muy rápida con series y la consulta exacta se guarda en la traza para poder repetirla.
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **Qdrant local (actual)** | Filtros por payload, híbrida denso + disperso con RRF, mismo código que el servidor | Un solo proceso por carpeta: la interfaz y la CLI no pueden abrirla a la vez |
-| Qdrant servidor (Docker) | Varios procesos, mismo código | Docker en la demo |
-| LanceDB | Embebido y en disco; varios procesos pueden leer; búsqueda de texto completo e híbrida | Migración del almacén; otra API |
-| Chroma | Muy sencillo para prototipos | Híbrida con BM25 limitada en la versión local |
-| Milvus Lite | Embebido | Menos maduro en local |
-| DuckDB VSS | Una sola base para cifras y vectores | Índice HNSW persistente todavía experimental; sin BM25 integrado comparable |
-| pgvector (Postgres) | SQL completo | Un servidor más |
+| DuckDB (actual) | Rápida, sin servidor, consultas reproducibles | — |
+| SQLite | Está en todas partes | Más lenta para análisis y más laxa con los tipos de datos |
+| pandas o Polars en memoria | Sencillo | No deja una consulta SQL que guardar en la traza |
+| Postgres | Completo | Un servidor más sin necesidad |
 
-**Riesgo y solución**: en la Fase 7, el backend web será el **único proceso** que abre el índice; la CLI se usa con la interfaz apagada, o pasa a hablar con el backend. Si aun así molesta, se cambia a Qdrant servidor como alternativa registrada en `vector_stores`.
+## 10. PDF y OCR (se decide en la Fase 2)
 
-## 7. Búsqueda léxica, fusión y reranking
+**Qué hace**: convierte los PDF en texto conservando páginas, títulos y tablas. Si una página es una imagen escaneada, aplica OCR.
 
-| Pieza | Elección | Estado | Alternativas |
-|---|---|---|---|
-| Léxica | bm25s con stopwords en español | 🧪 | **Vectores dispersos en Qdrant** (una sola base y RRF en el servidor; hay que calcular el BM25 nosotros o instalar `fastembed`); disperso de bge-m3 (aprendido); Tantivy |
-| Fusión | RRF propia, `k = 60` | ✅ | RRF de Qdrant si la léxica se mueve a Qdrant; suma ponderada (exige calibrar puntuaciones) |
-| Reranker | Apagado; configurado `BAAI/bge-reranker-v2-m3` | 🔁 | **Qwen3-Reranker-0.6B/4B** (más reciente y mejor en los rankings); mxbai-rerank-large-v2; jina-reranker-v3 (licencia no comercial: válida para nosotros) |
+**Qué usamos**: Docling con el OCR activado. Conserva la estructura y el número de página, que hace falta para citar.
 
-**Propuesta**: en la Fase 4 comparar sin reranker, bge-reranker-v2-m3 y Qwen3-Reranker-0.6B con `memoria eval --set retrieval.reranker.enabled=true --set retrieval.reranker.model=…`, midiendo mejora frente a latencia. Un reranker no es un LLM generativo: puntúa pares (pregunta, fragmento).
-
-## 8. Cifras: DuckDB ✅
-
-| Opción | A favor | En contra |
-|---|---|---|
-| **DuckDB + Parquet (actual)** | SQL analítico embebido, rapidísimo con series, parámetros enlazados, el SQL se guarda en la traza y se reproduce | — |
-| SQLite | Universal | Peor para análisis; tipos débiles |
-| Polars o pandas en memoria | Sencillo | Sin SQL reproducible para la traza |
-| Postgres | Completo | Un servidor más para nada |
-
-## 9. Texto, tablas y descargas ✅
-
-| Pieza | Elección | Por qué |
-|---|---|---|
-| TXT/MD/HTML | Parser propio sobre `html.parser` de la biblioteca estándar + cabecera YAML | Sin dependencias; suficiente para discursos y artículos |
-| CSV/Excel/JSON | pandas + openpyxl; Parquet con pyarrow | Estándar; `tabular_mapping` traduce cada fuente al formato largo |
-| Descargas | httpx | Moderno, con tiempos de espera; solo en `memoria fetch` |
-
-## 10. PDF y OCR 🧪 (se decide en la Fase 2)
-
-**Elección actual**: Docling con `do_ocr=True`. Conserva estructura, páginas y tablas; el OCR se aplica a las zonas que son imagen.
-
-**Lo que dicen las comparativas de 2026**: en olmOCR-Bench, Marker (76,0) y MinerU (72,7) superan a Docling (50,3), aunque esas cifras las publica un competidor. PaddleOCR-VL afirma 80,0. En tablas, MinerU suele salir mejor. Ninguna comparativa aísla bien los documentos escaneados: hay que probar con los nuestros.
+**Qué dicen las comparativas de 2026**: en olmOCR-Bench, Marker (76,0) y MinerU (72,7) superan a Docling (50,3), aunque esas cifras las publica un competidor. En tablas, MinerU suele salir mejor. Ninguna comparativa mide bien los documentos escaneados, así que hay que probar con los nuestros.
 
 | Opción | Tipo | A favor | En contra |
 |---|---|---|---|
-| **Docling (actual)** | Pipeline clásico (layout + TableFormer + OCR) | Estructura y páginas; varios motores de OCR; sin modelo generativo | Por detrás en algunas comparativas |
-| MinerU (pipeline) | Clásico | Muy bueno en tablas | Instalación pesada |
-| Marker | Clásico | Lidera olmOCR-Bench en algunas pruebas | El más lento; licencia restrictiva (válida para nosotros) |
-| PaddleOCR (PP-OCR) | OCR clásico | Muy bueno en multilingüe | Solo OCR, no estructura |
-| Tesseract | OCR clásico | Estable, `spa+eng` | Peor en maquetaciones complejas |
-| PaddleOCR-VL, MinerU VLM, olmOCR, Granite-Docling | **Modelos de visión-lenguaje** | Los mejores en texto difícil y orden de lectura | ❓ Son modelos generativos: pueden contar como «LLM en la ingesta» o «segundo LLM» |
+| Docling (actual) | Clásico: detecta la maquetación y aplica OCR | Conserva estructura y páginas | Por detrás en algunas comparativas |
+| MinerU | Clásico | Muy bueno en tablas | Instalación pesada |
+| Marker | Clásico | Primero en algunas pruebas | El más lento |
+| PaddleOCR | Solo OCR | Muy bueno en varios idiomas | No conserva la estructura |
+| Tesseract | Solo OCR | Estable | Peor con maquetaciones complejas |
+| PaddleOCR-VL, olmOCR, Granite-Docling | Modelo de visión-lenguaje | Los mejores con páginas difíciles | Generan texto: pueden contar como usar un LLM en la ingesta |
 
 **Propuesta**:
+1. En la Fase 2, comparar Docling, MinerU y Marker con 2–3 PDF reales: uno escaneado y uno con tablas. Revisar el texto página a página y el tiempo de cada uno.
+2. Añadir a `settings.yaml` una sección `ingest.pdf` (motor de OCR, idiomas, OCR de página completa) para probar variantes con `--set`.
+3. Preguntar al profesor si un modelo de visión-lenguaje pequeño, usado solo como OCR, es aceptable. Hasta entonces, solo herramientas clásicas.
+4. Si una tabla de un PDF tiene cifras que necesitamos, pasarla a CSV a mano y registrarla como fuente.
 
-1. Fase 2: tomar 2–3 PDF reales (uno escaneado, uno con tablas) y comparar Docling, MinerU (pipeline) y Marker. Mirar el Markdown página a página y el tiempo de cada uno.
-2. Añadir a `settings.yaml` una sección `ingest.pdf` (motor de OCR, idiomas `es`/`en`, OCR de página completa) para probar variantes con `--set`.
-3. ❓ Preguntar al profesor si un modelo de visión pequeño usado solo como OCR es aceptable. Mientras tanto, solo pipelines clásicos.
-4. Si una tabla de un PDF trae cifras que necesitamos, pasarla a CSV a mano como fuente tabular `manual`.
+## 11. Fragmentación (se decide en la Fase 6)
 
-## 11. Fragmentación 🧪 (Fase 6)
+**Qué hace**: corta cada documento en fragmentos. Si son muy grandes, la evidencia es imprecisa; si son muy pequeños, pierden el contexto.
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **`recursive` de langchain-text-splitters (actual)** | Simple y probado | Corta por caracteres, sin mirar la estructura |
-| `markdown_sections` (ya implementado) | Respeta encabezados | Secciones muy desiguales |
-| `HybridChunker` de Docling | Usa la estructura del documento y cuenta tokens con el tokenizador del modelo de embeddings | Solo para lo que pasa por Docling |
-| Fragmentación semántica | Corta donde cambia el tema | Más lenta; ganancia discutida |
+| Corte por tamaño (actual) | Simple y probado | Puede cortar a mitad de una idea |
+| Corte por secciones (ya programado) | Respeta los títulos | Fragmentos de tamaños muy distintos |
+| Corte por estructura de Docling | Usa títulos, párrafos y tablas, y mide en tokens del modelo de embeddings | Solo sirve para lo que pasa por Docling |
+| Corte por cambio de tema | Corta donde cambia el tema | Más lento; la mejora no está clara |
 
-Se decide con `memoria eval --set indexing.chunking.strategy=… --set indexing.chunking.chunk_size=…`.
+Se decide pasando el banco con cada opción, por ejemplo `memoria eval --set indexing.chunking.chunk_size=500`.
 
-## 12. Interfaz: HTML propio 🔁 (Fase 7)
+## 12. Interfaz: página HTML propia (Fase 7)
 
-**Decisión**: nada de Streamlit, Gradio ni Chainlit. Una página HTML propia, que deja hacer cualquier cosa, con un backend Python que llama a `answer_question`.
+**Decisión**: una página HTML propia con un backend en Python. No se usan Streamlit, Gradio ni Chainlit, porque limitan lo que se puede mostrar.
 
-**Propuesta de stack**:
-
-| Capa | Opción recomendada | Por qué | Alternativas |
+| Parte | Propuesta | Por qué | Alternativas |
 |---|---|---|---|
-| Backend | **FastAPI** + Uvicorn | Asíncrono, tipado con Pydantic (nuestros contratos salen tal cual como JSON) y documentación de la API automática | Flask, Litestar |
-| Progreso en vivo | **Server-Sent Events** | Muestra cada etapa (interpretando, recuperando, puerta, redactando, verificando) mientras ocurre; más sencillo que WebSockets | WebSockets |
-| Frontend | **HTML + JS sin compilación** (módulos ES y Web Components), CSS propio | Cero pasos de *build*, se entiende entero en la defensa | HTMX + Alpine.js (menos JS); Svelte o React con Vite si la interfaz crece mucho |
-| Gráficos de series | Observable Plot o Apache ECharts | Series con fuente y unidad en cada punto; ECharts para interacción rica | Chart.js, Vega-Lite |
-| Ver el PDF en la página citada | PDF.js | Al pulsar `[E3]` se abre el documento en su página | — |
-| Diagramas | Mermaid | Reutiliza el diagrama generado del flujo | — |
+| Backend | FastAPI | Usa Pydantic, así que nuestros contratos se envían tal cual como JSON | Flask |
+| Progreso en vivo | SSE | Muestra cada etapa mientras ocurre; más sencillo que WebSockets | WebSockets |
+| Página | HTML, CSS y JavaScript sin herramientas de compilación | No hay paso de compilación y se puede explicar entero en la defensa | HTMX; React o Svelte si la interfaz crece mucho |
+| Gráficos de series | Observable Plot o Apache ECharts | Cada punto puede llevar su fuente y unidad | Chart.js |
+| Ver el PDF citado | PDF.js | Al pulsar `[E3]` se abre el documento en la página citada | — |
+| Diagramas | Mermaid | Reutiliza el diagrama del flujo que ya se genera | — |
 
-**Lo que permite y Streamlit no**:
+**Qué permite**:
+- Pasar el ratón por `[E3]` y resaltar ese fragmento en el panel de evidencias.
+- Abrir el PDF original en la página citada.
+- Dibujar la serie con los desacuerdos entre fuentes marcados.
+- Ver la traza como una línea de tiempo: etapas, tiempos, llamadas al LLM y comprobaciones.
+- Activar o apagar desde la página la revisión del LLM y el modo solo evidencias.
 
-- Pasar el ratón por `[E3]` y resaltar el fragmento exacto en el panel de evidencias.
-- Abrir el PDF original por la página citada.
-- Dibujar la serie con los conflictos entre fuentes marcados.
-- Mostrar la traza como una línea de tiempo: etapas, tiempos, llamadas al LLM y comprobaciones superadas o fallidas.
-- Interruptores en la propia interfaz (comprobación semántica, solo evidencias como plan B) que se traducen en `--set`.
+**Dependencias nuevas**: `fastapi`, `uvicorn` (el servidor que ejecuta FastAPI) y quizá `jinja2` (plantillas HTML), en un grupo opcional `web`. Las librerías de JavaScript se guardan en el repositorio para que la demo no dependa de internet. Pendiente de tu aprobación.
 
-**Dependencias nuevas que hacen falta**: `fastapi`, `uvicorn` y quizá `jinja2`, en un extra `web` de `pyproject.toml`. Las librerías de JS se sirven como archivos estáticos del repositorio, sin CDN, para que la demo no dependa de internet. **Pendiente de tu aprobación**, como pide `CLAUDE.md`.
+## 13. Lenguaje, entorno y herramientas de base (firme)
 
-## 13. Evaluación, trazas y calidad
-
-| Pieza | Elección | Estado | Alternativas |
+| Pieza | Qué usamos | Por qué | Alternativa |
 |---|---|---|---|
-| Evaluación | Banco propio (`eval/questions.yaml`) y métricas en código; una fila por ejecución en `experiments.csv` | ✅ | Ragas o DeepEval (métricas de fidelidad con un LLM como juez: sería otra llamada; útil solo fuera del flujo de respuesta), promptfoo |
-| Trazas | JSON por pregunta en `data/traces/` con plan, evidencias, borradores, verificaciones y llamadas | ✅ | Langfuse o Arize Phoenix (paneles bonitos, pero un servicio más); la interfaz HTML enseñará nuestras propias trazas |
-| Lint y formato | ruff | ✅ | — |
-| Tests | pytest con `FakeLLM` y `FakeEmbedder` | ✅ | — |
-| Tipos | Sin comprobador | 🔁 opcional | pyright o mypy |
-| CI | Ninguna | 🔁 opcional | GitHub Actions con `ruff` + `pytest` en cada push |
+| Lenguaje | Python 3.12 | Todas las librerías que usamos están hechas para Python y tienen versión para 3.12 | 3.13: alguna librería pesada aún va por detrás |
+| Entorno | Conda + `pip install -e` | Es el entorno del curso; las dependencias se declaran en un solo sitio (`pyproject.toml`) | uv: más rápido, pero se sale del entorno del curso |
+| Contratos | Pydantic | Comprueba todo lo que entra y sale, incluido el JSON del LLM | dataclasses: sin comprobación |
+| Configuración | Un YAML y `--set` | Cada variante se prueba sin editar archivos | Hydra: más de lo que necesitamos |
+| Línea de comandos | Typer y Rich | Pocos comandos con poco código, y tablas legibles | Click |
+| Orquestación | Código propio en 7 etapas | Cada etapa se lee, se prueba y se explica en la defensa | LangChain o LlamaIndex: esconden lo que el enunciado pide enseñar |
+| Textos, tablas y descargas | Biblioteca estándar, pandas y httpx | Suficiente y sin dependencias raras | requests |
+| Evaluación | Banco de preguntas propio; una fila por ejecución en `eval/experiments.csv` | Mide lo que nos importa sin otro LLM | Ragas o DeepEval: usan un LLM como juez |
+| Trazas | Un JSON por pregunta en `data/traces/` | La interfaz las mostrará | Langfuse: un servicio más |
+| Calidad | ruff y pytest | Lint y tests en un comando | Añadir pyright (tipos) y CI en GitHub |
 
-## 14. Cambios propuestos y próximos pasos
+De LangChain solo usamos los fragmentadores (`langchain-text-splitters`), no el resto.
 
-| # | Cambio | Fase | Necesita |
-|---|---|---|---|
-| 1 | Interfaz HTML con FastAPI y SSE en lugar de Streamlit | 7 | Aprobar las dependencias `fastapi` y `uvicorn` |
-| 2 | Probar proveedores de LLM con el banco | 2 | Claves de API |
-| 3 | Comparar Qwen3-Embedding 0.6B/4B y bge-m3 con e5-base | 4 | Extra `embeddings` instalado |
-| 4 | Comparar Qwen3-Reranker con bge-reranker-v2-m3 | 4 | — |
-| 5 | Comparar Docling, MinerU y Marker con PDF reales; sección `ingest.pdf` | 2 | Aprobar MinerU y Marker como dependencias, si se prueban |
-| 6 | Ignorar `temperature` en el proveedor de Claude | 2 | — |
-| 7 | Experimento: BM25 como vectores dispersos en Qdrant | 4 | Calcular BM25 nosotros o aprobar `fastembed` |
-| 8 | Preguntar si un OCR con modelo de visión pequeño es aceptable | Antes de la Fase 3 | Profesor |
+## 14. Próximos pasos
+
+| Paso | Fase | Qué hace falta |
+|---|---|---|
+| Interfaz HTML con FastAPI y SSE | 7 | Aprobar `fastapi` y `uvicorn` |
+| Probar proveedores de LLM con el banco | 2 | Claves de API |
+| Comparar Qwen3-Embedding y bge-m3 con e5-base | 4 | Instalar el grupo `embeddings` |
+| Comparar Qwen3-Reranker con bge-reranker-v2-m3 | 4 | — |
+| Comparar Docling, MinerU y Marker con PDF reales | 2 | Aprobar MinerU y Marker si se prueban |
+| Hacer que el proveedor de Claude ignore `temperature` | 2 | — |
+| Probar BM25 como vectores dispersos en Qdrant | 4 | Calcular BM25 nosotros o aprobar `fastembed` |
+| Preguntar si se acepta un OCR con modelo de visión-lenguaje | Antes de la Fase 3 | Profesor |
 
 ## Fuentes consultadas
 
-- Modelos y precios de Claude: documentación de Anthropic (tabla de modelos a 03-11-2026).
-- [MTEB Multilingual v2 – isitsota](https://isitsota.com/benchmarks/mteb-multilingual) · [llmlearner](https://llmlearner.com/rankings/mteb-multilingual-v2) · [maximem](https://www.maximem.ai/blog/best-embedding-models-2026) · [Granite Embedding Multilingual R2 (arXiv)](https://arxiv.org/pdf/2605.13521)
-- [Best AI PDF Parsers 2026 – LlamaIndex](https://www.llamaindex.ai/insights/best-ai-pdf-parsers) · [PaddleOCR-VL (arXiv)](https://arxiv.org/pdf/2510.14528) · [Dr. DocBench (arXiv)](https://arxiv.org/pdf/2606.01393) · [MinerU2.5-Pro (arXiv)](https://arxiv.org/pdf/2604.04771) · [parsing-benchmark-notes](https://github.com/tmnestor/parsing-benchmark-notes)
-- [Hybrid Search en Qdrant](https://qdrant.tech/documentation/search-tuning/hybrid-search/) · [Vector Databases 2026 – encore](https://encore.dev/articles/best-vector-databases) · [Best Vector Databases 2026 – techsy](https://techsy.io/en/blog/best-vector-databases-2026)
-- [Best reranker models 2026 – xerj](https://xerj.org/compare/best-reranker-models-2026) · [Rerankers comparados – ianas](https://ianas.fr/en/blog/2026/06/07/reranker-comparatif-cohere-bge-jina-voyage/) · [Best open-source rerankers 2026](https://ai-opensource.com/best/reranker-models/)
-- [Precios de la API de OpenAI](https://developers.openai.com/api/docs/pricing) · [Precios de la API de Gemini](https://ai.google.dev/gemini-api/docs/pricing) · [LLM API pricing Nov 2026 – benchlm](https://benchlm.ai/llm-pricing)
-- [LLM locales en un Mac de 24 GB – llmcheck](https://llmcheck.net/blog/best-local-llm-24gb-mac-october-2026/) · [dev.to: M4 con 24 GB](https://dev.to/pickuma/running-local-llms-on-m4-mac-with-24gb-ram-what-actually-fits-7jf)
+Las cifras de rankings y precios varían entre fuentes: se confirman en la página oficial antes de decidir.
 
-Las cifras de rankings y precios de terceros varían entre fuentes: se confirman en la página oficial antes de decidir.
+- Modelos y precios de Claude: documentación de Anthropic.
+- Embeddings: [MTEB multilingüe – isitsota](https://isitsota.com/benchmarks/mteb-multilingual), [llmlearner](https://llmlearner.com/rankings/mteb-multilingual-v2), [maximem](https://www.maximem.ai/blog/best-embedding-models-2026), [Granite Embedding Multilingual R2](https://arxiv.org/pdf/2605.13521).
+- PDF: [Comparativa de parsers de PDF – LlamaIndex](https://www.llamaindex.ai/insights/best-ai-pdf-parsers), [PaddleOCR-VL](https://arxiv.org/pdf/2510.14528), [Dr. DocBench](https://arxiv.org/pdf/2606.01393), [MinerU2.5-Pro](https://arxiv.org/pdf/2604.04771), [parsing-benchmark-notes](https://github.com/tmnestor/parsing-benchmark-notes).
+- Bases vectoriales: [Búsqueda híbrida en Qdrant](https://qdrant.tech/documentation/search-tuning/hybrid-search/), [encore](https://encore.dev/articles/best-vector-databases), [techsy](https://techsy.io/en/blog/best-vector-databases-2026).
+- Rerankers: [xerj](https://xerj.org/compare/best-reranker-models-2026), [ianas](https://ianas.fr/en/blog/2026/06/07/reranker-comparatif-cohere-bge-jina-voyage/), [ai-opensource](https://ai-opensource.com/best/reranker-models/).
+- Precios de LLM: [OpenAI](https://developers.openai.com/api/docs/pricing), [Gemini](https://ai.google.dev/gemini-api/docs/pricing), [benchlm](https://benchlm.ai/llm-pricing).
+- LLM locales: [llmcheck](https://llmcheck.net/blog/best-local-llm-24gb-mac-october-2026/), [dev.to](https://dev.to/pickuma/running-local-llms-on-m4-mac-with-24gb-ram-what-actually-fits-7jf).
