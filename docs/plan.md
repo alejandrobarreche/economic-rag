@@ -48,10 +48,36 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 
 | Decisión | Se cierra en | Criterio |
 |---|---|---|
-| Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo |
+| Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo. Candidatos y precios en `docs/llm-proveedores.md` |
 | Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
 | OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
-| Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo |
+| Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo; mejor con puntuaciones calibradas entre 0 y 1. Opciones en `docs/rerankers-proveedores.md` |
+| Embeddings o reranker por API | Fase 6 | Solo si mejoran claramente el banco frente a los locales, y aceptando cambiar la regla de no llamar a APIs al responder. Opciones en `docs/embeddings-proveedores.md` |
+
+## Mejoras por incorporar
+
+Salen de la revisión del estado (07-12), del informe `memoria quality` y de la guía de RAG agéntico de Cohere. Se hacen por prioridad; si no da tiempo, las de prioridad baja pasan a «Limitaciones» en `docs/decisiones.md`. Cada mejora se valida con `memoria eval` frente a la fila anterior de `eval/experiments.csv`.
+
+**Prioridad**: alta = antes de la demo; media = si da tiempo; baja = después o se documenta como limitación.
+
+| Mejora | Qué se hace | Fase | Prioridad | Hecha cuando | Hecho |
+|---|---|---|---|---|---|
+| LLM real | Proveedor compatible con la API de OpenAI (`base_url`, `model`, `api_key_env`) registrado en `memoria.registry`; sirve para NVIDIA, OpenRouter, DeepInfra, Ollama y los demás | 2 | Alta | `memoria ask` redacta una respuesta con un LLM real | [ ] |
+| JSON fiable | Salida estructurada del proveedor si la tiene; si no, validar contra `Draft` y reintentar una vez con el error | 2 | Alta | Ninguna pregunta del banco falla por JSON mal formado | [ ] |
+| Línea base | Primera ejecución de `memoria eval` con el banco completo | 4 | Alta | Hay una fila en `eval/experiments.csv` | [ ] |
+| Consultas bilingües | `name_en` y `synonyms_en` en episodios e indicadores; `text_query()` los añade a la consulta para que BM25 encuentre los textos en inglés | 4 | Alta | `retrieval_hit` sube frente a la línea base | [ ] |
+| Variedad de evidencias | Máximo de fragmentos por documento en `top_k_final`, configurable | 4 | Alta | En «¿Qué se acordó en Bretton Woods?» aparecen al menos 3 documentos distintos y `retrieval_hit` no baja | [ ] |
+| Segundo intento antes de abstenerse | Si una búsqueda de texto no pasa la puerta, se repite sin filtro de episodio o con el periodo ampliado | 5 | Alta | Más respuestas `complete` y todas las preguntas trampa siguen en `insufficient` | [ ] |
+| Fragmentos repetidos y muy cortos | Quitar los 48 fragmentos duplicados y unir los 422 de menos de 120 caracteres al fragmento vecino | 4 | Media | `memoria quality` no los marca | [ ] |
+| Reranker local | Probar `bge-reranker-v2-m3` y `Qwen3-Reranker-0.6B` y recalibrar `min_rerank_score` | 4 | Media | Fila en `experiments.csv` con y sin reranker | [ ] |
+| De datos a texto | Una subpregunta cuantitativa sin observaciones busca la cifra en los textos (la verificación ya admite cifras literales citadas) | 5 | Media | Una pregunta con cifras fuera de las series se responde con cita de texto | [ ] |
+| Fragmentos más grandes | Experimento con unos 2.400 caracteres (unas 400 palabras, lo que recomienda Cohere) | 6 | Media | `memoria eval --set indexing.chunking.chunk_size=2400` comparado con la línea base | [ ] |
+| Frase de apoyo por afirmación | Cada afirmación guarda la frase de la evidencia que la respalda, para resaltarla en la interfaz | 7 | Media | La interfaz resalta la frase al pulsar una cita | [ ] |
+| Latencia de la demo | Precargar los modelos al arrancar y revisar el tiempo de cada etapa en las trazas | 7 | Media | La primera pregunta tarda lo mismo que las siguientes | [ ] |
+| Embeddings por API | Probar `Qwen3-Embedding-8B` (DeepInfra) o `voyage-4-large` | 6 | Baja | Fila en `experiments.csv`; se adopta solo si mejora claramente | [ ] |
+| Datos al LLM en YAML | Enviar las filas de datos de `DraftInput` en YAML en vez de JSON | 5 | Baja | Menos tokens de entrada sin peor resultado en el banco | [ ] |
+| Recortar fragmentos | Enviar al LLM solo el pasaje relevante de cada fragmento | 6 | Baja | Solo si se adoptan fragmentos grandes | [ ] |
+| Preguntas de seguimiento y en cadena | Resolver «¿y en Francia?» con la pregunta anterior; búsquedas que dependen de una anterior | — | Baja | Documentadas como limitación si no se hacen | [ ] |
 
 ## Fase 0 · Cimientos
 
