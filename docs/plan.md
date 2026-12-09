@@ -3,7 +3,7 @@
 **Finalidad**: llevar el proyecto de un repositorio vacío a la demo en directo sin perder de vista qué está hecho y qué falta.
 **Cómo se usa**: cada fase tiene objetivo, tareas y una condición de «terminada». Una fase no empieza hasta cerrar la anterior, salvo las tareas marcadas como paralelas.
 **Stack técnico razonado**: `docs/stack.md`.
-**Fechas**: demo prevista hacia el 20-12-2026. Las fechas de la tabla son objetivos; si una fase se retrasa, se recorta la Fase 7 antes que las fases 2 y 5.
+**Fechas**: demo prevista hacia el 20-12-2026. Las fechas de la tabla son objetivos; si una fase se retrasa, se recorta la Fase 7 antes que las fases 2 y 5. Reajustadas el 09-12: las fases 1 a 3 se cerraron antes de lo previsto, pero la 4 no ha empezado porque faltan el LLM real y la línea base.
 **Dónde vive**: `docs/plan.md`. Se actualiza al cerrar cada fase marcando la casilla; no se reescribe la historia.
 
 ## Resumen
@@ -11,14 +11,20 @@
 | Fase | Objetivo | Terminada cuando | Fechas | Hecho |
 |---|---|---|---|---|
 | 0 · Cimientos | Arquitectura completa con datos sintéticos | `pytest` en verde y `memoria ask` funciona con `FakeLLM` | — | [x] |
-| 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | 29-11 a 01-12 | [ ] |
-| 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | 02-12 a 04-12 | [ ] |
-| 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | 05-12 a 06-12 | [ ] |
-| 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | 07-12 a 09-12 | [ ] |
-| 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | 10-12 a 12-12 | [ ] |
-| 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | 13-12 a 14-12 | [ ] |
-| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 15-12 a 17-12 | [ ] |
+| 1 · Fuentes | Elegir y descargar las fuentes reales | Cada episodio e indicador del anexo tiene fuente activa | 29-11 | [x] |
+| 2 · Recorrido mínimo real | Validar la arquitectura con datos reales | Una pregunta cualitativa y otra cuantitativa devuelven las evidencias correctas | 29-11 | [x] |
+| 3 · Ingesta completa | Todas las fuentes en formato estándar | `memoria build` reconstruye todo y `memoria coverage` no tiene huecos inesperados | 29-11 | [x] |
+| 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | 09-12 a 11-12 | [ ] |
+| 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | 12-12 a 14-12 | [ ] |
+| 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | 15-12 | [ ] |
+| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 16-12 a 17-12 | [ ] |
 | 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | 18-12 a 20-12 | [ ] |
+
+## Estado a 09-12
+
+- **Hecho**: 19 fuentes activas (9 de texto y 10 de datos) que cubren los 9 episodios; ingesta completa en DuckDB e índice `structured` con Qwen3-Embedding-0.6B; las dos preguntas de la Fase 2 en `docs/experimentos/fase2-preguntas.md`; experimento de PDF; método de extracción por página; reparación de «�»; `memoria quality` y `memoria panel`; comparativas de proveedores de LLM, rerankers y embeddings por API.
+- **Bloquea lo siguiente**: no hay proveedor de LLM por API (`llm.provider: none`) y `eval/experiments.csv` no tiene ninguna fila. Sin las dos cosas no se puede medir la Fase 4 ni cerrar la 5.
+- **Siguiente**: «LLM real» y «JSON fiable»; después, la «Línea base» de «Mejoras por incorporar».
 
 ## Decisiones tomadas
 
@@ -30,10 +36,10 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Lenguaje y entorno | Python 3.12 en el entorno conda `economic-rag`, instalado con `pip install -e`; CLI `memoria` con Typer |
 | Formatos estándar | Dos salidas de la ingesta: **Documento** (texto) y **Observación** (dato en formato largo) |
 | Datos numéricos | DuckDB; las cifras salen siempre de plantillas SQL, nunca del LLM |
-| Texto | Fragmentos con `RecursiveCharacterTextSplitter`, embeddings locales, Qdrant local y BM25 combinados con RRF |
+| Texto | Fragmentación `structured` (por secciones, con cabecera de contexto y tablas enteras), embeddings locales, Qdrant local y BM25 combinados con RRF |
 | Embeddings | Locales con sentence-transformers: `Qwen/Qwen3-Embedding-0.6B` (medido frente al 4B; se confirma con el banco en la Fase 4) |
 | PDF | Docling, con OCR para escaneados; comparado con Marker y MinerU en `docs/experimentos/pdf-extractores.md` |
-| LLM | Uno solo, detrás de una interfaz; solo interpreta la pregunta y redacta |
+| LLM | Uno solo, detrás de una interfaz; redacta, hace la comprobación semántica e interpreta solo con `pipeline.interpreter: llm`. Ollama en local para desarrollar |
 | Cifras en la respuesta | El LLM escribe marcadores `{{E3:ESP:2015}}` y el código pone el valor real |
 | Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
 | Cambios de configuración | Un solo `config/settings.yaml`; cada índice se guarda con el hash de su configuración |
@@ -48,8 +54,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 
 | Decisión | Se cierra en | Criterio |
 |---|---|---|
-| Proveedor y modelo del LLM | Final de la Fase 2 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo. Candidatos y precios en `docs/llm-proveedores.md` |
-| Fuentes concretas | Fase 1 | Cobertura del anexo y procedencia clara (uso privado: la licencia no limita la elección) |
+| Proveedor y modelo del LLM | 10-12, al empezar la Fase 4 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo. Candidatos y precios en `docs/llm-proveedores.md` |
 | OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
 | Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo; mejor con puntuaciones calibradas entre 0 y 1. Opciones en `docs/rerankers-proveedores.md` |
 | Embeddings o reranker por API | Fase 6 | Solo si mejoran claramente el banco frente a los locales, y aceptando cambiar la regla de no llamar a APIs al responder. Opciones en `docs/embeddings-proveedores.md` |
@@ -120,7 +125,7 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 3. Experimento de PDF: Docling, MinerU y Marker con el Acta Final de Bretton Woods (escaneada), un PDF con tablas y uno normal.
 4. Guardar en cada Documento y Fragmento el método de extracción de cada página (capa de texto, OCR clásico u OCR con modelo de visión), para poder retirar lo hecho con un modelo de visión.
 5. Proveedor de LLM local con Ollama para desarrollar sin claves de API; los proveedores por API se añaden cuando haya claves.
-6. Elegir el LLM con el banco de preguntas.
+6. Elegir el LLM con el banco de preguntas. Pasa al comienzo de la Fase 4 (decisión pendiente).
 
 **Terminada cuando**: las dos preguntas devuelven las evidencias correctas con fuente, página o serie, y unidades.
 
@@ -208,7 +213,8 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 |---|---|
 | La API del LLM falla en la demo | Modo `--evidence-only` como plan B y prueba de la API justo antes |
 | Pregunta fuera de la cobertura | Puerta de suficiencia y frase de abstención exacta |
-| Modelos pesados lentos en el portátil | Embeddings base en vez de large; índices construidos antes de la demo |
+| Modelos pesados lentos en el portátil | Qwen3-Embedding-0.6B en vez del 4B; índices construidos y modelos precargados antes de la demo |
 | Agregados mal definidos («Europa») | Agregados de la fuente o miembros explícitos en la respuesta |
 | Cifras nominales y reales mezcladas | `price_basis` y `base_year` obligatorios y comprobados en la verificación |
 | Falta de tiempo | Priorizar las fases 2 y 5; la interfaz puede ser mínima |
+| Sin LLM por API a tiempo | Desarrollar y evaluar con Ollama; pasar a la API solo cambia `llm.provider` y `llm.model` |
