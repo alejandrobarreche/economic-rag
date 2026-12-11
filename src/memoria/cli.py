@@ -64,18 +64,23 @@ def _settings(overrides: list[str] | None = None) -> Settings:
 def fetch(
     source: str = typer.Option(..., "--source", help="Id de la fuente"),
     force: bool = typer.Option(False, "--force", help="Sobrescribe si el archivo ha cambiado"),
+    refresh: bool = typer.Option(
+        False, "--refresh", help="Vuelve a pedir también los archivos ya descargados"
+    ),
 ) -> None:
     """Descarga una fuente a data/raw/<id>/ con su _meta.yaml."""
     from memoria.ingest.fetch import FetchError, fetch_source
 
     settings = _settings()
     try:
-        results = fetch_source(source, settings, force=force)
+        results = fetch_source(source, settings, force=force, refresh=refresh)
     except (FetchError, ConfigError) as exc:
         _fail(str(exc))
         return
     for result in results:
-        state = "descargado" if result.changed else "sin cambios"
+        state = (
+            "ya estaba" if result.skipped else ("descargado" if result.changed else "sin cambios")
+        )
         console.print(
             f"[green]{result.path}[/] ({state}, {result.bytes} bytes, sha256 {result.sha256[:12]})"
         )

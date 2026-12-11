@@ -235,6 +235,53 @@ def test_fetch_several_downloads(fresh_project: Path, monkeypatch) -> None:
     }
 
 
+def test_fetch_skips_already_downloaded_files(fresh_project: Path, monkeypatch) -> None:
+    import memoria.ingest.fetch as fetch_module
+
+    monkeypatch.setattr(fetch_module, "DOWNLOAD_PAUSE_S", 0)
+    test_fetch_several_downloads(fresh_project, monkeypatch)
+    settings = get_settings(root=fresh_project)
+    requests: list[str] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        requests.append(req.url.path)
+        return httpx.Response(200, content=req.url.path)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    results = fetch_source("fx_multi", settings, client=client)
+    assert requests == [] and all(r.skipped and not r.changed for r in results)
+
+    (results[1].path).unlink()
+    fetch_source("fx_multi", settings, client=client)
+    assert requests == ["/b"]
+
+    fetch_source("fx_multi", settings, refresh=True, client=client)
+    assert requests == ["/b", "/a", "/b"]
+
+
+def test_fetch_retries_on_rate_limit(fresh_project: Path, monkeypatch) -> None:
+    import memoria.ingest.fetch as fetch_module
+
+    waits: list[float] = []
+    monkeypatch.setattr(fetch_module.time, "sleep", waits.append)
+    settings = _download_project(fresh_project)
+    replies = iter(
+        [
+            httpx.Response(429, headers={"Retry-After": "7"}),
+            httpx.Response(503),
+            httpx.Response(200, content=b"hola"),
+        ]
+    )
+    client = httpx.Client(transport=httpx.MockTransport(lambda req: next(replies)))
+    [result] = fetch_source("fx_download", settings, client=client)
+    assert result.changed and waits == [7.0, fetch_module.RETRY_BASE_S * 2]
+    assert not list(result.path.parent.glob("*.part"))
+
+    always = httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(429)))
+    with pytest.raises(FetchError, match="reintentos"):
+        fetch_source("fx_download", settings, force=True, client=always)
+
+
 def test_download_contract_rules() -> None:
     base = dict(
         id="s", title="S", publisher="P", kind="document", format="html", origin="download",

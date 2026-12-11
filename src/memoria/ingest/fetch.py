@@ -20,6 +20,11 @@ from memoria.contracts import RawFile, RawFileMeta, SourceOrigin, SourceRecord
 
 # Pausa entre archivos de una misma fuente, para no saturar ni disparar bloqueos.
 DOWNLOAD_PAUSE_S = 1.0
+# Reintentos ante 429/503 (límite de peticiones), con la espera de Retry-After o creciente.
+MAX_RETRIES = 3
+RETRY_BASE_S = 5.0
+RETRY_MAX_S = 60.0
+RETRY_STATUS = {429, 503}
 # Identificación genérica del cliente, sin datos personales.
 USER_AGENT = "Mozilla/5.0 (compatible; memoria-economica/0.1; uso academico)"
 
@@ -38,6 +43,7 @@ class FetchResult:
     bytes: int
     changed: bool
     warnings: list[str] = field(default_factory=list)
+    skipped: bool = False
 
 
 def _filename(source: SourceRecord, response: httpx.Response) -> str:
@@ -76,22 +82,62 @@ def _ignore_large_file(root: Path, relpath: str) -> bool:
     return True
 
 
+class _RetryableError(Exception):
+    """El servidor pidió esperar (429/503)."""
+
+    def __init__(self, response: httpx.Response) -> None:
+        super().__init__(response.status_code)
+        self.response = response
+
+
+def _retry_wait(response: httpx.Response, attempt: int) -> float:
+    """Segundos de espera antes de reintentar: ``Retry-After`` o espera exponencial."""
+    header = response.headers.get("retry-after", "")
+    wait = float(header) if header.isdigit() else RETRY_BASE_S * 2**attempt
+    return min(wait, RETRY_MAX_S)
+
+
 def _download(
     http: httpx.Client, url: str, raw_dir: Path, source: SourceRecord, filename: str | None
 ) -> tuple[str, Path, str, int]:
-    """Descarga ``url`` a un temporal y devuelve (nombre, temporal, sha256, bytes)."""
+    """Descarga ``url`` a un temporal y devuelve (nombre, temporal, sha256, bytes).
+
+    Reintenta hasta ``MAX_RETRIES`` veces si el servidor responde 429 o 503.
+    """
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            return _download_once(http, url, raw_dir, source, filename)
+        except _RetryableError as exc:
+            if attempt == MAX_RETRIES:
+                status = exc.response.status_code
+                raise FetchError(
+                    f"No se pudo descargar {url}: {status} tras {MAX_RETRIES} reintentos"
+                ) from exc
+            time.sleep(_retry_wait(exc.response, attempt))
+    raise AssertionError("inalcanzable")
+
+
+def _download_once(
+    http: httpx.Client, url: str, raw_dir: Path, source: SourceRecord, filename: str | None
+) -> tuple[str, Path, str, int]:
     digest = hashlib.sha256()
     size = 0
     with tempfile.NamedTemporaryFile(dir=raw_dir, delete=False, suffix=".part") as tmp:
         tmp_path = Path(tmp.name)
         try:
             with http.stream("GET", url) as response:
+                if response.status_code in RETRY_STATUS:
+                    raise _RetryableError(response)
                 response.raise_for_status()
                 name = filename or _filename(source, response)
                 for block in response.iter_bytes():
                     tmp.write(block)
                     digest.update(block)
                     size += len(block)
+        except _RetryableError:
+            tmp.close()
+            tmp_path.unlink(missing_ok=True)
+            raise
         except httpx.HTTPError as exc:
             tmp.close()
             tmp_path.unlink(missing_ok=True)
@@ -144,11 +190,14 @@ def fetch_source(
     settings: Settings,
     *,
     force: bool = False,
+    refresh: bool = False,
     client: httpx.Client | None = None,
 ) -> list[FetchResult]:
     """Descarga los archivos de ``source_id`` (solo ``origin: download``).
 
     Si la fuente tiene ``downloads``, baja cada uno con su nombre; si no, baja ``url``.
+    Los ``downloads`` ya bajados desde la misma URL (según ``_meta.yaml``) se saltan sin
+    pedirlos de nuevo, salvo con ``refresh`` o ``force``, que los vuelven a comprobar.
     """
     source = get_source(source_id, settings.root)
     if source.origin != SourceOrigin.download:
@@ -165,11 +214,28 @@ def fetch_source(
         timeout=settings.llm.timeout_s * 5,
         headers={"User-Agent": USER_AGENT},
     )
+    meta = read_meta(raw_dir)
+    known = {(f.name, f.url): f for f in meta.files} if meta and not (refresh or force) else {}
     results = []
+    requested = False
     try:
-        for i, (url, filename) in enumerate(targets):
-            if i:
+        for url, filename in targets:
+            previous = known.get((filename, url))
+            if previous and (raw_dir / previous.name).is_file():
+                results.append(
+                    FetchResult(
+                        source.id,
+                        raw_dir / previous.name,
+                        previous.sha256,
+                        previous.bytes,
+                        changed=False,
+                        skipped=True,
+                    )
+                )
+                continue
+            if requested:
                 time.sleep(DOWNLOAD_PAUSE_S)
+            requested = True
             downloaded = _download(http, url, raw_dir, source, filename)
             results.append(_store(settings, source, raw_dir, url, downloaded, force))
     finally:
