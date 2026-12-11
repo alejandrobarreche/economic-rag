@@ -14,7 +14,7 @@ def test_real_catalog_loads() -> None:
     catalog = load_catalog(REPO_ROOT)
     assert len(catalog.indicators) == 13
     assert {"ESP", "WLD", "EMU", "EUU", "EUROPE", "ASIA"} <= {t.code for t in catalog.territories}
-    assert len(catalog.episodes) == 25
+    assert len(catalog.episodes) == 105
     assert catalog.find_indicator("renta por habitante").id == "gdp_real_pc"
     assert catalog.find_territory("EEUU").code == "USA"
     assert catalog.find_episode("crac del 29").id == "great_depression"
