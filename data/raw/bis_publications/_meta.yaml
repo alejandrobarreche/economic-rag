@@ -1,0 +1,36 @@
+source_id: bis_publications
+url: https://www.bis.org/publ
+downloaded_at: '2026-12-11T16:07:05.355850Z'
+files:
+- name: bis_cgfs12_autumn_1998.pdf
+  url: https://www.bis.org/publications/cgfs-paper-12-review-financial-market-events-autumn-1998.pdf
+  sha256: 6b646f386b3788331ae96690c168070f444f86341b2d98931249668418af14f0
+  bytes: 906767
+- name: bis_ar2009_ch2_gfc.pdf
+  url: https://www.bis.org/publ/arpdf/ar2009e2.pdf
+  sha256: e8221a39147951fb72805eacfb32570e3a98be5b0300637ed4597bae164607da
+  bytes: 2028810
+- name: bis_wp348_propagation_2008_vs_1931.pdf
+  url: https://www.bis.org/publications/working-paper-348-international-propagation-financial-crisis-2008-and-comparison-1931.pdf
+  sha256: fdcab8faa8badf1df59d55d524237c9bd05d63a02310ce04442c2f556942797a
+  bytes: 353682
+- name: bis_annual_report_1934.pdf
+  url: https://www.bis.org/publications/annual-report-1934.pdf
+  sha256: af5bdb3c1672f811f665a9a0a742336edfeb35296e6f366c6c0273b66ee7986b
+  bytes: 2712529
+- name: bis_annual_report_1949.pdf
+  url: https://www.bis.org/publications/annual-report-1949.pdf
+  sha256: 740b32cb250f7eaad53cdca1e702d1dc70f77a21fda203492e22b1454f5d0786
+  bytes: 9195990
+- name: bis_annual_report_1972.pdf
+  url: https://www.bis.org/publications/annual-report-1972.pdf
+  sha256: e11de7490ede5b4766bf88aa6dccb55ce4dfe638d471e65f9fe7f7fc61155ec4
+  bytes: 7599901
+- name: bis_annual_report_1974.pdf
+  url: https://www.bis.org/publications/annual-report-1974.pdf
+  sha256: 30201ed3edb255443e13a9d45776dd070d41f4aa2e50d0c4c7d17c88219385d7
+  bytes: 7717728
+- name: bis_annual_report_1980.pdf
+  url: https://www.bis.org/publications/annual-report-1980.pdf
+  sha256: 5aeb6504a63d275e807d127ee26ec9ab3075dca023b827a83f7bc6eda1e3865f
+  bytes: 6754339

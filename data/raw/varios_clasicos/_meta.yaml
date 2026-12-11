@@ -1,0 +1,8 @@
+source_id: varios_clasicos
+url: null
+downloaded_at: '2026-12-11T16:09:10.193764Z'
+files:
+- name: gutenberg_au_keynes_general_theory.html
+  url: https://gutenberg.net.au/ebooks03/0300071h/printall.html
+  sha256: 10ae615691d09278378e66856929a9ffbdc1e2e09135832b438a4f2f35d37926
+  bytes: 830393

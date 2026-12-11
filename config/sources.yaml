@@ -1350,3 +1350,166 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Informe de política monetaria, nota del personal del FOMC, revisión de SVB y documentos FEDS e IFDP. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: bis_publications
+    title: "Publicaciones del Banco de Pagos Internacionales (BIS)"
+    publisher: "Bank for International Settlements"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.bis.org/publ
+    downloads:
+      - url: https://www.bis.org/publications/cgfs-paper-12-review-financial-market-events-autumn-1998.pdf
+        filename: bis_cgfs12_autumn_1998.pdf
+        title: "A Review of Financial Market Events in Autumn 1998"
+        published: 1999-01-01
+        episodes: [russia_ltcm_1998]
+        period: [1998, 1998]
+      - url: https://www.bis.org/publ/arpdf/ar2009e2.pdf
+        filename: bis_ar2009_ch2_gfc.pdf
+        title: "79th Annual Report, Ch. II: The global financial crisis"
+        published: 2009-01-01
+        episodes: [gfc_2008]
+        period: [2007, 2009]
+      - url: https://www.bis.org/publications/working-paper-348-international-propagation-financial-crisis-2008-and-comparison-1931.pdf
+        filename: bis_wp348_propagation_2008_vs_1931.pdf
+        title: "The international propagation of the financial crisis of 2008 and a comparison with 1931"
+        published: 2011-01-01
+        episodes: [great_depression]
+        period: [1929, 1933]
+      - url: https://www.bis.org/publications/annual-report-1934.pdf
+        filename: bis_annual_report_1934.pdf
+        title: "BIS Annual Report 1934"
+        published: 1934-01-01
+        author: "BIS"
+        episodes: [great_depression]
+        period: [1933, 1934]
+      - url: https://www.bis.org/publications/annual-report-1949.pdf
+        filename: bis_annual_report_1949.pdf
+        title: "BIS Annual Report 1949"
+        published: 1949-01-01
+        author: "BIS"
+        episodes: [marshall_plan]
+        period: [1948, 1949]
+      - url: https://www.bis.org/publications/annual-report-1972.pdf
+        filename: bis_annual_report_1972.pdf
+        title: "BIS Annual Report 1972"
+        published: 1972-01-01
+        author: "BIS"
+        episodes: [bretton_woods_postwar]
+        period: [1971, 1972]
+      - url: https://www.bis.org/publications/annual-report-1974.pdf
+        filename: bis_annual_report_1974.pdf
+        title: "BIS Annual Report 1974"
+        published: 1974-01-01
+        author: "BIS"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1974]
+      - url: https://www.bis.org/publications/annual-report-1980.pdf
+        filename: bis_annual_report_1980.pdf
+        title: "BIS Annual Report 1980"
+        published: 1980-01-01
+        author: "BIS"
+        episodes: [oil_crises_stagflation]
+        period: [1979, 1980]
+    license: "Uso libre citando la fuente (términos del BIS)"
+    coverage:
+      period: [1929, 2009]
+      episodes: [russia_ltcm_1998, gfc_2008, great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Informes anuales de 1934 a 2009, informe del CGFS de 1998 y documento de trabajo 348. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: world_bank_reports
+    title: "Informes y documentos de trabajo del Banco Mundial"
+    publisher: "Banco Mundial"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://documents.worldbank.org
+    downloads:
+      - url: https://documents1.worldbank.org/curated/en/973671468770649653/pdf/multi-page.pdf
+        filename: wb_nellis_time_to_rethink_privatization.pdf
+        title: "Time to Rethink Privatization in Transition Economies?"
+        published: 1999-01-01
+        author: "John Nellis"
+        episodes: [post_soviet_transition]
+        period: [1991, 1998]
+      - url: https://documents1.worldbank.org/curated/en/244931468778144242/pdf/multi0page.pdf
+        filename: wb_prwp1240_russia_macro_crisis.pdf
+        title: "Financing the Storm: Macroeconomic Crisis in Russia, 1992-93"
+        published: 1994-01-01
+        author: "William Easterly, Paulo Vieira da Cunha"
+        episodes: [post_soviet_transition]
+        period: [1992, 1993]
+      - url: https://documents1.worldbank.org/curated/en/781101468239669951/pdf/China-2030-building-a-modern-harmonious-and-creative-society.pdf
+        filename: wb_china_2030.pdf
+        title: "China 2030: Building a Modern, Harmonious, and Creative Society"
+        published: 2013-01-01
+        author: "World Bank, Development Research Center of the State Council"
+        episodes: [china_reform]
+        period: [1978, 2030]
+    license: "CC BY 3.0 IGO"
+    coverage:
+      period: [1978, 2025]
+      episodes: [post_soviet_transition, china_reform]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Transición poscomunista, privatización y reformas en China. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_historia
+    title: "Estudios de historia económica (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://www.govinfo.gov/content/pkg/ERP-1999/pdf/ERP-1999-chapter6.pdf
+        filename: erp_1999_ch6_capital_flows.pdf
+        title: "Economic Report of the President 1999, Ch. 6: Capital Flows in the Global Economy"
+        published: 1999-01-01
+        episodes: [asian_crisis_1997]
+        period: [1997, 1999]
+      - url: https://eml.berkeley.edu/~eichengr/Bretton-Woods-next-70.pdf
+        filename: eichengreen_bretton_woods_next_70.pdf
+        title: "Bretton Woods: the next 70 years"
+        published: 2014-01-01
+        author: "Barry Eichengreen"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1973]
+      - url: https://swh.princeton.edu/~ceps/workingpapers/176blinder.pdf
+        filename: blinder_rudd_supply_shock_stagflation.pdf
+        title: "The Supply-Shock Explanation of the Great Stagflation Revisited"
+        published: 2008-01-01
+        author: "Alan S. Blinder, Jeremy B. Rudd"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1944, 1999]
+      episodes: [asian_crisis_1997, bretton_woods_postwar, oil_crises_stagflation]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos sobre Bretton Woods, estanflación, deuda latinoamericana y crisis asiática. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_clasicos
+    title: "Clásicos de la economía en dominio público (varios)"
+    publisher: "Varios"
+    kind: document
+    format: html
+    origin: download
+    downloads:
+      - url: https://gutenberg.net.au/ebooks03/0300071h/printall.html
+        filename: gutenberg_au_keynes_general_theory.html
+        title: "The General Theory of Employment, Interest and Money"
+        published: 1936-01-01
+        author: "John Maynard Keynes"
+        episodes: [great_depression]
+        period: [1929, 1936]
+    license: "Dominio público"
+    coverage:
+      period: [1929, 1936]
+      episodes: [great_depression]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Obras completas de Keynes alojadas en Project Gutenberg Australia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

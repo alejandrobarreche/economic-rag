@@ -1,0 +1,16 @@
+source_id: varios_historia
+url: null
+downloaded_at: '2026-12-11T16:09:06.459368Z'
+files:
+- name: erp_1999_ch6_capital_flows.pdf
+  url: https://www.govinfo.gov/content/pkg/ERP-1999/pdf/ERP-1999-chapter6.pdf
+  sha256: 89df03b701b342e1894bc0f1b9b53cf614e194630f40a4a2dedf8118bf3141c0
+  bytes: 448067
+- name: eichengreen_bretton_woods_next_70.pdf
+  url: https://eml.berkeley.edu/~eichengr/Bretton-Woods-next-70.pdf
+  sha256: 3707580c1bb98758bc018f127d914a185fa4a7e041209f0971a0668a7066c0f1
+  bytes: 14927866
+- name: blinder_rudd_supply_shock_stagflation.pdf
+  url: https://swh.princeton.edu/~ceps/workingpapers/176blinder.pdf
+  sha256: 3f8aaa7d8ba2d68f750a76d2594f05330b1834ec9c7255a174e7aa734965f673
+  bytes: 377348

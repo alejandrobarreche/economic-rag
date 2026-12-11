@@ -1,0 +1,16 @@
+source_id: world_bank_reports
+url: https://documents.worldbank.org
+downloaded_at: '2026-12-11T16:07:09.567848Z'
+files:
+- name: wb_nellis_time_to_rethink_privatization.pdf
+  url: https://documents1.worldbank.org/curated/en/973671468770649653/pdf/multi-page.pdf
+  sha256: f067b34cfbca1b1c7fcbdbfae96e1cc0b477b6f219d2451b88d0b7c6a3f8f4d4
+  bytes: 2538872
+- name: wb_prwp1240_russia_macro_crisis.pdf
+  url: https://documents1.worldbank.org/curated/en/244931468778144242/pdf/multi0page.pdf
+  sha256: 202f7e27631a8f577e59aac1cdbb544d56e38b36de326293c607162f8e62f581
+  bytes: 2566722
+- name: wb_china_2030.pdf
+  url: https://documents1.worldbank.org/curated/en/781101468239669951/pdf/China-2030-building-a-modern-harmonious-and-creative-society.pdf
+  sha256: ca4772a361bf1bf04490f7978b5d31c92eed55c342b26eb18e9792df3a2b7252
+  bytes: 7813540
