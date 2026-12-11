@@ -1,0 +1,12 @@
+source_id: openstax_textbooks
+url: https://openstax.org
+downloaded_at: '2026-12-11T17:10:17.048329Z'
+files:
+- name: openstax_principles_macroeconomics_3e.pdf
+  url: https://assets.openstax.org/oscms-prodcms/media/documents/principles-macroeconomics-3e_-_WEB.pdf
+  sha256: c1ac3049ae23c7463c8071ff3de22b6df80de1107db8a43980e0f1935a1e5815
+  bytes: 33585123
+- name: openstax_principles_economics_3e.pdf
+  url: https://assets.openstax.org/oscms-prodcms/media/documents/principles-economics-3e_-_WEB.pdf
+  sha256: 2d2e7549e13a1975965bfb14a577a3d7935173ff10ca2e1d953815560590a4eb
+  bytes: 49444584

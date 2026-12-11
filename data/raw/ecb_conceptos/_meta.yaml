@@ -1,0 +1,28 @@
+source_id: ecb_conceptos
+url: https://www.ecb.europa.eu
+downloaded_at: '2026-12-11T17:10:25.585769Z'
+files:
+- name: bce_what_is_inflation_es.html
+  url: https://www.ecb.europa.eu/explainers/tell-me-more/html/what_is_inflation.es.html
+  sha256: b9df6f670684442d5df44135c0a517d819bbab8c024252b2fb723eb9f8041252
+  bytes: 121910
+- name: bce_what_is_money_es.html
+  url: https://www.ecb.europa.eu/explainers/tell-me-more/html/what_is_money.es.html
+  sha256: 7b2f4c1260b9a40c547fd0b443a2352b7747d9a0917c2b11e996ebabd8fac2d7
+  bytes: 115360
+- name: bce_what_is_monetary_policy_es.html
+  url: https://www.ecb.europa.eu/explainers/tell-me/html/what-is-monetary-policy.es.html
+  sha256: 15b51097011a638ba8be206c3e3bf5e57ae0e7e7924ec0d0fb1ad7eed1395eda
+  bytes: 105677
+- name: bce_nominal_and_real_interest_rates_es.html
+  url: https://www.ecb.europa.eu/explainers/tell-me/html/nominal_and_real_interest_rates.es.html
+  sha256: e162d6f34cbd5471eda1aa28541a63b670774279fe7c463203294efe910c747f
+  bytes: 108776
+- name: bce_unconventional_monetary_policy_instruments_es.html
+  url: https://www.ecb.europa.eu/explainers/unconventional-monetary-policy-instruments/html/index.es.html
+  sha256: bdf6d23a3f3508623d8c9b752b077e96487790dc4d3d128230b036b7e0a5f398
+  bytes: 111343
+- name: bce_path_monetary_policy_es.html
+  url: https://www.ecb.europa.eu/explainers/path-monetary-policy/html/index.es.html
+  sha256: 02ec3132f3cf8a4b37b7e8a763914bf7df22d979b92e5b4cebab3c858b154c8e
+  bytes: 118548

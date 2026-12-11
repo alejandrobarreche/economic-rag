@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+        <meta charset="utf-8">        
+        <link rel="preload" href="/shared/dist/fonts/opensans_fixed/OpenSans-Regular.woff2" as="font" crossorigin>
+        <link rel="preload" href="/shared/dist/fonts/opensans_fixed/OpenSans-SemiBold.woff2" as="font" crossorigin>
+        <link rel="preload" href="/shared/dist/fonts/opensans_fixed/OpenSans-Bold.woff2" as="font" crossorigin> 
+        <link rel="preload" href="/shared/dist/fonts/ecb-iconset/ECB-icon-set.woff2" as="font" crossorigin> 
+        <link rel="icon" href="/fav.ico" sizes="16x16">
+        <link rel="icon" href="/favicon-16.png" sizes="16x16">
+        <link rel="icon" href="/favicon-32.png" sizes="32x32">
+        <link rel="icon" href="/favicon-64.png" sizes="64x64">
+        <link rel="icon" href="/favicon-128.png" sizes="128x128">
+        <link rel="icon" href="/favicon-192.png" sizes="192x192">
+        <link rel="icon" href="/favicon-256.png" sizes="256x256">
+
+        <link rel="shortcut icon" href="/favicon-196.png" sizes="196x196">
+        <link rel="apple-touch-icon" href="/favicon-152.png" sizes="152x152">
+        <link rel="apple-touch-icon" href="/favicon-180.png" sizes="180x180">
+
+        
+    
+        <title>Deep dive into the ECB: 3. Unconventional monetary policy instruments</title>
+                 <meta name = "citation_title" content="Deep dive into the ECB: 3. Unconventional monetary policy instruments">
+<meta name = "citation_online_date" content="19 de septiembre de 2024">
+<meta property="article:published_time"  content="2024-09-19">
+<link rel="canonical" href="https://www.ecb.europa.eu/ecb-and-you/explainers/html/unconventional.es.html">
+    
+        <meta name="author" content="European Central Bank">
+        <meta name="description" content="El Banco Central Europeo (BCE) es el banco central de los países de la Unión Europea que han adoptado el euro. Nuestra función principal es mantener la estabilidad de precios en la zona del euro para preservar el poder adquisitivo de la moneda única.">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+        
+        <script>
+            var ECB = {};
+            ECB.currentLanguage = 'es';
+            ECB.isoLocalLanguageName = 'Español';
+            ECB.isLive = true;
+            ECB.version = '6152934';
+            ECB.navigationVersion = '1796734805';
+            ECB.clientTimeError = 1797009024 - (new Date().getTime());
+
+            
+
+            ECB.availableLanguages = [{"bg": "Български"},{"cs": "Čeština"},{"da": "Dansk"},{"de": "Deutsch"},{"el": "Eλληνικά"},{"en": "English"},{"es": "Español"},{"et": "Eesti keel"},{"fi": "Suomi"},{"fr": "Français"},{"ga": "Gaeilge"},{"hr": "Hrvatski"},{"hu": "Magyar"},{"it": "Italiano"},{"lt": "Lietuvių"},{"lv": "Latviešu"},{"mt": "Malti"},{"nl": "Nederlands"},{"pl": "Polski"},{"pt": "Português"},{"ro": "Română"},{"sk": "Slovenčina"},{"sl": "Slovenščina"},{"sv": "Svenska"}];            
+           
+
+        </script>
+            
+        <link rel="stylesheet" href="/shared/dist/css/main-ecb.min.css?6152934" media="all">         
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:site" content="@ecb">
+   
+            <meta name="explainerDate" content="1 de enero de 1970">
+        	    	<meta property="og:type" content="article">
+	            <meta property="og:type" content="website">
+        <meta property="og:title" content="Deep dive into the ECB: 3. Unconventional monetary policy instruments">
+        <meta property="og:url" content="https://www.ecb.europa.eu/ecb-and-you/explainers/html/unconventional.es.html">
+        <meta property="og:image:secure_url" content="https://www.ecb.europa.eu/ecb-and-you/explainers/shared/img/socialmedia/social-default.jpg?d402303fdc593df01aaf2c440e34f202">
+        <meta property="og:image" content="https://www.ecb.europa.eu/ecb-and-you/explainers/shared/img/socialmedia/social-default.jpg?d402303fdc593df01aaf2c440e34f202" >
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="600">
+        <meta property="og:site_name" content="European Central Bank">
+    
+        <noscript>
+            <style>            
+                .accordion .content-box {
+                    display: block;
+                }
+            </style>
+        </noscript>        
+    <script type="text/javascript">
+        /*! ecb - v2.0.0 - European Central Bank */
+var ECB=window.ECB||{};ECB.fast=ECB.fast||{},ECB.slow=ECB.slow||{},ECB.supports=ECB.supports||{},ECB.fast.annexSwap=function(){var t,e,n=document.querySelector(".section-press .address-box + .definition-list");n&&(t=(e=(t=(e=(t=n.previousElementSibling).previousElementSibling)&&e.classList.contains("related-topics")?e:t).previousElementSibling)&&e.classList.contains("footnotes")?e:t).parentNode.insertBefore(n,t)},ECB.fast.attribution=function(n){var t,e,a=n.style.backgroundImage||n.src;a=(a=a.replace('url("',"")).replace('")',""),n.src&&(n=n.closest("picture"));a&&(t=(t=a).replace('url("',""),e=document.location.protocol+"//"+document.location.hostname,-1===t.indexOf("http")&&-1===t.indexOf('url("//')||t.startsWith(e))&&ECB.fast.exif.getArtist(a,function(t){var e;0<(t=t?.exif||t?.xmp||"").length&&!n.classList.contains("-attribution")&&(n.classList.add("-attribution"),t='<span class="attribution"><span class="attribution-details">'+(t.startsWith("©")?"":"© ")+t+'</span> <button aria-label="Photographer"></button></span>',n.classList.contains("slider_image")&&n.parentElement?.classList.contains("-bottom")&&((e=n.parentElement?.querySelector(".slider_content_container .slider_text")).insertAdjacentHTML("beforeend",t),e=e.querySelector(".attribution button")),n.insertAdjacentHTML("beforeend",t),[n.querySelector(".attribution button"),e].forEach(e=>{e&&e.addEventListener("click",function(t){return e.parentElement.classList.toggle("-active"),t.preventDefault(),t.stopPropagation(),!1})}))})},ECB.fast.authorMove=function(){var t,e=document.getElementById("side-authors");e&&(t=Array.from(document.querySelectorAll("aside > *")).reduce(function(t,e){return t+e.clientHeight},0),e.style.marginTop=Math.max(110,t)+50+"px")},ECB.fast.connector=function(t){function e(t){t.classList.contains("-gradient-upper")&&(i="-gradient-upper"),t.classList.contains("-dark-grey")&&(o="-dark-grey"),t.classList.contains("-light-grey-blue")&&(i="-transparent-light-grey",o="-transparent-blue");var e="<div class='upper-connection "+i+"'></div> <div class='lower-connection "+o+"'></div>";t.insertAdjacentHTML("afterend",e)}function a(t,e){return t.classList.contains(e)}function n(t,e){for(var n=0;n<e.length;n++)if(a(t,e[n]))return 1}var r=(t=t||document).querySelectorAll(".connector"),i="-transparent-blue",o="-light-blue";if(0<r.length)e(r[r.length-1]);else{var s=Array.from(t.querySelectorAll(".contact-box, .see-also-boxes, .carousel, .promo-box, .contact-box, .explainer-box"));if(s.length){var c=s[0],l=c.previousElementSibling;if(l&&"DIV"==l.tagName&&!a(l,"title")){for(var u=c.nextElementSibling,g=!1;null!=u;)a(u,"in-this-section")||"SCRIPT"==u.tagName||"STYLE"==u.tagName||(-1==s.indexOf(u)?g=!0:g&&(l=(c=u).previousElementSibling,g=!1)),u=u.nextElementSibling;g||l.closest(".-no-connector")||(l.classList.add("connector"),n(l,["section","intro","boxes","accordion","definition-list","tags"])&&l.classList.add("-gradient-upper"),n(l,["jumbo-box"])&&a(l,"-dark-blue")&&l.classList.add("-light-grey-blue"),a(c,".carousel")||l.classList.add("-dark-grey"),e(l))}}}},ECB.fast.exif=(()=>{var i=function(t,e,n){var a,r,i,o=t,s=e,c=n,l="";for(c=s+n;s<c;)switch((a=o.getUint8(s++))>>4){case 0:case 1:case 2:case 3:case 4:case 5:case 6:case 7:l+=String.fromCharCode(a);break;case 12:case 13:r=o.getUint8(s++),l+=String.fromCharCode((31&a)<<6|63&r);break;case 14:r=o.getUint8(s++),i=o.getUint8(s++),l+=String.fromCharCode((15&a)<<12|(63&r)<<6|(63&i)<<0)}return l},r=function(t,e,n,a){for(var r,i=t.getUint16(n,!a),o=0;o<i;o++)if(315===t.getUint16(r=n+12*o+2,!a))return s(t,r,e,a);return""},s=function(t,e,n,a){var r=t.getUint32(e+4,!a),a=t.getUint32(e+8,!a)+n;return i(t,4<r?a:e+8,r-1)},o=function(t,e,n){if("exif"!=i(t,e,4).toLowerCase())return!1;var a,e=e+(n?8:6);if(18761==t.getUint16(e))a=!1;else{if(19789!=t.getUint16(e))return!1;a=!0}return 42==t.getUint16(e+2,!a)&&!((n=t.getUint32(e+4,!a))<8)&&r(t,e,e+n,a)},c=function(t,e){return!!(t&1<<e-1)};return{getArtist:function(t,a){let e=t=>{new DataView(t);var e,n,t={exif:(t=>{var e=new DataView(t),n=!1;if(1380533830==e.getUint32(0)&&1464156752==e.getUint32(8)&&1448097880==e.getUint32(12)){if(!c(e.getUint8(20),4))return!1;n=!0}else if(255!=e.getUint8(0)||216!=e.getUint8(1))return!1;var a=2,r=t.byteLength;if(n)for(a=16;a<r;){if(a+=e.getUint32(a,!0)+4,"EXIF"==i(e,a,4))return o(e,a,!0,e.getUint32(a,!0));a+=4}else for(;a<r;){if(255!=e.getUint8(a))return!1;if(225==e.getUint8(a+1))return o(e,a+4,!1,e.getUint16(a+2)-2);a+=2+e.getUint16(a+2)}})(t),xmp:(t=t,e=new TextDecoder("utf-8"),t=new Uint8Array(t),t=(e=e.decode(t)).indexOf("<x:xmpmeta"),n=e.indexOf("</x:xmpmeta>"),-1!==t&&-1!==n&&(e=e.slice(t,n+12),(new DOMParser).parseFromString(e,"application/xml").querySelector("dc\\:creator, creator")?.textContent?.trim())||"")};a(t)},n=new XMLHttpRequest;n.onload=function(){200!==this.status&&0!==this.status||e(n.response)},n.open("GET",t,!0),n.responseType="arraybuffer",n.send(null)}}})(),ECB.fast.isLoading=function(){for(var t=document.querySelectorAll(".-is-loading"),e=0;e<t.length;e++)t[e].insertAdjacentHTML("afterbegin","<div class='is-busy'> Loading ... </div>")},ECB.fast.langLinks=function(){if(ECB.fast.isEuLanguage=!!document.querySelector("#language-values a[lang="+ECB.currentLanguage+"]:not([specialLang])"),ECB.fast.isEuLanguage&&"en"!=ECB.currentLanguage){var e=document.querySelectorAll("a:not([lang]"),n=/\.[a-z]{2,3}(\.(html|pdf)([\?#].*)?)$/;let t=["www.ecb.europa.eu","www.bankingsupervision.europa.eu","www.esrb.europa.eu"];for(var a=0;a<e.length;a++){var r=e[a];r.hasAttribute("href")&&!!(i=(i=r).getAttribute("href"))&&(-1===i.indexOf(":")||(i=i.match(/^https?:\/\/([^/]+)/))&&i[1]&&t.includes(i[1]))&&(t=>!!((t=t.getAttribute("href").match(n))&&0<t.length)&&"en"==t[0].substr(1,2))(r)&&r.setAttribute("href",r.getAttribute("href").replace(n,"."+ECB.currentLanguage+"$1"))}}var i},ECB.fast.langSwitch=function(){var e,n;ECB.isLive&&(e=localStorage.getItem("lastLanguage"),(n=function(t){return!(!t||ECB.currentLanguage==t||((t=document.querySelector("#language-values>a[lang="+t+"]"))&&(document.location.href=t.href),0))})(e)||window.addEventListener("storage",function(t){"lastLanguage"==t.key&&t.newValue!=e&&n(t.newValue)}))},ECB.fast.loadImages=function(t){for(var n,e=t,a=(t||(e=document),function(t){var e=ECB.supports.webp&&t.getAttribute("data-image-webp")?t.getAttribute("data-image-webp"):t.getAttribute("data-image"),n=t;n.style.backgroundImage="url('"+e+"')",t.classList.contains("-inner")||ECB.fast.attribution(n),n.classList.add("loaded")}),r=(window.IntersectionObserver&&(n=new IntersectionObserver(function(t){for(var e=0;e<t.length;e++)t[e].isIntersecting&&(a(t[e].target),n.unobserve(t[e].target))},{rootMargin:"50%"})),e.querySelectorAll("[data-image]")),i=0;i<r.length;i++)r[i].classList.contains("fast")||r[i].classList.contains("coin-cropper")||!n?a(r[i]):n.observe(r[i]);for(var o=e.querySelectorAll("picture img"),i=0;i<o.length;i++)ECB.fast.attribution(o[i])},ECB.fast.pageTitle=function(){var t=document.querySelector("main>.title h1");t&&0<t.innerText.length&&(document.title=t.innerText)},ECB.fast.random=function(t){Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);for(var e=(t?t:document).querySelectorAll(".random"),n=0;n<e.length;n++){e[n].querySelectorAll(".random-item");var a=[],r=(Array.prototype.slice.call(e[n].children).map(function(t){t.matches(".random-item")&&a.push(t)}),Math.floor(Math.random()*a.length));e[n].classList.contains("-daily")&&(r=(new Date).getDate()%a.length),a[r].classList.add("active");for(var i=0;i<a.length;i++)i!=r&&e[n].removeChild(a[i])}},ECB.fast.supportCheck=function(e){var n=new Image;n.onload=function(t){"load"==t.type&&1==n.width&&(document.documentElement.classList.add("webp"),ECB.supports.webp=!0),e&&e()},n.onerror=function(){e&&e()},n.src="data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA="},ECB.fast.tempFixes=function(){for(var t=".table .wrapper h3",e=function(t){var e=t.parentElement.parentElement,n=document.createElement("div");n.classList.add("header"),n.innerHTML='<div class="title">'+t.innerHTML+"</div>",t.parentElement.removeChild(t),e.prepend(n)},n=document.querySelectorAll(t),a=0;a<n.length;a++)e(n[a])},ECB.fast.supportCheck(function(){function t(){ECB.jsForContentOnly||ECB.fast.pageTitle(),ECB.fast.tempFixes(),ECB.fast.random(),ECB.fast.loadImages(),ECB.fast.langLinks(),ECB.fast.connector(),ECB.fast.annexSwap(),ECB.fast.isLoading(),ECB.fast.authorMove()}"loading"!==document.readyState?t():window.addEventListener("DOMContentLoaded",t)});    </script>
+    <script type="text/javascript" async src="/shared/dist/js/slow.min.js?v=6152934"></script>
+    
+</head>
+
+<body class="project-ecb section-ecb-and-you sub-explainers	">
+
+	
+<div id="skip-links">
+	<div class="skip-links-content">	
+		<span>Skip to:</span>
+		<a href="#navwrapper"><span class="sr-only">Skip to </span>navigation</a>
+		<a href="#main-content"><span class="sr-only">Skip to </span>content</a>
+		<a href="#ecb-doc-footer"><span class="sr-only">Skip to </span>footer</a>
+	</div>
+</div>
+<header id="ecb-doc-header" class="v2"> 
+	<div class="headerHolder">
+		<button id="toggle-sticky-nav" aria-haspopup="true" ></button>
+		<div class="logo-name">
+			<a href="/home/html/index.es.html" alt="Go to our homepage">
+				<img src="/shared/img/logo/logo_name.es.svg" alt="European Central Bank - eurosystem">			</a>
+		</div>
+		<div class="logo-name-mobile">
+			<a href="/home/html/index.es.html" alt="Go to our homepage">
+				<img src="/shared/img/logos_mobile/ECB_Eurosystem_OneLineLogo_Mobile_ES.svg"  alt="European Central Bank - eurosystem">			</a>
+		</div>
+	
+		<div id="language-selector-holder" role="button" title="Select language">
+			<div id="language-selector"></div>
+			<div id="language-selected"   aria-haspopup="true"><i></i><span class="ecb-full">ES</span></div>			
+			<div id="language-values">				
+				<a href="unconventional.bg.html" class="available" lang="bg" title="Български"><span class="ecb-full">Български</span></a><a href="unconventional.cs.html" class="available" lang="cs" title="Čeština"><span class="ecb-full">Čeština</span></a><a href="unconventional.da.html" class="available" lang="da" title="Dansk"><span class="ecb-full">Dansk</span></a><a href="unconventional.de.html" class="available" lang="de" title="Deutsch"><span class="ecb-full">Deutsch</span></a><a href="unconventional.el.html" class="available" lang="el" title="Eλληνικά"><span class="ecb-full">Eλληνικά</span></a><a href="unconventional.en.html" class="available" lang="en" title="English"><span class="ecb-full">English</span></a><a href="unconventional.es.html" class="selected available" lang="es" title="Español"><span class="ecb-full">Español</span></a><a href="unconventional.et.html" class="available" lang="et" title="Eesti keel"><span class="ecb-full">Eesti keel</span></a><a href="unconventional.fi.html" class="available" lang="fi" title="Suomi"><span class="ecb-full">Suomi</span></a><a href="unconventional.fr.html" class="available" lang="fr" title="Français"><span class="ecb-full">Français</span></a><a href="unconventional.ga.html" class="available" lang="ga" title="Gaeilge"><span class="ecb-full">Gaeilge</span></a><a href="unconventional.hr.html" class="available" lang="hr" title="Hrvatski"><span class="ecb-full">Hrvatski</span></a><a href="unconventional.hu.html" class="available" lang="hu" title="Magyar"><span class="ecb-full">Magyar</span></a><a href="unconventional.it.html" class="available" lang="it" title="Italiano"><span class="ecb-full">Italiano</span></a><a href="unconventional.lt.html" class="available" lang="lt" title="Lietuvių"><span class="ecb-full">Lietuvių</span></a><a href="unconventional.lv.html" class="available" lang="lv" title="Latviešu"><span class="ecb-full">Latviešu</span></a><a href="unconventional.mt.html" class="available" lang="mt" title="Malti"><span class="ecb-full">Malti</span></a><a href="unconventional.nl.html" class="available" lang="nl" title="Nederlands"><span class="ecb-full">Nederlands</span></a><a href="unconventional.pl.html" class="available" lang="pl" title="Polski"><span class="ecb-full">Polski</span></a><a href="unconventional.pt.html" class="available" lang="pt" title="Português"><span class="ecb-full">Português</span></a><a href="unconventional.ro.html" class="available" lang="ro" title="Română"><span class="ecb-full">Română</span></a><a href="unconventional.sk.html" class="available" lang="sk" title="Slovenčina"><span class="ecb-full">Slovenčina</span></a><a href="unconventional.sl.html" class="available" lang="sl" title="Slovenščina"><span class="ecb-full">Slovenščina</span></a><a href="unconventional.sv.html" class="available" lang="sv" title="Svenska"><span class="ecb-full">Svenska</span></a>			</div>
+		</div>
+		
+		<button id="hamburger" aria-haspopup="true" >
+			Menu
+			<div class="icon">
+				<div class="line-outer">
+			    	<div class="line-inner"></div>
+			  	</div>
+				<div class="line-outer">
+			    	<div class="line-inner"></div>
+				</div>
+				<div class="line-outer">
+			    	<div class="line-inner"></div>
+				</div>		
+			</div>			
+					</button>
+		<div class="logo">
+			<a href="/home/html/index.es.html" alt="Go to our homepage">
+				<img src="/shared/img/logo/logo_only.svg" alt="our logo, a yellow Euro sign surrounded by yellow stars centered in a dark blue circle resting on a dark blue base">			
+			</a>
+		</div>	
+		<nav id="navwrapper" role="navigation" aria-label="Main navigation"><div id="mainnav"><ul><li class="has-subpages" aria-expanded="false"><a href="/mopo/html/index.es.html">Política monetaria y mercados</a><a href="#" class="subpages" title="toggle subpages for Política monetaria y mercados"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured"><div class="item">
+    <div class="title">Pol&iacute;tica monetaria y mercados</div>
+    <p>Nuestra estrategia de pol&iacute;tica monetaria, las herramientas que utilizamos y su impacto</p><a href="/mopo/html/index.en.html">Presentaci&oacute;n de la secci&oacute;n</a><hr>
+    <div class="nav-title">Enlaces r&aacute;pidos</div>
+    <ul>
+        <li><a href="/ecb-and-you/explainers/html/monetary_policy.en.html">¿Qu&eacute; es la pol&iacute;tica monetaria?</a></li>
+        <li><a href="/mopo/strategy/strategy-review/html/index.en.html">Revisi&oacute;n de la estrategia</a></li>
+        <li><a href="/mopo/implement/app/html/index.en.html">Programas de compras de activos</a></li>
+    </ul>
+</div><a href="/press/press_conference/html/index.en.html"  class="item image"> <img src="/press/tvservices/html/index/ECB press conference place holder new_2560x1440.jpg" width="357" height="179" loading="lazy" style="object-fit:cover"><div class="image-caption">&Uacute;ltima conferencia de prensa sobre pol&iacute;tica monetaria</div>
+    <div class="image-date">29 de octubre de 2026</div></a></div></div><ul><li class="has-subpages"><a href="/mopo/intro/html/index.es.html">Introducción</a><a href="#" class="subpages" title="toggle subpages for Introducción"></a><ul><li class="clearfix"><a href="/mopo/intro/benefits/html/index.es.html">Beneficios de la estabilidad de precios</a></li><li class="clearfix"><a href="/mopo/intro/role/html/index.es.html">Ámbito de la política monetaria</a></li><li class="clearfix"><a href="/mopo/intro/transmission/html/index.es.html">Mecanismo de transmisión</a></li></ul></li><li class="clearfix"><a href="/mopo/decisions/html/index.es.html">Decisiones de política monetaria</a></li><li class="has-subpages"><a href="/mopo/strategy/html/index.es.html">Estrategia</a><a href="#" class="subpages" title="toggle subpages for Estrategia"></a><ul><li class="clearfix"><a href="/mopo/strategy/strategy-review/html/index.es.html">Revisión de la estrategia</a></li><li class="clearfix"><a href="/mopo/strategy/medium-term-orientation/html/index.es.html">Medium-term orientation</a></li><li class="clearfix"><a href="/mopo/strategy/pricestab/html/index.es.html">Objetivo de inflación del 2 %</a></li></ul></li><li class="has-subpages"><a href="/mopo/devel/html/index.es.html">Evolución económica, monetaria y financiera</a><a href="#" class="subpages" title="toggle subpages for Evolución económica, monetaria y financiera"></a><ul><li class="clearfix"><a href="/mopo/devel/ecana/html/index.es.html">Análisis económico</a></li><li class="clearfix"><a href="/mopo/devel/monan/html/index.es.html">Análisis económico y monetario</a></li></ul></li><li class="has-subpages"><a href="/mopo/implement/html/index.es.html">Operaciones de política monetaria</a><a href="#" class="subpages" title="toggle subpages for Operaciones de política monetaria"></a><ul><li class="has-subpages"><a href="/mopo/implement/omo/html/index.es.html">Operaciones de mercado abierto</a><a href="#" class="subpages" title="toggle subpages for Operaciones de mercado abierto"></a><ul><li class="clearfix"><a href="/mopo/implement/omo/tltro/html/index.es.html">TLTRO</a></li></ul></li><li class="has-subpages"><a href="/mopo/implement/app/html/index.es.html">Programas de compras de activos</a><a href="#" class="subpages" title="toggle subpages for Programas de compras de activos"></a><ul><li class="clearfix"><a href="/mopo/implement/app/lending/html/index.es.html">Operaciones de préstamo de valores</a></li></ul></li><li class="clearfix"><a href="/mopo/implement/pepp/html/index.es.html">Programa de compras de emergencia frente a la pandemia</a></li><li class="clearfix"><a href="/mopo/implement/sf/html/index.es.html">Facilidades permanentes</a></li><li class="has-subpages"><a href="/mopo/implement/mr/html/index.es.html">Reservas mínimas</a><a href="#" class="subpages" title="toggle subpages for Reservas mínimas"></a><ul><li class="clearfix"><a href="/mopo/implement/mr/two-tier/html/index.es.html">Sistema de dos tramos</a></li></ul></li></ul></li><li class="has-subpages"><a href="/mopo/liquidity-lines/html/index.es.html">Líneas de liquidez con bancos centrales</a><a href="#" class="subpages" title="toggle subpages for Líneas de liquidez con bancos centrales"></a><ul><li class="clearfix"><a href="/mopo/liquidity-lines/swap-lines/html/index.es.html"></a></li><li class="clearfix"><a href="/mopo/liquidity-lines/eurep/html/index.es.html">EUREP</a></li><li class="clearfix"><a href="/mopo/liquidity-lines/chronology/html/index.es.html">Chronology of Eurosystem liquidity lines</a></li></ul></li><li class="clearfix"><a href="/mopo/ela/html/index.es.html">Provisión de liquidez de emergencia (ELA) y política monetaria</a></li><li class="clearfix"><a href="/mopo/liq/html/index.es.html">Análisis de liquidez</a></li><li class="has-subpages"><a href="/mopo/coll/html/index.es.html">Activos de garantía</a><a href="#" class="subpages" title="toggle subpages for Activos de garantía"></a><ul><li class="has-subpages"><a href="/mopo/coll/standards/html/index.es.html">Criterios de admisión y evaluación</a><a href="#" class="subpages" title="toggle subpages for Criterios de admisión y evaluación"></a><ul><li class="clearfix"><a href="/mopo/coll/standards/marketable/html/index.es.html">Activos negociables</a></li><li class="clearfix"><a href="/mopo/coll/standards/nonmarketable/html/index.es.html">Activos no negociables</a></li></ul></li><li class="has-subpages"><a href="/mopo/coll/assets/html/index.es.html">Lista de activos negociables admitidos</a><a href="#" class="subpages" title="toggle subpages for Lista de activos negociables admitidos"></a><ul><li class="clearfix"><a href="/mopo/coll/assets/guide/html/index.es.html">Guía de usuario</a></li></ul></li><li class="has-subpages"><a href="/mopo/coll/coll/html/index.es.html">Gestión de activos de garantía</a><a href="#" class="subpages" title="toggle subpages for Gestión de activos de garantía"></a><ul><li class="clearfix"><a href="/mopo/coll/coll/eligiblesss/html/index.es.html">SLV admitidos</a></li><li class="clearfix"><a href="/mopo/coll/coll/ssslinks/html/index.es.html">Enlaces admitidos</a></li><li class="clearfix"><a href="/mopo/coll/coll/triparty/html/index.es.html">Agentes tripartitos admitidos</a></li></ul></li><li class="has-subpages"><a href="/mopo/coll/risk/html/index.es.html">Mitigación de riesgos</a><a href="#" class="subpages" title="toggle subpages for Mitigación de riesgos"></a><ul><li class="clearfix"><a href="/mopo/coll/risk/ecaf/html/index.es.html">ECAF</a></li><li class="clearfix"><a href="/mopo/coll/risk/riskcontrol/html/index.es.html">Control de riesgos</a></li><li class="clearfix"><a href="/mopo/coll/risk/liquidity/html/index.es.html">Categorías de recortes</a></li><li class="clearfix"><a href="/mopo/coll/risk/valuation/html/index.es.html">Valoración</a></li></ul></li><li class="clearfix"><a href="/mopo/coll/loanlevel/html/index.es.html">Iniciativa de información individualizada sobre préstamos</a></li><li class="clearfix"><a href="/mopo/coll/contacts/html/index.es.html">Contacto</a></li></ul></li><li class="has-subpages"><a href="/mopo/eaec/html/index.es.html">Estructura de la economía de la zona del euro</a><a href="#" class="subpages" title="toggle subpages for Estructura de la economía de la zona del euro"></a><ul><li class="clearfix"><a href="/mopo/eaec/ecopolicy/html/index.es.html">Política económica</a></li><li class="clearfix"><a href="/mopo/eaec/fiscal/html/index.es.html">Políticas fiscales</a></li><li class="clearfix"><a href="/mopo/eaec/trade/html/index.es.html">Comercio exterior</a></li><li class="clearfix"><a href="/mopo/eaec/eer/html/index.es.html">Tipos de cambio efectivos</a></li><li class="clearfix"><a href="/mopo/eaec/structure/html/index.es.html">Estructura financiera</a></li><li class="clearfix"><a href="/mopo/eaec/markets/html/index.es.html">Mercados financieros</a></li><li class="clearfix"><a href="/mopo/eaec/intermediaries/html/index.es.html">Intermediarios financieros</a></li><li class="clearfix"><a href="/mopo/eaec/diversity/html/index.es.html">Diversidad económica</a></li><li class="clearfix"><a href="/mopo/eaec/labour/html/index.es.html">Mercado de trabajo</a></li></ul></li><li class="has-subpages"><a href="/mopo/market-contact-groups/html/index.es.html">Grupos de contacto con el mercado</a><a href="#" class="subpages" title="toggle subpages for Grupos de contacto con el mercado"></a><ul><li class="clearfix"><a href="/mopo/market-contact-groups/bmcg/html/index.es.html">Mercado de renta fija (BMCG)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/mmcg/html/index.es.html">Mercado monetario (MMCG)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/dimcg/html/index.es.html">Grupo de Contacto con el Mercado sobre Emisión de Deuda (DIMCG)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/omg/html/index.es.html">Grupo de Gestores de Operaciones del BCE (ECB OMG)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/fxcg/html/index.es.html">Divisas (FXCG)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/iid/html/index.es.html">Diálogo con Inversores Institucionales (IID)</a></li><li class="clearfix"><a href="/mopo/market-contact-groups/macg/html/index.es.html">Grupo de Contacto de Análisis Monetario (MACG)</a></li></ul></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/paym/html/index.es.html">Pagos y estabilidad financiera</a><a href="#" class="subpages" title="toggle subpages for Pagos y estabilidad financiera"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured"><div class="item">
+    <div class="title">Pagos y estabilidad financiera</div>
+    <p>Informaci&oacute;n sobre nuestro trabajo en materia de estabilidad financiera, pagos e infraestructuras de mercado</p><a href="/paym/html/index.en.html">Presentaci&oacute;n de la secci&oacute;n</a><hr>
+    <div class="nav-title">Enlaces r&aacute;pidos</div>
+    <ul>
+        <li><a href="/euro/digital_euro/html/index.en.html">Euro digital</a></li>
+        <li><a href="/press/intro/html/index.en.html">Noticias y eventos sobre pagos</a></li>
+        <li><a href="/paym/groups/html/index.en.html">Grupos de contacto con los mercados</a></li>
+        <li><a href="/paym/target/target-professional-use-documents-links/html/index.en.html">Documentos y enlaces sobre el uso profesional de TARGET</a></li>
+    </ul>
+</div><a href="/pub/financial-stability/fsr/html/index.en.html"  class="item image"> <img src="/paym/financial-stability/html/index/fsr_1000x750.jpg" width="357" height="179" loading="lazy" style="object-fit:cover"><div class="image-caption">&Uacute;ltima edici&oacute;n del <i>Financial Stability Review</i></div>
+    <div class="image-date">18 de noviembre de 2026</div></a></div></div><ul><li class="clearfix"><span>Pagos</span></li><li class="has-subpages"><a href="/paym/target/html/index.es.html">Servicios TARGET</a><a href="#" class="subpages" title="toggle subpages for Servicios TARGET"></a><ul><li class="clearfix"><a href="/paym/target/coco/html/index.es.html">Elementos compartidos</a></li><li class="has-subpages"><a href="/paym/target/t2/html/index.es.html">T2</a><a href="#" class="subpages" title="toggle subpages for T2"></a><ul><li class="clearfix"><a href="/paym/target/t2/facts/html/index.es.html">Facts and figures</a></li><li class="clearfix"><a href="/paym/target/t2/governance/html/index.es.html">Governance</a></li></ul></li><li class="has-subpages"><a href="/paym/target/t2s/html/index.es.html">T2S</a><a href="#" class="subpages" title="toggle subpages for T2S"></a><ul><li class="clearfix"><a href="/paym/target/t2s/governance/html/index.es.html">Gobernanza</a></li><li class="clearfix"><a href="/paym/target/t2s/facts/html/index.es.html">Hechos y cifras</a></li><li class="clearfix"><a href="/paym/target/t2s/pricing/html/index.es.html">Tarifas</a></li></ul></li><li class="has-subpages"><a href="/paym/target/tips/html/index.es.html">TIPS</a><a href="#" class="subpages" title="toggle subpages for TIPS"></a><ul><li class="clearfix"><a href="/paym/target/tips/crossborder/html/index.es.html">Cross-border payments</a></li><li class="clearfix"><a href="/paym/target/tips/governance/html/index.es.html">Gobernanza</a></li><li class="clearfix"><a href="/paym/target/tips/facts/html/index.es.html">Hechos y cifras</a></li><li class="clearfix"><a href="/paym/target/tips/onboarding/html/index.es.html">Onboarding</a></li></ul></li><li class="has-subpages"><a href="/paym/target/ecms/html/index.es.html">ECMS</a><a href="#" class="subpages" title="toggle subpages for ECMS"></a><ul><li class="clearfix"><a href="/paym/target/ecms/governance/html/index.es.html">Gobernanza</a></li></ul></li><li class="has-subpages"><a href="/paym/target/pontes/html/index.es.html">Pontes</a><a href="#" class="subpages" title="toggle subpages for Pontes"></a><ul><li class="clearfix"><a href="/paym/target/pontes/governance/html/index.es.html">Governance</a></li></ul></li><li class="has-subpages"><a href="/paym/target/target-professional-use-documents-links/html/index.es.html"></a><a href="#" class="subpages" title="toggle subpages for "></a><ul><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/coco/html/index.es.html">Para profesionales</a></li><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/t2/html/index.es.html">T2: documentos y enlaces</a></li><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/t2s/html/index.es.html">Para profesionales</a></li><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/tips/html/index.es.html">Para profesionales</a></li><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/ecms/html/index.es.html">Para profesionales</a></li><li class="clearfix"><a href="/paym/target/target-professional-use-documents-links/pontes-documents-links/html/index.es.html">Pontes: documentos y enlaces</a></li></ul></li></ul></li><li class="has-subpages"><a href="/paym/dlt/html/index.es.html">Tokenización y DLT</a><a href="#" class="subpages" title="toggle subpages for Tokenización y DLT"></a><ul><li class="clearfix"><a href="/paym/dlt/appia/html/index.es.html">Appia</a></li><li class="clearfix"><a href="/paym/dlt/governance/html/index.es.html">Gobernanza</a></li><li class="clearfix"><a href="/paym/dlt/exploratory/html/index.es.html">Trabajos de exploración</a></li></ul></li><li class="has-subpages"><a href="/paym/retail/html/index.es.html">Pagos minoristas</a><a href="#" class="subpages" title="toggle subpages for Pagos minoristas"></a><ul><li class="clearfix"><a href="/paym/retail/retail_payments_strategy/html/index.es.html">Retail payments strategy</a></li><li class="clearfix"><a href="/paym/retail/ecb/html/index.es.html">El BCE como catalizador</a></li><li class="clearfix"><a href="/paym/retail/sepa/html/index.es.html">SEPA</a></li><li class="clearfix"><a href="/paym/retail/instant_payments/html/index.es.html">Pagos inmediatos</a></li><li class="clearfix"><a href="/paym/retail/groups/html/index.es.html">Grupos de contacto con los mercados</a></li></ul></li><li class="has-subpages"><a href="/paym/collateral/html/index.es.html">Armonización de la gestión de los activos de garantía</a><a href="#" class="subpages" title="toggle subpages for Armonización de la gestión de los activos de garantía"></a><ul><li class="clearfix"><a href="/paym/collateral/score/html/index.es.html">SCoRE</a></li><li class="clearfix"><a href="/paym/collateral/implementation/html/index.es.html">Implementation</a></li><li class="clearfix"><a href="/paym/collateral/faq/html/index.es.html">FAQ</a></li><li class="clearfix"><a href="/paym/collateral/ami-seco/html/index.es.html">AMI-SeCo</a></li></ul></li><li class="has-subpages"><a href="/paym/cyber-resilience/html/index.es.html">Ciberresiliencia</a><a href="#" class="subpages" title="toggle subpages for Ciberresiliencia"></a><ul><li class="clearfix"><a href="/paym/cyber-resilience/fmi/html/index.es.html">Infraestructuras del mercado financiero</a></li><li class="clearfix"><a href="/paym/cyber-resilience/tiber-eu/html/index.es.html">TIBER-EU</a></li><li class="clearfix"><a href="/paym/cyber-resilience/euro-cyber-board/html/index.es.html">Consejo de Ciberresiliencia del Euro</a></li></ul></li><li class="has-subpages"><a href="/paym/pol/html/index.es.html">Vigilancia</a><a href="#" class="subpages" title="toggle subpages for Vigilancia"></a><ul><li class="clearfix"><a href="/paym/pol/systems/html/index.es.html">Sistemas de pago</a></li><li class="clearfix"><a href="/paym/pol/target2-securities/html/index.es.html">TARGET2-Securities</a></li><li class="clearfix"><a href="/paym/pol/instr/html/index.es.html">Pagos electrónicos</a></li><li class="clearfix"><a href="/paym/pol/clearing/html/index.es.html">Sistemas de liquidación de valores y entidades de contrapartida central</a></li><li class="clearfix"><a href="/paym/pol/critical/html/index.es.html">Proveedores de servicios críticos</a></li><li class="clearfix"><a href="/paym/pol/correspondent-and-custodian-banks/html/index.es.html">Bancos corresponsales y custodios</a></li><li class="clearfix"><a href="/paym/pol/forum/html/index.es.html">SecuRe Pay forum</a></li></ul></li><li class="has-subpages"><a href="/paym/erms/html/index.es.html">Servicios de gestión de reservas</a><a href="#" class="subpages" title="toggle subpages for Servicios de gestión de reservas"></a><ul><li class="clearfix"><a href="/paym/erms/aspects/html/index.es.html">Aspectos principales</a></li><li class="clearfix"><a href="/paym/erms/service/html/index.es.html">Gama de servicios</a></li></ul></li><li class="has-subpages"><a href="/paym/cashprof/html/index.es.html">Profesionales que manejan efectivo</a><a href="#" class="subpages" title="toggle subpages for Profesionales que manejan efectivo"></a><ul><li class="has-subpages"><a href="/paym/cashprof/cashhand/html/index.es.html">Manejo de efectivo</a><a href="#" class="subpages" title="toggle subpages for Manejo de efectivo"></a><ul><li class="clearfix"><a href="/paym/cashprof/cashhand/devices/html/index.es.html">Dispositivos autenticadores</a></li><li class="clearfix"><a href="/paym/cashprof/cashhand/recycling/html/index.es.html">Recirculación de billetes</a></li></ul></li><li class="clearfix"><a href="/paym/cashprof/cdispec/html/index.es.html">Especificaciones para sistemas de detección</a></li><li class="clearfix"><a href="/paym/cashprof/accreditation/html/index.es.html">Acreditación de fabricantes de billetes</a></li></ul></li><li class="clearfix"><span>Estabilidad financiera</span></li><li class="clearfix"><a href="/paym/financial-stability/html/index.es.html">Estabilidad financiera</a></li><li class="clearfix"><a href="/paym/macroprudential-measures/html/index.es.html">Medidas macroprudenciales</a></li><li class="clearfix"><a href="/paym/financial_stability_contact_groups/html/index.es.html">Grupos de contacto sobre estabilidad financiera</a></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/stats/html/index.es.html">Estadísticas</a><a href="#" class="subpages" title="toggle subpages for Estadísticas"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured"><div class="item">
+    <div class="title">Estad&iacute;sticas</div>
+    <p>Accede a todas las estad&iacute;sticas del BCE e informaci&oacute;n de referencia</p><a href="/stats/html/index.en.html">Presentaci&oacute;n de la secci&oacute;n</a><hr>
+    <div class="nav-title">Enlaces r&aacute;pidos</div>
+    <ul>
+        <li><a href="https://data.ecb.europa.eu/main-figures">Cifras principales</a></li>
+		<li><a href="https://data.ecb.europa.eu/">Portal de datos del BCE</a></li>
+		<li><a href="/stats/ecb_statistics/accessing-our-data/html/index.en.html">Todos los servicios de datos</a></li>
+        
+    </ul>
+</div><!-- <a href="/press/blog/date/2024/html/ecb.blog20240418~2240ea1850.en.html"  class="item image"> <img src="/press/blog/date/2024/html//ecb.blog20240418~2240ea1850/ecb.blog20240418~2240ea1850.jpg" width="357" height="179" loading="lazy" style="object-fit:cover"><div class="image-caption">EL BLOG DEL BCE - Datos mejorados: c&oacute;mo afecta el cambio clim&aacute;tico a los bancos</div>
+    <div class="image-date">18 de abril de 2024</div></a> --> <a href="/press/pr/date/2025/html/ecb.pr250313~9d160bc6e2.en.html"  class="item image"> <img src="/stats/html/index/ECB_Website_StatisticsMegaMenu_95044094-01.png" width="357" height="179" loading="lazy" style="object-fit:cover"><div class="image-caption">NOTA DE PRENSA: El BCE lanza un proyecto piloto para facilitar el acceso de investigadores a datos estad&iacute;sticos confidenciales</div>
+        <div class="image-date">13 de marzo de 2025</div></a></div></div><ul><li class="clearfix"><span>Páginas más visitadas</span></li><li class="clearfix"><a href="/stats/euro-exchange-rates/html/index.es.html">Euro exchange rates</a></li><li class="clearfix"><a href="/stats/key-ecb-interest-rates/html/index.es.html">Tipos de interés oficiales del BCE</a></li><li class="has-subpages"><a href="/stats/euro-short-term-rates/html/index.es.html">Euro short-term rate (€STR)</a><a href="#" class="subpages" title="toggle subpages for Euro short-term rate (€STR)"></a><ul><li class="has-subpages"><a href="/stats/euro-short-term-rates/interest_rate_benchmarks/html/index.es.html">Tipos de interés de referencia</a><a href="#" class="subpages" title="toggle subpages for Tipos de interés de referencia"></a><ul><li class="clearfix"><a href="/stats/euro-short-term-rates/interest_rate_benchmarks/WG_euro_risk-free_rates/html/index.es.html">Grupo de trabajo sobre tipos de interés libres de riesgo</a></li></ul></li></ul></li><li class="clearfix"><a href="/stats/inflation/html/index.es.html">Inflación</a></li><li class="clearfix"><a href="/stats/euro-area-yield-curves/html/index.es.html">Euro area yield curves</a></li><li class="clearfix"><span>Todas las estadísticas e información general</span></li><li class="clearfix"><a href="/stats/all-key-statistics/html/index.es.html">Todas las estadísticas clave</a></li><li class="clearfix"><a href="/stats/accessing-our-data/html/index.es.html">Accede a nuestros datos</a></li><li class="has-subpages"><a href="/stats/ecb_statistics/html/index.es.html">Aspectos principales</a><a href="#" class="subpages" title="toggle subpages for Aspectos principales"></a><ul><li class="clearfix"><a href="/stats/ecb_statistics/governance_and_quality_framework/html/index.es.html">Gobernanza y marco de calidad</a></li><li class="clearfix"><a href="/stats/ecb_statistics/co-operation_and_standards/html/index.es.html">Cooperación y normas</a></li><li class="has-subpages"><a href="/stats/ecb_statistics/reporting/html/index.es.html">Presentación de información por las entidades de crédito</a><a href="#" class="subpages" title="toggle subpages for Presentación de información por las entidades de crédito"></a><ul><li class="clearfix"><a href="/stats/ecb_statistics/reporting/dpm/html/index.es.html">DPM Alliance</a></li><li class="clearfix"><a href="/stats/ecb_statistics/reporting/IReF/html/index.es.html">IReF</a></li><li class="clearfix"><a href="/stats/ecb_statistics/reporting/jbrc/html/index.es.html">JBRC</a></li><li class="clearfix"><a href="/stats/ecb_statistics/reporting/bird/html/index.es.html">BIRD</a></li></ul></li><li class="has-subpages"><a href="/stats/ecb_statistics/anacredit/html/index.es.html">AnaCredit</a><a href="#" class="subpages" title="toggle subpages for AnaCredit"></a><ul><li class="clearfix"><a href="/stats/ecb_statistics/anacredit/questions/html/index.es.html">Preguntas sobre AnaCredit</a></li></ul></li><li class="clearfix"><a href="/stats/ecb_statistics/consultations/html/index.es.html">Consultas públicas</a></li><li class="clearfix"><a href="/stats/ecb_statistics/dialogue/html/index.es.html">Diálogo con el sector bancario sobre las estadísticas del SEBC e información integrada</a></li><li class="clearfix"><a href="/stats/ecb_statistics/sdmx/html/index.es.html">SDMX: modelo de intercambio de datos estadísticos</a></li><li class="clearfix"><a href="/stats/ecb_statistics/inexda/html/index.es.html">INEXDA: red de datos granulares</a></li></ul></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/euro/html/index.es.html">El euro</a><a href="#" class="subpages" title="toggle subpages for El euro"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured"><div class="item">
+    <div class="title">El euro</div>
+    <p>Todo lo que necesitas saber sobre nuestra moneda com&uacute;n</p><a href="/euro/html/index.en.html">Presentaci&oacute;n de la secci&oacute;n</a><hr>
+    <div class="nav-title">Enlaces r&aacute;pidos</div>
+    <ul>
+        <li><a href="/paym/cashprof/html/index.en.html">Profesionales que manejan efectivo</a></li>
+        <li><a href="/stats/policy_and_exchange_rates/banknotes+coins/html/index.en.html">Estad&iacute;sticas de billetes y monedas</a></li>
+        <li><a href="/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Tipos de cambio del euro</a></li>
+    </ul>
+</div><a href="/euro/banknotes/future_banknotes/html/index.en.html" class="item image"> <img src="/home/shared/img/callToAction/Design_future_banknotes_box_1000x750.jpg" width="357" height="179" loading="lazy" style="object-fit:cover"><div class="image-caption">Proceso de redise&ntilde;o de nuestros futuros billetes</div><!--<div class="image-date">1 de enero de 2026</div>--> </a></div></div><ul><li class="has-subpages"><a href="/euro/digital_euro/html/index.es.html">Euro digital</a><a href="#" class="subpages" title="toggle subpages for Euro digital"></a><ul><li class="has-subpages"><a href="/euro/digital_euro/features/html/index.es.html">Características</a><a href="#" class="subpages" title="toggle subpages for Características"></a><ul><li class="clearfix"><a href="/euro/digital_euro/features/privacy/html/index.es.html">Digital euro and privacy</a></li></ul></li><li class="clearfix"><a href="/euro/digital_euro/how-it-works/html/index.es.html">¿Cómo funciona?</a></li><li class="clearfix"><a href="/euro/digital_euro/why-we-need-it/html/index.es.html">¿Por qué lo necesitamos?</a></li><li class="clearfix"><a href="/euro/digital_euro/innovation-platform/html/index.es.html">Plataforma de innovación</a></li><li class="clearfix"><a href="/euro/digital_euro/pilot/html/index.es.html">Ejercicio piloto</a></li><li class="clearfix"><a href="/euro/digital_euro/progress/html/index.es.html">Calendario y progreso</a></li><li class="has-subpages"><a href="/euro/digital_euro/timeline/html/index.es.html">Información detallada</a><a href="#" class="subpages" title="toggle subpages for Información detallada"></a><ul><li class="clearfix"><a href="/euro/digital_euro/timeline/stakeholder/html/index.es.html">Gobernanza y participación de las partes interesadas</a></li><li class="clearfix"><a href="/euro/digital_euro/timeline/profuse/html/index.es.html">Documentos técnicos y estudios</a></li><li class="clearfix"><a href="/euro/digital_euro/timeline/rulebook/html/index.es.html">Normas de funcionamiento del esquema</a></li></ul></li><li class="clearfix"><a href="/euro/digital_euro/faqs/html/index.es.html">Preguntas frecuentes</a></li></ul></li><li class="clearfix"><span>Efectivo</span></li><li class="has-subpages"><a href="/euro/cash_strategy/html/index.es.html">La estrategia del Eurosistema sobre el efectivo</a><a href="#" class="subpages" title="toggle subpages for La estrategia del Eurosistema sobre el efectivo"></a><ul><li class="clearfix"><a href="/euro/cash_strategy/cash_role/html/index.es.html">El papel del efectivo</a></li><li class="clearfix"><a href="/euro/cash_strategy/issuance/html/index.es.html">Emisión y circulación</a></li><li class="clearfix"><a href="/euro/cash_strategy/acceptance-cash/html/index.es.html">Efectivo: acceso y aceptación</a></li><li class="clearfix"><a href="/euro/cash_strategy/faqs/html/index.es.html">Preguntas frecuentes</a></li></ul></li><li class="has-subpages"><a href="/euro/banknotes/html/index.es.html">Billetes</a><a href="#" class="subpages" title="toggle subpages for Billetes"></a><ul><li class="clearfix"><a href="/euro/banknotes/future_banknotes/html/index.es.html">Futuros billetes</a></li><li class="has-subpages"><a href="/euro/banknotes/current/html/index.es.html">Billetes actuales</a><a href="#" class="subpages" title="toggle subpages for Billetes actuales"></a><ul><li class="clearfix"><a href="/euro/banknotes/current/denominations/html/index.es.html">Denominaciones</a></li><li class="clearfix"><a href="/euro/banknotes/current/design/html/index.es.html">Elementos del diseño</a></li><li class="clearfix"><a href="/euro/banknotes/current/security/html/index.es.html">Elementos de seguridad</a></li></ul></li><li class="clearfix"><a href="/euro/banknotes/facts_figures/html/index.es.html">Hechos y cifras sobre los billetes en euros</a></li><li class="clearfix"><a href="/euro/banknotes/ac/html/index.es.html">Lucha contra la falsificación</a></li><li class="clearfix"><a href="/euro/banknotes/production/html/index.es.html">Producción y reservas de billetes</a></li><li class="clearfix"><a href="/euro/banknotes/damaged/html/index.es.html">Billetes deteriorados o manchados de tinta</a></li><li class="has-subpages"><a href="/euro/banknotes/environmental/html/index.es.html">Medio ambiente, salud y seguridad</a><a href="#" class="subpages" title="toggle subpages for Medio ambiente, salud y seguridad"></a><ul><li class="clearfix"><a href="/euro/banknotes/environmental/pef/html/index.es.html">Huella ambiental del producto</a></li></ul></li><li class="clearfix"><a href="/euro/banknotes/research/html/index.es.html">Investigación y desarrollo</a></li><li class="clearfix"><a href="/euro/banknotes/images/html/index.es.html">Imágenes y normas de reproducción</a></li><li class="clearfix"><a href="/euro/banknotes/info/html/index.es.html">Material informativo y para formación</a></li></ul></li><li class="has-subpages"><a href="/euro/coins/html/index.es.html">Monedas</a><a href="#" class="subpages" title="toggle subpages for Monedas"></a><ul><li class="clearfix"><a href="/euro/coins/2euro/html/index.es.html">2€</a></li><li class="clearfix"><a href="/euro/coins/1euro/html/index.es.html">1€</a></li><li class="clearfix"><a href="/euro/coins/50cents/html/index.es.html">50 céntimos</a></li><li class="clearfix"><a href="/euro/coins/20cents/html/index.es.html">20 céntimos</a></li><li class="clearfix"><a href="/euro/coins/10cents/html/index.es.html">10 céntimos</a></li><li class="clearfix"><a href="/euro/coins/5cents/html/index.es.html">5 céntimos</a></li><li class="clearfix"><a href="/euro/coins/2cents/html/index.es.html">2 céntimos</a></li><li class="clearfix"><a href="/euro/coins/1cent/html/index.es.html">1 céntimo</a></li><li class="clearfix"><a href="/euro/coins/common/html/index.es.html">Caras comunes</a></li><li class="clearfix"><a href="/euro/coins/comm/html/index.es.html">Monedas conmemorativas de 2€</a></li><li class="clearfix"><a href="/euro/coins/security/html/index.es.html">Elementos de seguridad</a></li><li class="clearfix"><a href="/euro/coins/collect/html/index.es.html">Monedas de colección</a></li></ul></li><li class="has-subpages"><a href="/euro/changeover/html/index.es.html">La introducción del euro</a><a href="#" class="subpages" title="toggle subpages for La introducción del euro"></a><ul><li class="clearfix"><a href="/euro/changeover/bulgaria/html/index.es.html">Bulgaria (2026)</a></li><li class="clearfix"><a href="/euro/changeover/croatia/html/index.es.html">Croacia (2023)</a></li><li class="clearfix"><a href="/euro/changeover/lithuania/html/index.es.html">Lituania (2015)</a></li><li class="clearfix"><a href="/euro/changeover/latvia/html/index.es.html">Letonia (2014)</a></li><li class="clearfix"><a href="/euro/changeover/estonia/html/index.es.html">Estonia (2011)</a></li><li class="clearfix"><a href="/euro/changeover/slovakia/html/index.es.html">Eslovaquia (2009)</a></li><li class="clearfix"><a href="/euro/changeover/cyprus/html/index.es.html">Chipre (2008)</a></li><li class="clearfix"><a href="/euro/changeover/malta/html/index.es.html">Malta (2008)</a></li><li class="clearfix"><a href="/euro/changeover/slovenia/html/index.es.html">Eslovenia (2007)</a></li><li class="clearfix"><a href="/euro/changeover/2002/html/index.es.html">La introducción inicial del euro (2002)</a></li></ul></li><li class="has-subpages"><a href="/euro/exchange/html/index.es.html">Canje de monedas nacionales</a><a href="#" class="subpages" title="toggle subpages for Canje de monedas nacionales"></a><ul><li class="clearfix"><a href="/euro/exchange/au/html/index.es.html">Austria</a></li><li class="clearfix"><a href="/euro/exchange/be/html/index.es.html">Bélgica</a></li><li class="clearfix"><a href="/euro/exchange/bg/html/index.es.html">Bulgaria</a></li><li class="clearfix"><a href="/euro/exchange/hr/html/index.es.html">Croacia</a></li><li class="clearfix"><a href="/euro/exchange/cy/html/index.es.html">Chipre</a></li><li class="clearfix"><a href="/euro/exchange/et/html/index.es.html">Estonia</a></li><li class="clearfix"><a href="/euro/exchange/fi/html/index.es.html">Finlandia</a></li><li class="clearfix"><a href="/euro/exchange/fr/html/index.es.html">Francia</a></li><li class="clearfix"><a href="/euro/exchange/de/html/index.es.html">Alemania</a></li><li class="clearfix"><a href="/euro/exchange/gr/html/index.es.html">Grecia</a></li><li class="clearfix"><a href="/euro/exchange/ir/html/index.es.html">Irlanda</a></li><li class="clearfix"><a href="/euro/exchange/lv/html/index.es.html">Letonia</a></li><li class="clearfix"><a href="/euro/exchange/it/html/index.es.html">Italia</a></li><li class="clearfix"><a href="/euro/exchange/lt/html/index.es.html">Lituania</a></li><li class="clearfix"><a href="/euro/exchange/lu/html/index.es.html">Luxemburgo</a></li><li class="clearfix"><a href="/euro/exchange/mt/html/index.es.html">Malta</a></li><li class="clearfix"><a href="/euro/exchange/nl/html/index.es.html">Países Bajos</a></li><li class="clearfix"><a href="/euro/exchange/pt/html/index.es.html">Portugal</a></li><li class="clearfix"><a href="/euro/exchange/slovakia/html/index.es.html">Eslovaquia</a></li><li class="clearfix"><a href="/euro/exchange/sl/html/index.es.html">Eslovenia</a></li><li class="clearfix"><a href="/euro/exchange/es/html/index.es.html">España</a></li></ul></li><li class="clearfix"><a href="/euro/visually/html/index.es.html">Personas con problemas de visión</a></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/pub/html/index.es.html">Estudios</a><a href="#" class="subpages" title="toggle subpages for Estudios"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured"><div class="item">
+    <div class="title">Estudios</div>
+    <p>Estudios econ&oacute;micos y an&aacute;lisis de expertos sobre distintos temas</p><a
+        href="/pub/html/index.en.html">Presentaci&oacute;n de la secci&oacute;n</a>
+    <hr>
+    <div class="nav-title">Enlaces r&aacute;pidos</div>
+    <ul>
+        <!-- <li><a href="/press/research-publications/resbull/html/index.en.html"><i>Research Bulletin</i></a></li> -->
+        <li><a href="/press/conferences/html/index.en.html">Conferencias y seminarios</a></li>
+        <li><a href="/pub/economic-research/programmes/html/index.en.html">Oportunidades para investigadores</a></li>
+    </ul>
+</div><a href="/press/research-publications/resbull/html/index.en.html" class="item image"> <img
+        src="/pub/html/index/research-bulletin_2560x800.jpg" width="357" height="179" loading="lazy"
+        style="object-fit:cover">
+    <div class="image-caption"><i>Research Bulletin</i></div>
+</a></div></div><ul><li class="has-subpages"><a href="/pub/economic-research/html/index.es.html">Estudios económicos</a><a href="#" class="subpages" title="toggle subpages for Estudios económicos"></a><ul><li class="has-subpages"><a href="/pub/economic-research/research_agenda/html/index.es.html">Agenda de investigación</a><a href="#" class="subpages" title="toggle subpages for Agenda de investigación"></a><ul><li class="clearfix"><a href="/pub/economic-research/research_agenda/monetary_policy/html/index.es.html">Monetary policy, strategy and implementation</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/fiscal_policy/html/index.es.html">Fiscal policy and governance within EMU</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/international/html/index.es.html">International macro and finance</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/real_sector/html/index.es.html">Real sector and microeconomic analysis</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/forecasting/html/index.es.html">Forecasting and business cycle analysis</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/macro-finance/html/index.es.html">Macro-finance, systemic risk and macroprudential policy</a></li><li class="clearfix"><a href="/pub/economic-research/research_agenda/financial_institutions/html/index.es.html">Financial institutions, microprudential policy, financial markets and payments</a></li></ul></li><li class="has-subpages"><a href="/pub/economic-research/programmes/html/index.es.html">Oportunidades para investigadores</a><a href="#" class="subpages" title="toggle subpages for Oportunidades para investigadores"></a><ul><li class="clearfix"><a href="/pub/economic-research/programmes/duisenberg/html/index.es.html">Beca Wim Duisenberg</a></li><li class="clearfix"><a href="/pub/economic-research/programmes/visitors/html/index.es.html">Investigadores visitantes</a></li><li class="clearfix"><a href="/pub/economic-research/programmes/lamfalussy/html/index.es.html">Beca Lamfalussy</a></li><li class="clearfix"><a href="/pub/economic-research/programmes/graduate/html/index.es.html">Posgrado de investigación de verano</a></li><li class="clearfix"><a href="/pub/economic-research/programmes/traineeship/html/index.es.html">Prácticas de investigación para estudiantes</a></li></ul></li></ul></li><li class="has-subpages"><a href="/pub/legal-research/html/index.es.html">Estudios jurídicos</a><a href="#" class="subpages" title="toggle subpages for Estudios jurídicos"></a><ul><li class="clearfix"><a href="/pub/legal-research/legal-conferences-and-seminars/html/index.es.html">Legal conferences and seminars</a></li><li class="clearfix"><a href="/pub/legal-research/legal-research-programme/html/index.es.html">Programa de Estudios Jurídicos</a></li></ul></li><li class="has-subpages"><a href="/pub/research/html/index.es.html">Series de estudios</a><a href="#" class="subpages" title="toggle subpages for Series de estudios"></a><ul><li class="clearfix"><a href="/pub/research/authors/html/index.es.html">Trabajos por autor</a></li></ul></li><li class="clearfix"><a href="/pub/researchers/html/index.es.html">Investigadores del BCE</a></li><li class="clearfix"><a href="/pub/research-networks/html/index.es.html">Redes de investigación</a></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/press/html/index.es.html">Noticias y publicaciones</a><a href="#" class="subpages" title="toggle subpages for Noticias y publicaciones"></a><div class="nav-first-level-wrap -nav-in-first-column"><div class="nav-featured-wrap"><div class="nav-featured"> <div class="item">
+    <div class="title">Noticias y publicaciones</div><a href="/press/pubbydate/html/index.en.html">Busca todas las noticias y publicaciones</a><hr>
+    
+</div>
+
+</div><ul><li><span>Noticias</span></li><li><a href="/press/pr/html/index.es.html">Notas de prensa</a></li><li><a href="/press/stats/html/index.es.html">Notas de prensa estadísticas</a></li><li><a href="/press/key/html/index.es.html">Discursos</a></li><li><a href="/press/inter/html/index.es.html">Entrevistas</a></li><li><a href="/press/blog/html/index.es.html">El blog del BCE</a></li><li><a href="/press/tvservices/html/index.es.html">Podcasts y webcasts</a></li><li><a href="/press/intro/html/index.es.html">Pagos: noticias y actos</a></li><li><a href="/press/contacts/html/index.es.html">Prensa</a></li></ul></div><ul><li class="clearfix"><span>Publicaciones</span></li><li class="has-subpages"><a href="/press/govcdec/html/index.es.html">Decisiones del Consejo de Gobierno</a><a href="#" class="subpages" title="toggle subpages for Decisiones del Consejo de Gobierno"></a><ul><li class="clearfix"><a href="/press/govcdec/mopo/html/index.es.html">Decisiones de política monetaria</a></li><li class="clearfix"><a href="/press/govcdec/otherdec/html/index.es.html">Otras decisiones</a></li></ul></li><li class="clearfix"><a href="/press/accounts/html/index.es.html">Reseñas de política monetaria</a></li><li class="has-subpages"><a href="/press/economic-bulletin/html/index.es.html">Boletín Económico</a><a href="#" class="subpages" title="toggle subpages for Boletín Económico"></a><ul><li class="clearfix"><a href="/press/economic-bulletin/articles/html/index.es.html">Artículos</a></li><li class="clearfix"><a href="/press/economic-bulletin/focus/html/index.es.html">Destacado</a></li><li class="clearfix"><a href="/press/economic-bulletin/mb/html/index.es.html">Boletín Mensual</a></li></ul></li><li class="clearfix"><a href="/press/projections/html/index.es.html">Proyecciones macroeconómicas</a></li><li class="has-subpages"><a href="/press/annual-reports-financial-statements/html/index.es.html">Informes anuales y estados financieros</a><a href="#" class="subpages" title="toggle subpages for Informes anuales y estados financieros"></a><ul><li class="has-subpages"><a href="/press/annual-reports-financial-statements/annual/html/index.es.html">Informe Anual</a><a href="#" class="subpages" title="toggle subpages for Informe Anual"></a><ul><li class="clearfix"><a href="/press/annual-reports-financial-statements/annual/annual-accounts/html/index.es.html">Cuentas Anuales</a></li><li class="clearfix"><a href="/press/annual-reports-financial-statements/annual/balance/html/index.es.html">Balance del Eurosistema</a></li></ul></li><li class="has-subpages"><a href="/press/annual-reports-financial-statements/wfs/html/index.es.html">Estados financieros semanales</a><a href="#" class="subpages" title="toggle subpages for Estados financieros semanales"></a><ul><li class="clearfix"><a href="/press/annual-reports-financial-statements/wfs/dis/html/index.es.html">Datos desagregados</a></li></ul></li></ul></li><li class="has-subpages"><a href="/press/financial-stability-publications/html/index.es.html">Publicaciones sobre estabilidad financiera</a><a href="#" class="subpages" title="toggle subpages for Publicaciones sobre estabilidad financiera"></a><ul><li class="has-subpages"><a href="/press/financial-stability-publications/fsr/html/index.es.html">Financial Stability Review</a><a href="#" class="subpages" title="toggle subpages for Financial Stability Review"></a><ul><li class="clearfix"><a href="/press/financial-stability-publications/fsr/special/html/index.es.html">Artículos monográficos</a></li></ul></li><li class="clearfix"><a href="/press/financial-stability-publications/macroprudential-bulletin/html/index.es.html">Macroprudential Bulletin</a></li></ul></li><li class="has-subpages"><a href="/press/research-publications/html/index.es.html">Publicaciones de investigación</a><a href="#" class="subpages" title="toggle subpages for Publicaciones de investigación"></a><ul><li class="clearfix"><a href="/press/research-publications/resbull/html/index.es.html">Research Bulletin</a></li><li class="clearfix"><a href="/press/research-publications/working-papers/html/index.es.html">Documentos de trabajo</a></li><li class="clearfix"><a href="/press/research-publications/discussion-papers/html/index.es.html">Documentos de debate</a></li><li class="clearfix"><a href="/press/research-publications/occasional-papers/html/index.es.html">Documentos ocasionales</a></li><li class="clearfix"><a href="/press/research-publications/legal-working-papers/html/index.es.html">Documentos de trabajo jurídicos</a></li><li class="clearfix"><a href="/press/research-publications/statistics-papers/html/index.es.html">Documentos estadísticos</a></li></ul></li><li class="has-subpages"><a href="/press/other-publications/html/index.es.html">Otras publicaciones</a><a href="#" class="subpages" title="toggle subpages for Otras publicaciones"></a><ul><li class="clearfix"><a href="/press/other-publications/mep-letters/html/index.es.html">Cartas a miembros del Parlamento Europeo</a></li><li class="clearfix"><a href="/press/other-publications/convergence/html/index.es.html">Informe de Convergencia</a></li><li class="clearfix"><a href="/press/other-publications/ire/html/index.es.html">Papel internacional del euro</a></li></ul></li><li class="clearfix"><span>Eventos y calendarios</span></li><li class="has-subpages"><a href="/press/press_conference/html/index.es.html">Conferencia de prensa de política monetaria</a><a href="#" class="subpages" title="toggle subpages for Conferencia de prensa de política monetaria"></a><ul><li class="clearfix"><a href="/press/press_conference/monetary-policy-statement/html/index.es.html">Declaraciones de política monetaria</a></li><li class="clearfix"><a href="/press/press_conference/visual-mps/html/index.es.html">Declaraciones de política monetaria en síntesis</a></li></ul></li><li class="has-subpages"><a href="/press/conferences/html/index.es.html">Conferencias y seminarios</a><a href="#" class="subpages" title="toggle subpages for Conferencias y seminarios"></a><ul><li class="has-subpages"><a href="/press/conferences/ecbforum/html/index.es.html">Foro sobre Banca Central</a><a href="#" class="subpages" title="toggle subpages for Foro sobre Banca Central"></a><ul><li class="clearfix"><a href="/press/conferences/ecbforum/YE_competition/html/index.es.html">Premio Jóvenes Economistas</a></li><li class="clearfix"><a href="/press/conferences/ecbforum/previous_fora/html/index.es.html">Foros anteriores</a></li></ul></li><li class="clearfix"><a href="/press/conferences/civil_society_engagement/html/index.es.html">Participación de la sociedad civil</a></li></ul></li><li class="has-subpages"><a href="/press/calendars/html/index.es.html">Calendarios</a><a href="#" class="subpages" title="toggle subpages for Calendarios"></a><ul><li class="clearfix"><a href="/press/calendars/weekly/html/index.es.html">Agenda semanal</a></li><li class="clearfix"><a href="/press/calendars/mgcgc/html/index.es.html">Reuniones del Consejo de Gobierno y del Consejo General</a></li><li class="has-subpages"><a href="/press/calendars/statscal/html/index.es.html">Calendarios de estadísticas</a><a href="#" class="subpages" title="toggle subpages for Calendarios de estadísticas"></a><ul><li class="clearfix"><a href="/press/calendars/statscal/mfm/html/index.es.html">Dinero, sistema bancario y mercados financieros</a></li><li class="clearfix"><a href="/press/calendars/statscal/eaa/html/index.es.html">Cuentas de la zona del euro</a></li><li class="clearfix"><a href="/press/calendars/statscal/ext/html/index.es.html">Transacciones y posiciones frente al exterior</a></li><li class="clearfix"><a href="/press/calendars/statscal/ges/html/index.es.html">Precios, producto, demanda y empleo</a></li><li class="clearfix"><a href="/press/calendars/statscal/gf/html/index.es.html">Finanzas públicas</a></li><li class="clearfix"><a href="/press/calendars/statscal/sps/html/index.es.html">Estadísticas supervisoras y prudenciales</a></li></ul></li><li class="clearfix"><a href="/press/calendars/caleu/html/index.es.html">Operaciones de subasta del Eurosistema</a></li><li class="clearfix"><a href="/press/calendars/reserve/html/index.es.html">Período de mantenimiento de reservas</a></li></ul></li></ul></div></li><li class="clearfix -ssm" aria-expanded="false"><a href="https://www.bankingsupervision.europa.eu/home/html/index.es.html">Supervisión bancaria del BCE<i class="external"></i></a></li></ul></div><div id="topnav"><ul><li class="has-subpages" aria-expanded="false"><a href="/ecb/html/index.es.html">Sobre el BCE</a><a href="#" class="subpages" title="toggle subpages for Sobre el BCE"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured">
+				<div class="item">
+					<div class="title">Sobre el BCE</div>
+					<hr>
+				</div>
+				</div></div><ul><li class="clearfix"><a href="/ecb/all-about-us/html/index.es.html">Todo sobre el BCE</a></li><li class="has-subpages"><a href="/ecb/decisions/html/index.es.html">Órganos rectores</a><a href="#" class="subpages" title="toggle subpages for Órganos rectores"></a><ul><li class="clearfix"><a href="/ecb/decisions/eb/html/index.es.html">Comité Ejecutivo</a></li><li class="clearfix"><a href="/ecb/decisions/govc/html/index.es.html">Consejo de Gobierno</a></li><li class="clearfix"><a href="/ecb/decisions/genc/html/index.es.html">Consejo General</a></li><li class="clearfix"><a href="/ecb/decisions/ssm/html/index.es.html">Consejo de Supervisión</a></li></ul></li><li class="has-subpages"><a href="/ecb/orga/html/index.es.html">Organización</a><a href="#" class="subpages" title="toggle subpages for Organización"></a><ul><li class="has-subpages"><a href="/ecb/orga/escb/html/index.es.html">BCE, SEBC y Eurosistema</a><a href="#" class="subpages" title="toggle subpages for BCE, SEBC y Eurosistema"></a><ul><li class="clearfix"><a href="/ecb/orga/escb/ecb-mission/html/index.es.html">La misión del BCE</a></li><li class="clearfix"><a href="/ecb/orga/escb/eurosystem-mission/html/index.es.html">La misión del Eurosistema</a></li><li class="clearfix"><a href="/ecb/orga/escb/strategic-intents/html/index.es.html">Propósitos estratégicos</a></li><li class="clearfix"><a href="/ecb/orga/escb/organisational-principles/html/index.es.html">Principios organizativos</a></li></ul></li><li class="has-subpages"><a href="/ecb/orga/tasks/html/index.es.html">Funciones</a><a href="#" class="subpages" title="toggle subpages for Funciones"></a><ul><li class="clearfix"><a href="/ecb/orga/tasks/monpol/html/index.es.html">Política monetaria</a></li><li class="clearfix"><a href="/ecb/orga/tasks/statistics/html/index.es.html">Estadísticas</a></li><li class="has-subpages"><a href="/ecb/orga/tasks/stability/html/index.es.html">Estabilidad financiera y política macroprudencial</a><a href="#" class="subpages" title="toggle subpages for Estabilidad financiera y política macroprudencial"></a><ul><li class="clearfix"><a href="/ecb/orga/tasks/stability/tasks/html/index.es.html">Tareas</a></li><li class="clearfix"><a href="/ecb/orga/tasks/stability/strategy/html/index.es.html">Estrategia</a></li><li class="clearfix"><a href="/ecb/orga/tasks/stability/framework/html/index.es.html">Marco institucional</a></li></ul></li><li class="clearfix"><a href="/ecb/orga/tasks/euro/html/index.es.html">Billetes</a></li><li class="clearfix"><a href="/ecb/orga/tasks/paym/html/index.es.html">Pagos y valores</a></li><li class="has-subpages"><a href="/ecb/orga/tasks/europe/html/index.es.html">Relaciones europeas</a><a href="#" class="subpages" title="toggle subpages for Relaciones europeas"></a><ul><li class="clearfix"><a href="/ecb/orga/tasks/europe/cooperation/html/index.es.html">Cooperación europea</a></li><li class="clearfix"><a href="/ecb/orga/tasks/europe/emu/html/index.es.html">Gobernanza económica de la UEM</a></li></ul></li><li class="has-subpages"><a href="/ecb/orga/tasks/international/html/index.es.html">Asuntos internacionales</a><a href="#" class="subpages" title="toggle subpages for Asuntos internacionales"></a><ul><li class="clearfix"><a href="/ecb/orga/tasks/international/institutions/html/index.es.html">Relaciones internacionales y análisis del entorno económico mundial</a></li><li class="clearfix"><a href="/ecb/orga/tasks/international/financialarchitecture/html/index.es.html">Cooperación internacional con bancos centrales</a></li></ul></li><li class="clearfix"><a href="/ecb/orga/tasks/reserves/html/index.es.html">Reservas exteriores y recursos propios</a></li><li class="clearfix"><a href="/ecb/orga/tasks/forex/html/index.es.html">Operaciones en divisas</a></li></ul></li><li class="clearfix"><a href="/ecb/orga/orgachart/html/index.es.html">Organigrama del BCE</a></li><li class="clearfix"><a href="/ecb/orga/capital/html/index.es.html">Suscripción de capital</a></li><li class="clearfix"><a href="/ecb/orga/governance/html/index.es.html">Gobierno corporativo</a></li><li class="clearfix"><a href="/ecb/orga/eurosystem-financial-literacy-network/html/index.es.html">Red de educación financiera del Eurosistema</a></li></ul></li><li class="has-subpages"><a href="/ecb/our-values/html/index.es.html">Nuestros valores</a><a href="#" class="subpages" title="toggle subpages for Nuestros valores"></a><ul><li class="clearfix"><a href="/ecb/our-values/independence/html/index.es.html">Independencia</a></li><li class="clearfix"><a href="/ecb/our-values/transparency/html/index.es.html">Transparencia</a></li><li class="has-subpages"><a href="/ecb/our-values/integrity/html/index.es.html">Integridad</a><a href="#" class="subpages" title="toggle subpages for Integridad"></a><ul><li class="clearfix"><a href="/ecb/our-values/integrity/enmo/html/index.es.html">Ethics Network of Multilateral Organizations (ENMO)</a></li></ul></li><li class="clearfix"><a href="/ecb/our-values/accountability/html/index.es.html">Rendición de cuentas</a></li></ul></li><li class="has-subpages"><a href="/ecb/history-arts-culture/html/index.es.html">Nuestra historia, arte y cultura</a><a href="#" class="subpages" title="toggle subpages for Nuestra historia, arte y cultura"></a><ul><li class="has-subpages"><a href="/ecb/history-arts-culture/history/html/index.es.html">Historia</a><a href="#" class="subpages" title="toggle subpages for Historia"></a><ul><li class="clearfix"><a href="/ecb/history-arts-culture/history/25-year-anniversary-of-the-ecb/html/index.es.html">25 años del euro</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/history/emu/html/index.es.html">Unión Económica y Monetaria</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/history/enlargement/html/index.es.html">Ampliación de la UE</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/history/ec/html/index.es.html">Unión Europea</a></li></ul></li><li class="has-subpages"><a href="/ecb/history-arts-culture/archives/html/index.es.html">Archivo</a><a href="#" class="subpages" title="toggle subpages for Archivo"></a><ul><li class="clearfix"><a href="/ecb/history-arts-culture/archives/cog/html/index.es.html">Comité de Gobernadores</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/archives/emcf/html/index.es.html">Fondo Europeo de Cooperación Monetaria</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/archives/delors/html/index.es.html">Comité Delors</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/archives/emi/html/index.es.html">Instituto Monetario Europeo</a></li><li class="clearfix"><a href="/ecb/history-arts-culture/archives/european/html/index.es.html">Banco Central Europeo</a></li></ul></li><li class="clearfix"><a href="/ecb/history-arts-culture/artsculture/html/index.es.html">Arte y cultura</a></li></ul></li><li class="has-subpages"><a href="/ecb/legal/html/index.es.html">Marco jurídico</a><a href="#" class="subpages" title="toggle subpages for Marco jurídico"></a><ul><li class="clearfix"><a href="/ecb/legal/faqs/html/index.es.html">Preguntas frecuentes</a></li><li class="clearfix"><a href="/ecb/legal/fsla/html/index.es.html">Actos jurídicos buscados con frecuencia</a></li></ul></li><li class="has-subpages"><a href="/ecb/climate/html/index.es.html">El cambio climático y el BCE</a><a href="#" class="subpages" title="toggle subpages for El cambio climático y el BCE"></a><ul><li class="clearfix"><a href="/ecb/climate/our-climate-and-nature-plan/html/index.es.html">Nuestro plan sobre el clima y la naturaleza</a></li><li class="clearfix"><a href="/ecb/climate/climate-related-financial-disclosures/html/index.es.html">Divulgación de información financiera relacionada con el clima</a></li><li class="clearfix"><a href="/ecb/climate/managing_mitigating_climatel_risk/html/index.es.html">Gestionar los riesgos climáticos</a></li><li class="clearfix"><a href="/ecb/climate/green_transition/html/index.es.html">Apoyar la transición verde</a></li><li class="clearfix"><a href="/ecb/climate/wider_action/html/index.es.html">Impulsar actuaciones más amplias</a></li><li class="clearfix"><a href="/ecb/climate/our_approach/html/index.es.html">Nuestro enfoque</a></li><li class="clearfix"><a href="/ecb/climate/green/html/index.es.html">Protección del medio ambiente</a></li><li class="clearfix"><a href="/ecb/climate/climate/html/index.es.html">Climate Insurance Protection Gap</a></li></ul></li><li class="clearfix"><a href="/ecb/sanctions/html/index.es.html">Sanciones impuestas por el BCE</a></li><li class="has-subpages"><a href="/ecb/jobsproc/html/index.es.html">Contratación externa</a><a href="#" class="subpages" title="toggle subpages for Contratación externa"></a><ul><li class="clearfix"><a href="/ecb/jobsproc/tenders/html/index.es.html">Licitaciones</a></li><li class="clearfix"><a href="/ecb/jobsproc/archive/html/index.es.html">Archivo</a></li><li class="clearfix"><a href="/ecb/jobsproc/sourcing/html/index.es.html">Sistema de licitación electrónica</a></li></ul></li><li class="has-subpages"><a href="/ecb/access_to_documents/html/index.es.html">Acceso a documentos</a><a href="#" class="subpages" title="toggle subpages for Acceso a documentos"></a><ul><li class="clearfix"><a href="/ecb/access_to_documents/document/html/index.es.html">Registro público de documentos</a></li></ul></li><li class="has-subpages"><a href="/ecb/contacts/html/index.es.html">Contacto</a><a href="#" class="subpages" title="toggle subpages for Contacto"></a><ul><li class="clearfix"><a href="/ecb/contacts/address/html/index.es.html">Dirección</a></li><li class="clearfix"><a href="/ecb/contacts/working-hours/html/index.es.html">Horario de trabajo</a></li></ul></li></ul></div></li><li class="has-subpages -section" aria-expanded="false"><a href="/ecb-and-you/html/index.es.html">El BCE y tú</a><a href="#" class="subpages" title="toggle subpages for El BCE y tú"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured">
+				<div class="item">
+					<div class="title">El BCE y tú</div>
+					<hr>
+				</div>
+				</div></div><ul><li class="clearfix"><a href="/ecb-and-you/educational/html/index.es.html">Para saber más</a></li><li class="has-subpages -current"><a href="/ecb-and-you/explainers/html/index.es.html">El BCE explicado</a><a href="#" class="subpages" title="toggle subpages for El BCE explicado"></a><ul><li class="clearfix"><a href="/ecb-and-you/explainers/key-things-to-know-about-the-ecb/html/index.es.html">Cosas que hay que saber sobre el BCE</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/ecb-and-beyond/html/index.es.html">El BCE en contexto</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/our-currency-the-euro/html/index.es.html">Nuestra moneda, el euro</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/making-payments/html/index.es.html">Pagos</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/path-monetary-policy/html/index.es.html">Política monetaria</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/unconventional-monetary-policy-instruments/html/index.es.html">Instrumentos de política monetaria no convencionales</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/path-banking-supervision/html/index.es.html">Supervisión bancaria</a></li><li class="clearfix"><a href="/ecb-and-you/explainers/climate-change-and-the-ecb/html/index.es.html">El cambio climático y el BCE</a></li></ul></li><li class="clearfix"><a href="/ecb-and-you/test-your-knowledge/html/index.es.html">Pon a prueba tus conocimientos</a></li><li class="has-subpages"><a href="/ecb-and-you/youth-initiatives/html/index.es.html">Iniciativas para jóvenes</a><a href="#" class="subpages" title="toggle subpages for Iniciativas para jóvenes"></a><ul><li class="clearfix"><a href="/ecb-and-you/youth-initiatives/girls_it_bootcamp/html/index.es.html">Girls' IT Bootcamp</a></li></ul></li><li class="has-subpages"><a href="/ecb-and-you/financial_literacy_europe/html/index.es.html">Educación financiera en Europa</a><a href="#" class="subpages" title="toggle subpages for Educación financiera en Europa"></a><ul><li class="clearfix"><a href="/ecb-and-you/financial_literacy_europe/The-gender-gap-in-financial-literacy/html/index.es.html">Brecha de género en educación financiera</a></li></ul></li><li class="clearfix"><a href="/ecb-and-you/everyone-needs-stability/html/index.es.html">Todos necesitamos estabilidad</a></li><li class="clearfix"><a href="/ecb-and-you/ecb_and_you/html/index.es.html">El BCE y tú</a></li><li class="clearfix"><a href="/ecb-and-you/ecb-in-frankfurt/html/index.es.html">ECB in Frankfurt</a></li><li class="clearfix"><a href="/ecb-and-you/ask_us/html/index.es.html">Pregúntanos</a></li><li class="has-subpages"><a href="/ecb-and-you/visits/html/index.es.html">Visítanos</a><a href="#" class="subpages" title="toggle subpages for Visítanos"></a><ul><li class="clearfix"><a href="/ecb-and-you/visits/premises/html/index.es.html">Edificio principal</a></li></ul></li></ul></div></li><li class="has-subpages" aria-expanded="false"><a href="/careers/html/index.es.html">Empleo</a><a href="#" class="subpages" title="toggle subpages for Empleo"></a><div class="nav-first-level-wrap"><div class="nav-featured-wrap"><div class="nav-featured">
+				<div class="item">
+					<div class="title">Empleo</div>
+					<hr>
+				</div>
+				</div></div><ul><li class="clearfix"><a href="/careers/all-about-careers/html/index.es.html">Trabajar en el BCE</a></li><li class="clearfix"><a href="/careers/vacancies/html/index.es.html">Convocatorias</a></li><li class="has-subpages"><a href="/careers/working-at-the-ecb/html/index.es.html">Quiénes somos</a><a href="#" class="subpages" title="toggle subpages for Quiénes somos"></a><ul><li class="clearfix"><a href="/careers/working-at-the-ecb/about/html/index.es.html">El BCE</a></li><li class="clearfix"><a href="/careers/working-at-the-ecb/employee-portraits/html/index.es.html">Conoce a nuestros profesionales</a></li><li class="clearfix"><a href="/careers/working-at-the-ecb/life-in-frankfurt/html/index.es.html">Vivir en Fráncfort</a></li><li class="clearfix"><a href="/careers/working-at-the-ecb/values-at-work/html/index.es.html">Nuestros valores</a></li></ul></li><li class="has-subpages"><a href="/careers/why-we-value-diversity/html/index.es.html">Por qué valoramos la diversidad</a><a href="#" class="subpages" title="toggle subpages for Por qué valoramos la diversidad"></a><ul><li class="clearfix"><a href="/careers/why-we-value-diversity/women/html/index.es.html">Women@ECB</a></li><li class="clearfix"><a href="/careers/why-we-value-diversity/diversity-networks/html/index.es.html">Redes de apoyo a la diversidad</a></li></ul></li><li class="has-subpages"><a href="/careers/what-we-offer/html/index.es.html">Qué ofrecemos</a><a href="#" class="subpages" title="toggle subpages for Qué ofrecemos"></a><ul><li class="clearfix"><a href="/careers/what-we-offer/benefits/html/index.es.html">Remuneración y prestaciones</a></li><li class="has-subpages"><a href="/careers/what-we-offer/contract/html/index.es.html">Tipos de contratos</a><a href="#" class="subpages" title="toggle subpages for Tipos de contratos"></a><ul><li class="clearfix"><a href="/careers/what-we-offer/contract/fixed/html/index.es.html">Por tiempo determinado</a></li><li class="clearfix"><a href="/careers/what-we-offer/contract/short/html/index.es.html">De corta duración</a></li><li class="clearfix"><a href="/careers/what-we-offer/contract/escb/html/index.es.html">SEBC/OI</a></li><li class="clearfix"><a href="/careers/what-we-offer/contract/other/html/index.es.html">Otros</a></li></ul></li><li class="clearfix"><a href="/careers/what-we-offer/traineeship/html/index.es.html">Prácticas</a></li><li class="clearfix"><a href="/careers/what-we-offer/graduate/html/index.es.html">Programa de posgrado</a></li><li class="clearfix"><a href="/careers/what-we-offer/wecs/html/index.es.html">Beca para mujeres estudiantes de Economía</a></li><li class="clearfix"><a href="/careers/what-we-offer/ukrainian-scholarship/html/index.es.html">Beca del BCE para graduados ucranianos</a></li></ul></li><li class="has-subpages"><a href="/careers/before-you-apply/html/index.es.html">Cómo participar</a><a href="#" class="subpages" title="toggle subpages for Cómo participar"></a><ul><li class="clearfix"><a href="/careers/before-you-apply/how-to-apply/html/index.es.html">Proceso de solicitud</a></li><li class="clearfix"><a href="/careers/before-you-apply/how-we-hire/html/index.es.html">Proceso de selección</a></li><li class="has-subpages"><a href="/careers/before-you-apply/newcomers/html/index.es.html">Has sido seleccionado. ¿Y ahora?</a><a href="#" class="subpages" title="toggle subpages for Has sido seleccionado. ¿Y ahora?"></a><ul><li class="clearfix"><a href="/careers/before-you-apply/newcomers/fixed-term/html/index.es.html">Contrato por tiempo determinado</a></li><li class="clearfix"><a href="/careers/before-you-apply/newcomers/short-term/html/index.es.html">Contrato de corta duración</a></li><li class="clearfix"><a href="/careers/before-you-apply/newcomers/trainee/html/index.es.html">Prácticas</a></li><li class="clearfix"><a href="/careers/before-you-apply/newcomers/cost-free/html/index.es.html">Comisión de servicios</a></li></ul></li></ul></li><li class="clearfix"><a href="/careers/faq/html/index.es.html">Preguntas frecuentes</a></li></ul></div></li></ul></div></nav>		
+		
+		
+		<div id="page-actions">			
+			<div class="ecb-quickSearch" style="width:100%;">
+				<form role="search" method="get" style="width:100%;display:flex" onsubmit="return false">
+					<input type="text" name="search" class="addsearch" id="searchInput" maxlength="300" aria-label="Search" alt="Search" autocomplete="off" />				
+					<a href="#" id="searchButton">Search</a>
+				</form>
+			</div>
+		</div>
+
+		<button id="toggle-mobile-nav" aria-expanded="false" aria-controls="navwrapper"><span class="sr-only">Menu</span></button> 
+
+		
+		
+		
+	</div>
+			<div id="ecb-breadcrumbscontainer"><div id="ecb-breadcrumbwrapper"><nav id="ecb-breadcrumbs"></nav></div></div>
+		
+</header>
+
+<div id="ecb-mainnavwrapper" style="display: none !important;"></div>
+
+<div id="addSearch-container-full">
+    <div class="blue-bg">
+        <div class="arrow-top"></div>
+        <div class="section filter-radio">
+            <div class="tabs-container -white-blue">
+
+                <input id="searchAll" name="search-tab-group" type="radio" checked="" onClick="ECB.slow.addSearchApi.filterDate(this.value);" value="all">
+                <label for="searchAll" class="count-hits-all">CUALQUIER FECHA <span class="count-hits"></span></label>
+                <div class="spacer"></div>
+                <input id="searchMonth" name="search-tab-group" type="radio" onClick="ECB.slow.addSearchApi.filterDate(this.value);" value="month">
+                <label for="searchMonth" class="count-hits-month">&Uacute;LTIMO MES <span class="count-hits"></span></label>
+                <div class="spacer"></div>
+                <input id="searchYear" name="search-tab-group" type="radio" onClick="ECB.slow.addSearchApi.filterDate(this.value);" value="year">
+                <label for="searchYear" class="count-hits-year">&Uacute;LTIMO A&Ntilde;O <span class="count-hits"></span></label>
+
+            </div>
+            <div class="tabs-search-options-head">
+                <div id="text-search-options" class="title-option">Opciones de b&uacute;squeda</div>
+                <div id="text-image-preview" class="title-option hidden">Imagen previa</div>
+            </div>
+        </div>
+        <div class="arrow-bottom"></div>
+        <div class="filter-selection form">
+            <div class="form-content">
+                <form>
+
+                    <div>
+                        <label for="dropdownSuggestions">Ordenar por</label>
+                        <div id="dropdownFilter" class="dropdown"><span class="icon"></span><select onchange="ECB.slow.addSearchApi.filterDate(this.value)" id="searchFilterDate">
+                                <option value="all" class="count-hits-all">CUALQUIER FECHA</option>
+                                <option value="month" class="count-hits-month">&Uacute;LTIMO MES</option>
+                                <option value="year" class="count-hits-year">&Uacute;LTIMO A&Ntilde;O</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="dropdownSuggestions" class="space-top">Sugerencias</label>
+                        <div id="dropdownSuggestions" class="dropdown"><span class="icon"></span><select onchange="ECB.slow.addSearchApi.initSearch(this.value)" id="searchSuggestion">
+                                <option></option>
+                            </select>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+    <div class="white-bg">
+        <div class="section">
+            <div class="adsearch-result-shadows" style="display: none;"></div>
+            <div class="result-main-panel"><!--<h1 class="ecb0 title-stick">Search Results</h1>--><div id="addsearch-api-results"></div>
+                <div class="addsearch-legends-categories"><span id="adcat_home">Home</span> <span id="adcat_press">Medios</span> <span id="adcat_explainers">El BCE explicado</span> <span id="adcat_pub">Estudios y publicaciones</span> <span id="adcat_stats">Estad&iacute;sticas</span> <span id="adcat_mopo">Pol&iacute;tica monetaria</span> <span id="adcat_euro">El euro</span> <span id="adcat_paym">Pagos y mercados</span> <span id="adcat_career">Empleo</span></div>
+            </div>
+            <div class="result-side-panel">
+                <div id="addsearch-sidemenu">
+                    <div id="result-suggestions"><span>Sugerencias</span><div id="suggestions-container">
+                        </div>
+                    </div>
+                    <div id="result-sortBy"><span>Ordenar por</span><div id="sortby-radio-container">
+                            <div class="addsearch-sortby-radiogroup">
+                                <label>
+                                    <input id="sort-by-relevance" type="radio" name="sortby-radio-container" onclick="ECB.slow.addSearchApi.sortBy('relevance')" data-field="relevance" data-order="desc" value="" checked="">Relevancia</label>
+                                <label>
+                                    <input id="sort-by-date" type="radio" name="sortby-radio-container" onclick="ECB.slow.addSearchApi.sortBy('date')" data-field="date" data-order="desc" value="">Fecha</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="addsearch-image-container"><a href="#" class="no-icon" target="_blank"><img src="" id="addsearch-image" /></a></div>
+            </div>
+        </div>
+    </div>
+</div>
+	<div id="main-wrapper" >
+				<div class="header fast image-attribution  -small" data-image-webp="/ecb-and-you/explainers/shared/img/header.webp" 			data-image="/ecb-and-you/explainers/shared/img/header.jpg">
+			<div data-image="/ecb-and-you/explainers/shared/img/header.jpg" data-image-webp="/ecb-and-you/explainers/shared/img/header.webp" ></div>		</div>
+		
+				<aside aria-label="Social media sharing and related content (if available)">
+					
+					<div id="ecb-social-sharing" class="" tab-index="2">
+						<ul class="-links">
+        <li class="-print"><a href="javascript:window.print()" title="Print page"></a></li>
+        
+</ul>
+
+
+<div class="-separator"></div>
+
+<ul class="-links">
+    <li class="-twitter"><a href="javascript:window.open('https://twitter.com/intent/tweet?url='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')" title="Share on X"></a></li>
+    <li class="-facebook"><a href="javascript:window.open('https://www.facebook.com/sharer/sharer.php?u='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')" title="Share on Facebook"></a></li>
+    <li class="-linkedin"><a href="javascript:window.open('https://www.linkedin.com/shareArticle?url='+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''),'_blank','width=600,height=400,menubar=no')" title="Share on LinkedIn"></a></li>
+    <li class="-email"><a href="javascript:window.open('mailto:?subject=I would like to share this link with you&body=Link to the website of the European Central Bank: '+location.protocol + '//' + location.host + location.pathname+((document.location.search.search(/\?youtubeID=[a-zA-Z0-9_-]+$/)!=-1&&document.location.search)||''))" title="Share by Email"></a></li>
+</ul>
+    					</div>
+					
+																		</aside>
+						
+						<main >
+			<!-- block-conversion -->
+    
+        
+ 
+          
+      <div class="title">
+        <h1>Saber más sobre el BCE: 3. Instrumentos de política monetaria no convencionales</h1>
+      </div> 
+          
+        <div class="in-this-section -active -compact"><div class="content-box"><h3>EN ESTA PÁGINA</h3><ul><li><a href="#app">3.1 El programa de compras de activos</a></li><li><a href="#tltro">3.2 Operaciones de financiación a plazo más largo con objetivo específico (TLTRO)</a></li></ul></div></div> 
+          
+        <div class="section">
+           
+          
+        
+            <p>En esta página encontrarás información sobre cómo los recientes acontecimientos mundiales nos han obligado a pensar de forma innovadora y a elaborar una serie de instrumentos de política monetaria no convencionales.</p>
+        
+         
+          
+    <a href="/ecb-and-you/explainers/html/monetary_policy.es.html">Volver a: 2. Política monetaria</a>
+ 
+          
+    <a href="/ecb-and-you/explainers/html/index.es.html#paths">Explora otros temas</a>
+ 
+          
+        </div>
+       
+          
+      <div class="cards -three-columns -overlay" id="app">
+        <div class="container">
+          <div class="main-header">
+            <h2>3.1 Programas de compras de activos</h2>
+          </div>
+          
+          
+          <div class="wrapper">
+              
+               
+              
+              
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/How_quantitative_easing_works_800x450.jpg" title="" data-image-webp="unconventional/How_quantitative_easing_works_800x450.webp">
+             
+          </div>
+          <h5>El BCE EXPLICADO</h5>
+          
+          
+          <a href="/ecb/educational/explainers/show-me/html/app_infographic.es.html">Infografía:¿Cómo funciona la expansión cuantitativa?</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/How_does_the_ECBs_asset_purchase_programme_work_800x450.jpg" title="" data-image-webp="unconventional/How_does_the_ECBs_asset_purchase_programme_work_800x450.webp">
+             
+          </div>
+          <h5>El BCE EXPLICADO</h5>
+          
+          
+          <a href="/ecb-and-you/explainers/tell-me-more/html/app.es.html">¿Cómo funcionan los programas de compra de activos del BCE?</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/Inside_the_APP_800x450.jpg" title="" data-image-webp="unconventional/Inside_the_APP_800x450.webp">
+             
+          </div>
+          <h5>VÍDEO</h5>
+          
+          
+          <a href="/services/media/html/player.es.html?youtubeID=xZkwu9NRfzs" data-label="inglés">Más sobre el programa de compras de activos</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/What_is_the_expanded_asset_purchase_programme_800x450.jpg" title="" data-image-webp="unconventional/What_is_the_expanded_asset_purchase_programme_800x450.webp">
+             
+          </div>
+          <h5>El BCE EXPLICADO</h5>
+          
+          
+          <a href="/ecb-and-you/explainers/tell-me-more/html/asset-purchase.es.html">¿Qué es el programa ampliado de compras de activos?</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/Schnabel_Rahmouni_box.jpg" title="" data-image-webp="unconventional/Schnabel_Rahmouni_box.webp">
+             
+          </div>
+          <h5>EL BLOG DEL BCE</h5>
+          
+          
+          <a href="/press/blog/date/2024/html/ecb.blog20240213~f7a429c230.es.html" data-label="inglés">La dinámica de las reinversiones en el marco del PEPP</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+               
+              
+          </div>
+          
+        </div>
+      </div>
+     
+          
+      <div class="cards -three-columns -overlay" id="tltro">
+        <div class="container">
+          <div class="main-header">
+            <h2>3.2 Operaciones de financiación a plazo más largo con objetivo específico (TLTRO)</h2>
+          </div>
+          
+          
+          <div class="wrapper">
+              
+               
+              
+              
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/Christine_Lagarde_explains_TLTRO_800x450.jpg" title="" data-image-webp="unconventional/Christine_Lagarde_explains_TLTRO_800x450.webp">
+             
+          </div>
+          <h5>REEL DE INSTAGRAM</h5>
+          
+          
+          <a href="https://www.instagram.com/reel/CNCXpR8iDPB">La presidenta del BCE Christine Lagarde explica las TLTRO</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/What_are_targeted_longer-term_refinancing_operations_800x450.jpg" title="" data-image-webp="unconventional/What_are_targeted_longer-term_refinancing_operations_800x450.webp">
+             
+          </div>
+          <h5>El BCE EXPLICADO</h5>
+          
+          
+          <a href="/ecb-and-you/explainers/tell-me/html/tltro.es.html">¿Qué son las TLTRO?</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+          <div class="box">
+              
+               
+        
+        <div class="content-box"> 
+          <div data-image="unconventional/What_are_additional_credit_claim_(ACC)_frameworks_800x450.jpg" title="" data-image-webp="unconventional/What_are_additional_credit_claim_(ACC)_frameworks_800x450.webp">
+             
+          </div>
+          <h5>El BCE EXPLICADO</h5>
+          
+          
+          <a href="/ecb-and-you/explainers/tell-me-more/html/acc_frameworks.es.html">¿Qué son los marcos de préstamos adicionales?</a>
+        </div>
+       
+              
+              
+               
+              
+          </div>
+          
+               
+              
+          </div>
+          
+        </div>
+      </div>
+     
+          
+    <div class="promo-box -transparent" data-image="unconventional/light_2560x750.jpg" data-image-webp="unconventional/light_2560x750.webp">
+        <div class="wrapper">
+            <div class="box">
+                <div class="content-box">
+                    
+                    
+                    <h2>¡Enhorabuena! Has terminado el itinerario «Saber más sobre el BCE»</h2>
+                    
+                    <p>El siguiente itinerario comienza examinando la forma en que, como parte de la supervisión bancaria europea, vigilamos los mayores bancos de Europa a fin de salvaguardar la estabilidad financiera.</p>
+                    <div class="button-box">
+                        <a class="button" href="/ecb-and-you/explainers/html/supervision.es.html">Siguiente – Otras tareas fundamentales del BCE: 1. Supervisión bancaria</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+ 
+          
+      <div class="see-also-boxes -two-columns">
+        <div class="headline"><p>Más de «El BCE explicado»</p></div>
+        <h2>Más información</h2>
+            
+          <div class="container">
+              
+               
+              
+              
+          <div class="content-box">
+              
+              
+          <div data-image="unconventional/Go_Back_and_explore_other_topics_800x450_.jpg" title="" data-image-webp="unconventional/Go_Back_and_explore_other_topics_800x450_.webp">
+             
+          </div> 
+          <h3>Explora otros temas</h3>
+          
+            <p>Vuelve a la página principal «El BCE explicado» y navega por todos nuestros contenidos.</p>
+          
+          <a href="/ecb-and-you/explainers/html/index.es.html#paths">Volver a la página principal</a>
+       
+              
+              
+               
+              
+          </div>
+          
+               
+              
+          </div>
+          
+      </div>
+       
+          
+			
+			
+		</main>
+	</div>
+	<div id="feedback" class="hidden">
+	<div class="content-box">
+		<div class="initial">
+			<div class="title">¿Te ha gustado esta p&aacute;gina?</div><a class="button -inverted-color" id="feedback-yes">S&iacute;</a> <a class="button -inverted-color" id="feedback-no">No</a></div>
+		<div class="second hidden">
+			<div class="title">¿Qu&eacute; no le ha gustado?</div><a class="button -inverted-color" id="feedback-broken">La p&aacute;gina no funciona</a> <a class="button -inverted-color" id="feedback-content">La informaci&oacute;n no es &uacute;til</a> <a class="button -inverted-color" id="feedback-design">El dise&ntilde;o no es atractivo</a> <a class="button -inverted-color" id="feedback-other">Otro motivo</a></div>
+		<div class="final hidden">
+			<div class="title">¡Gracias!</div>
+		</div>
+	</div>
+</div>	<footer id="ecb-doc-footer">
+    <div class="ecb-footerTop"><div class="ecb-serviceNavigation">
+		<div class="ecb-serviceNavigationBox">
+			<div class="ecb-serviceNavigationBoxTitle">Enlaces &uacute;tiles</div>
+			<div class="ecb-serviceNavigationBoxLinks">
+				<ul>
+					<li><a href="/ecb/all-about-us/html/index.en.html">Sobre el BCE</a></li>
+					<li><a href="/careers/vacancies/html/index.en.html">Trabaja con nosotros</a></li>
+					<li><a href="/ecb-and-you/explainers/html/index.en.html">El BCE explicado</a></li>
+					<li><a href="/press/contacts/html/press_photos.en.html">Im&aacute;genes de prensa</a></li>
+					<li><a href="/ecb/contacts/html/index.en.html">Contacto</a></li>
+					<li><a href="/ecb/contacts/address/html/index.en.html">Direcci&oacute;n</a></li>
+									</ul>
+			</div>
+		</div>
+		<div class="ecb-serviceNavigationBox">
+			<div class="ecb-serviceNavigationBoxTitle">Uso de nuestro sitio web</div>
+			<div class="ecb-serviceNavigationBoxLinks">
+				<ul>
+					<li><a href="/services/disclaimer/html/index.en.html">Exenci&oacute;n de responsabilidad y derechos de autor</a></li><!--
+					<li><a href="/services/data-protection/privacy-statements/website/html/index.en.html">Privacy statement</a></li>
+					<li><a href="/services/languagepolicy/html/index.en.html">Language policy</a></li>
+					--><li><a href="/services/using-our-site/technical-updates/html/index.en.html">Actualizaciones t&eacute;cnicas</a></li>
+					<li><a href="/services/using-our-site/responsible-disclosure/html/index.en.html">Divulgaci&oacute;n responsable</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="ecb-serviceNavigationBox">
+			<div class="ecb-serviceNavigationBoxTitle">Pol&iacute;ticas internas</div>
+			<div class="ecb-serviceNavigationBoxLinks">
+				<ul>
+					<li><a href="/services/data-protection/html/index.en.html">Protecci&oacute;n de datos</a></li>
+					<li><a href="/services/data-protection/privacy-statements/html/ecb.privacy_statement_website.en.html">Declaraci&oacute;n de privacidad del sitio web</a></li>
+					<li><a href="/services/data-protection/privacy-statements/html/ecb.privacy_statement_cookiepolicy.en.html">Pol&iacute;tica de <i>cookies</i></a></li>
+					<li><a href="/services/html/accessibility-statement.en.html">Declaraci&oacute;n de accesibilidad</a></li>
+					<li><a href="/services/using-our-site/language-policy/html/index.en.html">Pol&iacute;tica ling&uuml;&iacute;stica</a></li>
+
+					
+				</ul>
+			</div>
+		</div><!--
+		<div class="ecb-serviceNavigationBox">
+			<div class="ecb-serviceNavigationBoxTitle">Contact</div>
+			<div class="ecb-serviceNavigationBoxLinks">
+				<ul>
+					<li><a href="/ecb/contacts/html/index.en.html">Contacts</a></li>
+					<li><a href="/services/contacts/address/html/index.en.html">Address</a></li>
+					<li><a href="/services/contacts/working-hours/html/index.en.html">Public holidays</a></li>
+				</ul>
+			</div>
+		</div>
+	--></div>
+	<div class="footerBottomLinks">
+		<div class="sitemap"><a href="/home/sitedir/html/index.en.html" title="Directorio del sitio">Directorio del sitio</a></div>
+		
+	</div>
+</div><div class="ecb-footerBottom">
+	<div><p><span>Copyright 2026, </span>Banco Central Europeo</p></div>
+	<div class="ecb-footerBottomSocialLinks">
+		<h2 role="presentation">S&iacute;guenos</h2>
+		<div class="socialLinks"><a href="https://x.com/ecb" class="twitter" title="X"></a> <a href="https://www.linkedin.com/company/european-central-bank" class="linkedin" title="LinkedIn"></a> <a href="https://www.instagram.com/europeancentralbank/" class="instagram" title="Instagram"></a> <a href="https://www.youtube.com/user/ecbeuro" class="youtube" title="YouTube"></a> <!--<a href="https://www.flickr.com/photos/europeancentralbank/sets/" class="flickr" title="Flickr"></a>--> <a href="https://soundcloud.com/europeancentralbank" class="soundcloud" title="Soundcloud"></a> <a href="/rss" class="rss" title="RSS news feeds"></a></div>
+	</div>	
+</div>    <!-- <button id='back-to-top' class='fa fa-angle-up'>Back to top</button> -->
+</footer>
+
+
+
+<style>
+[data-count]{
+	position: relative;
+}
+[data-count]::after{
+	position: absolute;
+    right: -20px;
+    bottom: 0px;
+    display: block;
+    content: attr(data-count);
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 0 0 8px black;
+    font-size: 11px;
+}
+
+body.hideCount [data-count]::after{
+	display: none;
+}
+</style>
+
+<script>
+	(function(){
+		let addedCount = false;
+		let addCount = function(){
+			let list = document.querySelectorAll("h2,h3,h4,p,a");
+			for(var i = 0; i < list.length; i++){
+				let item = list[i];
+				item.setAttribute("data-count",item.textContent.length);
+			}	
+		}
+
+		document.onkeypress = function(e){			
+			if(e.ctrlKey && e.code == "KeyM"){
+				if(addedCount){	
+					document.body.classList.add('hideCount');
+					addedCount = false;
+				}else{				
+					document.body.classList.remove('hideCount');
+					addCount();
+					addedCount = true;
+				}	
+			}
+		}	
+	})();
+	
+	
+</script>
+<link rel="stylesheet" href="/shared/dist/css/print.min.css?6152934" media="print">
+
+<div class="ecb-cookieConsent hidden" id="cookieConsent" role="region" aria-label="Uso de cookies en el sitio web del Banco Central Europeo">
+	<div class="initial">
+		<h2>Nuestro sitio web utiliza <i>cookies</i></h2>
+		<p>Utilizamos <i>cookies</i> funcionales para almacenar las preferencias de los usuarios, <i>cookies</i> anal&iacute;ticas para mejorar el rendimiento del sitio web y <i>cookies</i> de terceros creadas por servicios de terceros integrados en el sitio web. Tiene la opci&oacute;n de aceptarlas o rechazarlas. Para m&aacute;s informaci&oacute;n o para modificar sus preferencias sobre las <i>cookies</i> y los registros de los servidores que utilizamos, puede consultar:</p>
+			<p class="cookieConsentMoreInfoLinks"><a href="/services/data-protection/privacy-statements/html/ecb.privacy_statement_website.en.html">Nuestra declaraci&oacute;n completa</a><a href="/services/data-protection/privacy-statements/html/ecb.privacy_statement_cookiepolicy.en.html">M&aacute;s informaci&oacute;n sobre el uso de <i>cookies</i></a></p><!--<a href="/home/data-protection/privacy-statements/website/html/index.es.html" class="arrow">Learn more about how we use cookies</a></p>--><div class="consentButtons initial cf"><button class="check linkButton linkButtonLarge floatLeft highlight-medium">Entiendo y acepto el uso de <i>cookies</i></button> <button class="cross linkButton linkButtonLarge floatRight highlight-medium">No acepto el uso de <i>cookies</i></button></div>
+	</div>
+	<div class="accepted hidden">
+		<h2>¡Gracias!</h2>
+    	<div style="background-image:url(/shared/nav/svg/cookies_accepted.svg);width:100px;height:100px;margin:auto" class="img"></div>
+	</div>
+	<div class="refused hidden">
+		<h2>¡Gracias!</h2>
+		<div style="background-image:url(/shared/nav/svg/cookies_refused.svg);width:100px;height:100px;margin:auto" class="img"></div>   	
+	</div>
+	<div class="updated hidden">
+		<h2>Hemos actualizado nuestra pol&iacute;tica de privacidad</h2>
+		<p>Trabajamos constantemente para mejorar nuestro sitio web. Para ello utilizamos datos an&oacute;nimos obtenidos a trav&eacute;s de <i>cookies</i>.<br> <a href="/home/data-protection/privacy-statements/website/html/index.es.html" class="arrow">V&eacute;anse los cambios en nuestra pol&iacute;tica de privacidad</a></p>	
+		<div class="consentButtons updated cf"><button class="check linkButton linkButtonLarge floatLeft highlight-medium">Comprendo y acepto el uso de <i>cookies</i></button> <button class="cross linkButton linkButtonLarge floatRight highlight-extra-light">No acepto el uso de <i>cookies</i></button></div>
+	</div>
+	<div class="expired hidden">
+		<h2>Han caducado sus preferencias sobre <i>cookies</i></h2>
+		<p>Trabajamos constantemente para mejorar nuestro sitio web. Para ello utilizamos datos an&oacute;nimos obtenidos a trav&eacute;s de <i>cookies</i>.<br> <a href="/home/data-protection/privacy-statements/website/html/index.es.html" class="arrow">M&aacute;s informaci&oacute;n sobre el uso de <i>cookies</i></a></p>	
+		<div class="consentButtons expired cf"><button class="check linkButton linkButtonLarge floatLeft highlight-medium">Comprendo y acepto el uso de <i>cookies</i></button> <button class="cross linkButton linkButtonLarge floatRight highlight-extra-light">No acepto el uso de <i>cookies</i></button></div>
+	</div>
+</div>
+<div class="cookieBlockedMessage template hidden">
+	<div class="cookieBlockedContentHolder">
+		<div class="mainCookieBlockedMessage">Esta funcionalidad requiere el uso de <i>cookies</i>.</div><a class="button modify-cookies">Modificar</a></div>
+</div>
+ 
+
+
+<script src="/shared/js/analytics/pa_events.js?v=" data-siteID="638441" data-collectDomain="https://qfknbhm.pa-cd.com"></script>
+
+
+<script src="/shared/dist/js/ieBlock.min.js" defer></script>
+		
+</body>
+
+</html>

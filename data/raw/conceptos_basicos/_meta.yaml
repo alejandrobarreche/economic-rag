@@ -1,0 +1,16 @@
+source_id: conceptos_basicos
+url: null
+downloaded_at: '2026-12-11T17:10:30.134161Z'
+files:
+- name: boe_quantitative_easing.html
+  url: https://www.bankofengland.co.uk/monetary-policy/quantitative-easing
+  sha256: 03bbe07171318218b1ed3ebf9af179d1becb9004dc8300c1e21249a13a695944
+  bytes: 80984
+- name: fed_the_fed_explained.html
+  url: https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm
+  sha256: 224b876fbe2ffbd30f9a88fec20648b796847aea266624fbe389a9ed213c52da
+  bytes: 81892
+- name: worldbank_who_we_are.html
+  url: https://www.worldbank.org/en/who-we-are
+  sha256: 2d9fe073225e75f8510ce83146bbdd15911ec2b070e2a1a4bb1a079dcb7c66b1
+  bytes: 64050

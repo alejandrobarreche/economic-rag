@@ -989,6 +989,105 @@ sources:
         filename: es-estado-del-bienestar.html
         title: "Estado del bienestar"
         period: [1880, 2026]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Arancel/176357532
+        filename: wp_es_arancel_176357532.html
+        title: "Arancel"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Balanza_de_pagos/173344578
+        filename: wp_es_balanza_de_pagos_173344578.html
+        title: "Balanza de pagos"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Banco_Central_Europeo/176700343
+        filename: wp_es_banco_central_europeo_176700343.html
+        title: "Banco Central Europeo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Banco_Mundial/174463830
+        filename: wp_es_banco_mundial_174463830.html
+        title: "Banco Mundial"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Banco_central/176529714
+        filename: wp_es_banco_central_176529714.html
+        title: "Banco central"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Bolsa_de_valores/175756076
+        filename: wp_es_bolsa_de_valores_175756076.html
+        title: "Bolsa de valores"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Bono_(finanzas)/174282933
+        filename: wp_es_bono_finanzas_174282933.html
+        title: "Bono (finanzas)"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Ciclo_econ%C3%B3mico/174951142
+        filename: wp_es_ciclo_económico_174951142.html
+        title: "Ciclo económico"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Comercio_internacional/175440982
+        filename: wp_es_comercio_internacional_175440982.html
+        title: "Comercio internacional"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Deflaci%C3%B3n/175674243
+        filename: wp_es_deflación_175674243.html
+        title: "Deflación"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Desempleo/174802180
+        filename: wp_es_desempleo_174802180.html
+        title: "Desempleo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Desigualdad_de_ingreso/175708025
+        filename: wp_es_desigualdad_de_ingreso_175708025.html
+        title: "Desigualdad de ingreso"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Deuda_p%C3%BAblica/173082554
+        filename: wp_es_deuda_pública_173082554.html
+        title: "Deuda pública"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Dinero/176652806
+        filename: wp_es_dinero_176652806.html
+        title: "Dinero"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/D%C3%A9ficit_presupuestario/174520830
+        filename: wp_es_déficit_presupuestario_174520830.html
+        title: "Déficit presupuestario"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Fondo_Monetario_Internacional/176493705
+        filename: wp_es_fondo_monetario_internacional_176493705.html
+        title: "Fondo Monetario Internacional"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Hiperinflaci%C3%B3n/176346280
+        filename: wp_es_hiperinflación_176346280.html
+        title: "Hiperinflación"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Impago_soberano/172611021
+        filename: wp_es_impago_soberano_172611021.html
+        title: "Impago soberano"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Inflaci%C3%B3n/176149470
+        filename: wp_es_inflación_176149470.html
+        title: "Inflación"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Keynesianismo/172020452
+        filename: wp_es_keynesianismo_172020452.html
+        title: "Keynesianismo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Macroeconom%C3%ADa/174632288
+        filename: wp_es_macroeconomía_174632288.html
+        title: "Macroeconomía"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Monetarismo/174632422
+        filename: wp_es_monetarismo_174632422.html
+        title: "Monetarismo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Organizaci%C3%B3n_Mundial_del_Comercio/176079640
+        filename: wp_es_organización_mundial_del_comercio_176079640.html
+        title: "Organización Mundial del Comercio"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Paridad_de_poder_adquisitivo/173434738
+        filename: wp_es_paridad_de_poder_adquisitivo_173434738.html
+        title: "Paridad de poder adquisitivo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Pol%C3%ADtica_fiscal/171684919
+        filename: wp_es_política_fiscal_171684919.html
+        title: "Política fiscal"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Pol%C3%ADtica_monetaria/161563501
+        filename: wp_es_política_monetaria_161563501.html
+        title: "Política monetaria"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Productividad/176083859
+        filename: wp_es_productividad_176083859.html
+        title: "Productividad"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Producto_interno_bruto/176009258
+        filename: wp_es_producto_interno_bruto_176009258.html
+        title: "Producto interno bruto"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Proteccionismo/176358256
+        filename: wp_es_proteccionismo_176358256.html
+        title: "Proteccionismo"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/P%C3%A1nico_bancario/176206705
+        filename: wp_es_pánico_bancario_176206705.html
+        title: "Pánico bancario"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Riesgo_moral/170398644
+        filename: wp_es_riesgo_moral_170398644.html
+        title: "Riesgo moral"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Tasa_de_inter%C3%A9s/173518372
+        filename: wp_es_tasa_de_interés_173518372.html
+        title: "Tasa de interés"
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Ventaja_comparativa/172815101
+        filename: wp_es_ventaja_comparativa_172815101.html
+        title: "Ventaja comparativa"
     license: "CC BY-SA 4.0"
     coverage:
       period: [1840, 2026]
@@ -1908,6 +2007,48 @@ sources:
         filename: en-catholic-social-teaching.html
         title: "Catholic social teaching"
         period: [1891, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Bank_run/1390810654
+        filename: wp_en_bank_run_1390810654.html
+        title: "Bank run"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Business_cycle/1390345696
+        filename: wp_en_business_cycle_1390345696.html
+        title: "Business cycle"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Consumer_price_index/1385974709
+        filename: wp_en_consumer_price_index_1385974709.html
+        title: "Consumer price index"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Devaluation/1378400080
+        filename: wp_en_devaluation_1378400080.html
+        title: "Devaluation"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_bubble/1390886340
+        filename: wp_en_economic_bubble_1390886340.html
+        title: "Economic bubble"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_depression/1390284425
+        filename: wp_en_economic_depression_1390284425.html
+        title: "Economic depression"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Fiscal_multiplier/1386113829
+        filename: wp_en_fiscal_multiplier_1386113829.html
+        title: "Fiscal multiplier"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Gini_coefficient/1390715111
+        filename: wp_en_gini_coefficient_1390715111.html
+        title: "Gini coefficient"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Lender_of_last_resort/1388431829
+        filename: wp_en_lender_of_last_resort_1388431829.html
+        title: "Lender of last resort"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Liquidity_trap/1386117899
+        filename: wp_en_liquidity_trap_1386117899.html
+        title: "Liquidity trap"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Money_supply/1380750252
+        filename: wp_en_money_supply_1380750252.html
+        title: "Money supply"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Phillips_curve/1386576322
+        filename: wp_en_phillips_curve_1386576322.html
+        title: "Phillips curve"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Quantitative_easing/1386122395
+        filename: wp_en_quantitative_easing_1386122395.html
+        title: "Quantitative easing"
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Recession/1386122636
+        filename: wp_en_recession_1386122636.html
+        title: "Recession"
     license: "CC BY-SA 4.0"
     coverage:
       period: [1500, 2026]
@@ -3830,3 +3971,90 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: openstax_textbooks
+    title: "Manuales de economía de OpenStax"
+    publisher: "OpenStax"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://openstax.org
+    downloads:
+      - url: https://assets.openstax.org/oscms-prodcms/media/documents/principles-macroeconomics-3e_-_WEB.pdf
+        filename: openstax_principles_macroeconomics_3e.pdf
+        title: "Principles of Macroeconomics 3e"
+        published: 2022-12-01
+        author: "Steven A. Greenlaw, Timothy Taylor, David Shapiro"
+      - url: https://assets.openstax.org/oscms-prodcms/media/documents/principles-economics-3e_-_WEB.pdf
+        filename: openstax_principles_economics_3e.pdf
+        title: "Principles of Economics 3e"
+        published: 2022-12-01
+        author: "Steven A. Greenlaw, David Shapiro, Timothy Taylor"
+    license: "CC BY 4.0"
+    coverage: {}
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Manuales universitarios de acceso abierto."
+
+  - id: ecb_conceptos
+    title: "Explicaciones del BCE sobre conceptos económicos"
+    publisher: "Banco Central Europeo"
+    kind: document
+    format: html
+    origin: download
+    url: https://www.ecb.europa.eu
+    downloads:
+      - url: https://www.ecb.europa.eu/explainers/tell-me-more/html/what_is_inflation.es.html
+        filename: bce_what_is_inflation_es.html
+        title: "BCE Explainers: Qué es la inflación"
+        author: "BCE"
+      - url: https://www.ecb.europa.eu/explainers/tell-me-more/html/what_is_money.es.html
+        filename: bce_what_is_money_es.html
+        title: "BCE Explainers: Qué es el dinero"
+        author: "BCE"
+      - url: https://www.ecb.europa.eu/explainers/tell-me/html/what-is-monetary-policy.es.html
+        filename: bce_what_is_monetary_policy_es.html
+        title: "BCE Explainers: Qué es la política monetaria"
+        author: "BCE"
+      - url: https://www.ecb.europa.eu/explainers/tell-me/html/nominal_and_real_interest_rates.es.html
+        filename: bce_nominal_and_real_interest_rates_es.html
+        title: "BCE Explainers: Tipos de interés nominales y reales"
+        author: "BCE"
+      - url: https://www.ecb.europa.eu/explainers/unconventional-monetary-policy-instruments/html/index.es.html
+        filename: bce_unconventional_monetary_policy_instruments_es.html
+        title: "BCE Explainers: Instrumentos de política monetaria no convencional"
+        author: "BCE"
+      - url: https://www.ecb.europa.eu/explainers/path-monetary-policy/html/index.es.html
+        filename: bce_path_monetary_policy_es.html
+        title: "BCE Explainers: Recorrido de la política monetaria del BCE"
+        author: "BCE"
+    license: "Reutilización BCE con atribución (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html)"
+    coverage: {}
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Páginas divulgativas del BCE (BCE Explainers)."
+
+  - id: conceptos_basicos
+    title: "Conceptos económicos básicos de organismos oficiales (varios)"
+    publisher: "Varios"
+    kind: document
+    format: html
+    origin: download
+    downloads:
+      - url: https://www.bankofengland.co.uk/monetary-policy/quantitative-easing
+        filename: boe_quantitative_easing.html
+        title: "Bank of England: Quantitative easing"
+        author: "Bank of England"
+      - url: https://www.federalreserve.gov/aboutthefed/the-fed-explained.htm
+        filename: fed_the_fed_explained.html
+        title: "The Fed Explained"
+        author: "Federal Reserve Board"
+      - url: https://www.worldbank.org/en/who-we-are
+        filename: worldbank_who_we_are.html
+        title: "World Bank: Who we are"
+        author: "Banco Mundial"
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage: {}
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores."
