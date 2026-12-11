@@ -1,0 +1,40 @@
+source_id: us_office_historian
+url: https://history.state.gov
+downloaded_at: '2026-12-11T17:08:41.190433Z'
+files:
+- name: history_state_lend_lease.html
+  url: https://history.state.gov/milestones/1937-1945/lend-lease
+  sha256: bbc4548d2fd4ce52d17fa9be5d63706926cb1982fe3b7689ea1502b410dbb5ee
+  bytes: 32319
+- name: history_state_wwi.html
+  url: https://history.state.gov/milestones/1914-1920/wwi
+  sha256: 93d69e7742e35df03f895bdcacbc50622f3ecbdd489423b3036c5c653512635c
+  bytes: 31724
+- name: history_state_atomic.html
+  url: https://history.state.gov/milestones/1945-1952/atomic
+  sha256: 0fe90e5701086672783216b7ffa5f33321a55aabf0fd9db393822c9cd1d408cb
+  bytes: 34640
+- name: history_state_truman_doctrine.html
+  url: https://history.state.gov/milestones/1945-1952/truman-doctrine
+  sha256: da8352d19eb5003833713e79008e0a266533b201d8556b05a686f96eb93f8999
+  bytes: 30813
+- name: history_state_nato.html
+  url: https://history.state.gov/milestones/1945-1952/nato
+  sha256: 463261c851e33c19bf0e5751ac5edfeb08525b2980f8a97d791043e05485aa4f
+  bytes: 36248
+- name: history_state_sputnik.html
+  url: https://history.state.gov/milestones/1953-1960/sputnik
+  sha256: e5b0758d1562cefc5bbd9d7fe84748e77a4766b132e0a2f0f867e0120e0433c8
+  bytes: 30311
+- name: history_state_salt.html
+  url: https://history.state.gov/milestones/1969-1976/salt
+  sha256: a9127471f3acd9d6df04088e2fc2cac689b47ae40b6e041041ccc54462b7bf96
+  bytes: 30781
+- name: history_state_afghanistan.html
+  url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+  sha256: b5c09977be3a8c5ebc7f743561a256a8c027de3a62dc4747784fc1a41af2402c
+  bytes: 33611
+- name: history_state_ussr_collapse.html
+  url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+  sha256: 2ad477d822db290114ff9d7db517c69d10cb42510281166370f67a5cfad2e478
+  bytes: 34035

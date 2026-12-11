@@ -956,10 +956,35 @@ sources:
         title: "Crisis financiera en Islandia de 2008-2011"
         episodes: [iceland_crisis_2008]
         period: [2008, 2011]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Proyecto_Manhattan/175925350
+        filename: wikipedia_es_Proyecto_Manhattan.html
+        title: "Proyecto Manhattan"
+        episodes: [manhattan_project]
+        period: [1939, 1946]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/F%C3%ADsica_nuclear/176544890
+        filename: wikipedia_es_FC3ADsica_nuclear.html
+        title: "Física nuclear"
+        episodes: [physics_20th_century]
+        period: [1896, 1950]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Mec%C3%A1nica_cu%C3%A1ntica/175510343
+        filename: wikipedia_es_MecC3A1nica_cuC3A1ntica.html
+        title: "Mecánica cuántica"
+        episodes: [physics_20th_century]
+        period: [1900, 1930]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Teor%C3%ADa_de_la_relatividad/175288750
+        filename: wikipedia_es_TeorC3ADa_de_la_relatividad.html
+        title: "Teoría de la relatividad"
+        episodes: [physics_20th_century]
+        period: [1905, 1916]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_Fr%C3%ADa/176641169
+        filename: wikipedia_es_Guerra_FrC3ADa.html
+        title: "Guerra Fría"
+        episodes: [cold_war_arms_race]
+        period: [1947, 1991]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1868, 2024]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal, mossadegh_nationalization, opec_founding, soviet_collectivization, german_reunification, iceland_crisis_2008]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal, mossadegh_nationalization, opec_founding, soviet_collectivization, german_reunification, iceland_crisis_2008, manhattan_project, physics_20th_century, cold_war_arms_race]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1652,10 +1677,165 @@ sources:
         title: "Celtic Tiger"
         episodes: [ireland_celtic_tiger]
         period: [1994, 2008]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Manhattan_Project/1390889208
+        filename: wikipedia_en_Manhattan_Project.html
+        title: "Manhattan Project"
+        episodes: [manhattan_project]
+        period: [1939, 1946]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Einstein%E2%80%93Szilard_letter/1375727668
+        filename: wikipedia_en_EinsteinE28093Szilard_letter.html
+        title: "Einstein–Szilard letter"
+        episodes: [manhattan_project]
+        period: [1939, 1945]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Atoms_for_Peace/1390093732
+        filename: wikipedia_en_Atoms_for_Peace.html
+        title: "Atoms for Peace"
+        episodes: [civil_nuclear_power]
+        period: [1953, 1970]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Nuclear_power/1389727575
+        filename: wikipedia_en_Nuclear_power.html
+        title: "Nuclear power"
+        episodes: [civil_nuclear_power]
+        period: [1942, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/History_of_quantum_mechanics/1386937308
+        filename: wikipedia_en_History_of_quantum_mechanics.html
+        title: "History of quantum mechanics"
+        episodes: [physics_20th_century]
+        period: [1900, 1930]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Theory_of_relativity/1389666533
+        filename: wikipedia_en_Theory_of_relativity.html
+        title: "Theory of relativity"
+        episodes: [physics_20th_century]
+        period: [1905, 1916]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Lend-Lease/1388874245
+        filename: wikipedia_en_Lend-Lease.html
+        title: "Lend-Lease"
+        episodes: [ww2_war_economy]
+        period: [1941, 1945]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Home_front_during_World_War_II/1388786184
+        filename: wikipedia_en_Home_front_during_World_War_II.html
+        title: "Home front during World War II"
+        episodes: [ww2_war_economy]
+        period: [1939, 1945]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Home_front_during_World_War_I/1356765678
+        filename: wikipedia_en_Home_front_during_World_War_I.html
+        title: "Home front during World War I"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1914, 1918]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Rationing_in_the_United_Kingdom/1386968215
+        filename: wikipedia_en_Rationing_in_the_United_Kingdom.html
+        title: "Rationing in the United Kingdom"
+        episodes: [ww2_war_economy]
+        period: [1914, 1954]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/World_War_I/1390113753
+        filename: wikipedia_en_World_War_I.html
+        title: "World War I"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1914, 1918]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/World_War_II/1390930097
+        filename: wikipedia_en_World_War_II.html
+        title: "World War II"
+        episodes: [ww2_war_economy]
+        period: [1939, 1945]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Military%E2%80%93industrial_complex/1390761923
+        filename: wikipedia_en_MilitaryE28093industrial_complex.html
+        title: "Military–industrial complex"
+        episodes: [cold_war_arms_race]
+        period: [1945, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Nuclear_arms_race/1389417519
+        filename: wikipedia_en_Nuclear_arms_race.html
+        title: "Nuclear arms race"
+        episodes: [cold_war_arms_race]
+        period: [1945, 1991]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Strategic_Defense_Initiative/1389855323
+        filename: wikipedia_en_Strategic_Defense_Initiative.html
+        title: "Strategic Defense Initiative"
+        episodes: [cold_war_arms_race]
+        period: [1983, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Cold_War/1390837372
+        filename: wikipedia_en_Cold_War.html
+        title: "Cold War"
+        episodes: [cold_war_arms_race]
+        period: [1947, 1991]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Space_Race/1389329231
+        filename: wikipedia_en_Space_Race.html
+        title: "Space Race"
+        episodes: [space_race]
+        period: [1955, 1975]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Sputnik_crisis/1388745571
+        filename: wikipedia_en_Sputnik_crisis.html
+        title: "Sputnik crisis"
+        episodes: [space_race]
+        period: [1957, 1958]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Apollo_program/1389328180
+        filename: wikipedia_en_Apollo_program.html
+        title: "Apollo program"
+        episodes: [space_race]
+        period: [1961, 1972]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/History_of_the_transistor/1386501706
+        filename: wikipedia_en_History_of_the_transistor.html
+        title: "History of the transistor"
+        episodes: [semiconductor_revolution]
+        period: [1947, 1970]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Fairchild_Semiconductor/1390396408
+        filename: wikipedia_en_Fairchild_Semiconductor.html
+        title: "Fairchild Semiconductor"
+        episodes: [semiconductor_revolution]
+        period: [1957, 1980]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Silicon_Valley/1388554879
+        filename: wikipedia_en_Silicon_Valley.html
+        title: "Silicon Valley"
+        episodes: [semiconductor_revolution]
+        period: [1950, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Moore%27s_law/1390504838
+        filename: wikipedia_en_Moore27s_law.html
+        title: "Moore's law"
+        episodes: [semiconductor_revolution]
+        period: [1965, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/ARPANET/1383418506
+        filename: wikipedia_en_ARPANET.html
+        title: "ARPANET"
+        episodes: [internet_arpanet]
+        period: [1966, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/History_of_the_internet/1390173520
+        filename: wikipedia_en_History_of_the_internet.html
+        title: "History of the internet"
+        episodes: [internet_arpanet]
+        period: [1960, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Green_Revolution/1384756937
+        filename: wikipedia_en_Green_Revolution.html
+        title: "Green Revolution"
+        episodes: [green_revolution]
+        period: [1943, 1980]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Second_Industrial_Revolution/1390301907
+        filename: wikipedia_en_Second_Industrial_Revolution.html
+        title: "Second Industrial Revolution"
+        episodes: [industrial_revolutions]
+        period: [1870, 1914]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Containerization/1389607256
+        filename: wikipedia_en_Containerization.html
+        title: "Containerization"
+        episodes: [container_shipping]
+        period: [1956, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Decolonization/1390795086
+        filename: wikipedia_en_Decolonization.html
+        title: "Decolonization"
+        episodes: [decolonization_africa]
+        period: [1945, 1975]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Fall_of_the_Berlin_Wall/1389427436
+        filename: wikipedia_en_Fall_of_the_Berlin_Wall.html
+        title: "Fall of the Berlin Wall"
+        episodes: [cold_war_end]
+        period: [1989, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Dissolution_of_the_Soviet_Union/1389819120
+        filename: wikipedia_en_Dissolution_of_the_Soviet_Union.html
+        title: "Dissolution of the Soviet Union"
+        episodes: [cold_war_end]
+        period: [1985, 1991]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1652, 2025]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014, mossadegh_nationalization, opec_founding, iran_revolution_1979, gulf_sovereign_funds, turkey_crises, iran_iraq_sanctions, rogernomics, australia_recession_1991, soviet_collectivization, soviet_planning, brezhnev_stagnation, thatcherism, brexit, nordic_model, german_reunification, yugoslavia_economy, iceland_crisis_2008, ireland_celtic_tiger]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014, mossadegh_nationalization, opec_founding, iran_revolution_1979, gulf_sovereign_funds, turkey_crises, iran_iraq_sanctions, rogernomics, australia_recession_1991, soviet_collectivization, soviet_planning, brezhnev_stagnation, thatcherism, brexit, nordic_model, german_reunification, yugoslavia_economy, iceland_crisis_2008, ireland_celtic_tiger, manhattan_project, civil_nuclear_power, physics_20th_century, ww2_war_economy, cold_war_arms_race, space_race, semiconductor_revolution, internet_arpanet, industrial_revolutions, container_shipping, cold_war_end]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -3157,3 +3337,180 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Estudios sobre la crisis bancaria sueca y la política monetaria. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: us_office_historian
+    title: "Milestones del Office of the Historian"
+    publisher: "Office of the Historian"
+    kind: document
+    format: html
+    origin: download
+    url: https://history.state.gov
+    downloads:
+      - url: https://history.state.gov/milestones/1937-1945/lend-lease
+        filename: history_state_lend_lease.html
+        title: "Lend-Lease and Military Aid to the Allies in the Early Years of World War II"
+        author: "Office of the Historian"
+        episodes: [ww2_war_economy]
+        period: [1941, 1945]
+      - url: https://history.state.gov/milestones/1914-1920/wwi
+        filename: history_state_wwi.html
+        title: "World War I and the United States"
+        author: "Office of the Historian"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1914, 1918]
+      - url: https://history.state.gov/milestones/1945-1952/atomic
+        filename: history_state_atomic.html
+        title: "Atomic Diplomacy / Atomic Bomb"
+        author: "Office of the Historian"
+        episodes: [manhattan_project]
+        period: [1945, 1952]
+      - url: https://history.state.gov/milestones/1945-1952/truman-doctrine
+        filename: history_state_truman_doctrine.html
+        title: "Truman Doctrine, 1947"
+        author: "Office of the Historian"
+        episodes: [cold_war_arms_race]
+        period: [1947, 1950]
+      - url: https://history.state.gov/milestones/1945-1952/nato
+        filename: history_state_nato.html
+        title: "North Atlantic Treaty Organization (NATO), 1949"
+        author: "Office of the Historian"
+        episodes: [cold_war_arms_race]
+        period: [1949, 1952]
+      - url: https://history.state.gov/milestones/1953-1960/sputnik
+        filename: history_state_sputnik.html
+        title: "Sputnik, 1957"
+        author: "Office of the Historian"
+        episodes: [space_race]
+        period: [1957, 1958]
+      - url: https://history.state.gov/milestones/1969-1976/salt
+        filename: history_state_salt.html
+        title: "Strategic Arms Limitation Talks (SALT I and II)"
+        author: "Office of the Historian"
+        episodes: [cold_war_arms_race]
+        period: [1969, 1979]
+      - url: https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan
+        filename: history_state_afghanistan.html
+        title: "Soviet Invasion of Afghanistan, 1979"
+        author: "Office of the Historian"
+        episodes: [cold_war_arms_race]
+        period: [1979, 1989]
+      - url: https://history.state.gov/milestones/1989-1992/collapse-soviet-union
+        filename: history_state_ussr_collapse.html
+        title: "Collapse of the Soviet Union"
+        author: "Office of the Historian"
+        episodes: [cold_war_end]
+        period: [1989, 1992]
+    license: "Dominio publico (obra del gobierno de EE.UU.)"
+    coverage:
+      period: [1914, 1992]
+      episodes: [ww2_war_economy, gold_standard_ww1_interwar, manhattan_project, cold_war_arms_race, space_race, cold_war_end]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Hitos de la diplomacia estadounidense en el siglo XX."
+
+  - id: varios_ciencia_historia
+    title: "Páginas sobre historia de la ciencia y la tecnología de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: html
+    origin: download
+    downloads:
+      - url: https://history.nasa.gov/sputnik/
+        filename: nasa_history_sputnik.html
+        title: "Sputnik and the Dawn of the Space Age"
+        author: "NASA History"
+        episodes: [space_race]
+        period: [1957, 1958]
+      - url: https://www.osti.gov/opennet/manhattan-project-history/
+        filename: osti_manhattan_project_history.html
+        title: "The Manhattan Project: An Interactive History"
+        author: "DOE/OSTI"
+        episodes: [manhattan_project]
+        period: [1939, 1947]
+      - url: https://www.energy.gov/lm/manhattan-project-background-information-and-preservation-work
+        filename: energy_manhattan_background.html
+        title: "Manhattan Project Background Information and Preservation Work"
+        author: "U.S. Department of Energy"
+        episodes: [manhattan_project]
+        period: [1942, 1946]
+      - url: https://www.atomicheritage.org/history/manhattan-project
+        filename: atomic_heritage_manhattan.html
+        title: "Manhattan Project (Atomic Heritage Foundation)"
+        author: "Atomic Heritage Foundation"
+        episodes: [manhattan_project]
+        period: [1939, 1946]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1939, 1958]
+      episodes: [space_race, manhattan_project]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores."
+
+  - id: gutenberg_classics
+    title: "Clásicos del pensamiento en Project Gutenberg"
+    publisher: "Project Gutenberg"
+    kind: document
+    format: txt
+    origin: download
+    url: https://www.gutenberg.org
+    downloads:
+      - url: https://www.gutenberg.org/cache/epub/30155/pg30155.txt
+        filename: gutenberg_einstein_relativity.txt
+        title: "Relativity: The Special and General Theory"
+        author: "Einstein, Albert"
+        episodes: [physics_20th_century]
+        period: [1905, 1920]
+    license: "Dominio publico (Project Gutenberg)"
+    coverage:
+      period: [1905, 1920]
+      episodes: [physics_20th_century]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Textos completos en dominio público de Project Gutenberg."
+
+  - id: nasa_history
+    title: "Historias oficiales de la NASA"
+    publisher: "NASA History"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://history.nasa.gov
+    downloads:
+      - url: https://history.nasa.gov/SP-4402.pdf
+        filename: nasa_sp4402.pdf
+        title: "Origins of NASA Names"
+        author: "NASA History Office"
+        episodes: [space_race]
+        period: [1958, 1975]
+      - url: https://history.nasa.gov/SP-4221.pdf
+        filename: nasa_sp4221.pdf
+        title: "The Space Shuttle Decision"
+        author: "NASA History Office"
+        episodes: [space_race]
+        period: [1969, 1972]
+      - url: https://history.nasa.gov/SP-4201.pdf
+        filename: nasa_sp4201.pdf
+        title: "This New Ocean: A History of Project Mercury"
+        author: "NASA History Office"
+        episodes: [space_race]
+        period: [1958, 1963]
+      - url: https://history.nasa.gov/SP-4205.pdf
+        filename: nasa_sp4205.pdf
+        title: "Chariots for Apollo: A History of Manned Lunar Spacecraft"
+        author: "NASA History Office"
+        episodes: [space_race]
+        period: [1961, 1972]
+      - url: https://history.nasa.gov/SP-4209.pdf
+        filename: nasa_sp4209.pdf
+        title: "The Partnership: A History of the Apollo-Soyuz Test Project"
+        author: "NASA History Office"
+        episodes: [space_race]
+        period: [1972, 1975]
+    license: "Dominio publico (obra del gobierno de EE.UU.)"
+    coverage:
+      period: [1958, 1975]
+      episodes: [space_race]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Historias oficiales de programas espaciales."

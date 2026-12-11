@@ -1,0 +1,20 @@
+source_id: varios_ciencia_historia
+url: null
+downloaded_at: '2026-12-11T17:08:48.985866Z'
+files:
+- name: nasa_history_sputnik.html
+  url: https://history.nasa.gov/sputnik/
+  sha256: 5955ce55430e1444e96f0a82c3aabe2fb40dac6abda253c707be86eece985622
+  bytes: 2468
+- name: osti_manhattan_project_history.html
+  url: https://www.osti.gov/opennet/manhattan-project-history/
+  sha256: b64431cf09bb2cce434205e55e8b155b8f90ca2a6a3d91bd6482dde5289c07e3
+  bytes: 7481
+- name: energy_manhattan_background.html
+  url: https://www.energy.gov/lm/manhattan-project-background-information-and-preservation-work
+  sha256: 4fd46eb2bcd6eaf0e68ca67e206f705776cf55c1ffa35c4630de8ba3cb5cc9c6
+  bytes: 120091
+- name: atomic_heritage_manhattan.html
+  url: https://www.atomicheritage.org/history/manhattan-project
+  sha256: 24a817f04e205a463c6558a788c513cd66068234f0bac953fc86a33eefc2d553
+  bytes: 98702

@@ -1,0 +1,24 @@
+source_id: nasa_history
+url: https://history.nasa.gov
+downloaded_at: '2026-12-11T17:09:49.534187Z'
+files:
+- name: nasa_sp4402.pdf
+  url: https://history.nasa.gov/SP-4402.pdf
+  sha256: 4839ee091e6498aa83a0d2d5d5427816c1c2a68a4453220dd2a5e9145ea3e0bf
+  bytes: 14479296
+- name: nasa_sp4221.pdf
+  url: https://history.nasa.gov/SP-4221.pdf
+  sha256: 637a74d892c6f20e5ef2bf0a20741e09fda0d7547696f7b1367dea9aea358313
+  bytes: 59663742
+- name: nasa_sp4201.pdf
+  url: https://history.nasa.gov/SP-4201.pdf
+  sha256: b160858a672a48896df9ce1f23f7f13e37e8f5e5b545454f0a48689c669d7d3e
+  bytes: 182637811
+- name: nasa_sp4205.pdf
+  url: https://history.nasa.gov/SP-4205.pdf
+  sha256: 9d1b7ef015461db7cce2aea424506934b2937847598fede13def052c83aba0a5
+  bytes: 210365470
+- name: nasa_sp4209.pdf
+  url: https://history.nasa.gov/SP-4209.pdf
+  sha256: ef8710399b298f5aaf8578e8ea9cbb261bda2bb362d5096869fed93ff0295bc0
+  bytes: 87258914
