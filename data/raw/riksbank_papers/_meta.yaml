@@ -1,0 +1,12 @@
+source_id: riksbank_papers
+url: https://www.riksbank.se
+downloaded_at: '2026-12-11T17:08:30.066850Z'
+files:
+- name: reflections-on-the-financial-crisis-and-its-aftermath.pdf
+  url: https://www.riksbank.se/globalassets/media/rapporter/pov/artiklar/engelska/2018/181221/20184-reflections-on-the-financial-crisis-and-its-aftermath.pdf
+  sha256: 7b4d9c53de6a076393209df6aedb33ac82e10264457f74c035e3375127703af2
+  bytes: 253969
+- name: from-crisis-to-targeting-inflation.pdf
+  url: https://www.riksbank.se/globalassets/media/riksbanken-350-ar/tidslinjen/fran-kris-till-norm/397-461-from-crisis-to-targeting-inflation_eng.pdf
+  sha256: df0abae6f9a956aa3e5ed8aca2774f57b56cf553b2b4eb4fea82cdb24998f5b6
+  bytes: 2737059

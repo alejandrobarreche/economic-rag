@@ -1,6 +1,6 @@
 source_id: bis_publications
 url: https://www.bis.org/publ
-downloaded_at: '2026-12-11T16:07:05.355850Z'
+downloaded_at: '2026-12-11T17:06:10.473472Z'
 files:
 - name: bis_cgfs12_autumn_1998.pdf
   url: https://www.bis.org/publications/cgfs-paper-12-review-financial-market-events-autumn-1998.pdf
@@ -34,3 +34,19 @@ files:
   url: https://www.bis.org/publications/annual-report-1980.pdf
   sha256: 5aeb6504a63d275e807d127ee26ec9ab3075dca023b827a83f7bc6eda1e3865f
   bytes: 6754339
+- name: bis-46th-annual-report-1975-76.pdf
+  url: https://www.bis.org/publications/annual-report-1976.pdf
+  sha256: ed0cc65fe17374b4cb68a004287f0b561fd908e5e8adacb4ae31c50d657486ca
+  bytes: 5021202
+- name: bis-49th-annual-report-1978-79.pdf
+  url: https://www.bis.org/publications/annual-report-1979.pdf
+  sha256: 60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5
+  bytes: 6752868
+- name: bis-61st-annual-report-1990-91.pdf
+  url: https://www.bis.org/publications/annual-report-1991.pdf
+  sha256: 27530604191a711b01cf3621b16962df5494019119fd69dc4be14d8071a774c6
+  bytes: 42863191
+- name: bis-62nd-annual-report-1991-92.pdf
+  url: https://www.bis.org/publications/annual-report-1992.pdf
+  sha256: b5c64a00509ee785d6436447bc31bbc4d26140729f382b0a21574f84fd20a25e
+  bytes: 45981503

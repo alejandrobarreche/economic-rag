@@ -926,10 +926,40 @@ sources:
         title: "Canal de Panamá"
         episodes: [panama_canal]
         period: [1904, 2016]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Golpe_de_Estado_en_Ir%C3%A1n_de_1953/176587237
+        filename: es-golpe-de-estado-en-irn-de-1953.html
+        title: "Golpe de Estado en Irán de 1953"
+        episodes: [mossadegh_nationalization]
+        period: [1951, 1953]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Organizaci%C3%B3n_de_Pa%C3%ADses_Exportadores_de_Petr%C3%B3leo/175166064
+        filename: es-organizacin-de-pases-exportadores-de-petrleo.html
+        title: "Organización de Países Exportadores de Petróleo"
+        episodes: [opec_founding]
+        period: [1960, 1980]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Colectivizaci%C3%B3n_en_la_Uni%C3%B3n_Sovi%C3%A9tica/175092345
+        filename: es-colectivizacin-en-la-unin-sovitica.html
+        title: "Colectivización en la Unión Soviética"
+        episodes: [soviet_collectivization]
+        period: [1928, 1940]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Holodomor/176501289
+        filename: es-holodomor.html
+        title: "Holodomor"
+        episodes: [soviet_collectivization]
+        period: [1932, 1933]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Reunificaci%C3%B3n_alemana/175648704
+        filename: es-reunificacin-alemana.html
+        title: "Reunificación alemana"
+        episodes: [german_reunification]
+        period: [1989, 1995]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_financiera_en_Islandia_de_2008-2011/176479765
+        filename: es-crisis-financiera-en-islandia-de-2008-2011.html
+        title: "Crisis financiera en Islandia de 2008-2011"
+        episodes: [iceland_crisis_2008]
+        period: [2008, 2011]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1868, 2024]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal, mossadegh_nationalization, opec_founding, soviet_collectivization, german_reunification, iceland_crisis_2008]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1502,10 +1532,130 @@ sources:
         title: "2000s commodities boom"
         episodes: [commodity_boom_2003_2014]
         period: [2003, 2014]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1953_Iranian_coup_d%27%C3%A9tat/1389658835
+        filename: en-1953-iranian-coup-d-tat.html
+        title: "1953 Iranian coup d'état"
+        episodes: [mossadegh_nationalization]
+        period: [1951, 1953]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Mohammad_Mosaddegh/1390629697
+        filename: en-mohammad-mosaddegh.html
+        title: "Mohammad Mosaddegh"
+        episodes: [mossadegh_nationalization]
+        period: [1951, 1953]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Petroleum_industry_in_Iran/1387118905
+        filename: en-petroleum-industry-in-iran.html
+        title: "Petroleum industry in Iran"
+        episodes: [mossadegh_nationalization]
+        period: [1901, 1979]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/OPEC/1388623571
+        filename: en-opec.html
+        title: "OPEC"
+        episodes: [opec_founding]
+        period: [1960, 1980]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Iranian_Revolution/1389974516
+        filename: en-iranian-revolution.html
+        title: "Iranian Revolution"
+        episodes: [iran_revolution_1979]
+        period: [1978, 1981]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Sovereign_wealth_fund/1389886625
+        filename: en-sovereign-wealth-fund.html
+        title: "Sovereign wealth fund"
+        episodes: [gulf_sovereign_funds]
+        period: [1953, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Turkey/1390883427
+        filename: en-economy-of-turkey.html
+        title: "Economy of Turkey"
+        episodes: [turkey_crises]
+        period: [1980, 2022]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/International_sanctions_against_Iran/1390250538
+        filename: en-international-sanctions-against-iran.html
+        title: "International sanctions against Iran"
+        episodes: [iran_iraq_sanctions]
+        period: [1979, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/International_sanctions_against_Iraq/1375377034
+        filename: en-international-sanctions-against-iraq.html
+        title: "International sanctions against Iraq"
+        episodes: [iran_iraq_sanctions]
+        period: [1990, 2003]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Rogernomics/1388294912
+        filename: en-rogernomics.html
+        title: "Rogernomics"
+        episodes: [rogernomics]
+        period: [1984, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Early_1990s_recession_in_Australia/1387874296
+        filename: en-early-1990s-recession-in-australia.html
+        title: "Early 1990s recession in Australia"
+        episodes: [australia_recession_1991]
+        period: [1989, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Collectivization_in_the_Soviet_Union/1374104869
+        filename: en-collectivization-in-the-soviet-union.html
+        title: "Collectivization in the Soviet Union"
+        episodes: [soviet_collectivization]
+        period: [1928, 1940]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Five-year_plans_of_the_Soviet_Union/1389515507
+        filename: en-five-year-plans-of-the-soviet-union.html
+        title: "Five-year plans of the Soviet Union"
+        episodes: [soviet_planning]
+        period: [1928, 1991]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Holodomor/1388860621
+        filename: en-holodomor.html
+        title: "Holodomor"
+        episodes: [soviet_collectivization]
+        period: [1932, 1933]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/New_Economic_Policy/1390368485
+        filename: en-new-economic-policy.html
+        title: "New Economic Policy"
+        episodes: [soviet_planning]
+        period: [1921, 1928]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Era_of_Stagnation/1380032529
+        filename: en-era-of-stagnation.html
+        title: "Era of Stagnation"
+        episodes: [brezhnev_stagnation]
+        period: [1964, 1985]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Thatcherism/1388759452
+        filename: en-thatcherism.html
+        title: "Thatcherism"
+        episodes: [thatcherism]
+        period: [1979, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_effects_of_Brexit/1388470517
+        filename: en-economic-effects-of-brexit.html
+        title: "Economic effects of Brexit"
+        episodes: [brexit]
+        period: [2016, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Nordic_model/1388366510
+        filename: en-nordic-model.html
+        title: "Nordic model"
+        episodes: [nordic_model]
+        period: [1945, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/German_reunification/1388813810
+        filename: en-german-reunification.html
+        title: "German reunification"
+        episodes: [german_reunification]
+        period: [1989, 1995]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Poland/1390763910
+        filename: en-economy-of-poland.html
+        title: "Economy of Poland"
+        episodes: [post_soviet_transition]
+        period: [1989, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_the_Socialist_Federal_Republic_of_Yugoslavia/1373597209
+        filename: en-economy-of-the-socialist-federal-republic-of-yugoslavia.html
+        title: "Economy of the Socialist Federal Republic of Yugoslavia"
+        episodes: [yugoslavia_economy]
+        period: [1945, 1991]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2008%E2%80%932011_Icelandic_financial_crisis/1387343043
+        filename: en-20082011-icelandic-financial-crisis.html
+        title: "2008–2011 Icelandic financial crisis"
+        episodes: [iceland_crisis_2008]
+        period: [2008, 2011]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Celtic_Tiger/1390187739
+        filename: en-celtic-tiger.html
+        title: "Celtic Tiger"
+        episodes: [ireland_celtic_tiger]
+        period: [1994, 2008]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1652, 2025]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014, mossadegh_nationalization, opec_founding, iran_revolution_1979, gulf_sovereign_funds, turkey_crises, iran_iraq_sanctions, rogernomics, australia_recession_1991, soviet_collectivization, soviet_planning, brezhnev_stagnation, thatcherism, brexit, nordic_model, german_reunification, yugoslavia_economy, iceland_crisis_2008, ireland_celtic_tiger]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1857,10 +2007,38 @@ sources:
         author: "BIS"
         episodes: [oil_crises_stagflation]
         period: [1979, 1980]
+      - url: https://www.bis.org/publications/annual-report-1976.pdf
+        filename: bis-46th-annual-report-1975-76.pdf
+        title: "BIS 46th Annual Report 1975/76"
+        published: 1976-01-01
+        author: "BIS"
+        episodes: [uk_1976_imf_crisis]
+        period: [1975, 1976]
+      - url: https://www.bis.org/publications/annual-report-1979.pdf
+        filename: bis-49th-annual-report-1978-79.pdf
+        title: "BIS 49th Annual Report 1978/79"
+        published: 1979-01-01
+        author: "BIS"
+        episodes: [iran_revolution_1979]
+        period: [1978, 1979]
+      - url: https://www.bis.org/publications/annual-report-1991.pdf
+        filename: bis-61st-annual-report-1990-91.pdf
+        title: "BIS 61st Annual Report 1990/91"
+        published: 1991-01-01
+        author: "BIS"
+        episodes: [nordic_banking_crisis_1990]
+        period: [1990, 1991]
+      - url: https://www.bis.org/publications/annual-report-1992.pdf
+        filename: bis-62nd-annual-report-1991-92.pdf
+        title: "BIS 62nd Annual Report 1991/92"
+        published: 1992-01-01
+        author: "BIS"
+        episodes: [nordic_banking_crisis_1990]
+        period: [1991, 1992]
     license: "Uso libre citando la fuente (términos del BIS)"
     coverage:
       period: [1929, 2009]
-      episodes: [russia_ltcm_1998, gfc_2008, great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation]
+      episodes: [russia_ltcm_1998, gfc_2008, great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation, uk_1976_imf_crisis, iran_revolution_1979, nordic_banking_crisis_1990]
     downloaded_at: 2026-12-11
     status: active
     notes: "Informes anuales de 1934 a 2009, informe del CGFS de 1998 y documento de trabajo 348. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
@@ -2325,10 +2503,31 @@ sources:
         title: "Crisis de México 1994: devaluación y crisis financiera"
         episodes: [mexico_tequila_1994]
         period: [1994, 1995]
+      - url: https://www.brookings.edu/wp-content/uploads/2017/09/3_benediktsdottiretal.pdf
+        filename: lessons-from-a-collapse-of-a-financial-system-iceland.pdf
+        title: "Lessons from a Collapse of a Financial System (Iceland)"
+        published: 2017-01-01
+        author: "Benediktsdottir, Eggertsson, Thorarinsson"
+        episodes: [iceland_crisis_2008]
+        period: [2008, 2011]
+      - url: https://www.brookings.edu/wp-content/uploads/2018/02/benediktsdottirtextfa17bpea.pdf
+        filename: the-rise-the-fall-and-the-resurrection-of-iceland.pdf
+        title: "The Rise, the Fall, and the Resurrection of Iceland"
+        published: 2017-01-01
+        author: "Benediktsdottir, Eggertsson, Thorarinsson"
+        episodes: [iceland_crisis_2008]
+        period: [2000, 2016]
+      - url: https://www.brookings.edu/wp-content/uploads/1990/01/1990a_bpea_lipton_sachs_fischer_kornai.pdf
+        filename: creating-a-market-economy-in-eastern-europe-the-case-of-pola.pdf
+        title: "Creating a Market Economy in Eastern Europe: The Case of Poland"
+        published: 1990-01-01
+        author: "David Lipton, Jeffrey Sachs et al."
+        episodes: [post_soviet_transition]
+        period: [1989, 1990]
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
-      period: [1990, 2022]
-      episodes: [asian_crisis_1997, gfc_2008, euro_debt_crisis, inflation_2022, mexico_tequila_1994]
+      period: [1989, 2022]
+      episodes: [asian_crisis_1997, gfc_2008, euro_debt_crisis, inflation_2022, mexico_tequila_1994, iceland_crisis_2008, post_soviet_transition]
     downloaded_at: 2026-12-11
     status: active
     notes: "Incluye artículos de Brookings Papers on Economic Activity. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
@@ -2850,3 +3049,111 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos de la revista del Instituto de Investigaciones Económicas de la UNAM. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_europa_mundo
+    title: "Documentos sobre Europa, Oriente Medio y Oceanía de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1976/the-balance-of-payments-and-the-exchange-rate-developments-in-the-first-half-of-1976.pdf
+        filename: the-balance-of-payments-and-the-exchange-rate-developments-i.pdf
+        title: "The balance of payments and the exchange rate developments in the first half of 1976"
+        published: 1976-01-01
+        author: "Bank of England"
+        episodes: [uk_1976_imf_crisis]
+        period: [1976, 1976]
+      - url: https://mpra.ub.uni-muenchen.de/24896/1/MPRA_paper_24896.pdf
+        filename: the-irish-banking-crisis-regulatory-and-financial-stability-.pdf
+        title: "The Irish Banking Crisis: Regulatory and Financial Stability Policy 2003-2008"
+        published: 2010-01-01
+        author: "Patrick Honohan"
+        episodes: [ireland_celtic_tiger]
+        period: [2003, 2008]
+      - url: https://www.landecon.cam.ac.uk/sites/default/files/2023-03/copy_of_theicelandicbankingcollapsewp0714.pdf
+        filename: the-icelandic-banking-collapse.pdf
+        title: "The Icelandic Banking Collapse"
+        published: 2009-01-01
+        author: "Cambridge Land Economy"
+        episodes: [iceland_crisis_2008]
+        period: [2003, 2009]
+      - url: https://wiiw.ac.at/belka-transformation-the-bright-and-dark-sides-dlp-4916.pdf
+        filename: transformation-the-bright-and-dark-sides.pdf
+        title: "Transformation: the bright and dark sides"
+        published: 2018-01-01
+        author: "Marek Belka"
+        episodes: [post_soviet_transition]
+        period: [1989, 2018]
+      - url: https://peri.umass.edu/images/publication/fin_akyuz_1.pdf
+        filename: the-turkish-financial-crisis-of-2000-2001.pdf
+        title: "The Turkish financial crisis of 2000-2001"
+        published: 2003-01-01
+        author: "Yilmaz Akyuz, Korkut Boratav"
+        episodes: [turkey_crises]
+        period: [1999, 2001]
+      - url: https://www.lse.ac.uk/iga/assets/documents/research-and-publications/Transparent-Monetary-Policy-a-history-of-inflation-targeting-in-New-Zealand.pdf
+        filename: transparent-monetary-policy-a-history-of-inflation-targeting.pdf
+        title: "Transparent Monetary Policy: a history of inflation targeting in New Zealand"
+        published: 2019-01-01
+        author: "Haworth, Kostanyan, Laxton"
+        episodes: [rogernomics]
+        period: [1984, 1999]
+      - url: https://leap.luiss.it/wp-content/uploads/2022/09/WP11.19-Living-with-high-public-debt-Bastasin.Mischitelli.Toniolo-WP.pdf
+        filename: living-with-high-public-debt.pdf
+        title: "Living with high public debt"
+        published: 2019-01-01
+        author: "Bastasin, Mischitelli, Toniolo"
+        episodes: [italy_public_debt]
+        period: [1970, 2019]
+      - url: https://erf.org.eg/app/uploads/2017/10/1143.pdf
+        filename: sovereign-wealth-funds-of-arab-oil-exporters-erf-wp-1143.pdf
+        title: "Sovereign wealth funds of Arab oil exporters (ERF WP 1143)"
+        published: 2017-01-01
+        author: "Bazoobandi, Nugent"
+        episodes: [gulf_sovereign_funds]
+        period: [1953, 2017]
+      - url: https://www.cia.gov/resources/csi/static/CIA-Assessments-Soviet-Union.pdf
+        filename: cia-assessments-of-the-soviet-union.pdf
+        title: "CIA Assessments of the Soviet Union"
+        published: 1999-01-01
+        author: "CIA"
+        episodes: [brezhnev_stagnation]
+        period: [1960, 1991]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1953, 2019]
+      episodes: [uk_1976_imf_crisis, ireland_celtic_tiger, iceland_crisis_2008, post_soviet_transition, turkey_crises, rogernomics, italy_public_debt, gulf_sovereign_funds, brezhnev_stagnation]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: riksbank_papers
+    title: "Documentos del Sveriges Riksbank"
+    publisher: "Sveriges Riksbank"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.riksbank.se
+    downloads:
+      - url: https://www.riksbank.se/globalassets/media/rapporter/pov/artiklar/engelska/2018/181221/20184-reflections-on-the-financial-crisis-and-its-aftermath.pdf
+        filename: reflections-on-the-financial-crisis-and-its-aftermath.pdf
+        title: "Reflections on the financial crisis and its aftermath"
+        published: 2018-01-01
+        author: "Riksbank"
+        episodes: [nordic_banking_crisis_1990]
+        period: [1990, 2018]
+      - url: https://www.riksbank.se/globalassets/media/riksbanken-350-ar/tidslinjen/fran-kris-till-norm/397-461-from-crisis-to-targeting-inflation_eng.pdf
+        filename: from-crisis-to-targeting-inflation.pdf
+        title: "From crisis to targeting inflation"
+        published: 2018-01-01
+        author: "Riksbank"
+        episodes: [nordic_banking_crisis_1990]
+        period: [1990, 1998]
+    license: "Riksbank, uso con atribución"
+    coverage:
+      period: [1990, 2018]
+      episodes: [nordic_banking_crisis_1990]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Estudios sobre la crisis bancaria sueca y la política monetaria. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

@@ -1,0 +1,40 @@
+source_id: varios_europa_mundo
+url: null
+downloaded_at: '2026-12-11T17:08:26.380471Z'
+files:
+- name: the-balance-of-payments-and-the-exchange-rate-developments-i.pdf
+  url: https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1976/the-balance-of-payments-and-the-exchange-rate-developments-in-the-first-half-of-1976.pdf
+  sha256: 795fcb93acfba011d6768c687bb06bb59102138365641c90af3e4f3691a17c72
+  bytes: 1030268
+- name: the-irish-banking-crisis-regulatory-and-financial-stability-.pdf
+  url: https://mpra.ub.uni-muenchen.de/24896/1/MPRA_paper_24896.pdf
+  sha256: 84a79aaea7a07ee3503895d442a058bcbcf73c57234603587925691723fbe294
+  bytes: 1745427
+- name: the-icelandic-banking-collapse.pdf
+  url: https://www.landecon.cam.ac.uk/sites/default/files/2023-03/copy_of_theicelandicbankingcollapsewp0714.pdf
+  sha256: 069949930e6411f103736798d92b494e7a4979bc1ebf6eae5e3de45686426fe9
+  bytes: 302469
+- name: transformation-the-bright-and-dark-sides.pdf
+  url: https://wiiw.ac.at/belka-transformation-the-bright-and-dark-sides-dlp-4916.pdf
+  sha256: 6cf984ca5138b14bf538f27f44d1d37eff1daab39b14359f2e87e3b74937e16e
+  bytes: 388974
+- name: the-turkish-financial-crisis-of-2000-2001.pdf
+  url: https://peri.umass.edu/images/publication/fin_akyuz_1.pdf
+  sha256: a108d578c079491fadc3ac0766c2854de97efc8d0cc83c9908bf66747b004a15
+  bytes: 91611
+- name: transparent-monetary-policy-a-history-of-inflation-targeting.pdf
+  url: https://www.lse.ac.uk/iga/assets/documents/research-and-publications/Transparent-Monetary-Policy-a-history-of-inflation-targeting-in-New-Zealand.pdf
+  sha256: 39d6d6834bc0e581f9e777dbe78bb25ab7929c8874acd9a8329b1f5d42a389cb
+  bytes: 1645610
+- name: living-with-high-public-debt.pdf
+  url: https://leap.luiss.it/wp-content/uploads/2022/09/WP11.19-Living-with-high-public-debt-Bastasin.Mischitelli.Toniolo-WP.pdf
+  sha256: aaab488d7c11623b5a8de09c2afe6cd69cbeee3203577d77e992de35604252aa
+  bytes: 5213732
+- name: sovereign-wealth-funds-of-arab-oil-exporters-erf-wp-1143.pdf
+  url: https://erf.org.eg/app/uploads/2017/10/1143.pdf
+  sha256: b23b34ee1f5be6b41841b56fc6ad017f0d53789e028d3e624127f7ff36766594
+  bytes: 1082915
+- name: cia-assessments-of-the-soviet-union.pdf
+  url: https://www.cia.gov/resources/csi/static/CIA-Assessments-Soviet-Union.pdf
+  sha256: a7bfb9817ec27e39a2412527e89a81e964d57fd7cf855b8ba42cd45e6fb8ac53
+  bytes: 773431
