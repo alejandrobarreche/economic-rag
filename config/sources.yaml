@@ -981,9 +981,17 @@ sources:
         title: "Guerra Fría"
         episodes: [cold_war_arms_race]
         period: [1947, 1991]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Marxismo/176014341
+        filename: es-marxismo.html
+        title: "Marxismo"
+        period: [1840, 2026]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Estado_del_bienestar/176249830
+        filename: es-estado-del-bienestar.html
+        title: "Estado del bienestar"
+        period: [1880, 2026]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1868, 2024]
+      period: [1840, 2026]
       episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal, mossadegh_nationalization, opec_founding, soviet_collectivization, german_reunification, iceland_crisis_2008, manhattan_project, physics_20th_century, cold_war_arms_race]
     downloaded_at: 2026-12-11
     status: active
@@ -1832,9 +1840,77 @@ sources:
         title: "Dissolution of the Soviet Union"
         episodes: [cold_war_end]
         period: [1985, 1991]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Marxism/1390152758
+        filename: en-marxism.html
+        title: "Marxism"
+        period: [1840, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Communism/1389249467
+        filename: en-communism.html
+        title: "Communism"
+        period: [1840, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Socialism/1389717769
+        filename: en-socialism.html
+        title: "Socialism"
+        period: [1800, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Social_democracy/1389779542
+        filename: en-social-democracy.html
+        title: "Social democracy"
+        period: [1860, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Anarchism/1387138923
+        filename: en-anarchism.html
+        title: "Anarchism"
+        period: [1840, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Capitalism/1390652561
+        filename: en-capitalism.html
+        title: "Capitalism"
+        period: [1500, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Classical_liberalism/1385824587
+        filename: en-classical-liberalism.html
+        title: "Classical liberalism"
+        period: [1700, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Austrian_school_of_economics/1390371203
+        filename: en-austrian-school-of-economics.html
+        title: "Austrian school of economics"
+        period: [1871, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Keynesian_economics/1386711612
+        filename: en-keynesian-economics.html
+        title: "Keynesian economics"
+        period: [1936, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Monetarism/1389277097
+        filename: en-monetarism.html
+        title: "Monetarism"
+        period: [1950, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Neoliberalism/1389441324
+        filename: en-neoliberalism.html
+        title: "Neoliberalism"
+        period: [1938, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Institutional_economics/1390736481
+        filename: en-institutional-economics.html
+        title: "Institutional economics"
+        period: [1890, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Mercantilism/1389655962
+        filename: en-mercantilism.html
+        title: "Mercantilism"
+        period: [1500, 1800]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Welfare_state/1390927665
+        filename: en-welfare-state.html
+        title: "Welfare state"
+        period: [1880, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Development_economics/1390584582
+        filename: en-development-economics.html
+        title: "Development economics"
+        period: [1945, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Creative_destruction/1389668198
+        filename: en-creative-destruction.html
+        title: "Creative destruction"
+        period: [1942, 2026]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Catholic_social_teaching/1383801275
+        filename: en-catholic-social-teaching.html
+        title: "Catholic social teaching"
+        period: [1891, 2026]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1652, 2025]
+      period: [1500, 2026]
       episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014, mossadegh_nationalization, opec_founding, iran_revolution_1979, gulf_sovereign_funds, turkey_crises, iran_iraq_sanctions, rogernomics, australia_recession_1991, soviet_collectivization, soviet_planning, brezhnev_stagnation, thatcherism, brexit, nordic_model, german_reunification, yugoslavia_economy, iceland_crisis_2008, ireland_celtic_tiger, manhattan_project, civil_nuclear_power, physics_20th_century, ww2_war_economy, cold_war_arms_race, space_race, semiconductor_revolution, internet_arpanet, industrial_revolutions, container_shipping, cold_war_end]
     downloaded_at: 2026-12-11
     status: active
@@ -3461,9 +3537,103 @@ sources:
         author: "Einstein, Albert"
         episodes: [physics_20th_century]
         period: [1905, 1920]
+      - url: https://www.gutenberg.org/cache/epub/61/pg61.txt
+        filename: gutenberg-marx-communist-manifesto-en.txt
+        title: "The Communist Manifesto"
+        author: "Karl Marx y Friedrich Engels"
+        period: [1848, 1991]
+      - url: https://www.gutenberg.org/cache/epub/46423/pg46423.txt
+        filename: gutenberg-marx-critique-political-economy-en.txt
+        title: "A Contribution to the Critique of Political Economy"
+        author: "Karl Marx"
+        period: [1840, 2026]
+      - url: https://www.gutenberg.org/cache/epub/17306/pg17306.txt
+        filename: gutenberg-engels-condition-working-class-en.txt
+        title: "The Condition of the Working-Class in England in 1844"
+        author: "Friedrich Engels"
+        period: [1840, 2026]
+      - url: https://www.gutenberg.org/cache/epub/41405/pg41405.txt
+        filename: gutenberg-luxemburg-accumulation-capital-en.txt
+        title: "The Accumulation of Capital"
+        published: 1913-01-01
+        author: "Rosa Luxemburg"
+        period: [1900, 2026]
+      - url: https://www.gutenberg.org/cache/epub/3300/pg3300.txt
+        filename: gutenberg-smith-wealth-of-nations-en.txt
+        title: "An Inquiry into the Nature and Causes of the Wealth of Nations"
+        author: "Adam Smith"
+        period: [1776, 1900]
+      - url: https://www.gutenberg.org/cache/epub/33310/pg33310.txt
+        filename: gutenberg-ricardo-principles-en.txt
+        title: "On the Principles of Political Economy, and Taxation"
+        author: "David Ricardo"
+        period: [1800, 1900]
+      - url: https://www.gutenberg.org/cache/epub/30107/pg30107.txt
+        filename: gutenberg-mill-principles-political-economy-en.txt
+        title: "Principles of Political Economy"
+        author: "John Stuart Mill"
+        period: [1840, 1900]
+      - url: https://www.gutenberg.org/cache/epub/4239/pg4239.txt
+        filename: gutenberg-malthus-population-en.txt
+        title: "An Essay on the Principle of Population"
+        author: "Thomas Robert Malthus"
+        period: [1798, 1900]
+      - url: https://www.gutenberg.org/cache/epub/20161/pg20161.txt
+        filename: gutenberg-bastiat-sophisms-protectionists-en.txt
+        title: "Sophisms of the Protectionists"
+        author: "Frédéric Bastiat"
+        period: [1815, 1914]
+      - url: https://www.gutenberg.org/cache/epub/65278/pg65278.txt
+        filename: gutenberg-keynes-tract-monetary-reform-en.txt
+        title: "A Tract on Monetary Reform"
+        published: 1923-01-01
+        author: "John Maynard Keynes"
+        period: [1923, 1980]
+      - url: https://www.gutenberg.org/cache/epub/833/pg833.txt
+        filename: gutenberg-veblen-leisure-class-en.txt
+        title: "The Theory of the Leisure Class"
+        author: "Thorstein Veblen"
+        period: [1899, 1950]
+      - url: https://www.gutenberg.org/cache/epub/360/pg360.txt
+        filename: gutenberg-proudhon-what-is-property-en.txt
+        title: "What is Property? An Inquiry into the Principle of Right and of Government"
+        author: "Pierre-Joseph Proudhon"
+        period: [1840, 1900]
+      - url: https://www.gutenberg.org/cache/epub/23428/pg23428.txt
+        filename: gutenberg-kropotkin-conquest-of-bread-en.txt
+        title: "The Conquest of Bread"
+        author: "Piotr Kropotkin"
+        period: [1870, 1939]
+      - url: https://www.gutenberg.org/cache/epub/36568/pg36568.txt
+        filename: gutenberg-bakunin-god-and-state-en.txt
+        title: "God and the State"
+        author: "Mijaíl Bakunin"
+        period: [1860, 1939]
+      - url: https://www.gutenberg.org/cache/epub/13715/pg13715.txt
+        filename: gutenberg-pease-history-fabian-society-en.txt
+        title: "The History of the Fabian Society"
+        published: 1916-01-01
+        author: "Edward R. Pease"
+        period: [1884, 1950]
+      - url: https://www.gutenberg.org/cache/epub/71223/pg71223.txt
+        filename: gutenberg-tawney-religion-rise-capitalism-en.txt
+        title: "Religion and the Rise of Capitalism"
+        published: 1926-01-01
+        author: "R. H. Tawney"
+        period: [1500, 1930]
+      - url: https://www.gutenberg.org/cache/epub/36120/pg36120.txt
+        filename: gutenberg-hume-essays-en.txt
+        title: "Essays, Moral, Political and Literary"
+        author: "David Hume"
+        period: [1600, 1800]
+      - url: https://www.gutenberg.org/cache/epub/67939/pg67939.txt
+        filename: gutenberg-marx-el-capital-resumido-es.txt
+        title: "El capital: resumido y acompañado de un estudio sobre el socialismo científico"
+        author: "Karl Marx (resumen de Gabriel Deville)"
+        period: [1867, 2026]
     license: "Dominio publico (Project Gutenberg)"
     coverage:
-      period: [1905, 1920]
+      period: [1500, 2026]
       episodes: [physics_20th_century]
     downloaded_at: 2026-12-11
     status: active
@@ -3514,3 +3684,149 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Historias oficiales de programas espaciales."
+
+  - id: marxists_archive
+    title: "Textos del Marxists Internet Archive"
+    publisher: "Marxists Internet Archive"
+    kind: document
+    format: html
+    origin: download
+    url: https://www.marxists.org
+    downloads:
+      - url: https://www.marxists.org/espanol/m-e/1840s/48-manif.htm
+        filename: marxists-manifiesto-comunista-es.html
+        title: "Manifiesto del Partido Comunista"
+        author: "Karl Marx y Friedrich Engels"
+        period: [1848, 1991]
+      - url: https://www.marxists.org/archive/marx/works/1865/value-price-profit/ch01.htm
+        filename: marxists-marx-value-price-profit-en.html
+        title: "Value, Price and Profit"
+        author: "Karl Marx"
+        period: [1865, 2026]
+      - url: https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch07.htm
+        filename: marxists-lenin-imperialism-ch07-en.html
+        title: "Imperialism, the Highest Stage of Capitalism, cap. 7: Imperialism as a Special Stage of Capitalism"
+        published: 1916-01-01
+        author: "Vladimir I. Lenin"
+        period: [1916, 1991]
+      - url: https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch01.htm
+        filename: marxists-lenin-imperialism-ch01-en.html
+        title: "Imperialism, the Highest Stage of Capitalism, cap. 1: Concentration of Production and Monopolies"
+        published: 1916-01-01
+        author: "Vladimir I. Lenin"
+        period: [1916, 1991]
+      - url: https://www.marxists.org/archive/lenin/works/1917/staterev/ch01.htm
+        filename: marxists-lenin-state-revolution-ch01-en.html
+        title: "The State and Revolution, cap. 1: Class Society and the State"
+        published: 1917-01-01
+        author: "Vladimir I. Lenin"
+        period: [1917, 1991]
+    license: "Dominio público el texto original; MIA aplica copyleft CC BY-SA a su edición web (ver aviso de cada página)"
+    coverage:
+      period: [1848, 2026]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Obras del pensamiento marxista y socialista. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: clasicos_pensamiento_pdf
+    title: "Textos clásicos del pensamiento económico y social en PDF (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://www.marxists.org/archive/marx/works/download/pdf/Capital-Volume-I.pdf
+        filename: marxists-marx-capital-vol1-en.pdf
+        title: "Capital, Volume I"
+        author: "Karl Marx"
+        period: [1867, 2026]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1867, 2026]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores."
+
+  - id: vatican_documents
+    title: "Encíclicas y documentos de la Santa Sede"
+    publisher: "Santa Sede (vatican.va)"
+    kind: document
+    format: html
+    origin: download
+    url: https://www.vatican.va
+    downloads:
+      - url: https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_15051891_rerum-novarum.html
+        filename: vatican-rerum-novarum-es.html
+        title: "Rerum Novarum"
+        author: "León XIII"
+        period: [1891, 2026]
+      - url: https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_01051991_centesimus-annus.html
+        filename: vatican-centesimus-annus-es.html
+        title: "Centesimus Annus"
+        published: 1991-01-01
+        author: "Juan Pablo II"
+        period: [1891, 2026]
+    license: "Documento pontificio de difusión libre; © Libreria Editrice Vaticana (citar la fuente)"
+    coverage:
+      period: [1891, 2026]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Doctrina social de la Iglesia sobre economía y trabajo. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: mises_institute
+    title: "Textos del Mises Institute"
+    publisher: "Mises Institute"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://mises.org
+    downloads:
+      - url: https://cdn.mises.org/Bureaucracy_3.pdf
+        filename: mises-bureaucracy-en.pdf
+        title: "Bureaucracy"
+        published: 1944-01-01
+        author: "Ludwig von Mises"
+        period: [1871, 2026]
+      - url: https://cdn.mises.org/The%20Anti-Capitalistic%20Mentality_3.pdf
+        filename: mises-anti-capitalistic-mentality-en.pdf
+        title: "The Anti-Capitalistic Mentality"
+        published: 1956-01-01
+        author: "Ludwig von Mises"
+        period: [1871, 2026]
+      - url: https://cdn.mises.org/Economic%20Policy%20Thoughts%20for%20Today%20and%20Tomorrow_3.pdf
+        filename: mises-economic-policy-en.pdf
+        title: "Economic Policy: Thoughts for Today and Tomorrow"
+        published: 1979-01-01
+        author: "Ludwig von Mises"
+        period: [1871, 2026]
+      - url: https://cdn.mises.org/Principles%20of%20Economics_3.pdf
+        filename: mises-menger-principles-economics-en.pdf
+        title: "Principles of Economics"
+        author: "Carl Menger"
+        period: [1871, 2026]
+    license: "Descarga gratuita del Mises Institute; verificar condiciones en mises.org"
+    coverage:
+      period: [1871, 2026]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Textos clásicos de la escuela austriaca. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: clasicos_pensamiento
+    title: "Textos clásicos del pensamiento económico y social (varios)"
+    publisher: "Varios"
+    kind: document
+    format: html
+    origin: download
+    downloads:
+      - url: https://www.sochealth.co.uk/national-health-service/public-health-and-wellbeing/beveridge-report/
+        filename: sochealth-beveridge-report-en.html
+        title: "The Beveridge Report 1942: extracto y contexto"
+        published: 1942-01-01
+        author: "William Beveridge (Social Insurance and Allied Services)"
+        period: [1942, 2026]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1942, 2026]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

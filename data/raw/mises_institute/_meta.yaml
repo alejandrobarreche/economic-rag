@@ -1,0 +1,20 @@
+source_id: mises_institute
+url: https://mises.org
+downloaded_at: '2026-12-11T17:10:09.130952Z'
+files:
+- name: mises-bureaucracy-en.pdf
+  url: https://cdn.mises.org/Bureaucracy_3.pdf
+  sha256: 458211ed5b5ce56584ecfe05b6d8a16a153ecdd71100474acaefc5270fd78a00
+  bytes: 7902569
+- name: mises-anti-capitalistic-mentality-en.pdf
+  url: https://cdn.mises.org/The%20Anti-Capitalistic%20Mentality_3.pdf
+  sha256: d290669eb4814b40a54d99c9ed01381abd566ca82167702fd6e9f8caa8354714
+  bytes: 5772728
+- name: mises-economic-policy-en.pdf
+  url: https://cdn.mises.org/Economic%20Policy%20Thoughts%20for%20Today%20and%20Tomorrow_3.pdf
+  sha256: cc4ec3dbf03a48d8efe06ede1b5ca1a0273581d968ed232ee061d2e2e45d620c
+  bytes: 7599909
+- name: mises-menger-principles-economics-en.pdf
+  url: https://cdn.mises.org/Principles%20of%20Economics_3.pdf
+  sha256: b8f63e6058c2ace37effd4a24f4eebf0ffc131459add2afcb8e2e748d5c16e28
+  bytes: 1949733

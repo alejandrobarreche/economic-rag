@@ -1,0 +1,24 @@
+source_id: marxists_archive
+url: https://www.marxists.org
+downloaded_at: '2026-12-11T17:09:56.436318Z'
+files:
+- name: marxists-manifiesto-comunista-es.html
+  url: https://www.marxists.org/espanol/m-e/1840s/48-manif.htm
+  sha256: e5f817c93b89114315448d3ac1ad2288352d7258fb0fb74ecbf7fd62ea7a366c
+  bytes: 120734
+- name: marxists-marx-value-price-profit-en.html
+  url: https://www.marxists.org/archive/marx/works/1865/value-price-profit/ch01.htm
+  sha256: f45d772d61b593de6387e55ca7ded368376da0e450050192395c257fefd892b6
+  bytes: 49014
+- name: marxists-lenin-imperialism-ch07-en.html
+  url: https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch07.htm
+  sha256: 84e12843132813e8b4c3ed2fccc5328a6f3b9e878bd4b338cd1d37dfa6e32487
+  bytes: 34990
+- name: marxists-lenin-imperialism-ch01-en.html
+  url: https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch01.htm
+  sha256: 35693a563e4d463cf4911465a85c73731849938eea77d8f7ca4e8ead19ccd4c7
+  bytes: 39673
+- name: marxists-lenin-state-revolution-ch01-en.html
+  url: https://www.marxists.org/archive/lenin/works/1917/staterev/ch01.htm
+  sha256: 6c0b5f8d911fe1f93cec71895f95ff0c91a185a561019fb2e955f1a9402ad505
+  bytes: 42258

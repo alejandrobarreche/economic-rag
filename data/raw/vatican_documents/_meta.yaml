@@ -1,0 +1,12 @@
+source_id: vatican_documents
+url: https://www.vatican.va
+downloaded_at: '2026-12-11T17:10:02.982345Z'
+files:
+- name: vatican-rerum-novarum-es.html
+  url: https://www.vatican.va/content/leo-xiii/es/encyclicals/documents/hf_l-xiii_enc_15051891_rerum-novarum.html
+  sha256: c64f11f01b7a28a538f81ff6cc7657851e230cd7391693a60f299518d5cc7e06
+  bytes: 127406
+- name: vatican-centesimus-annus-es.html
+  url: https://www.vatican.va/content/john-paul-ii/es/encyclicals/documents/hf_jp-ii_enc_01051991_centesimus-annus.html
+  sha256: 2f59acf4149f5772923d6d58dde816fffcdb5207a133b42bc70aa24a6efd6019
+  bytes: 253337
