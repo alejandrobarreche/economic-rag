@@ -1,0 +1,20 @@
+source_id: fed_history_crisis
+url: https://www.federalreservehistory.org/essays
+downloaded_at: '2026-12-11T16:05:18.817434Z'
+files:
+- name: fedhistory_crash_1987.html
+  url: https://www.federalreservehistory.org/essays/stock-market-crash-of-1987
+  sha256: dd7e9c64d510d162aca1c1221b45e92b4c3ab1be0cb272f4c14ad0115e200cbd
+  bytes: 42438
+- name: fedhistory_asian_crisis.html
+  url: https://www.federalreservehistory.org/essays/asian-financial-crisis
+  sha256: c37bad22b427a1ba44ca9e2c79125d29fd71b5dd11b50d1a8d6b9e0ebac66edb
+  bytes: 35715
+- name: fedhistory_ltcm.html
+  url: https://www.federalreservehistory.org/essays/ltcm-near-failure
+  sha256: 95fb7af8ac349aa307fc13dcc20a3754caafbdfd46eb571dc5e05e94ebfdf4e7
+  bytes: 36667
+- name: fedhist_glass_steagall_act.html
+  url: https://www.federalreservehistory.org/essays/glass-steagall-act
+  sha256: 45d18e1734febd92e5f7cabd24fa4b2ff3adb46eb9211694faa886264a41a103
+  bytes: 36990

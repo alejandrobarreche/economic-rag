@@ -1,0 +1,12 @@
+source_id: gao_reports
+url: https://www.gao.gov
+downloaded_at: '2026-12-11T16:04:16.428933Z'
+files:
+- name: gao_ggd-99-157_asian_reform.pdf
+  url: https://www.govinfo.gov/content/pkg/GAOREPORTS-GGD-99-157/pdf/GAOREPORTS-GGD-99-157.pdf
+  sha256: df6af8d9fc896cbdf3aa571c93cb3e681be9fd5e41ee2be6681d64c3bef77437
+  bytes: 1610050
+- name: gao_ggd-00-3_ltcm.pdf
+  url: https://www.govinfo.gov/content/pkg/GAOREPORTS-GGD-00-3/pdf/GAOREPORTS-GGD-00-3.pdf
+  sha256: 1abd03bb291ff0a07e772ce989cd4aa08e4af5aad89027e114ee56570a111d6c
+  bytes: 2872503

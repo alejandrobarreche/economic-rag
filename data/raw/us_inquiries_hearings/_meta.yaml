@@ -1,0 +1,24 @@
+source_id: us_inquiries_hearings
+url: https://www.govinfo.gov
+downloaded_at: '2026-12-11T16:08:52.339162Z'
+files:
+- name: senate_enron_board_report_2002.pdf
+  url: https://www.govinfo.gov/content/pkg/CPRT-107SPRT80604/pdf/CPRT-107SPRT80604.pdf
+  sha256: 42434ea3f817b1e0085f39f8c5682d17baf4dadd3a0ec70573999fd0dbad10fd
+  bytes: 519016
+- name: senate_hearing_argentina_108shrg24909.pdf
+  url: https://www.govinfo.gov/content/pkg/CHRG-108shrg24909/pdf/CHRG-108shrg24909.pdf
+  sha256: 6b44867959bfe8b2f6efc6df538faeb1ba797b853cdb41227b409e45ff16f747
+  bytes: 241451
+- name: fcic_report_2011.pdf
+  url: https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf
+  sha256: 4ff588a66237fda69da2e08b162003716a08bce95be2e2fad0ee8c2d2825ae7c
+  bytes: 5595383
+- name: senate_psi_wall_street_crisis_2011.pdf
+  url: https://www.govinfo.gov/content/pkg/GOVPUB-Y4_G74_9-PURL-gpo8060/pdf/GOVPUB-Y4_G74_9-PURL-gpo8060.pdf
+  sha256: 10a5f79bf3097143373c1236b7504b10d60d65cb374895f34be760cd21ae9d12
+  bytes: 5823373
+- name: fraser_pecora_hearings_sensep_2_pt01.pdf
+  url: https://fraser.stlouisfed.org/files/docs/publications/sensep/sensep_2_pt01.pdf
+  sha256: 713f32a2de4eac44544a2f5e590f990081fe762fb6e713d0165a801bc11a2892
+  bytes: 20419085

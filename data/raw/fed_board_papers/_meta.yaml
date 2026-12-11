@@ -1,0 +1,28 @@
+source_id: fed_board_papers
+url: https://www.federalreserve.gov
+downloaded_at: '2026-12-11T16:08:26.301708Z'
+files:
+- name: fed_mpr_feb_1999.pdf
+  url: https://www.federalreserve.gov/boarddocs/hh/1999/february/FullReport.pdf
+  sha256: b96fbc420494ad56a2796c4facb0ba827b0ad8e6dc616a3e5a9f9269562721f4
+  bytes: 258318
+- name: fomc_memo_japan_deflation_2008.pdf
+  url: https://www.federalreserve.gov/monetarypolicy/files/fomc20081212memo03.pdf
+  sha256: b12014adb52460b81e959b36e3879ba4051536728ce55f7d5cdcae1c7066a62e
+  bytes: 961820
+- name: fed_svb_review_2023.pdf
+  url: https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf
+  sha256: 601c32a73e833d3b2a2d6fa5d25a23c56eac85a6fa87558dcd5aa3e30a96f2d6
+  bytes: 4079524
+- name: feds_2023_032_recovery_1933.pdf
+  url: https://www.federalreserve.gov/econres/feds/files/2023032pap.pdf
+  sha256: 2c6b761b653d9c42ad37e97e51941a16b4fb805a5161e753c28a1f1936303739
+  bytes: 2479877
+- name: ifdp481_debt_crisis_lessons_1980s.pdf
+  url: https://www.federalreserve.gov/pubs/ifdp/1994/481/ifdp481.pdf
+  sha256: 057aacf7d8b30487a4fe5b6f239bacc138155e10b5326f8ea8752ba6e28841a4
+  bytes: 474154
+- name: feds_2016_086_earnings_mgmt_investment.pdf
+  url: https://www.federalreserve.gov/econresdata/feds/2016/files/2016086pap.pdf
+  sha256: a8aeed9e6b8ff441450f342533b4b5eab28dcf28055250a6ed1d95eec3555143
+  bytes: 220890
