@@ -1,0 +1,20 @@
+source_id: ec_ecfin_papers
+url: https://economy-finance.ec.europa.eu/publications_en
+downloaded_at: '2026-12-11T16:07:20.630265Z'
+files:
+- name: ec_op103_macroimbalances_spain.pdf
+  url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp103_en.pdf
+  sha256: 9217c852082883d6f5122371bd9d8f47b02063b21845cc388bd6e0b3bd44bc0e
+  bytes: 1255935
+- name: ec_ecp458_spain_boom_bust_model.pdf
+  url: https://ec.europa.eu/economy_finance/publications/economic_paper/2012/pdf/ecp458_en.pdf
+  sha256: b2936048582aa16a04e24154e176e67cde91a629f9ea80b03978ef1fbab047fb
+  bytes: 2091944
+- name: ec_op118_spain_financial_sector_programme.pdf
+  url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp118_en.pdf
+  sha256: c2aca036eaef9109171d87c14dba6dfb3f9ff39345ea10e5e368b2c08ff34afa
+  bytes: 1142584
+- name: ec_op121_spain_first_review.pdf
+  url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp121_en.pdf
+  sha256: e1089d0130dfb25551059f64b73b713f6b0fc0594c21f9fcecf36c3af5539ab1
+  bytes: 1098213

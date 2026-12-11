@@ -1513,3 +1513,217 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Obras completas de Keynes alojadas en Project Gutenberg Australia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: bde_documentos
+    title: "Documentos del Banco de España sobre la economía española"
+    publisher: "Banco de España"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.bde.es
+    downloads:
+      - url: https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf
+        filename: bde_malo_plan_estabilizacion_2019.pdf
+        title: "La contribución del Banco de España al Plan de Estabilización"
+        published: 2019-01-01
+        author: "José Luis Malo de Molina"
+        episodes: [spain_stabilization_1959]
+        period: [1957, 1962]
+      - url: https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/BE-EHE-77.pdf
+        filename: bde_ehe77_supervision_bancaria.pdf
+        title: "Historia de la supervisión bancaria en España (Estudios de Historia Económica n.º 77)"
+        published: 2025-01-01
+        author: "Cuevas, Pons"
+        episodes: [spain_crisis_1977_1985]
+        period: [1977, 1985]
+      - url: https://www.cvce.eu/content/publication/2006/5/24/0eb44415-f7ef-4789-84e9-5f1a26e5f6fd/publishable_es.pdf
+        filename: bde_boletin_1993_01_crisis_sme.pdf
+        title: "Boletín Económico enero 1993, análisis de la crisis del SME y la peseta (copia CVCE)"
+        published: 1993-01-01
+        author: "Banco de España"
+        episodes: [ems_crisis_1992_1993]
+        period: [1992, 1993]
+      - url: https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/Anteriores99/Fic/infcon.pdf
+        filename: bde_informe_convergencia_1998.pdf
+        title: "Informe sobre la convergencia (marzo 1998)"
+        published: 1998-01-01
+        author: "Banco de España"
+        episodes: [globalization_euro]
+        period: [1993, 1998]
+      - url: https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/12/Informe_Estabilidad_Financiera_Abril_2012.pdf
+        filename: bde_estabilidad_financiera_2012_04.pdf
+        title: "Informe de Estabilidad Financiera, abril 2012"
+        published: 2012-01-01
+        author: "Banco de España"
+        episodes: [euro_debt_crisis]
+        period: [2011, 2012]
+      - url: https://www.bde.es/f/webbde/Secciones/Publicaciones/PublicacionesAnuales/MemoriaSupervisionBancaria/12/MBS2012.pdf
+        filename: bde_memoria_supervision_2012.pdf
+        title: "Memoria de la Supervisión Bancaria en España 2012"
+        published: 2013-01-01
+        author: "Banco de España"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+      - url: https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/Articulos%20Prensa/220223art-hdc.pdf
+        filename: bde_hdc_articulo_2022_02.pdf
+        title: "El repunte de la inflación: un fenómeno más intenso y persistente de lo inicialmente previsto"
+        published: 2022-01-01
+        author: "Pablo Hernández de Cos"
+        episodes: [inflation_2022]
+        period: [2021, 2022]
+    license: "Uso con cita de la fuente (Banco de España)"
+    coverage:
+      period: [1957, 2022]
+      episodes: [spain_stabilization_1959, spain_crisis_1977_1985, ems_crisis_1992_1993, globalization_euro, euro_debt_crisis, inflation_2022]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Informes de estabilidad financiera, memorias de supervisión y estudios históricos. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: ec_ecfin_papers
+    title: "Documentos de la DG ECFIN de la Comisión Europea sobre España"
+    publisher: "Comisión Europea, DG ECFIN"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://economy-finance.ec.europa.eu/publications_en
+    downloads:
+      - url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp103_en.pdf
+        filename: ec_op103_macroimbalances_spain.pdf
+        title: "Macroeconomic imbalances - Spain (European Economy Occasional Papers 103)"
+        published: 2012-01-01
+        author: "European Commission"
+        episodes: [gfc_2008]
+        period: [1997, 2012]
+      - url: https://ec.europa.eu/economy_finance/publications/economic_paper/2012/pdf/ecp458_en.pdf
+        filename: ec_ecp458_spain_boom_bust_model.pdf
+        title: "Economic Papers 458 (modelo del auge y caída en España)"
+        published: 2012-01-01
+        author: "European Commission"
+        episodes: [gfc_2008]
+        period: [1999, 2012]
+      - url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp118_en.pdf
+        filename: ec_op118_spain_financial_sector_programme.pdf
+        title: "The Financial Sector Adjustment Programme for Spain (Occasional Papers 118)"
+        published: 2012-01-01
+        author: "European Commission"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+      - url: https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp121_en.pdf
+        filename: ec_op121_spain_first_review.pdf
+        title: "The Financial Sector Adjustment Programme for Spain, First Review (Occasional Papers 121)"
+        published: 2012-01-01
+        author: "European Commission"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+    license: "CC BY 4.0 / reutilización con cita"
+    coverage:
+      period: [1997, 2012]
+      episodes: [gfc_2008, euro_debt_crisis]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Desequilibrios macroeconómicos y programa de ajuste del sector financiero español. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: ecb_publications
+    title: "Publicaciones del Banco Central Europeo"
+    publisher: "Banco Central Europeo"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.ecb.europa.eu/pub
+    downloads:
+      - url: https://www.ecb.europa.eu/pub/pdf/annrep/ar1998es.pdf
+        filename: bce_informe_anual_1998.pdf
+        title: "Informe Anual 1998"
+        published: 1999-01-01
+        author: "BCE"
+        episodes: [globalization_euro]
+        period: [1998, 1999]
+      - url: https://www.ecb.europa.eu/pub/pdf/mobu/mb201209en.pdf
+        filename: bce_monthly_bulletin_2012_09.pdf
+        title: "ECB Monthly Bulletin, September 2012"
+        published: 2012-01-01
+        author: "ECB"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+      - url: https://www.ecb.europa.eu/pub/pdf/mobu/mb201210en.pdf
+        filename: bce_monthly_bulletin_2012_10.pdf
+        title: "ECB Monthly Bulletin, October 2012"
+        published: 2012-01-01
+        author: "ECB"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+      - url: https://www.ecb.europa.eu/pub/pdf/other/mb201212_focus02.en.pdf
+        filename: bce_mb201212_focus02.pdf
+        title: "ECB Monthly Bulletin December 2012, economic and monetary developments (extracto)"
+        published: 2012-01-01
+        author: "ECB"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+      - url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp139.pdf
+        filename: ecb_wp139_currency_crises_contagion.pdf
+        title: "On Currency Crises and Contagion"
+        published: 2001-01-01
+        author: "Marcel Fratzscher"
+        episodes: [asian_crisis_1997]
+        period: [1997, 1998]
+      - url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1178.pdf
+        filename: ecb_wp1178_monetary_policy_housing_booms.pdf
+        title: "Monetary Policy, Housing Booms and Financial (Im)balances"
+        published: 2010-01-01
+        episodes: [dotcom_enron]
+        period: [2000, 2008]
+      - url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2431~aab2650200.en.pdf
+        filename: ecb_wp2431_basir_covid.pdf
+        title: "ECB-BASIR: a primer on the macroeconomics of the pandemic"
+        published: 2020-01-01
+        author: "Angelini et al."
+        episodes: [covid19]
+        period: [2020, 2021]
+      - url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp3201~a02cfaf2e8.en.pdf
+        filename: ecb_wp3201_pandemic_inflation_euro_area.pdf
+        title: "Pandemic-era inflation dynamics in the euro area"
+        published: 2025-01-01
+        episodes: [inflation_2022]
+        period: [2021, 2023]
+    license: "Reutilización con cita de la fuente (BCE)"
+    coverage:
+      period: [1997, 2023]
+      episodes: [globalization_euro, euro_debt_crisis, asian_crisis_1997, dotcom_enron, covid19, inflation_2022]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Boletines mensuales de 2012, informe anual de 1998 y documentos de trabajo sobre crisis monetarias, vivienda e inflación. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_espana
+    title: "Estudios sobre la economía española (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://dialnet.unirioja.es/descarga/articulo/8270282.pdf
+        filename: benitez_crisis_reconversion_industrial_2018.pdf
+        title: "Artículo sobre la crisis de los 70-80 y las políticas de reconversión industrial (Revista Economía)"
+        published: 2018-01-01
+        author: "Luis Benítez Moreno"
+        episodes: [spain_crisis_1977_1985]
+        period: [1973, 1990]
+      - url: https://ddd.uab.cat/pub/rubrica/rubrica_a2024v13n26/rubrica_a2024v13n26p43.pdf
+        filename: rubrica_adhesion_cee_banca_2024.pdf
+        title: "Artículo sobre la adhesión a la CEE desde el sector bancario (Rubrica Contemporánea)"
+        published: 2024-01-01
+        episodes: [globalization_euro]
+        period: [1985, 1986]
+      - url: https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_CIE/229art14.pdf
+        filename: funcas_carbo_memorando_banca.pdf
+        title: "La aplicación del Memorando de Entendimiento para la banca española"
+        published: 2012-01-01
+        author: "Santiago Carbó Valverde"
+        episodes: [euro_debt_crisis]
+        period: [2012, 2012]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1973, 2012]
+      episodes: [spain_crisis_1977_1985, globalization_euro, euro_debt_crisis]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Artículos sueltos sobre la reconversión industrial, la adhesión a la CEE y el memorando de 2012. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

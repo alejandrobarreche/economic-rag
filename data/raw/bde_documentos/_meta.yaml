@@ -1,0 +1,32 @@
+source_id: bde_documentos
+url: https://www.bde.es
+downloaded_at: '2026-12-11T16:07:42.494745Z'
+files:
+- name: bde_malo_plan_estabilizacion_2019.pdf
+  url: https://www.bde.es/f/webbde/INF/MenuHorizontal/SobreElBanco/Conferencias/2019/MALO.pdf
+  sha256: a76f418baed1127d5f9acc8ba75a4d156d6bdcb595b407c1c06f6af75f48a7e0
+  bytes: 176081
+- name: bde_ehe77_supervision_bancaria.pdf
+  url: https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/BE-EHE-77.pdf
+  sha256: ae81a3acc71ebb2e23996e0a016c22fd576cb1cc69a5ff9eb469f1ec36fe994c
+  bytes: 1625796
+- name: bde_boletin_1993_01_crisis_sme.pdf
+  url: https://www.cvce.eu/content/publication/2006/5/24/0eb44415-f7ef-4789-84e9-5f1a26e5f6fd/publishable_es.pdf
+  sha256: 8d7493f58be596a71d51f9e6b4f8845629392cb70a929d914eb51c2b26f2eef7
+  bytes: 1665576
+- name: bde_informe_convergencia_1998.pdf
+  url: https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/BoletinEconomico/Anteriores99/Fic/infcon.pdf
+  sha256: 695aeb34aebdfd01eaba5ab76736d3658cd7575955ca541a6e2bc3bfe861d968
+  bytes: 217326
+- name: bde_estabilidad_financiera_2012_04.pdf
+  url: https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/12/Informe_Estabilidad_Financiera_Abril_2012.pdf
+  sha256: 0c25540fd359dcefde8629c90607c06b01dcb212130556140e9be1a9223075c3
+  bytes: 718100
+- name: bde_memoria_supervision_2012.pdf
+  url: https://www.bde.es/f/webbde/Secciones/Publicaciones/PublicacionesAnuales/MemoriaSupervisionBancaria/12/MBS2012.pdf
+  sha256: ca2f72fc24b09e8c3db55273336c5605ae36ac111e4f919dd236fb5da8c3470f
+  bytes: 2444427
+- name: bde_hdc_articulo_2022_02.pdf
+  url: https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/Articulos%20Prensa/220223art-hdc.pdf
+  sha256: bc4b86638b43a5b0da8199254a5545fd1bae53bc720124ecbb3e7430b794d2e5
+  bytes: 317548

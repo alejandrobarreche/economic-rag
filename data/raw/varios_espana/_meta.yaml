@@ -1,0 +1,16 @@
+source_id: varios_espana
+url: null
+downloaded_at: '2026-12-11T16:08:57.478332Z'
+files:
+- name: benitez_crisis_reconversion_industrial_2018.pdf
+  url: https://dialnet.unirioja.es/descarga/articulo/8270282.pdf
+  sha256: b97e1459289435cc5c33fe335f53bb030bb561dc26758d3f75091ead88eb3957
+  bytes: 278151
+- name: rubrica_adhesion_cee_banca_2024.pdf
+  url: https://ddd.uab.cat/pub/rubrica/rubrica_a2024v13n26/rubrica_a2024v13n26p43.pdf
+  sha256: 047a6a34089afee5e502c50ca36c1bf3df280120017041b9f10479d9ba66d0bd
+  bytes: 431142
+- name: funcas_carbo_memorando_banca.pdf
+  url: https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_CIE/229art14.pdf
+  sha256: adf6135f1acee3aae3c23da1bfe39c96b55257cd1c8c6748f2346ab131f07a76
+  bytes: 286791

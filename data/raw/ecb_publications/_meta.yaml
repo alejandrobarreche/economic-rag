@@ -1,0 +1,36 @@
+source_id: ecb_publications
+url: https://www.ecb.europa.eu/pub
+downloaded_at: '2026-12-11T16:07:31.171871Z'
+files:
+- name: bce_informe_anual_1998.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/annrep/ar1998es.pdf
+  sha256: 2d81dfcd186c99feecec610e803da5f0e01d5961863fa27204610333ca9b4ec1
+  bytes: 1355219
+- name: bce_monthly_bulletin_2012_09.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/mobu/mb201209en.pdf
+  sha256: fe538ce0c5fb4e9a5c29d887bc38275a8d56764f9cb8845a1944d6d54d11c701
+  bytes: 4473394
+- name: bce_monthly_bulletin_2012_10.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/mobu/mb201210en.pdf
+  sha256: 16ca9b1d3f044fd4574023a177018d8863ef735c774051ac5982090ac3745745
+  bytes: 3182724
+- name: bce_mb201212_focus02.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/other/mb201212_focus02.en.pdf
+  sha256: 3521a89f281ac2025fde64525f2e66bb076ad92db5a3b78c0675a53f0e1afe03
+  bytes: 580338
+- name: ecb_wp139_currency_crises_contagion.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp139.pdf
+  sha256: 4be7a323e7e403572a7f9e13af2d7fd84203a56fb723d0a6ac72863e58ecd09a
+  bytes: 408827
+- name: ecb_wp1178_monetary_policy_housing_booms.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1178.pdf
+  sha256: f48877fe545194db8408dfacbfdff68f8390efe77e589d360990fb3bf2d532d9
+  bytes: 1477134
+- name: ecb_wp2431_basir_covid.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2431~aab2650200.en.pdf
+  sha256: 78e18e07ae33e25de8f6324ed541530698e04a421cd774e87b75d27247be14db
+  bytes: 845660
+- name: ecb_wp3201_pandemic_inflation_euro_area.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp3201~a02cfaf2e8.en.pdf
+  sha256: a9b2ef591a39637e0b2c377f40f5bd8a1eb329d227c8904403d6e53a508577bf
+  bytes: 1643949
