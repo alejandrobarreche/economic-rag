@@ -1,0 +1,12 @@
+source_id: problemas_desarrollo_unam
+url: https://probdes.iiec.unam.mx
+downloaded_at: '2026-12-11T17:08:07.962148Z'
+files:
+- name: mexico_ruiz_tlcan_20_anos.pdf
+  url: https://probdes.iiec.unam.mx/index.php/pde/article/download/47186/42461/127394
+  sha256: 8c463ef23a6cf971bbf39dbd8df517dedc7dbad8497d63f7881c117341a0caa4
+  bytes: 669224
+- name: brasil_endeudamiento_externo_milagro.pdf
+  url: https://probdes.iiec.unam.mx/index.php/pde/article/download/35564/32380/85354
+  sha256: 7f13d69b5728a1863331a1c452774602774acaba3e52772927e04b5e8747a147
+  bytes: 1488853

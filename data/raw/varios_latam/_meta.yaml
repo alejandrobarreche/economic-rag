@@ -1,0 +1,44 @@
+source_id: varios_latam
+url: null
+downloaded_at: '2026-12-11T17:07:40.274625Z'
+files:
+- name: mexico_musacchio_tequila_crisis.pdf
+  url: https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content
+  sha256: 38e57c718dd3db740ccad02aebe1d77ce8bbf7689afd8180b72d543ae40aea19
+  bytes: 380799
+- name: ecuador_afd_dolarizacion_20_anos.pdf
+  url: https://bolivia.afd.fr/sites/default/files/2020-12-12-16-02/AFD-MacroDev_INT-Dollarisation-N31-ESP-BAT_WEB.pdf
+  sha256: 0a9ff8d827fbe46b2ae4ca8203996c439cc5f435a7182ebf8d9b107b49c0be16
+  bytes: 826095
+- name: ecuador_fes_dolarizacion_pobreza.pdf
+  url: https://ecuador.fes.de/fileadmin/user_upload/pdf/078%20DOLPOB2004_0418.pdf
+  sha256: 040e23a27fb7e237444763c720394a80b711e3cc32bdfa29224ef7e3030ce5b8
+  bytes: 1324215
+- name: panama_bid_invest_canal_economia.pdf
+  url: https://idbinvest.org/en/download/23958
+  sha256: 1cd16d049eca7825d38a106956ce80cbb96e80aaea30df7fb35aa6ee6559c2a1
+  bytes: 1400413
+- name: venezuela_colapso_economico_historico.pdf
+  url: https://revistas.usal.es/index.php/1130-2887/article/download/alh.21992/22645
+  sha256: ef72263d7a6329a4613fdc65d33fc14833477ca96c2a9c12066394c2d0aabac9
+  bytes: 648640
+- name: costa_rica_viales_enclave_bananero.pdf
+  url: https://journals.iai.spk-berlin.de/index.php/iberoamericana/article/download/922/604
+  sha256: 48dc5b515c19f533b45406f4c90dbf999fe56b593b0599aeebd6eee1d2aae2f4
+  bytes: 109868
+- name: panama_arosemena_united_fruit_chiriqui.pdf
+  url: https://revistas.uca.edu.sv/index.php/eca/article/download/9903/10244/24733
+  sha256: 2735aa546dc011b654784789421ae397c7e0be7857d76a00aa6eac1a7a4aab3a
+  bytes: 1148719
+- name: cepal_pinto_evolucion_pensamiento.pdf
+  url: https://www.redalyc.org/journal/313/31362659008/31362659008.pdf
+  sha256: 03afaa9766ec77eca1a52c465d1ea254fb6f1157e63ecc2d66c772c2b176ad63
+  bytes: 228096
+- name: mexico_expropiacion_petrolera_discurso.pdf
+  url: https://www.scielo.org.mx/pdf/ehmcm/n52/0185-2620-ehmcm-52-00088.pdf
+  sha256: b6b26d528984716ab4fab395b0257a6a7b860dd82b721b16c55caa4e5f04d5e9
+  bytes: 1861363
+- name: chile_fundamentos_economicos_unidad_popular.pdf
+  url: https://www.redalyc.org/pdf/650/65027760011.pdf
+  sha256: 3b4be9d92e103a40086750ac0f7b4b12656edb4c1405712b9e9227e156ffeda1
+  bytes: 94035

@@ -831,10 +831,105 @@ sources:
         title: "Genocidio de Ruanda"
         episodes: [rwanda_post_genocide]
         period: [1994, 2000]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Revoluci%C3%B3n_mexicana/176651603
+        filename: wp_es_mexico_revolution_176651603.html
+        title: "Revolución mexicana"
+        episodes: [mexico_revolution_agrarian]
+        period: [1910, 1920]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Expropiaci%C3%B3n_del_petr%C3%B3leo_en_M%C3%A9xico/176594035
+        filename: wp_es_mexico_oil_expropriation_1938_176594035.html
+        title: "Expropiación del petróleo en México"
+        episodes: [mexico_oil_expropriation_1938]
+        period: [1900, 1940]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Tratado_de_Libre_Comercio_de_Am%C3%A9rica_del_Norte/175839813
+        filename: wp_es_nafta_175839813.html
+        title: "Tratado de Libre Comercio de América del Norte"
+        episodes: [nafta]
+        period: [1994, 2020]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Peronismo/176536339
+        filename: wp_es_argentina_peronism_176536339.html
+        title: "Peronismo"
+        episodes: [argentina_peronism]
+        period: [1946, 1955]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Milagro_econ%C3%B3mico_brasile%C3%B1o/170968662
+        filename: wp_es_brazil_miracle_170968662.html
+        title: "Milagro económico brasileño"
+        episodes: [brazil_miracle]
+        period: [1968, 1973]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Plan_Real/171821215
+        filename: wp_es_brazil_plan_real_1994_171821215.html
+        title: "Plan Real"
+        episodes: [brazil_plan_real_1994]
+        period: [1994, 1999]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Chicago_Boys/173850248
+        filename: wp_es_chile_chicago_boys_173850248.html
+        title: "Chicago Boys"
+        episodes: [chile_pinochet_chicago_boys]
+        period: [1973, 1990]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Gobierno_de_Salvador_Allende/176580340
+        filename: wp_es_chile_allende_176580340.html
+        title: "Gobierno de Salvador Allende"
+        episodes: [chile_allende]
+        period: [1970, 1973]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Dictadura_militar_(Chile)/175723581
+        filename: wp_es_chile_pinochet_175723581.html
+        title: "Dictadura militar (Chile)"
+        episodes: [chile_pinochet_chicago_boys]
+        period: [1973, 1990]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Per%C3%ADodo_especial/173987262
+        filename: wp_es_cuba_special_period_173987262.html
+        title: "Período especial"
+        episodes: [cuba_revolution]
+        period: [1990, 2000]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Primer_gobierno_de_Alan_Garc%C3%ADa/175833838
+        filename: wp_es_peru_hyperinflation_175833838.html
+        title: "Primer gobierno de Alan García"
+        episodes: [latam_hyperinflations]
+        period: [1985, 1990]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Hiperinflaci%C3%B3n_en_Venezuela/176658292
+        filename: wp_es_venezuela_hyperinflation_176658292.html
+        title: "Hiperinflación en Venezuela"
+        episodes: [venezuela_collapse]
+        period: [2016, 2021]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_econ%C3%B3mica_en_Ecuador_de_1998-1999/173391829
+        filename: wp_es_ecuador_crisis_dollarization_173391829.html
+        title: "Crisis económica en Ecuador de 1998-1999"
+        episodes: [ecuador_crisis_dollarization]
+        period: [1998, 2000]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Revoluci%C3%B3n_boliviana_de_1952/175648880
+        filename: wp_es_bolivia_1952_revolution_175648880.html
+        title: "Revolución boliviana de 1952"
+        episodes: [bolivia_1952_revolution]
+        period: [1952, 1964]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Comisi%C3%B3n_Econ%C3%B3mica_para_Am%C3%A9rica_Latina_y_el_Caribe/175716943
+        filename: wp_es_cepal_prebisch_175716943.html
+        title: "Comisión Económica para América Latina y el Caribe"
+        episodes: [latam_isi_cepal]
+        period: [1948, 2000]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Industrializaci%C3%B3n_por_sustituci%C3%B3n_de_importaciones/175395791
+        filename: wp_es_latam_isi_175395791.html
+        title: "Industrialización por sustitución de importaciones"
+        episodes: [latam_isi_cepal]
+        period: [1930, 1980]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Mercosur/176603209
+        filename: wp_es_mercosur_176603209.html
+        title: "Mercosur"
+        episodes: [mercosur]
+        period: [1991, 2020]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/United_Fruit_Company/176579654
+        filename: wp_es_united_fruit_176579654.html
+        title: "United Fruit Company"
+        episodes: [united_fruit]
+        period: [1899, 1970]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Canal_de_Panam%C3%A1/176287378
+        filename: wp_es_panama_canal_176287378.html
+        title: "Canal de Panamá"
+        episodes: [panama_canal]
+        period: [1904, 2016]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1868, 2024]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide, mexico_revolution_agrarian, mexico_oil_expropriation_1938, nafta, argentina_peronism, brazil_miracle, brazil_plan_real_1994, chile_pinochet_chicago_boys, chile_allende, cuba_revolution, latam_hyperinflations, venezuela_collapse, ecuador_crisis_dollarization, bolivia_1952_revolution, latam_isi_cepal, mercosur, united_fruit, panama_canal]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1382,10 +1477,35 @@ sources:
         title: "Kwame Nkrumah"
         episodes: [decolonization_africa]
         period: [1957, 1966]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Land_reform_in_Mexico/1384098170
+        filename: wp_en_mexico_agrarian_reform_1384098170.html
+        title: "Land reform in Mexico"
+        episodes: [mexico_revolution_agrarian]
+        period: [1915, 1992]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Mexican_peso_crisis/1390219769
+        filename: wp_en_mexico_tequila_1994_1390219769.html
+        title: "Mexican peso crisis"
+        episodes: [mexico_tequila_1994]
+        period: [1994, 1995]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Convertibility_plan/1356299028
+        filename: wp_en_argentina_convertibility_1356299028.html
+        title: "Convertibility plan"
+        episodes: [argentina_2001]
+        period: [1991, 2002]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Cuban_Revolution/1389966844
+        filename: wp_en_cuba_revolution_1389966844.html
+        title: "Cuban Revolution"
+        episodes: [cuba_revolution]
+        period: [1953, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2000s_commodities_boom/1390697591
+        filename: wp_en_commodity_boom_2003_2014_1390697591.html
+        title: "2000s commodities boom"
+        episodes: [commodity_boom_2003_2014]
+        period: [2003, 2014]
     license: "CC BY-SA 4.0"
     coverage:
       period: [1652, 2025]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china, mexico_revolution_agrarian, mexico_tequila_1994, cuba_revolution, commodity_boom_2003_2014]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -2200,10 +2320,15 @@ sources:
         author: "Ball, Leigh, Mishra"
         episodes: [inflation_2022]
         period: [2020, 2022]
+      - url: https://www.brookings.edu/wp-content/uploads/2016/06/bdp114.pdf
+        filename: mexico_brookings_crisis_1994.pdf
+        title: "Crisis de México 1994: devaluación y crisis financiera"
+        episodes: [mexico_tequila_1994]
+        period: [1994, 1995]
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1990, 2022]
-      episodes: [asian_crisis_1997, gfc_2008, euro_debt_crisis, inflation_2022]
+      episodes: [asian_crisis_1997, gfc_2008, euro_debt_crisis, inflation_2022, mexico_tequila_1994]
     downloaded_at: 2026-12-11
     status: active
     notes: "Incluye artículos de Brookings Papers on Economic Activity. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
@@ -2512,3 +2637,216 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: iisec_bolivia
+    title: "Documentos del IISEC sobre la economía de Bolivia"
+    publisher: "IISEC, Universidad Católica Boliviana"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://iisec.ucb.edu.bo
+    downloads:
+      - url: https://iisec.ucb.edu.bo/assets_iisec/publicacion/Estabilizacion_y_Nueva_Politica__Economica_en_Bolivia.pdf
+        filename: bolivia_morales_estabilizacion_1986.pdf
+        title: "Estabilización y nueva política económica en Bolivia"
+        published: 1986-01-01
+        author: "Juan Antonio Morales"
+        episodes: [latam_hyperinflations]
+        period: [1982, 1986]
+      - url: https://iisec.ucb.edu.bo/assets_iisec/publicacion/Ajuste_macroeconomico_y_reformas_estructurales_en_Bolivia_1985_-_1994.pdf
+        filename: bolivia_morales_ajuste_1985_1994.pdf
+        title: "Ajuste macroeconómico y reformas estructurales en Bolivia, 1985-1994"
+        published: 1994-01-01
+        author: "Juan Antonio Morales"
+        episodes: [latam_hyperinflations]
+        period: [1985, 1994]
+    license: "Acceso abierto"
+    coverage:
+      period: [1982, 1994]
+      episodes: [latam_hyperinflations]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Estudios sobre la hiperinflación y las reformas de Bolivia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: ipea_brasil
+    title: "Textos del IPEA sobre Brasil y Perú"
+    publisher: "IPEA"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.ipea.gov.br
+    downloads:
+      - url: https://repositorio.ipea.gov.br/bitstream/11058/13872/1/plano_real_uma_segunda_avaliacao.pdf
+        filename: brasil_ipea_plano_real_avaliacao.pdf
+        title: "Plano Real: uma segunda avaliação"
+        published: 1996-01-01
+        episodes: [brazil_plan_real_1994]
+        period: [1994, 1996]
+      - url: https://repositorio.ipea.gov.br/bitstream/11058/13275/1/el_ajuste_estabilizador_en_el_peru_1990_1992.pdf
+        filename: peru_ajuste_estabilizador_1990_1992.pdf
+        title: "El ajuste estabilizador en el Perú 1990-1992"
+        episodes: [latam_hyperinflations]
+        period: [1990, 1992]
+    license: "Acceso abierto"
+    coverage:
+      period: [1990, 1996]
+      episodes: [brazil_plan_real_1994, latam_hyperinflations]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Textos para discusión del Instituto de Pesquisa Econômica Aplicada. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_latam_html
+    title: "Documentos web sobre América Latina de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: html
+    origin: download
+    downloads:
+      - url: https://www.banxico.org.mx/elib/hbm/19/6.html
+        filename: mexico_banxico_despegue_frustrado.html
+        title: "El despegue que se frustró (Historia del Banco de México, Tomo XIX)"
+        author: "Banco de México"
+        episodes: [mexico_tequila_1994]
+        period: [1988, 1994]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1988, 1994]
+      episodes: [mexico_tequila_1994]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores."
+
+  - id: varios_latam
+    title: "Documentos sobre América Latina de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://dash.harvard.edu/server/api/core/bitstreams/7312037c-a566-6bd4-e053-0100007fdf3b/content
+        filename: mexico_musacchio_tequila_crisis.pdf
+        title: "The Tequila Crisis (1994-1995)"
+        published: 2012-01-01
+        author: "Aldo Musacchio"
+        episodes: [mexico_tequila_1994]
+        period: [1994, 1997]
+      - url: https://bolivia.afd.fr/sites/default/files/2020-12-12-16-02/AFD-MacroDev_INT-Dollarisation-N31-ESP-BAT_WEB.pdf
+        filename: ecuador_afd_dolarizacion_20_anos.pdf
+        title: "Dolarización en Ecuador: balance a 20 años"
+        published: 2020-01-01
+        episodes: [ecuador_crisis_dollarization]
+        period: [2000, 2020]
+      - url: https://ecuador.fes.de/fileadmin/user_upload/pdf/078%20DOLPOB2004_0418.pdf
+        filename: ecuador_fes_dolarizacion_pobreza.pdf
+        title: "Dolarización y pobreza en Ecuador"
+        published: 2004-01-01
+        author: "Larrea"
+        episodes: [ecuador_crisis_dollarization]
+        period: [2000, 2004]
+      - url: https://idbinvest.org/en/download/23958
+        filename: panama_bid_invest_canal_economia.pdf
+        title: "Contribución del Canal de Panamá a la economía panameña"
+        published: 2024-01-01
+        episodes: [panama_canal]
+        period: [1999, 2024]
+      - url: https://revistas.usal.es/index.php/1130-2887/article/download/alh.21992/22645
+        filename: venezuela_colapso_economico_historico.pdf
+        title: "Colapso económico de Venezuela en perspectiva histórica"
+        published: 2020-01-01
+        episodes: [venezuela_collapse]
+        period: [1950, 2018]
+      - url: https://journals.iai.spk-berlin.de/index.php/iberoamericana/article/download/922/604
+        filename: costa_rica_viales_enclave_bananero.pdf
+        title: "Revisión del concepto de enclave: el Caribe costarricense 1870-1950"
+        author: "Viales Hurtado"
+        episodes: [united_fruit]
+        period: [1870, 1950]
+      - url: https://revistas.uca.edu.sv/index.php/eca/article/download/9903/10244/24733
+        filename: panama_arosemena_united_fruit_chiriqui.pdf
+        title: "United Fruit Company en Panamá: Chiriquí Land Company"
+        author: "Arosemena"
+        episodes: [united_fruit]
+        period: [1899, 1980]
+      - url: https://www.redalyc.org/journal/313/31362659008/31362659008.pdf
+        filename: cepal_pinto_evolucion_pensamiento.pdf
+        title: "Evolución del pensamiento de la CEPAL y la ISI"
+        published: 2019-01-01
+        author: "Pinto"
+        episodes: [latam_isi_cepal]
+        period: [1948, 2019]
+      - url: https://www.scielo.org.mx/pdf/ehmcm/n52/0185-2620-ehmcm-52-00088.pdf
+        filename: mexico_expropiacion_petrolera_discurso.pdf
+        title: "Expropiación petrolera de 1938: discurso patriótico y propaganda"
+        published: 2016-01-01
+        author: "González Salinas"
+        episodes: [mexico_oil_expropriation_1938]
+        period: [1938, 1940]
+      - url: https://www.redalyc.org/pdf/650/65027760011.pdf
+        filename: chile_fundamentos_economicos_unidad_popular.pdf
+        title: "Los fundamentos económicos del programa de gobierno de la Unidad Popular"
+        published: 2005-01-01
+        episodes: [chile_allende]
+        period: [1970, 1973]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1870, 2024]
+      episodes: [mexico_tequila_1994, ecuador_crisis_dollarization, panama_canal, venezuela_collapse, united_fruit, latam_isi_cepal, mexico_oil_expropriation_1938, chile_allende]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: redalyc_papers
+    title: "Artículos de Redalyc sobre América Latina"
+    publisher: "Redalyc"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.redalyc.org
+    downloads:
+      - url: https://www.redalyc.org/pdf/5723/572363595001.pdf
+        filename: argentina_beker_escude_convertibilidad.pdf
+        title: "Origen, funcionamiento y final de la Convertibilidad argentina (caja de conversión)"
+        author: "Beker y Escudé"
+        episodes: [argentina_2001]
+        period: [1991, 2001]
+      - url: https://www.redalyc.org/pdf/324/32414668002.pdf
+        filename: latam_ocampo_boom_materias_primas.pdf
+        title: "El auge reciente de materias primas en América Latina"
+        author: "José Antonio Ocampo"
+        episodes: [commodity_boom_2003_2014]
+        period: [2003, 2012]
+    license: "Acceso abierto"
+    coverage:
+      period: [1991, 2012]
+      episodes: [argentina_2001, commodity_boom_2003_2014]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Artículos de revistas iberoamericanas de acceso abierto."
+
+  - id: problemas_desarrollo_unam
+    title: "Artículos de Problemas del Desarrollo (UNAM)"
+    publisher: "Problemas del Desarrollo, UNAM"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://probdes.iiec.unam.mx
+    downloads:
+      - url: https://probdes.iiec.unam.mx/index.php/pde/article/download/47186/42461/127394
+        filename: mexico_ruiz_tlcan_20_anos.pdf
+        title: "TLCAN, veinte años después"
+        published: 2015-01-01
+        author: "Clemente Ruiz"
+        episodes: [nafta]
+        period: [1994, 2014]
+      - url: https://probdes.iiec.unam.mx/index.php/pde/article/download/35564/32380/85354
+        filename: brasil_endeudamiento_externo_milagro.pdf
+        title: "Endeudamiento externo brasileño en el milagro económico"
+        episodes: [brazil_miracle]
+        period: [1968, 1982]
+    license: "Acceso abierto"
+    coverage:
+      period: [1968, 2014]
+      episodes: [nafta, brazil_miracle]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Artículos de la revista del Instituto de Investigaciones Económicas de la UNAM. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

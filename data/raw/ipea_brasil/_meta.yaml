@@ -1,0 +1,12 @@
+source_id: ipea_brasil
+url: https://www.ipea.gov.br
+downloaded_at: '2026-12-11T17:07:51.482641Z'
+files:
+- name: brasil_ipea_plano_real_avaliacao.pdf
+  url: https://repositorio.ipea.gov.br/bitstream/11058/13872/1/plano_real_uma_segunda_avaliacao.pdf
+  sha256: da5f43861a92b4052e1117a9e973278f03ab5c3b2d11d6c8f2125c3df182842d
+  bytes: 3180614
+- name: peru_ajuste_estabilizador_1990_1992.pdf
+  url: https://repositorio.ipea.gov.br/bitstream/11058/13275/1/el_ajuste_estabilizador_en_el_peru_1990_1992.pdf
+  sha256: 8bfdf7301d607d02da84d5122444dd07ee13819114cab8549b02d8027e656c93
+  bytes: 2908779

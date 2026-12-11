@@ -1,6 +1,6 @@
 source_id: brookings_papers
 url: https://www.brookings.edu
-downloaded_at: '2026-12-11T16:07:48.978420Z'
+downloaded_at: '2026-12-11T17:06:22.217653Z'
 files:
 - name: radelet_sachs_east_asian_crisis_bpea.pdf
   url: https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_radelet_sachs_cooper_bosworth.pdf
@@ -22,3 +22,19 @@ files:
   url: https://www.brookings.edu/wp-content/uploads/2022/09/BPEA-FA22_WEB_Ball_Leigh_Mishra_updated.pdf
   sha256: 740ca8f3374c8a86f7afa696b1b08ddf64537b2db0b51febd01f1a63b1bdce81
   bytes: 2300514
+- name: mexico_brookings_crisis_1994.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2016/06/bdp114.pdf
+  sha256: 13cf292cc8ac7d82ac103aab24e44479f6116c0dc862f53a0c2e11487c0b1127
+  bytes: 45939
+- name: lessons-from-a-collapse-of-a-financial-system-iceland.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2017/09/3_benediktsdottiretal.pdf
+  sha256: de8e7f959cc99c9fafe07bf80e7e4ffe4d81ae20031c8c9ba9c835d5cac73651
+  bytes: 2262773
+- name: the-rise-the-fall-and-the-resurrection-of-iceland.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2018/02/benediktsdottirtextfa17bpea.pdf
+  sha256: 299615f6b111fca968e834c37a5dab85d2a8906a48a37e6c64f99b1d6aab4cf6
+  bytes: 1172003
+- name: creating-a-market-economy-in-eastern-europe-the-case-of-pola.pdf
+  url: https://www.brookings.edu/wp-content/uploads/1990/01/1990a_bpea_lipton_sachs_fischer_kornai.pdf
+  sha256: 2046435297332ead385f04add0dfd9bef3be40621d7052d4193746283369f4ad
+  bytes: 7209520

@@ -1,0 +1,12 @@
+source_id: iisec_bolivia
+url: https://iisec.ucb.edu.bo
+downloaded_at: '2026-12-11T17:07:14.970397Z'
+files:
+- name: bolivia_morales_estabilizacion_1986.pdf
+  url: https://iisec.ucb.edu.bo/assets_iisec/publicacion/Estabilizacion_y_Nueva_Politica__Economica_en_Bolivia.pdf
+  sha256: f42d5d91a3f607481fe65704dee38d96ba508e93efc5bae64dc8f4d40a9d7455
+  bytes: 356859
+- name: bolivia_morales_ajuste_1985_1994.pdf
+  url: https://iisec.ucb.edu.bo/assets_iisec/publicacion/Ajuste_macroeconomico_y_reformas_estructurales_en_Bolivia_1985_-_1994.pdf
+  sha256: ae2f3976657ba1d9d3b854b8bb7c9e2cef22c4b49d992fa90b6267fafa8e639b
+  bytes: 404752

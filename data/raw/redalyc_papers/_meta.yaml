@@ -1,0 +1,12 @@
+source_id: redalyc_papers
+url: https://www.redalyc.org
+downloaded_at: '2026-12-11T17:08:00.599348Z'
+files:
+- name: argentina_beker_escude_convertibilidad.pdf
+  url: https://www.redalyc.org/pdf/5723/572363595001.pdf
+  sha256: c2e2357d2b15104d5164639da47f73eb0e82bb1676912ffcc6ed51a155235ec2
+  bytes: 872391
+- name: latam_ocampo_boom_materias_primas.pdf
+  url: https://www.redalyc.org/pdf/324/32414668002.pdf
+  sha256: 50f37ab3efbea65b759f8bca3acb8305f01972996bd076ba6afd7f156122db3f
+  bytes: 355146
