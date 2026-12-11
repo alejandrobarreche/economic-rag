@@ -597,3 +597,470 @@ sources:
       En español, 46 páginas: criterios del 9 de octubre y acuerdo del 27 de octubre de 1977.
       Respuesta española a la crisis del petróleo y la inflación. Copia de la Fundación
       Transición Española; la edición de la Biblioteca Cervantes bloquea las descargas automáticas.
+
+  - id: wikipedia_es
+    title: "Wikipedia en español, artículos de historia económica"
+    publisher: "Wikimedia Foundation"
+    kind: document
+    format: html
+    origin: download
+    url: https://es.wikipedia.org
+    downloads:
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Patr%C3%B3n_oro/171395378
+        filename: es-patron-oro.html
+        title: "Patrón oro"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1900, 1939]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Rep%C3%BAblica_de_Weimar/176616283
+        filename: es-republica-de-weimar.html
+        title: "República de Weimar"
+        episodes: [weimar_hyperinflation]
+        period: [1921, 1924]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Gran_Depresi%C3%B3n/176024185
+        filename: es-gran-depresion.html
+        title: "Gran Depresión"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/New_Deal/173554368
+        filename: es-new-deal.html
+        title: "New Deal"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Gran_Depresi%C3%B3n_en_Argentina/173103460
+        filename: es-gran-depresion-en-argentina.html
+        title: "Gran Depresión en Argentina"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Acuerdos_de_Bretton_Woods/176204104
+        filename: es-acuerdos-de-bretton-woods.html
+        title: "Acuerdos de Bretton Woods"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Milagro_econ%C3%B3mico_alem%C3%A1n/173025469
+        filename: es-milagro-economico-aleman.html
+        title: "Milagro económico alemán"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Edad_de_oro_del_capitalismo/174459228
+        filename: es-edad-de-oro-del-capitalismo.html
+        title: "Edad de oro del capitalismo"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Plan_Marshall/176242158
+        filename: es-plan-marshall.html
+        title: "Plan Marshall"
+        episodes: [marshall_plan]
+        period: [1947, 1952]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_del_petr%C3%B3leo_de_1973/175405345
+        filename: es-crisis-del-petroleo-de-1973.html
+        title: "Crisis del petróleo de 1973"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Estanflaci%C3%B3n/175405347
+        filename: es-estanflacion.html
+        title: "Estanflación"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Consenso_de_Washington/176560487
+        filename: es-consenso-de-washington.html
+        title: "Consenso de Washington"
+        episodes: [latam_debt_crisis]
+        period: [1982, 1990]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/D%C3%A9cada_perdida_%28Jap%C3%B3n%29/176136734
+        filename: es-decada-perdida-japon.html
+        title: "Década perdida (Japón)"
+        episodes: [japan_lost_decade]
+        period: [1991, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Econom%C3%ADa_de_Jap%C3%B3n/176022321
+        filename: es-economia-de-japon.html
+        title: "Economía de Japón"
+        episodes: [japan_lost_decade]
+        period: [1991, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Econom%C3%ADa_de_Rusia/176261996
+        filename: es-economia-de-rusia.html
+        title: "Economía de Rusia"
+        episodes: [post_soviet_transition]
+        period: [1990, 2000]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Reforma_econ%C3%B3mica_china/175743201
+        filename: es-reforma-economica-china.html
+        title: "Reforma económica china"
+        episodes: [china_reform]
+        period: [1978, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Econom%C3%ADa_de_la_Rep%C3%BAblica_Popular_China/176389077
+        filename: es-economia-de-la-republica-popular-china.html
+        title: "Economía de la República Popular China"
+        episodes: [china_reform]
+        period: [1978, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_financiera_asi%C3%A1tica/175566658
+        filename: es-crisis-financiera-asiatica.html
+        title: "Crisis financiera asiática"
+        episodes: [asian_crisis_1997]
+        period: [1997, 1998]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Burbuja_puntocom/175413670
+        filename: es-burbuja-puntocom.html
+        title: "Burbuja puntocom"
+        episodes: [dotcom_enron]
+        period: [1995, 2004]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Enron/176157686
+        filename: es-enron.html
+        title: "Enron"
+        episodes: [dotcom_enron]
+        period: [1995, 2004]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_de_diciembre_de_2001_en_Argentina/176326430
+        filename: es-crisis-de-diciembre-de-2001-en-argentina.html
+        title: "Crisis de diciembre de 2001 en Argentina"
+        episodes: [argentina_2001]
+        period: [1998, 2002]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Corralito/176238197
+        filename: es-corralito.html
+        title: "Corralito"
+        episodes: [argentina_2001]
+        period: [1998, 2002]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_financiera_de_2007-2008/175566666
+        filename: es-crisis-financiera-de-2007-2008.html
+        title: "Crisis financiera de 2007-2008"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Quiebra_de_Lehman_Brothers/176551347
+        filename: es-quiebra-de-lehman-brothers.html
+        title: "Quiebra de Lehman Brothers"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_del_euro/176692643
+        filename: es-crisis-del-euro.html
+        title: "Crisis del euro"
+        episodes: [euro_debt_crisis]
+        period: [2009, 2015]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Plan_de_Estabilizaci%C3%B3n_de_1959/167155351
+        filename: es-plan-de-estabilizacion-de-1959.html
+        title: "Plan de Estabilización de 1959"
+        episodes: [spain_stabilization_1959]
+        period: [1959, 1975]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Milagro_econ%C3%B3mico_espa%C3%B1ol/175609969
+        filename: es-milagro-economico-espanol.html
+        title: "Milagro económico español"
+        episodes: [spain_stabilization_1959]
+        period: [1959, 1975]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Econom%C3%ADa_de_Espa%C3%B1a_durante_el_per%C3%ADodo_de_autarqu%C3%ADa/176559316
+        filename: es-economia-de-espana-durante-el-periodo-de-autarquia.html
+        title: "Economía de España durante el período de autarquía"
+        episodes: [spain_stabilization_1959]
+        period: [1959, 1975]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Burbuja_inmobiliaria_en_Espa%C3%B1a/174987791
+        filename: es-burbuja-inmobiliaria-en-espana.html
+        title: "Burbuja inmobiliaria en España"
+        episodes: [spain_housing_bubble]
+        period: [1997, 2014]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Impacto_socioecon%C3%B3mico_de_la_pandemia_de_COVID-19/171883421
+        filename: es-impacto-socioeconomico-de-la-pandemia-de-covid-19.html
+        title: "Impacto socioeconómico de la pandemia de COVID-19"
+        episodes: [covid19]
+        period: [2020, 2022]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Recesi%C3%B3n_por_la_pandemia_de_COVID-19/165316565
+        filename: es-recesion-por-la-pandemia-de-covid-19.html
+        title: "Recesión por la pandemia de COVID-19"
+        episodes: [covid19]
+        period: [2020, 2022]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Globalizaci%C3%B3n/176571631
+        filename: es-globalizacion.html
+        title: "Globalización"
+        episodes: [globalization_euro]
+        period: [1990, 2008]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Euro/176546450
+        filename: es-euro.html
+        title: "Euro"
+        episodes: [globalization_euro]
+        period: [1990, 2008]
+    license: "CC BY-SA 4.0"
+    coverage:
+      period: [1900, 2022]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
+
+  - id: wikipedia_en
+    title: "Wikipedia in English, economic history articles"
+    publisher: "Wikimedia Foundation"
+    kind: document
+    format: html
+    origin: download
+    url: https://en.wikipedia.org
+    downloads:
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Gold_standard/1388632463
+        filename: en-gold-standard.html
+        title: "Gold standard"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1900, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Hyperinflation_in_the_Weimar_Republic/1390265472
+        filename: en-hyperinflation-in-the-weimar-republic.html
+        title: "Hyperinflation in the Weimar Republic"
+        episodes: [weimar_hyperinflation]
+        period: [1921, 1924]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Great_Depression/1390646784
+        filename: en-great-depression.html
+        title: "Great Depression"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/New_Deal/1390729964
+        filename: en-new-deal.html
+        title: "New Deal"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Smoot%E2%80%93Hawley_Tariff_Act/1389980144
+        filename: en-smoothawley-tariff-act.html
+        title: "Smoot–Hawley Tariff Act"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Wall_Street_crash_of_1929/1390248792
+        filename: en-wall-street-crash-of-1929.html
+        title: "Wall Street crash of 1929"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Great_Depression_in_the_United_Kingdom/1335225252
+        filename: en-great-depression-in-the-united-kingdom.html
+        title: "Great Depression in the United Kingdom"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Great_Depression_in_Latin_America/1383151943
+        filename: en-great-depression-in-latin-america.html
+        title: "Great Depression in Latin America"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Causes_of_the_Great_Depression/1386109300
+        filename: en-causes-of-the-great-depression.html
+        title: "Causes of the Great Depression"
+        episodes: [great_depression]
+        period: [1929, 1939]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Bretton_Woods_system/1379208281
+        filename: en-bretton-woods-system.html
+        title: "Bretton Woods system"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Nixon_shock/1386363628
+        filename: en-nixon-shock.html
+        title: "Nixon shock"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Japanese_economic_miracle/1380385619
+        filename: en-japanese-economic-miracle.html
+        title: "Japanese economic miracle"
+        episodes: [bretton_woods_postwar]
+        period: [1944, 1971]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Marshall_Plan/1389967861
+        filename: en-marshall-plan.html
+        title: "Marshall Plan"
+        episodes: [marshall_plan]
+        period: [1947, 1952]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1973_oil_crisis/1389311779
+        filename: en-1973-oil-crisis.html
+        title: "1973 oil crisis"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1979_oil_crisis/1386565368
+        filename: en-1979-oil-crisis.html
+        title: "1979 oil crisis"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Paul_Volcker/1389529566
+        filename: en-paul-volcker.html
+        title: "Paul Volcker"
+        episodes: [oil_crises_stagflation]
+        period: [1973, 1982]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Latin_American_debt_crisis/1356110819
+        filename: en-latin-american-debt-crisis.html
+        title: "Latin American debt crisis"
+        episodes: [latam_debt_crisis]
+        period: [1982, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Washington_Consensus/1385572116
+        filename: en-washington-consensus.html
+        title: "Washington Consensus"
+        episodes: [latam_debt_crisis]
+        period: [1982, 1990]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Black_Monday_%281987%29/1380906864
+        filename: en-black-monday-1987.html
+        title: "Black Monday (1987)"
+        episodes: [black_monday_1987]
+        period: [1987, 1987]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Japanese_asset_price_bubble/1368230272
+        filename: en-japanese-asset-price-bubble.html
+        title: "Japanese asset price bubble"
+        episodes: [japan_lost_decade]
+        period: [1991, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Shock_therapy_%28economics%29/1389642342
+        filename: en-shock-therapy-economics.html
+        title: "Shock therapy (economics)"
+        episodes: [post_soviet_transition]
+        period: [1990, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_the_Russian_Federation/1387115637
+        filename: en-economic-history-of-the-russian-federation.html
+        title: "Economic history of the Russian Federation"
+        episodes: [post_soviet_transition]
+        period: [1990, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Balcerowicz_Plan/1385839322
+        filename: en-balcerowicz-plan.html
+        title: "Balcerowicz Plan"
+        episodes: [post_soviet_transition]
+        period: [1990, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Reform_and_opening_up/1389556002
+        filename: en-reform-and-opening-up.html
+        title: "Reform and opening up"
+        episodes: [china_reform]
+        period: [1978, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_China_%281949%E2%80%93present%29/1388922743
+        filename: en-economic-history-of-china-1949present.html
+        title: "Economic history of China (1949–present)"
+        episodes: [china_reform]
+        period: [1978, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Black_Wednesday/1383922276
+        filename: en-black-wednesday.html
+        title: "Black Wednesday"
+        episodes: [ems_crisis_1992_1993]
+        period: [1992, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/European_Exchange_Rate_Mechanism/1375921393
+        filename: en-european-exchange-rate-mechanism.html
+        title: "European Exchange Rate Mechanism"
+        episodes: [ems_crisis_1992_1993]
+        period: [1992, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Maastricht_Treaty/1386137988
+        filename: en-maastricht-treaty.html
+        title: "Maastricht Treaty"
+        episodes: [ems_crisis_1992_1993]
+        period: [1992, 1993]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1997_Asian_financial_crisis/1388177834
+        filename: en-1997-asian-financial-crisis.html
+        title: "1997 Asian financial crisis"
+        episodes: [asian_crisis_1997]
+        period: [1997, 1998]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1998_Russian_financial_crisis/1390586179
+        filename: en-1998-russian-financial-crisis.html
+        title: "1998 Russian financial crisis"
+        episodes: [russia_ltcm_1998]
+        period: [1998, 1998]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Long-Term_Capital_Management/1390386689
+        filename: en-long-term-capital-management.html
+        title: "Long-Term Capital Management"
+        episodes: [russia_ltcm_1998]
+        period: [1998, 1998]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Dot-com_bubble/1389915186
+        filename: en-dot-com-bubble.html
+        title: "Dot-com bubble"
+        episodes: [dotcom_enron]
+        period: [1995, 2004]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Enron_scandal/1390110569
+        filename: en-enron-scandal.html
+        title: "Enron scandal"
+        episodes: [dotcom_enron]
+        period: [1995, 2004]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Sarbanes%E2%80%93Oxley_Act/1389627392
+        filename: en-sarbanesoxley-act.html
+        title: "Sarbanes–Oxley Act"
+        episodes: [dotcom_enron]
+        period: [1995, 2004]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1998%E2%80%932002_Argentine_great_depression/1383645694
+        filename: en-19982002-argentine-great-depression.html
+        title: "1998–2002 Argentine great depression"
+        episodes: [argentina_2001]
+        period: [1998, 2002]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2008_financial_crisis/1390281456
+        filename: en-2008-financial-crisis.html
+        title: "2008 financial crisis"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Subprime_mortgage_crisis/1389628498
+        filename: en-subprime-mortgage-crisis.html
+        title: "Subprime mortgage crisis"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Lehman_Brothers/1390616881
+        filename: en-lehman-brothers.html
+        title: "Lehman Brothers"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Dodd%E2%80%93Frank_Act/1389620200
+        filename: en-doddfrank-act.html
+        title: "Dodd–Frank Act"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Causes_of_the_Great_Recession/1389618976
+        filename: en-causes-of-the-great-recession.html
+        title: "Causes of the Great Recession"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Eurozone_crisis/1388900458
+        filename: en-eurozone-crisis.html
+        title: "Eurozone crisis"
+        episodes: [euro_debt_crisis]
+        period: [2009, 2015]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Greek_government-debt_crisis/1388468510
+        filename: en-greek-government-debt-crisis.html
+        title: "Greek government-debt crisis"
+        episodes: [euro_debt_crisis]
+        period: [2009, 2015]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/European_Stability_Mechanism/1388838176
+        filename: en-european-stability-mechanism.html
+        title: "European Stability Mechanism"
+        episodes: [euro_debt_crisis]
+        period: [2009, 2015]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Post-2008_Irish_economic_downturn/1388349286
+        filename: en-post-2008-irish-economic-downturn.html
+        title: "Post-2008 Irish economic downturn"
+        episodes: [euro_debt_crisis]
+        period: [2009, 2015]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Spanish_transition_to_democracy/1390919882
+        filename: en-spanish-transition-to-democracy.html
+        title: "Spanish transition to democracy"
+        episodes: [spain_crisis_1977_1985]
+        period: [1977, 1982]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2008%E2%80%932014_Spanish_financial_crisis/1369438954
+        filename: en-20082014-spanish-financial-crisis.html
+        title: "2008–2014 Spanish financial crisis"
+        episodes: [spain_housing_bubble]
+        period: [1997, 2014]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Spanish_property_bubble/1386124290
+        filename: en-spanish-property-bubble.html
+        title: "Spanish property bubble"
+        episodes: [spain_housing_bubble]
+        period: [1997, 2014]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_impact_of_the_COVID-19_pandemic/1390365950
+        filename: en-economic-impact-of-the-covid-19-pandemic.html
+        title: "Economic impact of the COVID-19 pandemic"
+        episodes: [covid19]
+        period: [2020, 2022]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/COVID-19_recession/1388121028
+        filename: en-covid-19-recession.html
+        title: "COVID-19 recession"
+        episodes: [covid19]
+        period: [2020, 2022]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2021%E2%80%932023_inflation_surge/1387286522
+        filename: en-20212023-inflation-surge.html
+        title: "2021–2023 inflation surge"
+        episodes: [inflation_2022]
+        period: [2021, 2023]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2020s_energy_crisis/1390107241
+        filename: en-2020s-energy-crisis.html
+        title: "2020s energy crisis"
+        episodes: [inflation_2022]
+        period: [2021, 2023]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_consequences_of_the_Russo-Ukrainian_war_%282022%E2%80%93present%29/1389909879
+        filename: en-economic-consequences-of-the-russo-ukrainian-war-2022present.html
+        title: "Economic consequences of the Russo-Ukrainian war (2022–present)"
+        episodes: [inflation_2022]
+        period: [2021, 2023]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Collapse_of_Silicon_Valley_Bank/1389598526
+        filename: en-collapse-of-silicon-valley-bank.html
+        title: "Collapse of Silicon Valley Bank"
+        episodes: [svb_2023]
+        period: [2023, 2023]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2023_United_States_banking_crisis/1387444014
+        filename: en-2023-united-states-banking-crisis.html
+        title: "2023 United States banking crisis"
+        episodes: [svb_2023]
+        period: [2023, 2023]
+    license: "CC BY-SA 4.0"
+    coverage:
+      period: [1900, 2023]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
