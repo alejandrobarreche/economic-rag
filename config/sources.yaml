@@ -1727,3 +1727,218 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos sueltos sobre la reconversión industrial, la adhesión a la CEE y el memorando de 2012. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: brookings_papers
+    title: "Brookings: papers sobre crisis financieras e inflación"
+    publisher: "Brookings Institution"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.brookings.edu
+    downloads:
+      - url: https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_radelet_sachs_cooper_bosworth.pdf
+        filename: radelet_sachs_east_asian_crisis_bpea.pdf
+        title: "The East Asian Financial Crisis: Diagnosis, Remedies, Prospects"
+        published: 1998-01-01
+        author: "Steven Radelet, Jeffrey D. Sachs"
+        episodes: [asian_crisis_1997]
+        period: [1990, 1998]
+      - url: https://www.brookings.edu/wp-content/uploads/2016/06/11_origins_crisis_baily_litan.Pdf
+        filename: baily_litan_origins_financial_crisis.pdf
+        title: "The Origins of the Financial Crisis"
+        published: 2008-01-01
+        author: "Baily, Litan, Johnson"
+        episodes: [gfc_2008]
+        period: [2002, 2008]
+      - url: https://www.brookings.edu/wp-content/uploads/2016/06/0414_financial_crisis_bosworth.pdf
+        filename: bosworth_flaaen_financial_crisis.pdf
+        title: "America's Financial Disaster (origins review)"
+        published: 2009-01-01
+        author: "Bosworth, Flaaen"
+        episodes: [gfc_2008]
+        period: [2002, 2009]
+      - url: https://www.brookings.edu/wp-content/uploads/2012/03/2012a_Shambaugh.pdf
+        filename: shambaugh_euros_three_crises.pdf
+        title: "The Euro's Three Crises"
+        published: 2012-01-01
+        author: "Jay C. Shambaugh"
+        episodes: [euro_debt_crisis]
+        period: [2008, 2012]
+      - url: https://www.brookings.edu/wp-content/uploads/2022/09/BPEA-FA22_WEB_Ball_Leigh_Mishra_updated.pdf
+        filename: ball_leigh_mishra_us_inflation_covid_bpea.pdf
+        title: "Understanding U.S. Inflation During the COVID Era"
+        published: 2022-01-01
+        author: "Ball, Leigh, Mishra"
+        episodes: [inflation_2022]
+        period: [2020, 2022]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1990, 2022]
+      episodes: [asian_crisis_1997, gfc_2008, euro_debt_crisis, inflation_2022]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Incluye artículos de Brookings Papers on Economic Activity. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: piie_papers
+    title: "Peterson Institute for International Economics, documentos de trabajo"
+    publisher: "Peterson Institute for International Economics"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.piie.com
+    downloads:
+      - url: https://www.graduateinstitute.ch/sites/internet/files/2020-10/Truman_Lessons%20from%20the%201980s_D-DebtCon-Paper.pdf
+        filename: truman_lessons_1980s_debt.pdf
+        title: "Lessons from the 1980s for sovereign debt relief (draft)"
+        published: 2020-01-01
+        author: "Edwin M. Truman"
+        episodes: [latam_debt_crisis]
+        period: [1982, 1989]
+      - url: https://www.piie.com/sites/default/files/publications/wp/wp13-9.pdf
+        filename: piie_wp13_9_asian_european_crises.pdf
+        title: "Asian and European Financial Crises Compared"
+        published: 2013-01-01
+        episodes: [asian_crisis_1997]
+        period: [1997, 2012]
+      - url: https://www.piie.com/sites/default/files/2024-12/wp24-22.pdf
+        filename: piie_wp24_22_fiscal_policy_inflation.pdf
+        title: "Fiscal policy and the pandemic-era surge in US inflation: Lessons for the future"
+        published: 2024-01-01
+        episodes: [inflation_2022]
+        period: [2020, 2023]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1982, 2023]
+      episodes: [latam_debt_crisis, asian_crisis_1997, inflation_2022]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Crisis asiática y europea, deuda de los años ochenta e inflación tras la pandemia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: fed_regional_papers
+    title: "Documentos de los bancos de la Reserva Federal (Richmond, San Francisco, Nueva York, Dallas)"
+    publisher: "Bancos de la Reserva Federal"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.richmondfed.org/research
+    downloads:
+      - url: https://www.richmondfed.org/~/media/richmondfedorg/publications/research/economic_quarterly/2002/winter/pdf/hetzel.pdf
+        filename: richmondfed_hetzel_german_monetary_history.pdf
+        title: "German Monetary History in the First Half of the Twentieth Century"
+        published: 2002-01-01
+        author: "Robert L. Hetzel"
+        episodes: [weimar_hyperinflation]
+        period: [1914, 1948]
+      - url: https://fraser.stlouisfed.org/files/docs/historical/frbdal/workingpapers/frbdal_gwp_204.pdf
+        filename: frbdal_gwp_204.pdf
+        title: "Dallas Fed Globalization and Monetary Policy Institute Working Paper 204"
+        published: 2014-01-01
+        episodes: [great_depression]
+        period: [1929, 1933]
+      - url: https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/goodfriend/JME-2005.pdf
+        filename: richmondfed_goodfriend_king_volcker.pdf
+        title: "The Incredible Volcker Disinflation"
+        published: 2005-01-01
+        author: "Marvin Goodfriend, Robert G. King"
+        episodes: [oil_crises_stagflation]
+        period: [1979, 1983]
+      - url: https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/goodfriend/EQ-1993.pdf
+        filename: richmondfed_goodfriend_inflation_scare.pdf
+        title: "Interest Rate Policy and the Inflation Scare Problem: 1979-1992"
+        published: 1993-01-01
+        author: "Marvin Goodfriend"
+        episodes: [oil_crises_stagflation]
+        period: [1979, 1992]
+      - url: https://www.richmondfed.org/-/media/richmondfedorg/publications/research/working_papers/2013/pdf/wp13-18.pdf
+        filename: richmondfed_wp13_18_commitment_currency.pdf
+        title: "The Benefits of Commitment to a Currency"
+        published: 2013-01-01
+        episodes: [gold_standard_ww1_interwar]
+        period: [1870, 1939]
+      - url: https://bfi.uchicago.edu/wp-content/uploads/2019/03/BFIMFR_WP_FinalChapter.pdf
+        filename: bfi_latam_monetary_fiscal_history.pdf
+        title: "Monetary and fiscal history of Latin America (final chapter/lessons)"
+        published: 2019-01-01
+        author: "Esquivel, Kehoe, Nicolini"
+        episodes: [latam_debt_crisis]
+        period: [1960, 2017]
+      - url: https://www.richmondfed.org/-/media/richmondfedorg/publications/research/econ_focus/2005/summer/pdf/cover_story.pdf
+        filename: richmond_sox_lights_out.pdf
+        title: "Lights Out: Three Years After the Sarbanes-Oxley Act"
+        published: 2005-01-01
+        episodes: [dotcom_enron]
+        period: [2001, 2005]
+      - url: https://www.richmondfed.org/-/media/richmondfedorg/publications/research/econ_focus/2012/q1/pdf/opinion.pdf
+        filename: richmond_sox_10_years.pdf
+        title: "Reflections on Sarbanes-Oxley 10 Years Later"
+        published: 2012-01-01
+        episodes: [dotcom_enron]
+        period: [2002, 2012]
+      - url: https://www.frbsf.org/economic-research/files/el2016-27.pdf
+        filename: frbsf_el2016_27_bubbles_credit.pdf
+        title: "Bubbles, Credit, and Their Consequences"
+        published: 2016-01-01
+        episodes: [dotcom_enron]
+        period: [1995, 2008]
+      - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr382.pdf
+        filename: nyfed_sr382_shadow_banking_system.pdf
+        title: "The Shadow Banking System"
+        published: 2009-01-01
+        author: "Pozsar et al."
+        episodes: [gfc_2008]
+        period: [2007, 2009]
+      - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr458.pdf
+        filename: nyfed_sr458_shadow_banking.pdf
+        title: "Shadow Banking"
+        published: 2010-01-01
+        author: "Pozsar, Adrian, Ashcraft, Boesky"
+        episodes: [gfc_2008]
+        period: [2007, 2010]
+      - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr580.pdf
+        filename: nyfed_sr580_shadow_banking_review.pdf
+        title: "Shadow Banking: A Review of the Literature"
+        published: 2012-01-01
+        episodes: [gfc_2008]
+        period: [2007, 2012]
+      - url: https://www.frbsf.org/wp-content/uploads/wp2022-19.pdf
+        filename: frbsf_wp2022_19_covid_productivity.pdf
+        title: "The Impact of COVID on Productivity and Potential Output"
+        published: 2022-01-01
+        author: "Fernald, Li"
+        episodes: [covid19]
+        period: [2020, 2022]
+      - url: https://www.frbsf.org/wp-content/uploads/wp2020-18.pdf
+        filename: frbsf_wp2020_18_unemployment_pandemic.pdf
+        title: "Unemployment paths in a pandemic economy"
+        published: 2020-01-01
+        author: "Petrosky-Nadeau, Valletta"
+        episodes: [covid19]
+        period: [2020, 2021]
+      - url: https://www.frbsf.org/wp-content/uploads/wp2022-18.pdf
+        filename: shapiro_frbsf_wp2022_18_inflation_decomposition.pdf
+        title: "Decomposing Supply and Demand Driven Inflation"
+        published: 2022-01-01
+        author: "Adam Hale Shapiro"
+        episodes: [inflation_2022]
+        period: [2020, 2022]
+      - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1008.pdf
+        filename: nyfed_sr1008_supply_chain_inflation.pdf
+        title: "Global Supply Chain Pressures, International Trade, and Inflation"
+        published: 2022-01-01
+        author: "Di Giovanni et al."
+        episodes: [inflation_2022]
+        period: [2020, 2022]
+      - url: https://www.frbsf.org/wp-content/uploads/wp2023-02.pdf
+        filename: frbsf_wp2023_02_fiscal_inflation_covid.pdf
+        title: "Fiscal Policy Design and Inflation: The COVID-19 Pandemic Experience"
+        published: 2023-01-01
+        author: "Hale, Leer, Nechio"
+        episodes: [inflation_2022]
+        period: [2020, 2022]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1870, 2022]
+      episodes: [weimar_hyperinflation, great_depression, oil_crises_stagflation, gold_standard_ww1_interwar, latam_debt_crisis, dotcom_enron, gfc_2008, covid19, inflation_2022]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos de trabajo, informes del personal y Economic Letters. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

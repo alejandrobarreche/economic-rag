@@ -1,0 +1,16 @@
+source_id: piie_papers
+url: https://www.piie.com
+downloaded_at: '2026-12-11T16:07:53.590771Z'
+files:
+- name: truman_lessons_1980s_debt.pdf
+  url: https://www.graduateinstitute.ch/sites/internet/files/2020-10/Truman_Lessons%20from%20the%201980s_D-DebtCon-Paper.pdf
+  sha256: 6f977112760dd7f5d1c62cfb45d1deb11066e54ebf6a7b066bce12e7eb873276
+  bytes: 432134
+- name: piie_wp13_9_asian_european_crises.pdf
+  url: https://www.piie.com/sites/default/files/publications/wp/wp13-9.pdf
+  sha256: 92aa0a7ea32566cdd7f2f57bf1d8c3dacb1a1b00527a6fceac84b676dec23a0b
+  bytes: 221904
+- name: piie_wp24_22_fiscal_policy_inflation.pdf
+  url: https://www.piie.com/sites/default/files/2024-12/wp24-22.pdf
+  sha256: ce5a594363dafe2031841b4b0d798f3b62013e377045c7b58932477d421068a3
+  bytes: 949213

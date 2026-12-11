@@ -1,0 +1,24 @@
+source_id: brookings_papers
+url: https://www.brookings.edu
+downloaded_at: '2026-12-11T16:07:48.978420Z'
+files:
+- name: radelet_sachs_east_asian_crisis_bpea.pdf
+  url: https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_radelet_sachs_cooper_bosworth.pdf
+  sha256: 6941dd9dbba06e62b2c98777a31bc8fba542fd065ef85bf26748dfc6a6a09f98
+  bytes: 7950419
+- name: baily_litan_origins_financial_crisis.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2016/06/11_origins_crisis_baily_litan.Pdf
+  sha256: a0a56af46ca8a1c93ebcceaab6e255345e65fd076482946f8aeeceb779d0a540
+  bytes: 973182
+- name: bosworth_flaaen_financial_crisis.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2016/06/0414_financial_crisis_bosworth.pdf
+  sha256: 12df6c64f882888e0b6a3f8f65e0b84ee7a437f618697f1802bb16d434623d77
+  bytes: 178123
+- name: shambaugh_euros_three_crises.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2012/03/2012a_Shambaugh.pdf
+  sha256: d6411c0ce0314be6ff61eaf2ae2e9f799b039f63f229bdd4060c7251b5702ce5
+  bytes: 2356294
+- name: ball_leigh_mishra_us_inflation_covid_bpea.pdf
+  url: https://www.brookings.edu/wp-content/uploads/2022/09/BPEA-FA22_WEB_Ball_Leigh_Mishra_updated.pdf
+  sha256: 740ca8f3374c8a86f7afa696b1b08ddf64537b2db0b51febd01f1a63b1bdce81
+  bytes: 2300514
