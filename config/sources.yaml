@@ -781,10 +781,60 @@ sources:
         title: "Restauración Meiji"
         episodes: [japan_meiji_modernization]
         period: [1868, 1912]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Estado_Libre_del_Congo/176248210
+        filename: wp_es_congo_free_state_176248210.html
+        title: "Estado Libre del Congo"
+        episodes: [scramble_for_africa]
+        period: [1885, 1908]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Reparto_de_%C3%81frica/175825316
+        filename: wp_es_scramble_for_africa_175825316.html
+        title: "Reparto de África"
+        episodes: [scramble_for_africa]
+        period: [1881, 1914]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Apartheid/176504974
+        filename: wp_es_apartheid_176504974.html
+        title: "Apartheid"
+        episodes: [south_africa_apartheid]
+        period: [1948, 1994]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Descolonizaci%C3%B3n_de_%C3%81frica/176096599
+        filename: wp_es_decolonization_176096599.html
+        title: "Descolonización de África"
+        episodes: [decolonization_africa]
+        period: [1945, 1975]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Franco_CFA/176441988
+        filename: wp_es_cfa_franc_devaluation_176441988.html
+        title: "Franco CFA"
+        episodes: [cfa_franc_devaluation]
+        period: [1945, 2024]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Hiperinflaci%C3%B3n_en_Zimbabue/173057375
+        filename: wp_es_zimbabwe_hyperinflation_173057375.html
+        title: "Hiperinflación en Zimbabue"
+        episodes: [zimbabwe_crisis]
+        period: [2000, 2009]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_civil_de_Nigeria/176090358
+        filename: wp_es_biafra_war_176090358.html
+        title: "Guerra civil de Nigeria"
+        episodes: [biafra_war]
+        period: [1967, 1970]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_del_Sina%C3%AD/175563363
+        filename: wp_es_suez_crisis_175563363.html
+        title: "Guerra del Sinaí"
+        episodes: [suez_crisis]
+        period: [1956, 1957]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Maldici%C3%B3n_de_los_recursos/170507627
+        filename: wp_es_resource_curse_170507627.html
+        title: "Maldición de los recursos"
+        episodes: [resource_curse_africa]
+        period: [1990, 2020]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Genocidio_de_Ruanda/175955955
+        filename: wp_es_rwanda_post_genocide_175955955.html
+        title: "Genocidio de Ruanda"
+        episodes: [rwanda_post_genocide]
+        period: [1994, 2000]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1868, 2022]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization]
+      period: [1868, 2024]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization, scramble_for_africa, south_africa_apartheid, decolonization_africa, cfa_franc_devaluation, zimbabwe_crisis, biafra_war, suez_crisis, resource_curse_africa, rwanda_post_genocide]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1177,10 +1227,165 @@ sources:
         title: "Economy of Bangladesh"
         episodes: [bangladesh_economic_history]
         period: [1971, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Congo_Free_State/1386730953
+        filename: wp_en_congo_free_state_1386730953.html
+        title: "Congo Free State"
+        episodes: [scramble_for_africa]
+        period: [1885, 1908]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Scramble_for_Africa/1390731190
+        filename: wp_en_scramble_for_africa_1390731190.html
+        title: "Scramble for Africa"
+        episodes: [scramble_for_africa]
+        period: [1881, 1914]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_South_Africa/1390238256
+        filename: wp_en_south_africa_economic_history_1390238256.html
+        title: "Economic history of South Africa"
+        episodes: [south_africa_apartheid]
+        period: [1652, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Witwatersrand_Gold_Rush/1360654916
+        filename: wp_en_witwatersrand_gold_1360654916.html
+        title: "Witwatersrand Gold Rush"
+        episodes: [south_africa_apartheid]
+        period: [1886, 1910]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Rhodesia/1389744064
+        filename: wp_en_rhodesia_1389744064.html
+        title: "Rhodesia"
+        episodes: [zimbabwe_crisis]
+        period: [1965, 1979]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Decolonisation_of_Africa/1385520708
+        filename: wp_en_decolonization_1385520708.html
+        title: "Decolonisation of Africa"
+        episodes: [decolonization_africa]
+        period: [1945, 1975]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Apartheid/1390041698
+        filename: wp_en_apartheid_1390041698.html
+        title: "Apartheid"
+        episodes: [south_africa_apartheid]
+        period: [1948, 1994]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/International_sanctions_during_apartheid/1387333282
+        filename: wp_en_apartheid_sanctions_1387333282.html
+        title: "International sanctions during apartheid"
+        episodes: [south_africa_apartheid]
+        period: [1960, 1994]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Nigerian_Civil_War/1389073136
+        filename: wp_en_biafra_war_1389073136.html
+        title: "Nigerian Civil War"
+        episodes: [biafra_war]
+        period: [1967, 1970]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Nigeria/1390886373
+        filename: wp_en_nigeria_oil_economy_1390886373.html
+        title: "Economy of Nigeria"
+        episodes: [resource_curse_africa]
+        period: [1900, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Dutch_disease/1388146057
+        filename: wp_en_dutch_disease_1388146057.html
+        title: "Dutch disease"
+        episodes: [resource_curse_africa]
+        period: [1959, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Structural_adjustment/1375860796
+        filename: wp_en_structural_adjustment_1375860796.html
+        title: "Structural adjustment"
+        episodes: [african_debt_adjustment]
+        period: [1980, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Hyperinflation_in_Zimbabwe/1390066880
+        filename: wp_en_zimbabwe_hyperinflation_1390066880.html
+        title: "Hyperinflation in Zimbabwe"
+        episodes: [zimbabwe_crisis]
+        period: [2000, 2009]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Land_reform_in_Zimbabwe/1388202870
+        filename: wp_en_zimbabwe_land_reform_1388202870.html
+        title: "Land reform in Zimbabwe"
+        episodes: [zimbabwe_crisis]
+        period: [1980, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/CFA_franc/1389993594
+        filename: wp_en_cfa_franc_devaluation_1389993594.html
+        title: "CFA franc"
+        episodes: [cfa_franc_devaluation]
+        period: [1945, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Famines_in_Ethiopia/1372994258
+        filename: wp_en_ethiopia_famines_1372994258.html
+        title: "Famines in Ethiopia"
+        episodes: [ethiopia_economy]
+        period: [1900, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Ethiopia/1390577915
+        filename: wp_en_ethiopia_growth_1390577915.html
+        title: "Economy of Ethiopia"
+        episodes: [ethiopia_economy]
+        period: [1900, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Rwanda/1390366167
+        filename: wp_en_rwanda_post_genocide_1390366167.html
+        title: "Economy of Rwanda"
+        episodes: [rwanda_post_genocide]
+        period: [1994, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Botswana/1390191666
+        filename: wp_en_botswana_diamonds_1390191666.html
+        title: "Economy of Botswana"
+        episodes: [resource_curse_africa]
+        period: [1966, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Ghana/1389444785
+        filename: wp_en_ghana_economy_1389444785.html
+        title: "Economy of Ghana"
+        episodes: [decolonization_africa]
+        period: [1957, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Kenya/1390329813
+        filename: wp_en_kenya_economy_1390329813.html
+        title: "Economy of Kenya"
+        episodes: [decolonization_africa]
+        period: [1900, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Suez_Crisis/1389904282
+        filename: wp_en_suez_crisis_1389904282.html
+        title: "Suez Crisis"
+        episodes: [suez_crisis]
+        period: [1956, 1957]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Egypt/1389398786
+        filename: wp_en_egypt_nasser_infitah_1389398786.html
+        title: "Economy of Egypt"
+        episodes: [suez_crisis]
+        period: [1952, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Resource_curse/1390403012
+        filename: wp_en_resource_curse_1390403012.html
+        title: "Resource curse"
+        episodes: [resource_curse_africa]
+        period: [1990, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Coltan/1387560389
+        filename: wp_en_coltan_trade_1387560389.html
+        title: "Coltan"
+        episodes: [resource_curse_africa]
+        period: [1990, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Africa%E2%80%93China_relations/1387971535
+        filename: wp_en_africa_china_1387971535.html
+        title: "Africa–China relations"
+        episodes: [africa_china]
+        period: [1950, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_the_Democratic_Republic_of_the_Congo/1390466573
+        filename: wp_en_drc_economy_1390466573.html
+        title: "Economy of the Democratic Republic of the Congo"
+        episodes: [resource_curse_africa]
+        period: [1960, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Tanzania/1379657463
+        filename: wp_en_tanzania_ujamaa_1379657463.html
+        title: "Economy of Tanzania"
+        episodes: [decolonization_africa]
+        period: [1961, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Ujamaa/1383333299
+        filename: wp_en_ujamaa_1383333299.html
+        title: "Ujamaa"
+        episodes: [decolonization_africa]
+        period: [1961, 1985]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Zambia/1390370633
+        filename: wp_en_zambia_copper_1390370633.html
+        title: "Economy of Zambia"
+        episodes: [resource_curse_africa]
+        period: [1964, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Kwame_Nkrumah/1390499734
+        filename: wp_en_nkrumah_ghana_1390499734.html
+        title: "Kwame Nkrumah"
+        episodes: [decolonization_africa]
+        period: [1957, 1966]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1900, 2025]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history]
+      period: [1652, 2025]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, scramble_for_africa, south_africa_apartheid, zimbabwe_crisis, decolonization_africa, biafra_war, resource_curse_africa, african_debt_adjustment, cfa_franc_devaluation, ethiopia_economy, rwanda_post_genocide, suez_crisis, africa_china]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1652,10 +1857,31 @@ sources:
         published: 2020-01-01
         episodes: [bangladesh_economic_history]
         period: [1990, 2019]
+      - url: https://documents1.worldbank.org/curated/en/958551468768269528/pdf/multi0page.pdf
+        filename: wb_ssa_external_debt_1985.pdf
+        title: "The External Debt of Sub-Saharan Africa: Origins, Magnitude, and Implications for Action"
+        published: 1985-01-01
+        author: "Kathie L. Krumm"
+        episodes: [african_debt_adjustment]
+        period: [1970, 1985]
+      - url: https://documents1.worldbank.org/curated/en/570911468768036645/pdf/multi-page.pdf
+        filename: wb_edi_adjustment_ssa_1989.pdf
+        title: "Structural Adjustment in Sub-Saharan Africa (EDI Policy Seminar Report 18)"
+        published: 1989-01-01
+        author: "Cadman Atta Mills"
+        episodes: [african_debt_adjustment]
+        period: [1980, 1989]
+      - url: https://documents1.worldbank.org/curated/en/517231468741855925/pdf/multi0page.pdf
+        filename: wb_poverty_adjustment_africa_1993.pdf
+        title: "Poverty and Structural Adjustment: The African Case"
+        published: 1993-01-01
+        author: "Ishrat Husain"
+        episodes: [african_debt_adjustment]
+        period: [1980, 1993]
     license: "CC BY 3.0 IGO"
     coverage:
       period: [1945, 2025]
-      episodes: [post_soviet_transition, china_reform, east_asian_miracle, china_mao_era, india_planning_era, japan_postwar_miracle, korea_han_river_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history]
+      episodes: [post_soviet_transition, china_reform, east_asian_miracle, china_mao_era, india_planning_era, japan_postwar_miracle, korea_han_river_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history, african_debt_adjustment]
     downloaded_at: 2026-12-11
     status: active
     notes: "Transición poscomunista, privatización y reformas en China. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
@@ -2244,3 +2470,45 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Estudios sobre el desarrollo y las crisis de Asia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_africa
+    title: "Documentos sobre África de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://journals.codesria.org/index.php/ad/article/download/2743/2658/5416
+        filename: codesria_africa_debt_sap.pdf
+        title: "Africa's Debt Crisis: Are Structural Adjustment Programs Relevant?"
+        author: "Kidane Mengisteab and B. Ikubolajeh Logan"
+        episodes: [african_debt_adjustment]
+        period: [1980, 1995]
+      - url: https://mercatus.org/media/69436/download
+        filename: mercatus_zimbabwe_seigniorage.pdf
+        title: "Money Demand and Seignorage Maximization before the End of the Zimbabwean Dollar"
+        published: 2010-01-01
+        author: "Stephen Miller and Daniel Ndhlela"
+        episodes: [zimbabwe_crisis]
+        period: [2000, 2009]
+      - url: https://mpra.ub.uni-muenchen.de/56117/1/MPRA_paper_56117.pdf
+        filename: mpra_zimbabwe_hyperinflation.pdf
+        title: "On the Tracks of Zimbabwe's Hyperinflation: A Quantitative Investigation"
+        published: 2013-01-01
+        author: "Yavuz Han Topal"
+        episodes: [zimbabwe_crisis]
+        period: [2000, 2009]
+      - url: https://ora.ox.ac.uk/objects/uuid:b8659bff-d395-4c56-9672-67043eda59a8/files/s2z10wr33d
+        filename: csae_cfa_devaluation_exports.pdf
+        title: "CFA franc devaluation and export growth (synthetic control)"
+        published: 2022-01-01
+        author: "Gustaf Dillner"
+        episodes: [cfa_franc_devaluation]
+        period: [1994, 2000]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1980, 2009]
+      episodes: [african_debt_adjustment, zimbabwe_crisis, cfa_franc_devaluation]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

@@ -1,0 +1,20 @@
+source_id: varios_africa
+url: null
+downloaded_at: '2026-12-11T17:07:09.847907Z'
+files:
+- name: codesria_africa_debt_sap.pdf
+  url: https://journals.codesria.org/index.php/ad/article/download/2743/2658/5416
+  sha256: d6b84bfdfaf4698ef75545320d09dc3b0e3b4ff06846c768e64729aa64cb75eb
+  bytes: 509999
+- name: mercatus_zimbabwe_seigniorage.pdf
+  url: https://mercatus.org/media/69436/download
+  sha256: 6a85b622d34e99ffa410fb2babc3bbe5f044f99779e8da3e52291d2146e74417
+  bytes: 683025
+- name: mpra_zimbabwe_hyperinflation.pdf
+  url: https://mpra.ub.uni-muenchen.de/56117/1/MPRA_paper_56117.pdf
+  sha256: 954ec104e4ea55104ac9809baa4065988826ac6ff75ada895c1e5f69e3bf1b7b
+  bytes: 357935
+- name: csae_cfa_devaluation_exports.pdf
+  url: https://ora.ox.ac.uk/objects/uuid:b8659bff-d395-4c56-9672-67043eda59a8/files/s2z10wr33d
+  sha256: 848d4d56c6ac3ef898e475a01461712bff66c233da8b0c9f363e9acd009115ed
+  bytes: 3579968
