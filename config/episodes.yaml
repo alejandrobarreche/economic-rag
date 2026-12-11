@@ -17,8 +17,6 @@ episodes:
     period: [1944, 1971]
     description_es: Sistema de tipos de cambio fijos ligados al dólar, reconstrucción y crecimiento de posguerra.
     synonyms_es: [bretton woods, sistema de bretton woods, reconstruccion de posguerra, posguerra, edad de oro del capitalismo]
-    events:
-      - {id: marshall_plan, name_es: Plan Marshall, period: [1948, 1952], synonyms_es: [programa de recuperacion europea]}
 
   - id: oil_crises_stagflation
     name_es: Crisis del petróleo y estanflación
@@ -61,3 +59,99 @@ episodes:
     period: [2020, 2023]
     description_es: Caída de la actividad por la pandemia, respuestas fiscales y monetarias y recuperación posterior.
     synonyms_es: [pandemia, covid, covid-19, coronavirus, crisis del covid, crisis sanitaria]
+
+  - id: weimar_hyperinflation
+    name_es: Hiperinflación de Weimar
+    period: [1914, 1924]
+    description_es: Financiación monetaria de la guerra y las reparaciones, hiperinflación alemana de 1923 y estabilización con el Rentenmark.
+    synonyms_es: [hiperinflacion alemana, hiperinflacion de weimar, hiperinflacion en alemania, republica de weimar, hyperinflation in the weimar republic, german hyperinflation]
+
+  - id: marshall_plan
+    name_es: Plan Marshall
+    period: [1947, 1952]
+    description_es: Programa estadounidense de ayuda a la reconstrucción de Europa occidental tras la Segunda Guerra Mundial.
+    synonyms_es: [programa de recuperacion europea, european recovery program, marshall plan, ayuda marshall]
+
+  - id: spain_stabilization_1959
+    name_es: Plan de Estabilización de 1959 y desarrollismo en España
+    period: [1957, 1975]
+    description_es: Giro liberalizador del Plan de Estabilización de 1959, apertura exterior y crecimiento del «milagro económico español».
+    synonyms_es: [plan de estabilizacion de 1959, plan de estabilizacion, milagro economico espanol, desarrollismo, autarquia, spanish stabilization plan]
+
+  - id: spain_crisis_1977_1985
+    name_es: Crisis y transición económica en España
+    period: [1977, 1985]
+    description_es: Crisis bancaria, reconversión industrial y ajuste durante la transición a la democracia (incluye los Pactos de la Moncloa).
+    synonyms_es: [crisis espanola de los setenta y ochenta, crisis bancaria espanola de 1977, reconversion industrial, transicion economica espanola, transicion espanola, spanish transition to democracy]
+
+  - id: black_monday_1987
+    name_es: Lunes Negro de 1987
+    period: [1987, 1988]
+    description_es: Desplome bursátil mundial del 19 de octubre de 1987 y respuesta de los bancos centrales.
+    synonyms_es: [lunes negro, lunes negro de 1987, crac de 1987, crack de 1987, black monday, 1987 stock market crash]
+
+  - id: japan_lost_decade
+    name_es: Década perdida de Japón
+    period: [1990, 2010]
+    description_es: Estallido de la burbuja de activos japonesa, deflación y estancamiento tras 1990.
+    synonyms_es: [decada perdida de japon, decadas perdidas de japon, burbuja japonesa, crisis japonesa de los noventa, japan lost decade, lost decades japan]
+
+  - id: ems_crisis_1992_1993
+    name_es: Crisis del SME de 1992-1993
+    period: [1992, 1993]
+    description_es: Ataques especulativos contra la libra, la lira y la peseta, salida del mecanismo de cambios y devaluaciones.
+    synonyms_es: [crisis del sme, crisis monetaria europea de 1992, miercoles negro, sistema monetario europeo, ems crisis, black wednesday, devaluacion de la peseta de 1992]
+
+  - id: asian_crisis_1997
+    name_es: Crisis asiática de 1997
+    period: [1997, 1999]
+    description_es: Colapso de monedas y sistemas financieros en Tailandia, Indonesia y Corea del Sur, y rescates del FMI.
+    synonyms_es: [crisis asiatica, crisis asiatica de 1997, crisis financiera asiatica, crisis del baht, asian financial crisis]
+
+  - id: russia_ltcm_1998
+    name_es: Crisis rusa y LTCM de 1998
+    period: [1998, 1999]
+    description_es: Impago de la deuda rusa, devaluación del rublo y rescate del fondo Long-Term Capital Management.
+    synonyms_es: [crisis rusa de 1998, crisis rusa, impago ruso de 1998, ltcm, long-term capital management, russian financial crisis]
+
+  - id: post_soviet_transition
+    name_es: Transición poscomunista
+    period: [1990, 2000]
+    description_es: Paso de la planificación central a la economía de mercado en Rusia y Europa del Este, con privatizaciones y shocks de transición.
+    synonyms_es: [transicion postsovietica, transicion poscomunista, transicion postcomunista, transicion de rusia al mercado, terapia de choque, economias en transicion, post-soviet transition]
+
+  - id: china_reform
+    name_es: Reforma y apertura de China
+    period: [1978, 2010]
+    description_es: Reformas de mercado desde 1978, apertura exterior, ingreso en la OMC y crecimiento acelerado de China.
+    synonyms_es: [reforma y apertura de china, reformas economicas de china, reforma economica china, milagro economico chino, apertura de china, china reform and opening up]
+
+  - id: dotcom_enron
+    name_es: Burbuja puntocom y escándalos contables
+    period: [1995, 2004]
+    description_es: Burbuja bursátil de las empresas tecnológicas, su estallido en 2000-2001, el caso Enron y la ley Sarbanes-Oxley.
+    synonyms_es: [burbuja puntocom, burbuja de las punto com, burbuja tecnologica, crisis de las puntocom, caso enron, quiebra de enron, sarbanes-oxley, dot-com bubble]
+
+  - id: argentina_2001
+    name_es: Crisis argentina de 2001
+    period: [1998, 2002]
+    description_es: Fin de la convertibilidad, corralito, impago de la deuda soberana y devaluación del peso argentino.
+    synonyms_es: [crisis argentina, crisis argentina de 2001, corralito, fin de la convertibilidad, default argentino, argentine crisis]
+
+  - id: spain_housing_bubble
+    name_es: Burbuja inmobiliaria y crisis financiera en España
+    period: [1997, 2014]
+    description_es: Boom del crédito y la construcción, estallido de la burbuja, crisis de las cajas de ahorros y rescate bancario.
+    synonyms_es: [burbuja inmobiliaria espanola, burbuja inmobiliaria en espana, crisis de las cajas de ahorros, crisis bancaria espanola, rescate bancario espanol, spanish property bubble]
+
+  - id: svb_2023
+    name_es: Quiebra de Silicon Valley Bank y crisis bancaria de 2023
+    period: [2022, 2023]
+    description_es: Quiebras de Silicon Valley Bank, Signature Bank y First Republic, y absorción de Credit Suisse.
+    synonyms_es: [silicon valley bank, quiebra de svb, crisis bancaria de 2023, crisis de los bancos regionales, quiebra de credit suisse, banking crisis of 2023]
+
+  - id: inflation_2022
+    name_es: Inflación de 2021-2023
+    period: [2021, 2023]
+    description_es: Repunte de la inflación tras la pandemia y la guerra de Ucrania, y subidas de tipos de los bancos centrales.
+    synonyms_es: [inflacion de 2022, inflacion postpandemia, repunte inflacionista, subida de tipos de 2022, crisis inflacionista, inflacion tras el covid, post-pandemic inflation]
