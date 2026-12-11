@@ -14,39 +14,3 @@ files:
   url: https://www.bis.org/publications/working-paper-348-international-propagation-financial-crisis-2008-and-comparison-1931.pdf
   sha256: fdcab8faa8badf1df59d55d524237c9bd05d63a02310ce04442c2f556942797a
   bytes: 353682
-- name: bis_annual_report_1934.pdf
-  url: https://www.bis.org/publications/annual-report-1934.pdf
-  sha256: af5bdb3c1672f811f665a9a0a742336edfeb35296e6f366c6c0273b66ee7986b
-  bytes: 2712529
-- name: bis_annual_report_1949.pdf
-  url: https://www.bis.org/publications/annual-report-1949.pdf
-  sha256: 740b32cb250f7eaad53cdca1e702d1dc70f77a21fda203492e22b1454f5d0786
-  bytes: 9195990
-- name: bis_annual_report_1972.pdf
-  url: https://www.bis.org/publications/annual-report-1972.pdf
-  sha256: e11de7490ede5b4766bf88aa6dccb55ce4dfe638d471e65f9fe7f7fc61155ec4
-  bytes: 7599901
-- name: bis_annual_report_1974.pdf
-  url: https://www.bis.org/publications/annual-report-1974.pdf
-  sha256: 30201ed3edb255443e13a9d45776dd070d41f4aa2e50d0c4c7d17c88219385d7
-  bytes: 7717728
-- name: bis_annual_report_1980.pdf
-  url: https://www.bis.org/publications/annual-report-1980.pdf
-  sha256: 5aeb6504a63d275e807d127ee26ec9ab3075dca023b827a83f7bc6eda1e3865f
-  bytes: 6754339
-- name: bis-46th-annual-report-1975-76.pdf
-  url: https://www.bis.org/publications/annual-report-1976.pdf
-  sha256: ed0cc65fe17374b4cb68a004287f0b561fd908e5e8adacb4ae31c50d657486ca
-  bytes: 5021202
-- name: bis-49th-annual-report-1978-79.pdf
-  url: https://www.bis.org/publications/annual-report-1979.pdf
-  sha256: 60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5
-  bytes: 6752868
-- name: bis-61st-annual-report-1990-91.pdf
-  url: https://www.bis.org/publications/annual-report-1991.pdf
-  sha256: 27530604191a711b01cf3621b16962df5494019119fd69dc4be14d8071a774c6
-  bytes: 42863191
-- name: bis-62nd-annual-report-1991-92.pdf
-  url: https://www.bis.org/publications/annual-report-1992.pdf
-  sha256: b5c64a00509ee785d6436447bc31bbc4d26140729f382b0a21574f84fd20a25e
-  bytes: 45981503

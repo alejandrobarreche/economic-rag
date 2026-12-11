@@ -16,11 +16,12 @@ revision/
 # Archivos de data/raw/ de más de 20 MB (los añade `memoria fetch`):
 data/raw/imf_weo/dataset_2026-11-29T19_46_46.009487014Z_DEFAULT_INTEGRATION_IMF.RES_WEO_9.0.0.csv
 data/raw/world_bank_reports/wb-east-asian-miracle-1993.pdf
-data/raw/bis_publications/bis-61st-annual-report-1990-91.pdf
-data/raw/bis_publications/bis-62nd-annual-report-1991-92.pdf
+data/raw/bis_annual_reports_historical/bis-61st-annual-report-1990-91.pdf
+data/raw/bis_annual_reports_historical/bis-62nd-annual-report-1991-92.pdf
 data/raw/nasa_history/nasa_sp4221.pdf
 data/raw/nasa_history/nasa_sp4201.pdf
 data/raw/nasa_history/nasa_sp4205.pdf
 data/raw/nasa_history/nasa_sp4209.pdf
 data/raw/openstax_textbooks/openstax_principles_macroeconomics_3e.pdf
 data/raw/openstax_textbooks/openstax_principles_economics_3e.pdf
+data/raw/us_inquiries_hearings/fraser_pecora_hearings_sensep_2_pt01.pdf

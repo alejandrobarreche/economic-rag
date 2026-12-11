@@ -2369,6 +2369,22 @@ sources:
         published: 2011-01-01
         episodes: [great_depression]
         period: [1929, 1933]
+    license: "Uso libre citando la fuente (términos del BIS)"
+    coverage:
+      period: [1929, 2009]
+      episodes: [russia_ltcm_1998, gfc_2008, great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation, uk_1976_imf_crisis, iran_revolution_1979, nordic_banking_crisis_1990]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Capítulo del informe anual de 2009, informe del CGFS de 1998 y documento de trabajo 348 (los informes anuales históricos están en bis_annual_reports_historical). La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: bis_annual_reports_historical
+    title: "Informes anuales históricos del BIS (1934–1992)"
+    publisher: "Bank for International Settlements"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.bis.org/publ
+    downloads:
       - url: https://www.bis.org/publications/annual-report-1934.pdf
         filename: bis_annual_report_1934.pdf
         title: "BIS Annual Report 1934"
@@ -2434,11 +2450,10 @@ sources:
         period: [1991, 1992]
     license: "Uso libre citando la fuente (términos del BIS)"
     coverage:
-      period: [1929, 2009]
-      episodes: [russia_ltcm_1998, gfc_2008, great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation, uk_1976_imf_crisis, iran_revolution_1979, nordic_banking_crisis_1990]
-    downloaded_at: 2026-12-11
-    status: active
-    notes: "Informes anuales de 1934 a 2009, informe del CGFS de 1998 y documento de trabajo 348. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+      period: [1929, 1992]
+      episodes: [great_depression, marshall_plan, bretton_woods_postwar, oil_crises_stagflation, uk_1976_imf_crisis, iran_revolution_1979, nordic_banking_crisis_1990]
+    status: candidate
+    notes: "Separados de bis_publications: PDF largos y escaneados cuyo OCR con Docling tarda horas. Pendientes de ingerir aparte."
 
   - id: world_bank_reports
     title: "Informes y documentos de trabajo del Banco Mundial"
