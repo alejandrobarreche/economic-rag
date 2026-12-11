@@ -771,10 +771,20 @@ sources:
         title: "Euro"
         episodes: [globalization_euro]
         period: [1990, 2008]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Gran_Salto_Adelante/176613767
+        filename: wiki-es-gran-salto-adelante.html
+        title: "Gran Salto Adelante"
+        episodes: [china_mao_era]
+        period: [1958, 1962]
+      - url: https://es.wikipedia.org/api/rest_v1/page/html/Restauraci%C3%B3n_Meiji/173313864
+        filename: wiki-es-restauracin-meiji.html
+        title: "Restauración Meiji"
+        episodes: [japan_meiji_modernization]
+        period: [1868, 1912]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1900, 2022]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro]
+      period: [1868, 2022]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, japan_lost_decade, post_soviet_transition, china_reform, asian_crisis_1997, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_stabilization_1959, spain_housing_bubble, covid19, globalization_euro, china_mao_era, japan_meiji_modernization]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1057,10 +1067,120 @@ sources:
         title: "2023 United States banking crisis"
         episodes: [svb_2023]
         period: [2023, 2023]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Great_Leap_Forward/1388847676
+        filename: wiki-en-great-leap-forward.html
+        title: "Great Leap Forward"
+        episodes: [china_mao_era]
+        period: [1958, 1962]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Great_Chinese_Famine/1386955898
+        filename: wiki-en-great-chinese-famine.html
+        title: "Great Chinese Famine"
+        episodes: [china_mao_era]
+        period: [1959, 1961]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Cultural_Revolution/1387744367
+        filename: wiki-en-cultural-revolution.html
+        title: "Cultural Revolution"
+        episodes: [china_mao_era]
+        period: [1966, 1976]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Special_economic_zone/1389654705
+        filename: wiki-en-special-economic-zone.html
+        title: "Special economic zone"
+        episodes: [china_reform]
+        period: [1980, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Chinese_real_estate_crisis_(2020%E2%80%93present)/1390190226
+        filename: wiki-en-chinese-real-estate-crisis-2020present.html
+        title: "Chinese real estate crisis (2020–present)"
+        episodes: [china_property_crisis]
+        period: [2020, 2025]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Evergrande_Group/1390845825
+        filename: wiki-en-evergrande-group.html
+        title: "Evergrande Group"
+        episodes: [china_property_crisis]
+        period: [2021, 2024]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_China_(1912%E2%80%931949)/1384403026
+        filename: wiki-en-economic-history-of-china-19121949.html
+        title: "Economic history of China (1912–1949)"
+        episodes: [china_republic_era]
+        period: [1912, 1949]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_India/1388777279
+        filename: wiki-en-economic-history-of-india.html
+        title: "Economic history of India"
+        episodes: [india_planning_era]
+        period: [1900, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Green_Revolution_in_India/1381722612
+        filename: wiki-en-green-revolution-in-india.html
+        title: "Green Revolution in India"
+        episodes: [green_revolution]
+        period: [1965, 1980]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/1991_Indian_economic_crisis/1390584897
+        filename: wiki-en-1991-indian-economic-crisis.html
+        title: "1991 Indian economic crisis"
+        episodes: [india_1991_liberalization]
+        period: [1990, 1992]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_liberalisation_in_India/1390619582
+        filename: wiki-en-economic-liberalisation-in-india.html
+        title: "Economic liberalisation in India"
+        episodes: [india_1991_liberalization]
+        period: [1991, 2010]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/2016_Indian_banknote_demonetisation/1388589088
+        filename: wiki-en-2016-indian-banknote-demonetisation.html
+        title: "2016 Indian banknote demonetisation"
+        episodes: [india_2016_demonetisation]
+        period: [2016, 2017]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_Japan/1382795409
+        filename: wiki-en-economic-history-of-japan.html
+        title: "Economic history of Japan"
+        episodes: [japan_postwar_miracle]
+        period: [1900, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Plaza_Accord/1378883502
+        filename: wiki-en-plaza-accord.html
+        title: "Plaza Accord"
+        episodes: [japan_bubble_1980s]
+        period: [1985, 1987]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Miracle_on_the_Han_River/1375886022
+        filename: wiki-en-miracle-on-the-han-river.html
+        title: "Miracle on the Han River"
+        episodes: [korea_han_river_miracle]
+        period: [1962, 1996]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Chaebol/1383773733
+        filename: wiki-en-chaebol.html
+        title: "Chaebol"
+        episodes: [korea_han_river_miracle]
+        period: [1960, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economic_history_of_Taiwan/1356411629
+        filename: wiki-en-economic-history-of-taiwan.html
+        title: "Economic history of Taiwan"
+        episodes: [east_asian_miracle]
+        period: [1949, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/New_Order_(Indonesia)/1389579962
+        filename: wiki-en-new-order-indonesia.html
+        title: "New Order (Indonesia)"
+        episodes: [indonesia_suharto_new_order]
+        period: [1966, 1998]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/%C4%90%E1%BB%95i_M%E1%BB%9Bi/1385566550
+        filename: wiki-en-i-mi.html
+        title: "Đổi Mới"
+        episodes: [vietnam_doi_moi]
+        period: [1986, 2000]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Singapore/1387570509
+        filename: wiki-en-economy-of-singapore.html
+        title: "Economy of Singapore"
+        episodes: [east_asian_miracle]
+        period: [1965, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Pakistan/1390277603
+        filename: wiki-en-economy-of-pakistan.html
+        title: "Economy of Pakistan"
+        episodes: [pakistan_economic_history]
+        period: [1947, 2020]
+      - url: https://en.wikipedia.org/api/rest_v1/page/html/Economy_of_Bangladesh/1390585754
+        filename: wiki-en-economy-of-bangladesh.html
+        title: "Economy of Bangladesh"
+        episodes: [bangladesh_economic_history]
+        period: [1971, 2020]
     license: "CC BY-SA 4.0"
     coverage:
-      period: [1900, 2023]
-      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023]
+      period: [1900, 2025]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, great_depression, bretton_woods_postwar, marshall_plan, oil_crises_stagflation, latam_debt_crisis, black_monday_1987, japan_lost_decade, post_soviet_transition, china_reform, ems_crisis_1992_1993, asian_crisis_1997, russia_ltcm_1998, dotcom_enron, argentina_2001, gfc_2008, euro_debt_crisis, spain_crisis_1977_1985, spain_housing_bubble, covid19, inflation_2022, svb_2023, china_mao_era, china_property_crisis, china_republic_era, india_planning_era, green_revolution, india_1991_liberalization, india_2016_demonetisation, japan_postwar_miracle, japan_bubble_1980s, korea_han_river_miracle, east_asian_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history]
     downloaded_at: 2026-12-11
     status: active
     notes: "Artículos fijados a una revisión (revid en la URL de la API REST). Sirven de contexto y de enlace entre episodios; no son fuente primaria de cifras."
@@ -1449,10 +1569,93 @@ sources:
         author: "World Bank, Development Research Center of the State Council"
         episodes: [china_reform]
         period: [1978, 2030]
+      - url: https://documents1.worldbank.org/curated/en/975081468244550798/pdf/multi-page.pdf
+        filename: wb-east-asian-miracle-1993.pdf
+        title: "The East Asian Miracle: Economic Growth and Public Policy"
+        published: 1993-01-01
+        author: "World Bank"
+        episodes: [east_asian_miracle]
+        period: [1965, 1990]
+      - url: https://documents1.worldbank.org/curated/en/981591468020354107/pdf/WPS5216.pdf
+        filename: wb-wps5216-chinese-miracle.pdf
+        title: "Learning from the Chinese Miracle: Development Lessons for Sub-Saharan Africa (WPS 5216)"
+        published: 2010-01-01
+        author: "Ali Zafar"
+        episodes: [china_reform]
+        period: [1978, 2008]
+      - url: https://documents1.worldbank.org/curated/en/424951468746664911/pdf/multi0page.pdf
+        filename: wb-wps1310-china-economic-reforms.pdf
+        title: "China's Economic Reforms: Pointers for Other Economies in Transition? (WPS 1310)"
+        published: 1994-01-01
+        episodes: [china_reform]
+        period: [1978, 1993]
+      - url: https://documents1.worldbank.org/curated/en/104571468914760292/pdf/Population-policy-in-China-since-1950-and-its-demographic-and-economic-implications.pdf
+        filename: wb-china-population-policy-1950.pdf
+        title: "Population policy in China since 1950 and its demographic and economic implications"
+        published: 1983-01-01
+        episodes: [china_mao_era]
+        period: [1950, 1980]
+      - url: https://documents1.worldbank.org/curated/en/722521468741359076/pdf/multi-page.pdf
+        filename: wb-planning-developing-countries-1983.pdf
+        title: "Planning in Developing Countries: Lessons of Experience"
+        published: 1983-01-01
+        episodes: [india_planning_era]
+        period: [1950, 1980]
+      - url: https://documents1.worldbank.org/curated/en/262991468914055077/pdf/Development-problem-strategy-and-technology-choice-Sarvodaya-and-socialist-approaches-in-India.pdf
+        filename: wb-india-sarvodaya-socialist-approaches.pdf
+        title: "Development problem, strategy and technology choice: Sarvodaya and socialist approaches in India"
+        episodes: [india_planning_era]
+        period: [1947, 1980]
+      - url: https://documents1.worldbank.org/curated/en/720261468774279236/pdf/multi-page.pdf
+        filename: wb-swp574-japan-korea-development.pdf
+        title: "The Japanese and Korean Experiences in Managing Development (SWP 574)"
+        published: 1983-01-01
+        episodes: [japan_postwar_miracle]
+        period: [1945, 1980]
+      - url: https://documents1.worldbank.org/curated/en/307551468752966588/pdf/307810KOR0Poverty01see0also0307591.pdf
+        filename: wb-korea-four-decades-equitable-growth.pdf
+        title: "Republic of Korea: Four Decades of Equitable Growth"
+        published: 2004-01-01
+        episodes: [korea_han_river_miracle]
+        period: [1960, 2000]
+      - url: https://documents1.worldbank.org/curated/en/389881468914960627/pdf/A-rural-non-farm-sector-in-Taiwan.pdf
+        filename: wb-taiwan-rural-non-farm.pdf
+        title: "The rural non-farm sector in Taiwan"
+        author: "Samuel P.S. Ho"
+        episodes: [east_asian_miracle]
+        period: [1950, 1980]
+      - url: https://documents1.worldbank.org/curated/en/576941468774895009/pdf/307800IND0country01see0also0307591.pdf
+        filename: wb-indonesia-rapid-growth-weak-institutions.pdf
+        title: "Indonesia: Rapid Growth, Weak Institutions"
+        published: 2004-01-01
+        episodes: [indonesia_suharto_new_order]
+        period: [1967, 1997]
+      - url: https://documents1.worldbank.org/curated/en/557491468761742912/pdf/multi-page.pdf
+        filename: wb-vietnam-awakening-the-market.pdf
+        title: "Awakening the Market: Viet Nam's Economic Transition"
+        author: "D. M. Leipziger"
+        episodes: [vietnam_doi_moi]
+        period: [1986, 1993]
+      - url: https://documents1.worldbank.org/curated/en/141411468760509368/pdf/multi0page.pdf
+        filename: wb-five-small-open-economies.pdf
+        title: "Five Small Open Economies: The Political Economy of Poverty, Equity, and Growth"
+        episodes: [east_asian_miracle]
+        period: [1960, 1986]
+      - url: https://documents1.worldbank.org/curated/en/766851468758721256/pdf/multi0page.pdf
+        filename: wb-planning-in-pakistan.pdf
+        title: "Planning in Pakistan"
+        episodes: [pakistan_economic_history]
+        period: [1955, 1980]
+      - url: https://documents1.worldbank.org/curated/en/624001587103386716/pdf/Bangladesh-s-Journey-to-Middle-Income-Status-The-Role-of-The-Private-Sector.pdf
+        filename: wb-bangladesh-journey-middle-income.pdf
+        title: "Bangladesh's Journey to Middle-Income Status: The Role of The Private Sector"
+        published: 2020-01-01
+        episodes: [bangladesh_economic_history]
+        period: [1990, 2019]
     license: "CC BY 3.0 IGO"
     coverage:
-      period: [1978, 2025]
-      episodes: [post_soviet_transition, china_reform]
+      period: [1945, 2025]
+      episodes: [post_soviet_transition, china_reform, east_asian_miracle, china_mao_era, india_planning_era, japan_postwar_miracle, korea_han_river_miracle, indonesia_suharto_new_order, vietnam_doi_moi, pakistan_economic_history, bangladesh_economic_history]
     downloaded_at: 2026-12-11
     status: active
     notes: "Transición poscomunista, privatización y reformas en China. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
@@ -1935,10 +2138,109 @@ sources:
         author: "Hale, Leer, Nechio"
         episodes: [inflation_2022]
         period: [2020, 2022]
+      - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr817.pdf
+        filename: nyfed-sr817-china-wto-us-prices.pdf
+        title: "How Did China's WTO Entry Affect U.S. Prices? (Staff Report 817)"
+        published: 2017-01-01
+        author: "Mary Amiti; Mi Dai; Robert Feenstra; John Romalis"
+        episodes: [china_reform]
+        period: [2000, 2006]
+      - url: https://www.frbsf.org/wp-content/uploads/wp04-14bk.pdf
+        filename: frbsf-wp04-14-postwar-catch-up.pdf
+        title: "Transition Dynamics in Vintage Capital Models: Explaining the Postwar Catch-Up of Germany and Japan"
+        published: 2004-01-01
+        episodes: [japan_postwar_miracle]
+        period: [1945, 1973]
+      - url: https://www.frbsf.org/wp-content/uploads/Krueger.pdf
+        filename: frbsf-krueger-asian-financial-experience.pdf
+        title: "Lessons from Asian Financial Experience"
+        author: "Anne O. Krueger"
+        episodes: [asian_crisis_1997]
+        period: [1960, 1999]
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1870, 2022]
-      episodes: [weimar_hyperinflation, great_depression, oil_crises_stagflation, gold_standard_ww1_interwar, latam_debt_crisis, dotcom_enron, gfc_2008, covid19, inflation_2022]
+      episodes: [weimar_hyperinflation, great_depression, oil_crises_stagflation, gold_standard_ww1_interwar, latam_debt_crisis, dotcom_enron, gfc_2008, covid19, inflation_2022, china_reform, japan_postwar_miracle, asian_crisis_1997]
     downloaded_at: 2026-12-11
     status: active
     notes: "Documentos de trabajo, informes del personal y Economic Letters. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: varios_asia
+    title: "Documentos sobre Asia de distintos editores (varios)"
+    publisher: "Varios"
+    kind: document
+    format: pdf
+    origin: download
+    downloads:
+      - url: https://kingcenter.stanford.edu/sites/g/files/sbiybj16611/files/media/file/144wp_0.pdf
+        filename: stanford-cddrl-144-hindu-rate-reform.pdf
+        title: "From the Hindu Rate of Growth to the Hindu Rate of Reform (Working Paper 144)"
+        published: 2002-01-01
+        author: "John Williamson; Roberto Zagha"
+        episodes: [india_1991_liberalization]
+        period: [1950, 2001]
+    license: "Acceso abierto (verificar licencia de cada documento)"
+    coverage:
+      period: [1950, 2001]
+      episodes: [india_1991_liberalization]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Documentos sueltos de distintos editores. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: boj_imes_papers
+    title: "Documentos del IMES del Banco de Japón"
+    publisher: "Bank of Japan, IMES"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.imes.boj.or.jp
+    downloads:
+      - url: https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf
+        filename: boj-imes-asset-price-bubble-1980s.pdf
+        title: "The Asset Price Bubble and Monetary Policy: Japan's Experience in the Late 1980s and the Lessons"
+        published: 2001-01-01
+        author: "Kunio Okina; Masaaki Shirakawa; Shigenori Shiratsuka"
+        episodes: [japan_bubble_1980s]
+        period: [1985, 1991]
+      - url: https://www.imes.boj.or.jp/research/papers/english/me33-5.pdf
+        filename: boj-imes-monetary-policy-1980s.pdf
+        title: "Bank of Japan's Monetary Policy in the 1980s: A View Perceived from Archived and Other Materials"
+        published: 2015-01-01
+        author: "Itoh; Koike; Shizume"
+        episodes: [japan_bubble_1980s]
+        period: [1980, 1989]
+    license: "Uso publico segun el editor"
+    coverage:
+      period: [1980, 1991]
+      episodes: [japan_bubble_1980s]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Estudios monetarios e históricos sobre Japón. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."
+
+  - id: adb_papers
+    title: "Documentos del Banco Asiático de Desarrollo"
+    publisher: "Asian Development Bank"
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.adb.org
+    downloads:
+      - url: https://www.adb.org/sites/default/files/publication/644556/ewp-622-trajectories-high-income-jpn-prc-rok.pdf
+        filename: adb-ewp622-trajectories-jpn-prc-rok.pdf
+        title: "Trajectories to High Income: Japan, the PRC and the Republic of Korea (EWP 622)"
+        published: 2020-01-01
+        episodes: [east_asian_miracle]
+        period: [1950, 2019]
+      - url: https://www.adb.org/sites/default/files/publication/190610/ban-export-led-growth-cds.pdf
+        filename: adb-bangladesh-export-led-growth-cds.pdf
+        title: "Bangladesh: Consolidating Export-led Growth - Country Diagnostic Study"
+        published: 2016-01-01
+        episodes: [bangladesh_economic_history]
+        period: [1971, 2016]
+    license: "Uso publico segun el editor"
+    coverage:
+      period: [1950, 2019]
+      episodes: [east_asian_miracle, bangladesh_economic_history]
+    downloaded_at: 2026-12-11
+    status: active
+    notes: "Estudios sobre el desarrollo y las crisis de Asia. La fecha de publicación solo es fiable en el año (se anota 1 de enero)."

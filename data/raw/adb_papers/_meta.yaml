@@ -1,0 +1,12 @@
+source_id: adb_papers
+url: https://www.adb.org
+downloaded_at: '2026-12-11T16:26:00.583937Z'
+files:
+- name: adb-ewp622-trajectories-jpn-prc-rok.pdf
+  url: https://www.adb.org/sites/default/files/publication/644556/ewp-622-trajectories-high-income-jpn-prc-rok.pdf
+  sha256: d5b892903e0f08736204795ca75899aa100f2677e1ee0bd283ab755a070af80a
+  bytes: 1702093
+- name: adb-bangladesh-export-led-growth-cds.pdf
+  url: https://www.adb.org/sites/default/files/publication/190610/ban-export-led-growth-cds.pdf
+  sha256: 5f9f1afb88ac6cd14c80307898a622ed2ce03b7089fdd8023c1ca15b8f0e415b
+  bytes: 3429119

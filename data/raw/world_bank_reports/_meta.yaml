@@ -1,6 +1,6 @@
 source_id: world_bank_reports
 url: https://documents.worldbank.org
-downloaded_at: '2026-12-11T16:07:09.567848Z'
+downloaded_at: '2026-12-11T17:00:55.214953Z'
 files:
 - name: wb_nellis_time_to_rethink_privatization.pdf
   url: https://documents1.worldbank.org/curated/en/973671468770649653/pdf/multi-page.pdf
@@ -14,3 +14,71 @@ files:
   url: https://documents1.worldbank.org/curated/en/781101468239669951/pdf/China-2030-building-a-modern-harmonious-and-creative-society.pdf
   sha256: ca4772a361bf1bf04490f7978b5d31c92eed55c342b26eb18e9792df3a2b7252
   bytes: 7813540
+- name: wb-east-asian-miracle-1993.pdf
+  url: https://documents1.worldbank.org/curated/en/975081468244550798/pdf/multi-page.pdf
+  sha256: d29b62c4721f11da5b5b5093a89bc640fdb6f159376136c60b13fc9532557257
+  bytes: 32977390
+- name: wb-wps5216-chinese-miracle.pdf
+  url: https://documents1.worldbank.org/curated/en/981591468020354107/pdf/WPS5216.pdf
+  sha256: ac4b94aae1a01ac72748525ead2ab864d7d384335cb3ccb9e20ebb31af640aeb
+  bytes: 704867
+- name: wb-wps1310-china-economic-reforms.pdf
+  url: https://documents1.worldbank.org/curated/en/424951468746664911/pdf/multi0page.pdf
+  sha256: b116c1e9961a881a51661b12b609d965d722f58e2b84e7ae2cf9c4a4cf28d1ee
+  bytes: 2157752
+- name: wb-china-population-policy-1950.pdf
+  url: https://documents1.worldbank.org/curated/en/104571468914760292/pdf/Population-policy-in-China-since-1950-and-its-demographic-and-economic-implications.pdf
+  sha256: a7ef9dc1deb37c681df58b88d47676a143eb8ba49fdba624729d08ad190266ff
+  bytes: 5203309
+- name: wb-planning-developing-countries-1983.pdf
+  url: https://documents1.worldbank.org/curated/en/722521468741359076/pdf/multi-page.pdf
+  sha256: c05e56a4b573a091131603c07a9c6578a91c018cfae977a5006a79c0dcdbed58
+  bytes: 3376449
+- name: wb-india-sarvodaya-socialist-approaches.pdf
+  url: https://documents1.worldbank.org/curated/en/262991468914055077/pdf/Development-problem-strategy-and-technology-choice-Sarvodaya-and-socialist-approaches-in-India.pdf
+  sha256: d7b6c4e5ed989e1c8e0e2e694a6808679064d2f70602e42ccb85913dfd13bed1
+  bytes: 3091395
+- name: wb-swp574-japan-korea-development.pdf
+  url: https://documents1.worldbank.org/curated/en/720261468774279236/pdf/multi-page.pdf
+  sha256: 37c2b9b066f92d9aaa77e2cedac5909edfdbba2ef002aa3c1a0bac6d7c94d4fa
+  bytes: 4480342
+- name: wb-korea-four-decades-equitable-growth.pdf
+  url: https://documents1.worldbank.org/curated/en/307551468752966588/pdf/307810KOR0Poverty01see0also0307591.pdf
+  sha256: 13eaf3d538fa7c89e5efcd205958cb9dec1b30e265cb618ad8f5350b5ed4861d
+  bytes: 419837
+- name: wb-taiwan-rural-non-farm.pdf
+  url: https://documents1.worldbank.org/curated/en/389881468914960627/pdf/A-rural-non-farm-sector-in-Taiwan.pdf
+  sha256: 799793e90d4242f4a3d8779dd2a2a6599a0b0139a305777c727cd9ad538c2b07
+  bytes: 5878025
+- name: wb-indonesia-rapid-growth-weak-institutions.pdf
+  url: https://documents1.worldbank.org/curated/en/576941468774895009/pdf/307800IND0country01see0also0307591.pdf
+  sha256: f3940348c49f380514545a8255b61247ab3a08ae27a6c202d49079a67dda2a0b
+  bytes: 854637
+- name: wb-vietnam-awakening-the-market.pdf
+  url: https://documents1.worldbank.org/curated/en/557491468761742912/pdf/multi-page.pdf
+  sha256: ef23b16081175bc925deefb740791f0cc5a2449057e9bdcf1d9056dffa809186
+  bytes: 2767372
+- name: wb-five-small-open-economies.pdf
+  url: https://documents1.worldbank.org/curated/en/141411468760509368/pdf/multi0page.pdf
+  sha256: 5f53acbacc14a4c0964303942647994a156cea26e1f0953bf559fa91d826571a
+  bytes: 18274323
+- name: wb-planning-in-pakistan.pdf
+  url: https://documents1.worldbank.org/curated/en/766851468758721256/pdf/multi0page.pdf
+  sha256: 9d6c2a2ddb027652a5f602c61cbf31f666d69d66eed840a8f76e201a53dc5648
+  bytes: 7733571
+- name: wb-bangladesh-journey-middle-income.pdf
+  url: https://documents1.worldbank.org/curated/en/624001587103386716/pdf/Bangladesh-s-Journey-to-Middle-Income-Status-The-Role-of-The-Private-Sector.pdf
+  sha256: bd055506089946ef870cb35630d7c63e890864cca082d78b45d4015a2515e41e
+  bytes: 1146475
+- name: wb_ssa_external_debt_1985.pdf
+  url: https://documents1.worldbank.org/curated/en/958551468768269528/pdf/multi0page.pdf
+  sha256: 02b70344bd60f9b27b082b088b53e576ea55552bee1aa66d92bc1670595e6c6c
+  bytes: 3225336
+- name: wb_edi_adjustment_ssa_1989.pdf
+  url: https://documents1.worldbank.org/curated/en/570911468768036645/pdf/multi-page.pdf
+  sha256: f9589de7f632c71c2684a68bbcd8456a4aaeac752d5c7bae6cebe5e9dd2ce895
+  bytes: 3401849
+- name: wb_poverty_adjustment_africa_1993.pdf
+  url: https://documents1.worldbank.org/curated/en/517231468741855925/pdf/multi0page.pdf
+  sha256: f975e249491e2a9f8114cf4ab028379e31bb7642a03e65abd96743ac27ac0241
+  bytes: 1228549

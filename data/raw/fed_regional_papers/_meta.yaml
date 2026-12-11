@@ -1,6 +1,6 @@
 source_id: fed_regional_papers
 url: https://www.richmondfed.org/research
-downloaded_at: '2026-12-11T16:08:18.293168Z'
+downloaded_at: '2026-12-11T16:28:41.168343Z'
 files:
 - name: richmondfed_hetzel_german_monetary_history.pdf
   url: https://www.richmondfed.org/~/media/richmondfedorg/publications/research/economic_quarterly/2002/winter/pdf/hetzel.pdf
@@ -70,3 +70,15 @@ files:
   url: https://www.frbsf.org/wp-content/uploads/wp2023-02.pdf
   sha256: 3a74c479e6cf5b4d9f73517165d083c5425ab62974586405d6a5b43a1d976847
   bytes: 889849
+- name: nyfed-sr817-china-wto-us-prices.pdf
+  url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr817.pdf
+  sha256: b78a78ed3fb13d7a05432df98142cec6b71ff1afed6145abe1b74255fe8b268b
+  bytes: 795094
+- name: frbsf-wp04-14-postwar-catch-up.pdf
+  url: https://www.frbsf.org/wp-content/uploads/wp04-14bk.pdf
+  sha256: f5af9e235826a08d4d5148111692e4cc9134538af168c12bb9a7fc8b9d36b84f
+  bytes: 262356
+- name: frbsf-krueger-asian-financial-experience.pdf
+  url: https://www.frbsf.org/wp-content/uploads/Krueger.pdf
+  sha256: 62790e70af8ec679a703129442b43b0d9f665b301560e78f1e0e1d7905657867
+  bytes: 204521

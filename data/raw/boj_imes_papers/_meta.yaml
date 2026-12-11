@@ -1,0 +1,12 @@
+source_id: boj_imes_papers
+url: https://www.imes.boj.or.jp
+downloaded_at: '2026-12-11T16:28:09.989364Z'
+files:
+- name: boj-imes-asset-price-bubble-1980s.pdf
+  url: https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf
+  sha256: 8e71e410e485f3df9a50861a68b02a2474df0a8cb881b13d9f596b322a619925
+  bytes: 351052
+- name: boj-imes-monetary-policy-1980s.pdf
+  url: https://www.imes.boj.or.jp/research/papers/english/me33-5.pdf
+  sha256: 978725aa0efd62f5ac7f7d5421d795031daaff4fa80affe49dad8b9af174928a
+  bytes: 3214703
