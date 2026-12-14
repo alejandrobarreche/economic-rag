@@ -352,6 +352,13 @@ def eval_command(
         console.print(table)
     if pending:
         console.print(f"[yellow]Sin índice:[/] {', '.join(r.id for r in pending)}")
+    errors = [r for r in run.results if r.status == "error"]
+    if errors:
+        console.print(f"[red]Con error:[/] {', '.join(r.id for r in errors)}")
+        console.print(f"[dim]{errors[0].error}[/]")
+    runs = settings.paths.eval / "runs"
+    console.print(f"[dim]Detalle: {runs / f'{run.run_id}.json'}[/]")
+    console.print(f"[dim]Informe para revisar: {runs / f'{run.run_id}.md'}[/]")
 
 
 @app.command()

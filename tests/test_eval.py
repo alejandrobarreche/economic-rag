@@ -6,10 +6,14 @@ import csv
 import shutil
 from pathlib import Path
 
+import pytest
+
 from memoria.config import get_settings
+from memoria.constants import ABSTENTION_MESSAGE
 from memoria.contracts import EvalRun
 from memoria.eval.metrics import status_matches
 from memoria.eval.run import load_questions, run_eval
+from memoria.llm.base import LLMError
 
 
 def _copy_project(project_root: Path, tmp_path: Path) -> Path:
@@ -36,7 +40,15 @@ def test_eval_appends_row(project_root: Path, tmp_path: Path) -> None:
     assert rows[0]["overrides"] == "pipeline.save_traces=false"
     assert rows[0]["llm_provider"] == "fake"
     detail = root / "eval" / "runs" / f"{run.run_id}.json"
-    assert EvalRun.model_validate_json(detail.read_text(encoding="utf-8")).run_id == run.run_id
+    saved = EvalRun.model_validate_json(detail.read_text(encoding="utf-8"))
+    assert saved.run_id == run.run_id
+    assert all(r.answer for r in saved.results)
+    assert {r.id: r for r in saved.results}["trampa_01"].answer.startswith(ABSTENTION_MESSAGE)
+
+    review = (root / "eval" / "runs" / f"{run.run_id}.md").read_text(encoding="utf-8")
+    assert review.count("### Puntuación") == 18
+    assert "### Pasajes que cita" in review and "### Evidencias recuperadas" in review
+    assert "## 1. anexo_01 ·" in review
 
     run_eval(settings, subset="trampa")
     rows = list(csv.DictReader((root / "eval" / "experiments.csv").open(encoding="utf-8")))
@@ -52,6 +64,24 @@ def test_eval_without_index(fresh_project: Path) -> None:
     assert by_id["anexo_04"].status == "no_index"
     assert by_id["anexo_04"].type_ok
     assert run.evidence_only
+
+
+def test_eval_keeps_going_on_llm_error(
+    project_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _copy_project(project_root, tmp_path)
+    settings = get_settings(["pipeline.save_traces=false"], root=root)
+
+    def quota_exhausted(*args: object, **kwargs: object) -> None:
+        raise LLMError("429: cuota agotada")
+
+    monkeypatch.setattr("memoria.eval.run.answer_question", quota_exhausted)
+    run = run_eval(settings, subset="trampa")
+    assert run.n_questions == 10
+    assert all(r.status == "error" and "cuota" in (r.error or "") for r in run.results)
+    assert run.metrics.status_accuracy is None
+    review = (root / "eval" / "runs" / f"{run.run_id}.md").read_text(encoding="utf-8")
+    assert review.count("### Error") == 10
 
 
 def test_status_matches_evidence_only() -> None:

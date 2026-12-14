@@ -62,6 +62,7 @@ class EvalQuestionResult(Contract):
     input_tokens: int = Field(default=0, description="Tokens de entrada")
     output_tokens: int = Field(default=0, description="Tokens de salida")
     trace_id: str | None = Field(default=None, description="Traza")
+    answer: str | None = Field(default=None, description="Respuesta completa en Markdown")
     error: str | None = Field(default=None, description="Error, si lo hubo")
 
 

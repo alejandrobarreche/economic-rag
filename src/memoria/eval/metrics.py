@@ -74,6 +74,7 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
         input_tokens=sum(c.input_tokens for c in trace.llm_calls),
         output_tokens=sum(c.output_tokens for c in trace.llm_calls),
         trace_id=trace.trace_id,
+        answer=trace.answer.markdown if trace.answer else None,
     )
 
 

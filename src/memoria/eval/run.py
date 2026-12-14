@@ -12,11 +12,15 @@ from pathlib import Path
 import yaml
 
 from memoria.config import Settings, index_hash, load_catalog, settings_hash
-from memoria.contracts import EvalQuestion, EvalQuestionResult, EvalQuestionSet, EvalRun
+from memoria.contracts import EvalQuestion, EvalQuestionResult, EvalQuestionSet, EvalRun, Trace
 from memoria.data.store import WarehouseNotFoundError
-from memoria.eval.metrics import NO_INDEX, aggregate_metrics, question_result
+from memoria.eval.metrics import ERROR, NO_INDEX, aggregate_metrics, question_result
+from memoria.eval.review import save_review
+from memoria.indexing.embeddings import EmbedderError
 from memoria.indexing.run import IndexNotFoundError
+from memoria.llm.base import LLMError
 from memoria.pipeline.interpret import HeuristicInterpreter
+from memoria.pipeline.rerank import RerankerError
 from memoria.pipeline.run import answer_question
 
 CSV_COLUMNS = [
@@ -62,13 +66,28 @@ def run_eval(
     """Ejecuta el banco. Sin LLM (``llm.provider: none``) usa el modo solo evidencias."""
     catalog = load_catalog(settings.root)
     evidence_only = settings.llm.provider == "none"
+    questions = load_questions(settings, subset, bank)
     results: list[EvalQuestionResult] = []
-    for question in load_questions(settings, subset, bank):
+    traces: dict[str, Trace] = {}
+    for question in questions:
         start = time.perf_counter()
         try:
             _, trace = answer_question(
                 question.question, settings, evidence_only=evidence_only, catalog=catalog
             )
+        except (LLMError, RerankerError, EmbedderError) as exc:
+            # Cuota agotada o API caída: se anota y se sigue; la caché guarda lo ya hecho.
+            results.append(
+                EvalQuestionResult(
+                    id=question.id,
+                    question=question.question,
+                    status=ERROR,
+                    expected_status=question.expected_status,
+                    latency_s=round(time.perf_counter() - start, 3),
+                    error=f"{exc.__class__.__name__}: {exc}",
+                )
+            )
+            continue
         except (IndexNotFoundError, WarehouseNotFoundError) as exc:
             plan = HeuristicInterpreter(settings).interpret(question.question, catalog)
             results.append(
@@ -84,6 +103,7 @@ def run_eval(
             )
             continue
         results.append(question_result(question, trace, time.perf_counter() - start))
+        traces[question.id] = trace
 
     now = datetime.now(UTC)
     run = EvalRun(
@@ -103,6 +123,7 @@ def run_eval(
         results=results,
     )
     save_run(settings, run)
+    save_review(settings, run, questions, traces)
     return run
 
 
