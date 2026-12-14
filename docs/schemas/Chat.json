@@ -1,0 +1,205 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "AnswerStatus": {
+      "description": "Estado de la respuesta.",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient",
+        "evidence_only"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "ChatMessage": {
+      "additionalProperties": false,
+      "description": "Mensaje de una conversación.",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/ChatRole",
+          "description": "user | assistant"
+        },
+        "content": {
+          "description": "Texto en Markdown",
+          "title": "Content",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Fecha del mensaje",
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Modelo con que se respondió (solo assistant)"
+        },
+        "trace_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Traza del flujo RAG",
+          "title": "Trace Id"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnswerStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Estado de la respuesta"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Error si el flujo falló",
+          "title": "Error"
+        }
+      },
+      "required": [
+        "role",
+        "content",
+        "created_at"
+      ],
+      "title": "ChatMessage",
+      "type": "object"
+    },
+    "ChatRole": {
+      "description": "Quién escribe el mensaje.",
+      "enum": [
+        "user",
+        "assistant"
+      ],
+      "title": "ChatRole",
+      "type": "string"
+    },
+    "ModelOption": {
+      "additionalProperties": false,
+      "description": "Modelo que se puede elegir en el chat (``config/models.yaml``).",
+      "properties": {
+        "id": {
+          "description": "Identificador estable de la opción",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Nombre visible",
+          "title": "Label",
+          "type": "string"
+        },
+        "provider": {
+          "description": "none | proveedor de LLM registrado",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Modelo del proveedor",
+          "title": "Model"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL del servidor (ollama)",
+          "title": "Base Url"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "provider"
+      ],
+      "title": "ModelOption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Conversación guardada en ``data/chats/<chat_id>.json``.",
+  "properties": {
+    "chat_id": {
+      "description": "Id de la conversación",
+      "title": "Chat Id",
+      "type": "string"
+    },
+    "title": {
+      "description": "Título (la primera pregunta, recortada)",
+      "title": "Title",
+      "type": "string"
+    },
+    "created_at": {
+      "description": "Creación",
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "description": "Último mensaje",
+      "format": "date-time",
+      "title": "Updated At",
+      "type": "string"
+    },
+    "model_id": {
+      "description": "Modelo elegido ahora en la conversación",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "messages": {
+      "description": "Mensajes",
+      "items": {
+        "$ref": "#/$defs/ChatMessage"
+      },
+      "title": "Messages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "chat_id",
+    "title",
+    "created_at",
+    "updated_at",
+    "model_id"
+  ],
+  "title": "Chat",
+  "type": "object"
+}

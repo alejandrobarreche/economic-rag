@@ -1,0 +1,82 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "ModelOption": {
+      "additionalProperties": false,
+      "description": "Modelo que se puede elegir en el chat (``config/models.yaml``).",
+      "properties": {
+        "id": {
+          "description": "Identificador estable de la opción",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Nombre visible",
+          "title": "Label",
+          "type": "string"
+        },
+        "provider": {
+          "description": "none | proveedor de LLM registrado",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Modelo del proveedor",
+          "title": "Model"
+        },
+        "base_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "URL del servidor (ollama)",
+          "title": "Base Url"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "provider"
+      ],
+      "title": "ModelOption",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``config/models.yaml``.",
+  "properties": {
+    "default": {
+      "type": "string",
+      "description": "Id del modelo por defecto",
+      "title": "Default"
+    },
+    "models": {
+      "description": "Modelos disponibles",
+      "items": {
+        "$ref": "#/$defs/ModelOption"
+      },
+      "title": "Models",
+      "type": "array"
+    }
+  },
+  "required": [
+    "default",
+    "models"
+  ],
+  "title": "ModelCatalog",
+  "type": "object"
+}

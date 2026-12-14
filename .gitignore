@@ -9,6 +9,7 @@ __pycache__/
 data/interim/
 data/index/
 data/traces/
+data/chats/
 data/cache/
 data/reviews/
 data/warehouse.duckdb*

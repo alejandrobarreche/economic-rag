@@ -53,6 +53,7 @@ memoria coverage                         # Cobertura indicador × territorio × 
 memoria suggest [--n 9] [--seed s]       # Preguntas que el corpus puede responder (sin LLM)
 memoria quality                          # Informe de calidad por etapas y resumen de marcas de lectura
 memoria panel                            # Panel de calidad y marcas de respuestas en http://127.0.0.1:8765 (grupo web)
+memoria web                              # Botín: chat sobre el flujo RAG en http://127.0.0.1:8770 (grupo web)
 memoria docs                             # Regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
 memoria diagram [--set …]                # Diagrama Mermaid del flujo con esa configuración
 pytest                                   # Tests
@@ -73,15 +74,17 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
 | `config/export.yaml` | Columnas del Excel de `memoria export` |
 | `config/glossary.yaml` | Glosario inglés → español que recibe el LLM al redactar |
+| `config/models.yaml` | Modelos que se pueden elegir en Botín |
 | `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
 | `src/memoria/ingest/adapters/` | Un adaptador por formato |
 | `src/memoria/indexing/` | Fragmentación, embeddings, Qdrant y BM25 |
 | `src/memoria/data/` | DuckDB, plantillas SQL y estadísticas de series |
 | `src/memoria/pipeline/` | Las 7 etapas del flujo de respuesta |
 | `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y proveedores |
+| `src/memoria/web/` | Botín: servidor FastAPI, chats y página HTML |
 | `eval/` | `questions.yaml` y `experiments.csv` |
 | `data/raw/` | Originales versionados, solo lectura |
-| `data/interim/`, `data/index/`, `data/traces/`, `data/cache/`, `data/reviews/`, `data/warehouse.duckdb` | Derivados y marcas locales, fuera de git |
+| `data/interim/`, `data/index/`, `data/traces/`, `data/chats/`, `data/cache/`, `data/reviews/`, `data/warehouse.duckdb` | Derivados y marcas locales, fuera de git |
 
 ## Convenciones
 

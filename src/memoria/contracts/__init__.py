@@ -40,6 +40,17 @@ from memoria.contracts.catalog import (
     TerritoryType,
     normalize_text,
 )
+from memoria.contracts.chat import (
+    Chat,
+    ChatAsk,
+    ChatCreate,
+    ChatMessage,
+    ChatRole,
+    ChatSummary,
+    ChatUpdate,
+    ModelCatalog,
+    ModelOption,
+)
 from memoria.contracts.documents import (
     REPAIR_CHARS,
     CharRepair,
@@ -161,6 +172,8 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     Glossary,
     ReadingMark,
     MarkSummary,
+    ModelCatalog,
+    Chat,
 )
 
 __all__ = [
@@ -179,6 +192,13 @@ __all__ = [
     "CharRepair",
     "CharRepairAnswer",
     "CharRepairRequest",
+    "Chat",
+    "ChatAsk",
+    "ChatCreate",
+    "ChatMessage",
+    "ChatRole",
+    "ChatSummary",
+    "ChatUpdate",
     "CheckResult",
     "Chunk",
     "ChunkKind",
@@ -230,6 +250,8 @@ __all__ = [
     "MarkVerdict",
     "Measure",
     "Metric",
+    "ModelCatalog",
+    "ModelOption",
     "Observation",
     "PageReview",
     "PageSpan",

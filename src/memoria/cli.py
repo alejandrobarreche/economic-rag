@@ -454,3 +454,15 @@ def panel(port: int = typer.Option(8765, "--port", help="Puerto local")) -> None
         return
     console.print(f"Panel de calidad en [bold]http://127.0.0.1:{port}[/] (Ctrl+C para salir)")
     serve(_settings(), port=port)
+
+
+@app.command()
+def web(port: int = typer.Option(8770, "--port", help="Puerto local")) -> None:
+    """Abre Botín, el chat sobre el flujo RAG, en http://127.0.0.1:<puerto> (grupo web)."""
+    try:
+        from memoria.web.app import serve
+    except ImportError:
+        _fail('Instala la interfaz web: pip install -e ".[dev,web]"')
+        return
+    console.print(f"Botín en [bold]http://127.0.0.1:{port}[/] (Ctrl+C para salir)")
+    serve(_settings(), port=port)

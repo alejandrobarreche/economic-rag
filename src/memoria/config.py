@@ -28,6 +28,7 @@ from memoria.contracts import (
     Glossary,
     IndicatorDef,
     Measure,
+    ModelCatalog,
     PriceBasis,
     SourceRecord,
     TerritoryDef,
@@ -312,6 +313,7 @@ class ProjectPaths:
     interim: Path
     index_root: Path
     traces: Path
+    chats: Path
     cache: Path
     reviews: Path
     warehouse: Path
@@ -332,6 +334,7 @@ class ProjectPaths:
             interim=data / "interim",
             index_root=data / "index",
             traces=data / "traces",
+            chats=data / "chats",
             cache=data / "cache",
             reviews=data / "reviews",
             warehouse=data / "warehouse.duckdb",
@@ -478,6 +481,17 @@ def load_glossary(root: Path | str | None = None) -> Glossary:
 def load_export_config(root: Path | str | None = None) -> ExportConfig:
     """Carga ``config/export.yaml`` (columnas del Excel de ``memoria export``)."""
     return ExportConfig.model_validate(read_yaml(_config_path(root, "export.yaml")))
+
+
+def load_models(root: Path | str | None = None) -> ModelCatalog:
+    """Carga ``config/models.yaml`` (modelos que se pueden elegir en Botín)."""
+    catalog = ModelCatalog.model_validate(read_yaml(_config_path(root, "models.yaml")))
+    ids = [m.id for m in catalog.models]
+    if len(set(ids)) != len(ids):
+        raise ConfigError("config/models.yaml tiene ids de modelo repetidos")
+    if catalog.default not in ids:
+        raise ConfigError(f"config/models.yaml: no existe el modelo por defecto {catalog.default}")
+    return catalog
 
 
 PROMPT_SLOT_RE = re.compile(r"\{([a-z_]+)\}")
