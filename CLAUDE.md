@@ -48,6 +48,7 @@ memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa; --follow <traza>
 memoria warmup                           # Precarga índice, embedder y reranker local
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
+memoria eval --bank v2                   # Banco eval/questions_v2.yaml
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
 memoria suggest [--n 9] [--seed s]       # Preguntas que el corpus puede responder (sin LLM)
@@ -82,7 +83,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `src/memoria/pipeline/` | Las 7 etapas del flujo de respuesta |
 | `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y proveedores |
 | `src/memoria/web/` | Botín: servidor FastAPI, chats y página HTML |
-| `eval/` | `questions.yaml` y `experiments.csv` |
+| `eval/` | `questions.yaml`, `questions_v2.yaml` (externas) y `experiments.csv` |
 | `data/raw/` | Originales versionados, solo lectura |
 | `data/interim/`, `data/index/`, `data/traces/`, `data/chats/`, `data/cache/`, `data/reviews/`, `data/warehouse.duckdb` | Derivados y marcas locales, fuera de git |
 

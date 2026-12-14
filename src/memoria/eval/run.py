@@ -20,16 +20,18 @@ from memoria.pipeline.interpret import HeuristicInterpreter
 from memoria.pipeline.run import answer_question
 
 CSV_COLUMNS = [
-    "run_id", "timestamp", "git_commit", "settings_hash", "index_hash", "overrides",
+    "run_id", "timestamp", "bank", "git_commit", "settings_hash", "index_hash", "overrides",
     "interpreter", "llm_provider", "llm_model", "n_questions", "status_accuracy",
     "type_accuracy", "retrieval_hit", "citation_validity", "number_verification",
     "mean_latency_s", "llm_calls", "input_tokens", "output_tokens",
 ]  # fmt: skip
 
 
-def load_questions(settings: Settings, subset: str | None = None) -> list[EvalQuestion]:
-    """Preguntas de ``eval/questions.yaml``, opcionalmente filtradas por etiqueta."""
-    path = settings.paths.eval / "questions.yaml"
+def load_questions(
+    settings: Settings, subset: str | None = None, bank: str | None = None
+) -> list[EvalQuestion]:
+    """Preguntas de ``eval/questions.yaml`` (o ``questions_<bank>.yaml``), por etiqueta."""
+    path = settings.paths.eval / (f"questions_{bank}.yaml" if bank else "questions.yaml")
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     questions = EvalQuestionSet.model_validate(data).questions
     return [q for q in questions if subset is None or subset in q.tags]
@@ -51,13 +53,17 @@ def git_commit(root: Path) -> str:
 
 
 def run_eval(
-    settings: Settings, *, subset: str | None = None, overrides: list[str] | None = None
+    settings: Settings,
+    *,
+    subset: str | None = None,
+    bank: str | None = None,
+    overrides: list[str] | None = None,
 ) -> EvalRun:
     """Ejecuta el banco. Sin LLM (``llm.provider: none``) usa el modo solo evidencias."""
     catalog = load_catalog(settings.root)
     evidence_only = settings.llm.provider == "none"
     results: list[EvalQuestionResult] = []
-    for question in load_questions(settings, subset):
+    for question in load_questions(settings, subset, bank):
         start = time.perf_counter()
         try:
             _, trace = answer_question(
@@ -83,6 +89,7 @@ def run_eval(
     run = EvalRun(
         run_id=f"{now:%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:6]}",
         timestamp=now.isoformat(timespec="seconds"),
+        bank=bank or "",
         git_commit=git_commit(settings.root),
         settings_hash=settings_hash(settings),
         index_hash=index_hash(settings),

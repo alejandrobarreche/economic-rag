@@ -9,7 +9,7 @@ from pathlib import Path
 from memoria.config import get_settings
 from memoria.contracts import EvalRun
 from memoria.eval.metrics import status_matches
-from memoria.eval.run import run_eval
+from memoria.eval.run import load_questions, run_eval
 
 
 def _copy_project(project_root: Path, tmp_path: Path) -> Path:
@@ -58,3 +58,11 @@ def test_status_matches_evidence_only() -> None:
     assert status_matches("evidence_only", "complete")
     assert status_matches("evidence_only", "partial")
     assert not status_matches("evidence_only", "insufficient")
+
+
+def test_second_bank_loads() -> None:
+    settings = get_settings()
+    questions = load_questions(settings, bank="v2")
+    assert len(questions) == 30
+    assert len({q.id for q in questions}) == 30
+    assert load_questions(settings, "trampa", bank="v2")

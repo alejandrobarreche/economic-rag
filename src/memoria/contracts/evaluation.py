@@ -84,6 +84,7 @@ class EvalRun(Contract):
 
     run_id: str = Field(description="Identificador de la ejecución")
     timestamp: str = Field(description="Fecha y hora UTC (ISO 8601)")
+    bank: str = Field(default="", description="Banco de preguntas (vacío: el principal)")
     git_commit: str = Field(description="Commit del código")
     settings_hash: str = Field(description="Hash de la configuración")
     index_hash: str = Field(description="Hash del índice")

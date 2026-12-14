@@ -284,6 +284,12 @@
       "title": "Timestamp",
       "type": "string"
     },
+    "bank": {
+      "default": "",
+      "description": "Banco de preguntas (vacío: el principal)",
+      "title": "Bank",
+      "type": "string"
+    },
     "git_commit": {
       "description": "Commit del código",
       "title": "Git Commit",
