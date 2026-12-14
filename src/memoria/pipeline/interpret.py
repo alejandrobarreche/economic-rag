@@ -435,7 +435,9 @@ class HeuristicInterpreter(Interpreter):
             bf = block.features
             episodes = bf.episodes or feats.episodes
             period = self._default_period(bf, feats, catalog)
-            if kind == "data" and evolution:
+            # El texto también, si un año suelto nombra el episodio: «la crisis de 2008» no
+            # es solo 2008 (X051). Sin años, el texto ya busca en todo el episodio.
+            if evolution and (kind == "data" or bf.years or feats.years):
                 period = self._evolution_period(bf, feats, catalog) or period
             if kind == "data":
                 known = bf.territories or feats.territories

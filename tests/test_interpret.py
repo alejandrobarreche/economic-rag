@@ -196,6 +196,9 @@ def test_episode_year_widens_to_the_episode() -> None:
     data = [sq for sq in plan.subquestions if sq.indicators]
     start, end = CATALOG.episode("gfc_2008").period
     assert data[0].period == (start - 1, end + 1)
+    # D3: la subpregunta de texto busca en todo el episodio, no solo en 2008.
+    text = [sq for sq in plan.subquestions if not sq.indicators]
+    assert text and text[0].period == (start - 1, end + 1)
     # Una pregunta por un año concreto sigue siendo ese año.
     point = HeuristicInterpreter(SETTINGS).interpret(
         "¿Cuál fue la inflación de España en 2008?", CATALOG
