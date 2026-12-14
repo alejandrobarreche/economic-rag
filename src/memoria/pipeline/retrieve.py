@@ -36,9 +36,9 @@ def text_query(sq: SubQuestion, catalog: Catalog, *, english: bool = False) -> s
 
     Con ``english``, añade los términos en inglés (``name_en`` y ``synonyms_en``) de sus
     episodios e indicadores y la consulta en inglés del plan (``query_en``), para que BM25,
-    que no cruza idiomas, encuentre también los textos en inglés. La búsqueda densa y el
-    reranker usan la consulta sin ellos: el modelo ya es multilingüe y los términos de
-    más diluirían el vector.
+    que no cruza idiomas, encuentre también los textos en inglés. La búsqueda densa usa
+    la consulta original. El reranker solo usa esta ampliación para pasajes en inglés
+    cuando se activa ``retrieval.reranker.english_query``.
     """
     episodes = [ep for e in sq.episodes if (ep := catalog.episode(e))]
     extra = [ep.name_es for ep in episodes if ep.name_es.lower() not in sq.text.lower()]
@@ -149,12 +149,12 @@ class Retriever:
         idx = self.index()
         groups = {query: chunk_ids}
         if self.settings.retrieval.reranker.english_query:
-            english = [cid for cid in chunk_ids if idx.chunks[cid].language == "en"]
+            english = {cid for cid in chunk_ids if idx.chunks[cid].language == "en"}
             query_en = text_query(sq, self.catalog, english=True)
             if english and query_en != query:
                 groups = {
-                    query: [cid for cid in chunk_ids if cid not in set(english)],
-                    query_en: english,
+                    query: [cid for cid in chunk_ids if cid not in english],
+                    query_en: [cid for cid in chunk_ids if cid in english],
                 }
         reranker = get_reranker(self.settings)
         scores: dict[str, float] = {}
