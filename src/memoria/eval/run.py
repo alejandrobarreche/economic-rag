@@ -8,6 +8,7 @@ import time
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -160,7 +161,9 @@ def save_run(settings: Settings, run: EvalRun) -> Path:
         "llm_model": run.llm_model or "",
     }
     with csv_path.open("a", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+        writer = csv.DictWriter(
+            fh, fieldnames=CSV_COLUMNS, extrasaction="ignore", lineterminator="\n"
+        )
         if new_file:
             writer.writeheader()
         writer.writerow({k: "" if row.get(k) is None else row[k] for k in CSV_COLUMNS})
@@ -177,7 +180,12 @@ def _upgrade_header(csv_path: Path) -> None:
         if reader.fieldnames == CSV_COLUMNS:
             return
         rows = list(reader)
-    with csv_path.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows({k: row.get(k) or "" for k in CSV_COLUMNS} for row in rows)
+    with TemporaryDirectory(dir=csv_path.parent) as directory:
+        temporary = Path(directory) / csv_path.name
+        with temporary.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.DictWriter(
+                fh, fieldnames=CSV_COLUMNS, extrasaction="ignore", lineterminator="\n"
+            )
+            writer.writeheader()
+            writer.writerows({k: row.get(k) or "" for k in CSV_COLUMNS} for row in rows)
+        temporary.replace(csv_path)
