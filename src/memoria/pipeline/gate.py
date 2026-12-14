@@ -10,6 +10,7 @@ from memoria.contracts import (
     EvidenceSet,
     GateDecision,
     GateStatus,
+    QuestionType,
     SubQuestion,
     ValidatedPlan,
 )
@@ -32,6 +33,26 @@ def _missing_text(sq: SubQuestion, catalog: Catalog, *, multiple: bool) -> str:
     if sq.period:
         scope += f" ({_period_text(sq.period)})"
     return f"Las fuentes consultadas{scope} no permiten responder con suficiente certeza."
+
+
+def text_fallback_plan(vplan: ValidatedPlan) -> ValidatedPlan | None:
+    """Plan con una subpregunta de texto por cada subpregunta de datos.
+
+    Solo si el plan no tiene ya subpreguntas de texto: entonces nadie ha mirado los
+    documentos, y una pregunta cuantitativa sin datos (la inflación de Argentina en
+    1989) puede tener respaldo parcial en texto. Devuelve ``None`` si no aplica.
+    """
+    subquestions = vplan.plan.subquestions
+    if not subquestions or any(not sq.indicators for sq in subquestions):
+        return None
+    extra = [
+        sq.model_copy(
+            update={"id": f"{sq.id}t", "type": QuestionType.qualitative, "indicators": []}
+        )
+        for sq in subquestions
+    ]
+    plan = vplan.plan.model_copy(update={"subquestions": [*subquestions, *extra]})
+    return vplan.model_copy(update={"plan": plan})
 
 
 def text_passes(ev: Evidence, siblings: list[Evidence], settings: Settings) -> bool:

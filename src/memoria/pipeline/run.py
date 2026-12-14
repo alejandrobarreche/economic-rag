@@ -42,7 +42,7 @@ from memoria.pipeline.draft import (
     request_semantic_check,
 )
 from memoria.pipeline.follow import resolve_follow_up
-from memoria.pipeline.gate import apply_gate
+from memoria.pipeline.gate import apply_gate, text_fallback_plan
 from memoria.pipeline.interpret import HeuristicInterpreter, get_interpreter
 from memoria.pipeline.readings import readings, supporting_passages
 from memoria.pipeline.retrieve import renumber, retrieve
@@ -375,6 +375,18 @@ def answer_question(
             )
         trace.gate_decision = decision
         trace.evidence_set = evidence_set
+    fallback = text_fallback_plan(vplan) if passage is None else None
+    if decision.status == GateStatus.insufficient and fallback is not None:
+        # Sin datos y sin parte de texto: antes de abstenerse se busca en los documentos.
+        with _timed(trace, "retrieve_text_fallback"):
+            retried = retrieve(fallback, settings, catalog, trace.rerank_calls)
+            retried_decision, retried_set = apply_gate(fallback, retried, settings, catalog)
+        trace.notes.append("Sin datos para la pregunta: se buscó también en los documentos.")
+        if retried_decision.status != GateStatus.insufficient:
+            vplan, decision, evidence_set = fallback, retried_decision, retried_set
+            trace.validated_plan = vplan
+            trace.gate_decision = decision
+            trace.evidence_set = evidence_set
     if decision.status == GateStatus.insufficient:
         return finish(abstention(question, _abstain_reason(vplan, evidence_set), trace.trace_id))
 

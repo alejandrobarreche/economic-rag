@@ -87,6 +87,39 @@ def test_gate_insufficient_abstains_without_llm(settings: Settings, catalog: Cat
     assert llm.calls == []
 
 
+def test_no_data_looks_in_texts_before_abstaining(settings: Settings, catalog: Catalog) -> None:
+    """X041: sin la serie pedida, se busca en los documentos antes de abstenerse."""
+    llm = FakeLLM(settings, catalog=catalog)
+    answer, trace = answer_question(
+        "¿Cuál fue la tasa de desempleo de Estados Unidos en 2008 durante la crisis financiera?",
+        settings,
+        llm=llm,
+        catalog=catalog,
+    )
+    assert any("se buscó también en los documentos" in n for n in trace.notes)
+    assert answer.status == AnswerStatus.partial
+    assert {s.citation.source_id for s in answer.sources} == {"fx_texts"}
+    assert any("Tasa de desempleo de Estados Unidos" in u for u in answer.unknowns)
+
+
+def test_text_fallback_only_without_text_subquestions(settings: Settings, catalog: Catalog) -> None:
+    from memoria.pipeline.gate import text_fallback_plan
+    from memoria.pipeline.interpret import HeuristicInterpreter
+    from memoria.pipeline.validate import validate_plan
+
+    def vplan(question: str):
+        plan = HeuristicInterpreter(settings).interpret(question, catalog)
+        return validate_plan(plan, catalog, settings)
+
+    fallback = text_fallback_plan(vplan(COVERED))
+    assert fallback is not None
+    assert [(sq.id, sq.indicators) for sq in fallback.plan.subquestions] == [
+        ("q1", ["unemployment_rate"]),
+        ("q1t", []),
+    ]
+    assert text_fallback_plan(vplan(MIXED)) is None
+
+
 def test_partial_answer(settings: Settings, catalog: Catalog) -> None:
     answer, _ = answer_question(
         MIXED, settings, llm=FakeLLM(settings, catalog=catalog), catalog=catalog
