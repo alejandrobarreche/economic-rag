@@ -315,13 +315,6 @@ def answer_question(
     Con ``follow`` (traza anterior), lo que la pregunta no dice se hereda de su plan
     (:func:`memoria.pipeline.follow.resolve_follow_up`).
     """
-    if llm is None and not evidence_only:
-        llm = get_llm(settings)
-        if llm is None:
-            raise LLMError(
-                "llm.provider es «none»: no hay LLM para redactar. Usa --evidence-only "
-                "o configura un proveedor en config/settings.yaml (sección llm)."
-            )
     catalog = catalog or load_catalog(settings.root)
     trace = Trace(
         trace_id=uuid.uuid4().hex[:8],
@@ -330,6 +323,24 @@ def answer_question(
         settings_hash=settings_hash(settings),
         index_hash=index_hash(settings),
     )
+    llm_failed = False
+
+    def record_llm_failure(exc: LLMError) -> None:
+        if not settings.pipeline.llm_fallback:
+            raise exc
+        trace.notes.append(f"El LLM falló ({exc}): respuesta solo con evidencias.")
+
+    if llm is None and not evidence_only:
+        try:
+            llm = get_llm(settings)
+        except LLMError as exc:
+            record_llm_failure(exc)
+            llm_failed = True
+        if llm is None and not llm_failed:
+            raise LLMError(
+                "llm.provider es «none»: no hay LLM para redactar. Usa --evidence-only "
+                "o configura un proveedor en config/settings.yaml (sección llm)."
+            )
     interpreted = question
     passage = None
     quote = False
@@ -363,11 +374,16 @@ def answer_question(
         return answer, trace
 
     with _timed(trace, "interpret"):
-        if evidence_only or passage is not None:
+        if evidence_only or llm_failed or passage is not None:
             interpreter = HeuristicInterpreter(settings)
         else:
             interpreter = get_interpreter(settings, llm)
-        trace.plan = interpreter.interpret(interpreted, catalog)
+        try:
+            trace.plan = interpreter.interpret(interpreted, catalog)
+        except LLMError as exc:
+            record_llm_failure(exc)
+            llm_failed = True
+            trace.plan = HeuristicInterpreter(settings).interpret(interpreted, catalog)
         if quote:
             # La petición se refiere exactamente a una cita del turno anterior.
             trace.plan = previous.model_copy(update={"question": question})
@@ -430,18 +446,17 @@ def answer_question(
     if decision.status == GateStatus.insufficient:
         return finish(_abstention(question, vplan, trace.trace_id, evidence_set))
 
-    if evidence_only or quote:
+    if evidence_only or quote or llm_failed:
         with _timed(trace, "assemble"):
-            answer = evidence_only_answer(question, vplan, evidence_set, catalog, trace.trace_id)
+            assemble = llm_fallback_answer if llm_failed and not quote else evidence_only_answer
+            answer = assemble(question, vplan, evidence_set, catalog, trace.trace_id)
         return finish(answer)
 
     with _timed(trace, "draft_verify"):
         try:
             draft = _draft_with_verification(llm, settings, vplan, evidence_set, trace)
         except LLMError as exc:
-            if not settings.pipeline.llm_fallback:
-                raise
-            trace.notes.append(f"El LLM falló ({exc}): respuesta solo con evidencias.")
+            record_llm_failure(exc)
             fallback_answer = llm_fallback_answer(
                 question, vplan, evidence_set, catalog, trace.trace_id
             )

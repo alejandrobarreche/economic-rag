@@ -366,6 +366,17 @@ def test_llm_failure_raises_without_fallback(project_root: Path, catalog: Catalo
         answer_question(COVERED, settings, llm=llm, catalog=catalog)
 
 
+def test_llm_interpreter_failure_falls_back_to_evidence(
+    project_root: Path, catalog: Catalog
+) -> None:
+    settings = get_settings(["pipeline.interpreter=llm"], root=project_root)
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.interpret: [LLMError("429")]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert answer.fallback and answer.tables
+    assert trace.plan.subquestions[0].indicators == ["unemployment_rate"]
+    assert not trace.drafts
+
+
 @pytest.mark.parametrize(
     ("detail", "expected"),
     [
