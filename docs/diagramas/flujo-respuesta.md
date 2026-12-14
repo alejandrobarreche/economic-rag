@@ -41,7 +41,7 @@ flowchart TD
 
     subgraph E56["5 y 6 · Redactar y verificar"]
         D["5 · LLM · draft<br/>afirmaciones con marcadores y citas"]
-        VC["6a · Verificar en código<br/>10 comprobaciones"]
+        VC["6a · Verificar en código<br/>11 comprobaciones"]
         VS["6b · LLM · semantic_check<br/>¿la evidencia respalda cada afirmación?"]
         D --> VC
         VC -->|"pasa"| VS

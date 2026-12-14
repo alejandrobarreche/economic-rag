@@ -190,6 +190,30 @@ def test_claim_that_only_repeats_markers_fails() -> None:
     assert report.failed_claim_ids == ["c2"]
 
 
+def test_attribution_must_match_the_cited_publisher() -> None:
+    """anexo_01: «según la Reserva Federal» citando un artículo de Wikipedia falla."""
+
+    def text(eid: str, publisher: str) -> Evidence:
+        cit = Citation(source_id="s", title="T", publisher=publisher)
+        return Evidence(evidence_id=eid, kind="text", subquestion_ids=["q1"], citation=cit,
+                        text="Los bancos centrales no actuaron.", period=(1929, 1939))  # fmt: skip
+
+    wiki, fed = text("E1", "Wikimedia Foundation"), text("E2", "Sistema de la Reserva Federal")
+    evidence = EvidenceSet(evidences=[wiki, fed])
+
+    def ok(sentence: str, ids: list[str]) -> bool:
+        results = check_claim(claim(sentence, ids), evidence)
+        return next(r for r in results if r.check == C.CHECK_ATTRIBUTION).passed
+
+    sentence = "Según la Reserva Federal, los bancos centrales no actuaron."
+    assert not ok(sentence, ["E1"])
+    assert ok(sentence, ["E2"]) and ok(sentence, ["E1", "E2"])
+    assert not ok("Un ensayo del FMI señala que no actuaron.", ["E2"])
+    assert not ok("La Reserva Federal explica que no actuaron.", ["E1"])
+    # Nombrar la institución como sujeto de un hecho no es atribuirle la fuente.
+    assert ok("La Reserva Federal no actuó a tiempo.", ["E1"])
+
+
 def test_dates_coherent() -> None:
     from datetime import date
 

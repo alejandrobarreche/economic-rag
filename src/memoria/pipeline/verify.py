@@ -126,7 +126,57 @@ def check_claim(
     if bases and NOMINAL_RE.search(norm) and PriceBasis.nominal not in bases:
         problems.append("dice «nominal» o «corrientes» pero los datos citados no son nominales")
     add(C.CHECK_PRICE_BASIS_CONSISTENT, not problems, "; ".join(problems))
+
+    wrong = misattributed(norm, cited)
+    add(
+        C.CHECK_ATTRIBUTION,
+        not wrong,
+        f"atribuye a {', '.join(wrong)} lo que dice otra fuente; nombra el editor de la "
+        "evidencia citada o no nombres ninguno"
+        if wrong
+        else "",
+    )
     return results
+
+
+# Instituciones que el LLM suele nombrar como fuente → textos que debe contener el editor
+# (``citation.publisher``, normalizado) de alguna evidencia citada para poder nombrarlas.
+INSTITUTIONS: dict[str, tuple[str, ...]] = {
+    "reserva federal": ("reserva federal", "federal reserve"),
+    "fed": ("reserva federal", "federal reserve"),
+    "banco mundial": ("banco mundial", "world bank"),
+    "fondo monetario internacional": ("fondo monetario", "monetary fund"),
+    "fmi": ("fondo monetario", "monetary fund"),
+    "banco central europeo": ("banco central europeo", "european central bank"),
+    "bce": ("banco central europeo", "european central bank"),
+    "banco de espana": ("banco de espana",),
+    "comision europea": ("comision europea", "european commission"),
+    "banco de pagos internacionales": ("bank for international settlements", "banco de pagos"),
+    "bpi": ("bank for international settlements", "banco de pagos"),
+    "ocde": ("ocde", "oecd"),
+    "organizacion mundial del comercio": ("organizacion mundial del comercio", "world trade"),
+    "omc": ("organizacion mundial del comercio", "world trade"),
+    "eurostat": ("eurostat", "estadistica de la union europea"),
+}
+_ALIASES = "|".join(re.escape(a) for a in sorted(INSTITUTIONS, key=len, reverse=True))
+# «según (un informe de) la Reserva Federal…» o «la Reserva Federal señala que…»
+ATTRIBUTION_RE = re.compile(
+    rf"\bsegun (?:\w+ ){{0,4}}?(?:el |la |los |las )?({_ALIASES})\b"
+    rf"|\b(?:el |la )?({_ALIASES}) (?:senala|indica|explica|atribuye|sostiene|afirma|"
+    rf"considera|estima|advierte|subraya|describe)\b"
+)
+
+
+def misattributed(norm_text: str, cited: list[Evidence]) -> list[str]:
+    """Instituciones a las que la frase atribuye algo sin citar ninguna evidencia suya."""
+    publishers = [normalize_text(ev.citation.publisher) for ev in cited]
+    wrong = []
+    for match in ATTRIBUTION_RE.finditer(norm_text):
+        alias = match.group(1) or match.group(2)
+        keys = INSTITUTIONS[alias]
+        if not any(key in pub for key in keys for pub in publishers) and alias not in wrong:
+            wrong.append(alias)
+    return wrong
 
 
 def _dates_coherent(numbers: list[str], cited: list[Evidence]) -> tuple[bool, str]:
