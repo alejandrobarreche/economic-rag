@@ -162,6 +162,21 @@ def test_extract_periods() -> None:
     assert extract_periods("tras 1929 hasta 1933") == ([(1929, 1933)], [])
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "¿Cómo afectó la crisis de deuda europea al desempleo de España y Grecia?",
+        "¿Cómo afectó la crisis de 2008 al PIB real y al desempleo de Estados Unidos?",
+        "¿Qué impacto tuvo la crisis de 2008 en el desempleo de España?",
+    ],
+)
+def test_effect_questions_are_mixed(question: str) -> None:
+    """X048, X051: «cómo afectó» pide la explicación y los datos."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    assert plan.type == Q.mixed
+    assert sorted(bool(sq.indicators) for sq in plan.subquestions) == [False, True]
+
+
 def test_open_start_keeps_the_whole_series() -> None:
     """X050: «tras las reformas de 1978… desde entonces» no se queda en 1978."""
     plan = HeuristicInterpreter(SETTINGS).interpret(

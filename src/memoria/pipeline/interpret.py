@@ -31,7 +31,8 @@ from memoria.textutils import detect_language
 CAUSAL_TERMS = (
     "por que", "factores", "factor", "causas", "causa", "causo", "politicas", "politica",
     "relacion", "explica", "explicacion", "motivos", "consecuencias", "efectos", "influyo",
-    "provoco", "medidas",
+    "provoco", "medidas", "afecto", "afectaron", "impacto", "impactos", "efecto",
+    "repercusion", "repercusiones",
 )  # fmt: skip
 COMPARATIVE_TERMS = (
     "diferencias", "diferencia", "comparar", "compara", "comparo", "comparacion", "comparado",
