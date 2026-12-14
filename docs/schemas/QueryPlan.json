@@ -78,6 +78,19 @@
           },
           "title": "Indicators",
           "type": "array"
+        },
+        "query_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "La subpregunta reformulada en inglés para buscar textos en inglés (solo con el intérprete LLM; opcional)",
+          "title": "Query En"
         }
       },
       "required": [

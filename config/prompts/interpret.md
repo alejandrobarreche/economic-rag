@@ -16,5 +16,6 @@ Reglas:
 4. `period` es `[año_inicial, año_final]`. Si la pregunta nombra un episodio y no da años, usa el periodo del episodio.
 5. `template` es el tipo de la pregunta (`qualitative` si es `out_of_scope`).
 6. `language` es `es`.
+7. En cada subpregunta sin indicadores (las que buscan textos), escribe en `query_en` la misma subpregunta en inglés, con los términos que usaría un texto en inglés sobre el tema (por ejemplo, «Bretton Woods agreement IMF World Bank fixed exchange rates»). Es una consulta de búsqueda, no una respuesta: no añadas datos ni fechas que la pregunta no diga.
 
 Devuelve solo un objeto JSON que cumpla el esquema adjunto, sin texto alrededor.

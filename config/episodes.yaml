@@ -2,636 +2,846 @@
 episodes:
   - id: gold_standard_ww1_interwar
     name_es: Patrón oro, Primera Guerra Mundial y entreguerras
+    name_en: Gold standard, First World War and interwar period
     period: [1900, 1928]
     description_es: Funcionamiento y crisis del patrón oro, economía de guerra y reconstrucción de los años veinte.
     synonyms_es: [patron oro, primera guerra mundial, gran guerra, entreguerras, periodo de entreguerras, felices anos veinte]
+    synonyms_en: [gold standard, first world war, great war, interwar period, roaring twenties]
 
   - id: great_depression
     name_es: Gran Depresión
+    name_en: Great Depression
     period: [1929, 1939]
     description_es: Crac bursátil de 1929, crisis bancarias, deflación y desempleo masivo de los años treinta.
     synonyms_es: [gran depresion, crac del 29, crack del 29, crac de 1929, crisis de 1929, depresion de los anos treinta]
+    synonyms_en: [great depression, wall street crash, crash of 1929, stock market crash of 1929]
 
   - id: bretton_woods_postwar
     name_es: Bretton Woods y reconstrucción de posguerra
+    name_en: Bretton Woods and postwar reconstruction
     period: [1944, 1971]
     description_es: Sistema de tipos de cambio fijos ligados al dólar, reconstrucción y crecimiento de posguerra.
     synonyms_es: [bretton woods, sistema de bretton woods, reconstruccion de posguerra, posguerra, edad de oro del capitalismo]
+    synonyms_en: [bretton woods, bretton woods system, postwar reconstruction, golden age of capitalism]
 
   - id: oil_crises_stagflation
     name_es: Crisis del petróleo y estanflación
+    name_en: Oil crises and stagflation
     period: [1973, 1982]
     description_es: Choques del precio del petróleo de 1973 y 1979, inflación alta con estancamiento.
     synonyms_es: [crisis del petroleo, crisis petroleras, estanflacion, choque del petroleo, shock del petroleo, crisis de la opep]
+    synonyms_en: [oil crisis, oil shock, stagflation, opec embargo]
     events:
       - {id: moncloa_pacts, name_es: Pactos de la Moncloa, period: [1977, 1978], territories: [ESP], synonyms_es: [acuerdos de la moncloa]}
 
   - id: latam_debt_crisis
     name_es: Crisis de la deuda latinoamericana
+    name_en: Latin American debt crisis
     period: [1982, 1989]
     description_es: Suspensiones de pagos de deuda externa en América Latina y la «década perdida».
     synonyms_es: [crisis de la deuda latinoamericana, crisis de deuda latinoamericana, decada perdida, crisis de la deuda externa]
+    synonyms_en: [latin american debt crisis, lost decade, debt crisis, external debt]
 
   - id: globalization_euro
     name_es: Globalización e integración europea
+    name_en: Globalization and European integration
     period: [1990, 2006]
     description_es: Apertura comercial y financiera, Tratado de Maastricht y creación del euro.
     synonyms_es: [globalizacion, integracion europea, creacion del euro, nacimiento del euro, tratado de maastricht, gran moderacion]
+    synonyms_en: [globalization, european integration, maastricht treaty, introduction of the euro, great moderation]
 
   - id: gfc_2008
     name_es: Crisis financiera de 2008
+    name_en: 2008 financial crisis
     period: [2007, 2009]
     description_es: Crisis de las hipotecas subprime, quiebra de Lehman Brothers y Gran Recesión.
     synonyms_es: [crisis financiera de 2008, crisis de 2008, gran recesion, crisis de las subprime, crisis subprime, crisis financiera global]
+    synonyms_en: [global financial crisis, great recession, subprime crisis, subprime mortgage, lehman brothers]
     events:
       - {id: lehman_collapse, name_es: Quiebra de Lehman Brothers, period: [2008, 2008], territories: [USA], synonyms_es: [caida de lehman brothers, quiebra de lehman]}
 
   - id: euro_debt_crisis
     name_es: Crisis de deuda europea
+    name_en: European sovereign debt crisis
     period: [2010, 2014]
     description_es: Crisis de deuda soberana en la zona euro, rescates y políticas de austeridad.
     synonyms_es: [crisis de deuda europea, crisis de la deuda europea, crisis del euro, crisis de la deuda soberana]
+    synonyms_en: [euro crisis, eurozone crisis, sovereign debt crisis, european debt crisis]
     events:
       - {id: greek_bailout, name_es: Rescate de Grecia, period: [2010, 2018], territories: [GRC], synonyms_es: [rescates de grecia, programa de ajuste de grecia]}
 
   - id: covid19
     name_es: Pandemia de COVID-19
+    name_en: COVID-19 pandemic
     period: [2020, 2023]
     description_es: Caída de la actividad por la pandemia, respuestas fiscales y monetarias y recuperación posterior.
     synonyms_es: [pandemia, covid, covid-19, coronavirus, crisis del covid, crisis sanitaria]
+    synonyms_en: [covid-19 pandemic, coronavirus pandemic, pandemic recession, covid crisis]
 
   - id: weimar_hyperinflation
     name_es: Hiperinflación de Weimar
+    name_en: Weimar hyperinflation
     period: [1914, 1924]
     description_es: Financiación monetaria de la guerra y las reparaciones, hiperinflación alemana de 1923 y estabilización con el Rentenmark.
     synonyms_es: [hiperinflacion alemana, hiperinflacion de weimar, hiperinflacion en alemania, republica de weimar, hyperinflation in the weimar republic, german hyperinflation]
+    synonyms_en: [weimar hyperinflation, german hyperinflation, weimar republic, reichsmark]
 
   - id: marshall_plan
     name_es: Plan Marshall
+    name_en: Marshall Plan
     period: [1947, 1952]
     description_es: Programa estadounidense de ayuda a la reconstrucción de Europa occidental tras la Segunda Guerra Mundial.
     synonyms_es: [programa de recuperacion europea, european recovery program, marshall plan, ayuda marshall]
+    synonyms_en: [marshall plan, european recovery program]
 
   - id: spain_stabilization_1959
     name_es: Plan de Estabilización de 1959 y desarrollismo en España
+    name_en: Spain's 1959 Stabilization Plan and developmentalism
     period: [1957, 1975]
     description_es: Giro liberalizador del Plan de Estabilización de 1959, apertura exterior y crecimiento del «milagro económico español».
     synonyms_es: [plan de estabilizacion de 1959, plan de estabilizacion, milagro economico espanol, desarrollismo, autarquia, spanish stabilization plan]
+    synonyms_en: [stabilization plan, spanish miracle, spanish economic miracle, francoist autarky]
 
   - id: spain_crisis_1977_1985
     name_es: Crisis y transición económica en España
+    name_en: Crisis and economic transition in Spain
     period: [1977, 1985]
     description_es: Crisis bancaria, reconversión industrial y ajuste durante la transición a la democracia (incluye los Pactos de la Moncloa).
     synonyms_es: [crisis espanola de los setenta y ochenta, crisis bancaria espanola de 1977, reconversion industrial, transicion economica espanola, transicion espanola, spanish transition to democracy]
+    synonyms_en: [spanish transition, spanish economic transition, moncloa pacts, industrial reconversion]
 
   - id: black_monday_1987
     name_es: Lunes Negro de 1987
+    name_en: Black Monday 1987
     period: [1987, 1988]
     description_es: Desplome bursátil mundial del 19 de octubre de 1987 y respuesta de los bancos centrales.
     synonyms_es: [lunes negro, lunes negro de 1987, crac de 1987, crack de 1987, black monday, 1987 stock market crash]
+    synonyms_en: [black monday, 1987 stock market crash, crash of 1987]
 
   - id: japan_lost_decade
     name_es: Década perdida de Japón
+    name_en: Japan's lost decade
     period: [1990, 2010]
     description_es: Estallido de la burbuja de activos japonesa, deflación y estancamiento tras 1990.
     synonyms_es: [decada perdida de japon, decadas perdidas de japon, burbuja japonesa, crisis japonesa de los noventa, japan lost decade, lost decades japan]
+    synonyms_en: [japan lost decade, lost decades, japanese deflation, japanese banking crisis]
 
   - id: ems_crisis_1992_1993
     name_es: Crisis del SME de 1992-1993
+    name_en: 1992-1993 ERM crisis
     period: [1992, 1993]
     description_es: Ataques especulativos contra la libra, la lira y la peseta, salida del mecanismo de cambios y devaluaciones.
     synonyms_es: [crisis del sme, crisis monetaria europea de 1992, miercoles negro, sistema monetario europeo, ems crisis, black wednesday, devaluacion de la peseta de 1992]
+    synonyms_en: [erm crisis, exchange rate mechanism, black wednesday, european monetary system crisis]
 
   - id: asian_crisis_1997
     name_es: Crisis asiática de 1997
+    name_en: 1997 Asian financial crisis
     period: [1997, 1999]
     description_es: Colapso de monedas y sistemas financieros en Tailandia, Indonesia y Corea del Sur, y rescates del FMI.
     synonyms_es: [crisis asiatica, crisis asiatica de 1997, crisis financiera asiatica, crisis del baht, asian financial crisis]
+    synonyms_en: [asian financial crisis, asian crisis, east asian crisis, thai baht]
 
   - id: russia_ltcm_1998
     name_es: Crisis rusa y LTCM de 1998
+    name_en: 1998 Russian crisis and LTCM
     period: [1998, 1999]
     description_es: Impago de la deuda rusa, devaluación del rublo y rescate del fondo Long-Term Capital Management.
     synonyms_es: [crisis rusa de 1998, crisis rusa, impago ruso de 1998, ltcm, long-term capital management, russian financial crisis]
+    synonyms_en: [russian financial crisis, russian default, long-term capital management, ltcm]
 
   - id: post_soviet_transition
     name_es: Transición poscomunista
+    name_en: Post-communist transition
     period: [1990, 2000]
     description_es: Paso de la planificación central a la economía de mercado en Rusia y Europa del Este, con privatizaciones y shocks de transición.
     synonyms_es: [transicion postsovietica, transicion poscomunista, transicion postcomunista, transicion de rusia al mercado, terapia de choque, economias en transicion, post-soviet transition]
+    synonyms_en: [post-communist transition, transition economies, shock therapy, privatization]
 
   - id: china_reform
     name_es: Reforma y apertura de China
+    name_en: China's reform and opening up
     period: [1978, 2010]
     description_es: Reformas de mercado desde 1978, apertura exterior, ingreso en la OMC y crecimiento acelerado de China.
     synonyms_es: [reforma y apertura de china, reformas economicas de china, reforma economica china, milagro economico chino, apertura de china, china reform and opening up]
+    synonyms_en: [reform and opening up, chinese economic reform, deng xiaoping, special economic zones]
 
   - id: dotcom_enron
     name_es: Burbuja puntocom y escándalos contables
+    name_en: Dot-com bubble and accounting scandals
     period: [1995, 2004]
     description_es: Burbuja bursátil de las empresas tecnológicas, su estallido en 2000-2001, el caso Enron y la ley Sarbanes-Oxley.
     synonyms_es: [burbuja puntocom, burbuja de las punto com, burbuja tecnologica, crisis de las puntocom, caso enron, quiebra de enron, sarbanes-oxley, dot-com bubble]
+    synonyms_en: [dot-com bubble, dotcom bubble, internet bubble, enron]
 
   - id: argentina_2001
     name_es: Crisis argentina de 2001
+    name_en: 2001 Argentine crisis
     period: [1998, 2002]
     description_es: Fin de la convertibilidad, corralito, impago de la deuda soberana y devaluación del peso argentino.
     synonyms_es: [crisis argentina, crisis argentina de 2001, corralito, fin de la convertibilidad, default argentino, argentine crisis]
+    synonyms_en: [argentine crisis, argentine default, corralito, convertibility plan]
 
   - id: spain_housing_bubble
     name_es: Burbuja inmobiliaria y crisis financiera en España
+    name_en: Spanish property bubble and financial crisis
     period: [1997, 2014]
     description_es: Boom del crédito y la construcción, estallido de la burbuja, crisis de las cajas de ahorros y rescate bancario.
     synonyms_es: [burbuja inmobiliaria espanola, burbuja inmobiliaria en espana, crisis de las cajas de ahorros, crisis bancaria espanola, rescate bancario espanol, spanish property bubble]
+    synonyms_en: [spanish property bubble, spanish housing bubble, cajas de ahorros, spanish banking crisis]
 
   - id: svb_2023
     name_es: Quiebra de Silicon Valley Bank y crisis bancaria de 2023
+    name_en: Silicon Valley Bank collapse and 2023 banking crisis
     period: [2022, 2023]
     description_es: Quiebras de Silicon Valley Bank, Signature Bank y First Republic, y absorción de Credit Suisse.
     synonyms_es: [silicon valley bank, quiebra de svb, crisis bancaria de 2023, crisis de los bancos regionales, quiebra de credit suisse, banking crisis of 2023]
+    synonyms_en: [silicon valley bank, svb collapse, 2023 banking crisis, credit suisse]
 
   - id: inflation_2022
     name_es: Inflación de 2021-2023
+    name_en: 2021-2023 inflation surge
     period: [2021, 2023]
     description_es: Repunte de la inflación tras la pandemia y la guerra de Ucrania, y subidas de tipos de los bancos centrales.
     synonyms_es: [inflacion de 2022, inflacion postpandemia, repunte inflacionista, subida de tipos de 2022, crisis inflacionista, inflacion tras el covid, post-pandemic inflation]
+    synonyms_en: [inflation surge, post-pandemic inflation, cost of living crisis, energy crisis]
 
   - id: china_mao_era
     name_es: Gran Salto Adelante y Revolución Cultural en China
+    name_en: Great Leap Forward and Cultural Revolution in China
     period: [1958, 1976]
     description_es: Colectivización forzosa, hambruna de 1959-1961 y convulsión política y económica de la era maoísta.
     synonyms_es: [gran salto adelante, gran salto, gran hambruna china, hambruna china, revolucion cultural, revolucion cultural china, great leap forward, great chinese famine, cultural revolution]
+    synonyms_en: [great leap forward, cultural revolution, maoist china, great chinese famine]
 
   - id: china_republic_era
     name_es: China republicana
+    name_en: Republican China
     period: [1912, 1949]
     description_es: "Economía china entre la caída del imperio y la fundación de la República Popular: señores de la guerra, guerra y hiperinflación del Kuomintang."
     synonyms_es: [china republicana, republica de china 1912-1949, economia china anterior a 1949, republican china, economic history of china 1912-1949]
+    synonyms_en: [republic of china, republican china, nanjing decade, kuomintang]
 
   - id: china_property_crisis
     name_es: Crisis inmobiliaria de China
+    name_en: China's property crisis
     period: [2020, 2025]
     description_es: Crisis de deuda de las promotoras (Evergrande, Country Garden), caída de precios de la vivienda y efectos sobre el crecimiento chino.
     synonyms_es: [crisis inmobiliaria china, crisis inmobiliaria de china, evergrande, crisis de evergrande, burbuja inmobiliaria china, chinese real estate crisis]
+    synonyms_en: [chinese property crisis, evergrande, chinese real estate crisis]
 
   - id: east_asian_miracle
     name_es: Milagro del este asiático
+    name_en: East Asian miracle
     period: [1950, 2000]
     description_es: Crecimiento acelerado de Japón, Corea, Taiwán, Singapur y otras economías de Asia oriental, con exportaciones e intervención estatal.
     synonyms_es: [milagro asiatico, milagro del este asiatico, tigres asiaticos, dragones asiaticos, desarrollo de taiwan, desarrollo de singapur, east asian miracle, asian tigers]
+    synonyms_en: [east asian miracle, asian tigers, four asian tigers, export-led growth]
 
   - id: korea_han_river_miracle
     name_es: Milagro del río Han en Corea del Sur
+    name_en: Miracle on the Han River in South Korea
     period: [1960, 2000]
     description_es: Industrialización dirigida por el Estado y los chaebol, de la pobreza de posguerra a economía avanzada.
     synonyms_es: [milagro del rio han, milagro coreano, desarrollo de corea del sur, chaebol, chaebols, miracle on the han river]
+    synonyms_en: [miracle on the han river, korean economic miracle, chaebol, park chung-hee]
 
   - id: indonesia_suharto_new_order
     name_es: Nuevo Orden de Suharto en Indonesia
+    name_en: Suharto's New Order in Indonesia
     period: [1966, 1998]
     description_es: Estabilización, crecimiento autoritario y petróleo bajo Suharto hasta la crisis asiática y su caída.
     synonyms_es: [nuevo orden de suharto, nuevo orden indonesio, indonesia de suharto, suharto, new order indonesia]
+    synonyms_en: [new order, suharto, indonesian economy]
 
   - id: vietnam_doi_moi
     name_es: Doi Moi en Vietnam
+    name_en: Doi Moi in Vietnam
     period: [1986, 2000]
     description_es: "Reformas de mercado de 1986: abandono de la planificación central, apertura y crecimiento vietnamita."
     synonyms_es: [doi moi, vietnam doi moi, reformas de vietnam, renovacion de vietnam, transicion economica de vietnam]
+    synonyms_en: [doi moi, vietnamese economic reform, renovation policy]
 
   - id: india_planning_era
     name_es: Planificación económica en la India
+    name_en: Economic planning in India
     period: [1947, 1980]
     description_es: Planes quinquenales de Nehru, sustitución de importaciones y licencias (Licence Raj) desde la independencia.
     synonyms_es: [planificacion india, planes quinquenales de la india, licence raj, economia india desde la independencia, historia economica de la india, indian planning era]
+    synonyms_en: [five-year plans, indian planning, license raj, nehruvian socialism]
 
   - id: india_1991_liberalization
     name_es: Crisis y liberalización de la India en 1991
+    name_en: India's 1991 crisis and liberalization
     period: [1991, 2010]
     description_es: Crisis de balanza de pagos de 1991, rescate y reformas de liberalización, privatización y apertura.
     synonyms_es: [liberalizacion india de 1991, crisis india de 1991, reformas de 1991 en la india, india 1991 liberalisation, 1991 indian economic crisis]
+    synonyms_en: [indian economic liberalization, 1991 balance of payments crisis, manmohan singh]
 
   - id: india_2016_demonetisation
     name_es: Desmonetización de la India de 2016
+    name_en: India's 2016 demonetisation
     period: [2016, 2017]
     description_es: Retirada de los billetes de 500 y 1000 rupias en noviembre de 2016 y su efecto sobre la economía informal.
     synonyms_es: [desmonetizacion india, desmonetizacion de 2016, demonetisation india, indian banknote demonetisation]
+    synonyms_en: [demonetisation, demonetization, indian banknote demonetisation]
 
   - id: japan_meiji_modernization
     name_es: Modernización Meiji de Japón
+    name_en: Japan's Meiji modernization
     period: [1868, 1912]
     description_es: Restauración Meiji, industrialización temprana, reformas fiscales y apertura de Japón.
     synonyms_es: [restauracion meiji, era meiji, modernizacion de japon, meiji restoration]
+    synonyms_en: [meiji restoration, meiji modernization, meiji japan]
 
   - id: japan_postwar_miracle
     name_es: Milagro económico japonés de posguerra
+    name_en: Japanese postwar economic miracle
     period: [1945, 1973]
     description_es: Reconstrucción y crecimiento muy rápido de Japón tras la guerra, con el MITI y las exportaciones.
     synonyms_es: [milagro japones, milagro economico japones, japon de posguerra, historia economica de japon, japanese post-war economic miracle]
+    synonyms_en: [japanese economic miracle, postwar japan, miti, keiretsu]
 
   - id: japan_bubble_1980s
     name_es: Burbuja de los ochenta y Acuerdo del Plaza
+    name_en: 1980s bubble and the Plaza Accord
     period: [1985, 1991]
     description_es: Apreciación del yen tras el Acuerdo del Plaza, política monetaria laxa y burbuja de activos japonesa.
     synonyms_es: [burbuja de activos de japon, burbuja japonesa de los ochenta, acuerdo del plaza, acuerdos del plaza, plaza accord, japanese asset price bubble]
+    synonyms_en: [japanese asset price bubble, bubble economy, plaza accord, louvre accord]
 
   - id: bangladesh_economic_history
     name_es: Historia económica de Bangladesh
+    name_en: Economic history of Bangladesh
     period: [1971, 2019]
     description_es: Independencia, ayuda exterior, microfinanzas y auge de la confección en Bangladesh.
     synonyms_es: [historia economica de bangladesh, economia de bangladesh, bangladesh economic history]
+    synonyms_en: [economy of bangladesh, bangladesh liberation war, bangladesh famine]
 
   - id: pakistan_economic_history
     name_es: Historia económica de Pakistán
+    name_en: Economic history of Pakistan
     period: [1947, 1980]
     description_es: Planificación, ayuda exterior y desarrollo económico de Pakistán desde la partición.
     synonyms_es: [historia economica de pakistan, economia de pakistan, pakistan economic history]
+    synonyms_en: [economy of pakistan, pakistan economic history]
 
   - id: scramble_for_africa
     name_es: Reparto de África y Estado Libre del Congo
+    name_en: Scramble for Africa and the Congo Free State
     period: [1881, 1914]
     description_es: Partición colonial de África tras la Conferencia de Berlín y explotación del Congo de Leopoldo II.
     synonyms_es: [reparto de africa, carrera por africa, estado libre del congo, congo de leopoldo ii, scramble for africa, congo free state]
+    synonyms_en: [scramble for africa, congo free state, berlin conference, colonial africa]
 
   - id: south_africa_apartheid
     name_es: "Sudáfrica: oro, apartheid y sanciones"
+    name_en: "South Africa: gold, apartheid and sanctions"
     period: [1886, 1994]
     description_es: Fiebre del oro del Witwatersrand, economía del apartheid y presión de las sanciones internacionales.
     synonyms_es: [apartheid, sanciones contra el apartheid, oro del witwatersrand, historia economica de sudafrica, south african apartheid economy]
+    synonyms_en: [apartheid, economic sanctions against south africa, south african gold mining]
 
   - id: zimbabwe_crisis
     name_es: Rodesia y crisis de Zimbabue
+    name_en: Rhodesia and the Zimbabwe crisis
     period: [1965, 2009]
     description_es: Rodesia bajo sanciones, reforma agraria de 2000 e hiperinflación de Zimbabue.
     synonyms_es: [hiperinflacion de zimbabue, hiperinflacion en zimbabue, hiperinflacion de zimbabwe, reforma agraria de zimbabue, rodesia, zimbabwe hyperinflation, rhodesia]
+    synonyms_en: [zimbabwe hyperinflation, rhodesia, zimbabwean dollar, land reform in zimbabwe]
 
   - id: decolonization_africa
     name_es: Descolonización y primeros Estados africanos
+    name_en: Decolonization and the first African states
     period: [1945, 1975]
     description_es: Independencias africanas y modelos de desarrollo de Nkrumah (Ghana), el ujamaa tanzano y Kenia.
     synonyms_es: [descolonizacion de africa, descolonizacion africana, nkrumah, ghana de nkrumah, ujamaa, socialismo africano, decolonisation of africa]
+    synonyms_en: [decolonization of africa, african independence, postcolonial africa]
 
   - id: suez_crisis
     name_es: Crisis de Suez y Egipto de Nasser
+    name_en: Suez crisis and Nasser's Egypt
     period: [1956, 1957]
     description_es: Nacionalización del canal de Suez en 1956, intervención franco-británica-israelí y economía egipcia de Nasser a la infitah.
     synonyms_es: [crisis de suez, canal de suez, nacionalizacion del canal de suez, economia egipcia de nasser, suez crisis]
+    synonyms_en: [suez crisis, suez canal, nasser, nationalization of the suez canal]
 
   - id: african_debt_adjustment
     name_es: Deuda africana y ajuste estructural
+    name_en: African debt and structural adjustment
     period: [1980, 1995]
     description_es: Crisis de deuda del África subsahariana y programas de ajuste estructural del FMI y el Banco Mundial.
     synonyms_es: [crisis de la deuda africana, deuda externa africana, ajuste estructural, programas de ajuste estructural, structural adjustment, african debt crisis]
+    synonyms_en: [structural adjustment, structural adjustment programs, african debt crisis, hipc initiative]
 
   - id: cfa_franc_devaluation
     name_es: Devaluación del franco CFA de 1994
+    name_en: 1994 CFA franc devaluation
     period: [1994, 1994]
     description_es: Devaluación del 50 % del franco CFA en la zona de África occidental y central.
     synonyms_es: [franco cfa, devaluacion del franco cfa, devaluacion del cfa, cfa franc devaluation]
+    synonyms_en: [cfa franc, cfa franc devaluation, cfa franc zone]
 
   - id: resource_curse_africa
     name_es: Maldición de los recursos en África
+    name_en: Resource curse in Africa
     period: [1959, 2024]
     description_es: Dependencia de petróleo, diamantes, cobre y coltán, enfermedad holandesa y desigual gestión de la renta de recursos.
     synonyms_es: [maldicion de los recursos, maldicion de los recursos naturales, enfermedad holandesa, resource curse, dutch disease, petroleo de nigeria, diamantes de botsuana, cobre de zambia, coltan]
+    synonyms_en: [resource curse, dutch disease, natural resource dependence]
 
   - id: biafra_war
     name_es: Guerra de Biafra
+    name_en: Biafran War
     period: [1967, 1970]
     description_es: Guerra civil nigeriana por la secesión de Biafra, con petróleo y hambruna como telón de fondo.
     synonyms_es: [guerra de biafra, guerra civil nigeriana, biafra, nigerian civil war]
+    synonyms_en: [biafran war, nigerian civil war, biafra]
 
   - id: ethiopia_economy
     name_es: Economía y hambrunas de Etiopía
+    name_en: Ethiopia's economy and famines
     period: [1900, 2024]
     description_es: Hambrunas recurrentes y crecimiento reciente de la economía etíope.
     synonyms_es: [economia de etiopia, hambrunas de etiopia, hambruna etiope, ethiopian famines, economy of ethiopia]
+    synonyms_en: [ethiopian famine, economy of ethiopia, derg]
 
   - id: rwanda_post_genocide
     name_es: Reconstrucción económica de Ruanda
+    name_en: Rwanda's economic reconstruction
     period: [1994, 2024]
     description_es: Recuperación y crecimiento de Ruanda tras el genocidio de 1994.
     synonyms_es: [economia de ruanda, reconstruccion de ruanda, ruanda tras el genocidio, rwanda post-genocide]
+    synonyms_en: [rwandan genocide, economy of rwanda, rwanda reconstruction]
 
   - id: africa_china
     name_es: Relaciones económicas entre África y China
+    name_en: Economic relations between Africa and China
     period: [1950, 2024]
     description_es: Comercio, préstamos e inversión china en África.
     synonyms_es: [china en africa, relaciones china africa, africa china relations, africa-china]
+    synonyms_en: [china-africa relations, chinese investment in africa, belt and road initiative]
 
   - id: mexico_revolution_agrarian
     name_es: Revolución mexicana y reforma agraria
+    name_en: Mexican Revolution and agrarian reform
     period: [1910, 1940]
     description_es: Revolución de 1910, reparto de tierras y ejidos y sus consecuencias económicas.
     synonyms_es: [revolucion mexicana, reforma agraria mexicana, ejidos, mexican revolution, land reform in mexico]
+    synonyms_en: [mexican revolution, agrarian reform, ejido, land reform in mexico]
 
   - id: mexico_oil_expropriation_1938
     name_es: Expropiación petrolera de México de 1938
+    name_en: 1938 Mexican oil expropriation
     period: [1938, 1940]
     description_es: Nacionalización del petróleo por Lázaro Cárdenas y creación de Pemex.
     synonyms_es: [expropiacion petrolera, expropiacion petrolera de 1938, expropiacion del petroleo en mexico, pemex, mexican oil expropriation]
+    synonyms_en: [mexican oil expropriation, pemex, oil nationalization]
 
   - id: mexico_tequila_1994
     name_es: Crisis del tequila de 1994
+    name_en: 1994 tequila crisis
     period: [1994, 1997]
     description_es: Devaluación del peso mexicano de diciembre de 1994, crisis bancaria y rescate internacional.
     synonyms_es: [crisis del tequila, efecto tequila, crisis mexicana de 1994, devaluacion del peso mexicano de 1994, mexican peso crisis]
+    synonyms_en: [tequila crisis, mexican peso crisis, 1994 economic crisis in mexico]
 
   - id: nafta
     name_es: TLCAN y T-MEC
+    name_en: NAFTA and USMCA
     period: [1994, 2020]
     description_es: Tratado de libre comercio entre México, EE. UU. y Canadá (1994) y su sucesor.
     synonyms_es: [tlcan, tratado de libre comercio de america del norte, nafta, t-mec, tmec, usmca]
+    synonyms_en: [nafta, north american free trade agreement, usmca]
 
   - id: latam_hyperinflations
     name_es: Hiperinflaciones latinoamericanas de 1985-1990
+    name_en: Latin American hyperinflations of 1985-1990
     period: [1985, 1990]
     description_es: Hiperinflaciones de Bolivia y Perú y sus planes de estabilización.
     synonyms_es: [hiperinflaciones latinoamericanas, hiperinflacion en bolivia, hiperinflacion boliviana, hiperinflacion en peru, hiperinflacion peruana, latin american hyperinflations]
+    synonyms_en: [latin american hyperinflation, bolivian hyperinflation, peruvian hyperinflation, heterodox stabilization]
 
   - id: venezuela_collapse
     name_es: Colapso e hiperinflación de Venezuela
+    name_en: Venezuela's collapse and hyperinflation
     period: [2013, 2021]
     description_es: Contracción económica, controles e hiperinflación venezolana desde 2013.
     synonyms_es: [colapso economico de venezuela, hiperinflacion en venezuela, hiperinflacion venezolana, crisis venezolana, venezuelan hyperinflation]
+    synonyms_en: [venezuelan hyperinflation, crisis in venezuela, venezuelan economic crisis, chavismo]
 
   - id: argentina_peronism
     name_es: Peronismo y economía argentina
+    name_en: Peronism and the Argentine economy
     period: [1946, 1955]
     description_es: "Políticas económicas del primer peronismo: nacionalizaciones, redistribución e industrialización."
     synonyms_es: [peronismo, primer peronismo, economia peronista, peronism]
+    synonyms_en: [peronism, economy of argentina, juan peron]
 
   - id: brazil_miracle
     name_es: Milagro económico brasileño
+    name_en: Brazilian economic miracle
     period: [1968, 1973]
     description_es: Crecimiento muy alto de Brasil bajo el régimen militar y endeudamiento externo asociado.
     synonyms_es: [milagro brasileno, milagro economico brasileno, brazilian miracle]
+    synonyms_en: [brazilian miracle, brazilian economic miracle, brazilian military government]
 
   - id: brazil_plan_real_1994
     name_es: Plan Real de Brasil
+    name_en: Brazil's Real Plan
     period: [1994, 1996]
     description_es: Plan de estabilización de 1994 que acabó con la alta inflación brasileña.
     synonyms_es: [plan real, plan real de brasil, real plan brazil]
+    synonyms_en: [real plan, plano real, brazilian real]
 
   - id: chile_allende
     name_es: Gobierno de Allende en Chile
+    name_en: Allende government in Chile
     period: [1970, 1973]
     description_es: Programa económico de la Unidad Popular, nacionalizaciones, inflación y desabastecimiento.
     synonyms_es: [gobierno de allende, unidad popular, economia chilena con allende, allende government]
+    synonyms_en: [salvador allende, popular unity, chilean nationalization of copper]
 
   - id: chile_pinochet_chicago_boys
     name_es: Dictadura de Pinochet y Chicago Boys
+    name_en: Pinochet dictatorship and the Chicago Boys
     period: [1973, 1990]
     description_es: Reformas de mercado de los Chicago Boys, privatizaciones y crisis de 1982 bajo la dictadura militar.
     synonyms_es: [chicago boys, dictadura de pinochet, reformas de los chicago boys, modelo economico chileno, pinochet economics]
+    synonyms_en: [chicago boys, pinochet, chilean miracle, chilean neoliberal reforms]
 
   - id: cuba_revolution
     name_es: Revolución cubana y Periodo Especial
+    name_en: Cuban Revolution and the Special Period
     period: [1953, 2000]
     description_es: Economía socialista cubana, dependencia soviética y crisis del Periodo Especial tras 1990.
     synonyms_es: [revolucion cubana, periodo especial, periodo especial en cuba, economia cubana, cuban revolution]
+    synonyms_en: [cuban revolution, special period, economy of cuba, cuban embargo]
 
   - id: latam_isi_cepal
     name_es: Sustitución de importaciones y CEPAL
+    name_en: Import substitution and ECLAC
     period: [1930, 1980]
     description_es: Industrialización por sustitución de importaciones y pensamiento estructuralista de Prebisch y la CEPAL.
     synonyms_es: [sustitucion de importaciones, industrializacion por sustitucion de importaciones, cepal, prebisch, estructuralismo latinoamericano, import substitution industrialization]
+    synonyms_en: [import substitution industrialization, import substitution, eclac, dependency theory]
 
   - id: bolivia_1952_revolution
     name_es: Revolución boliviana de 1952
+    name_en: 1952 Bolivian Revolution
     period: [1952, 1964]
     description_es: Nacionalización de las minas, reforma agraria y voto universal tras la revolución de 1952.
     synonyms_es: [revolucion boliviana de 1952, revolucion de 1952 en bolivia, nacionalizacion de las minas de bolivia, bolivian revolution of 1952]
+    synonyms_en: [bolivian national revolution, bolivian revolution, tin mines nationalization]
 
   - id: ecuador_crisis_dollarization
     name_es: Crisis y dolarización de Ecuador
+    name_en: Ecuador's crisis and dollarization
     period: [1998, 2000]
     description_es: Crisis bancaria de 1999 y adopción del dólar en 2000.
     synonyms_es: [crisis de ecuador de 1999, dolarizacion de ecuador, dolarizacion en ecuador, feriado bancario, ecuador dollarization]
+    synonyms_en: [dollarization, ecuador dollarization, ecuadorian banking crisis]
 
   - id: mercosur
     name_es: Mercosur
+    name_en: Mercosur
     period: [1991, 2020]
     description_es: "Mercado Común del Sur: integración comercial de Argentina, Brasil, Paraguay y Uruguay."
     synonyms_es: [mercosur, mercado comun del sur, mercosul]
+    synonyms_en: [mercosur, southern common market]
 
   - id: panama_canal
     name_es: Canal de Panamá
+    name_en: Panama Canal
     period: [1904, 2024]
     description_es: Construcción, control estadounidense, traspaso a Panamá y ampliación del canal.
     synonyms_es: [canal de panama, traspaso del canal de panama, ampliacion del canal de panama, panama canal]
+    synonyms_en: [panama canal, panama canal zone, torrijos-carter treaties]
 
   - id: united_fruit
     name_es: United Fruit Company y economías de enclave
+    name_en: United Fruit Company and enclave economies
     period: [1899, 1980]
     description_es: Plantaciones bananeras, enclaves y peso político de la United Fruit en Centroamérica y el Caribe.
     synonyms_es: [united fruit, united fruit company, republicas bananeras, economias de enclave, banana republics]
+    synonyms_en: [united fruit company, banana republic, enclave economy]
 
   - id: commodity_boom_2003_2014
     name_es: Superciclo de las materias primas de 2003-2014
+    name_en: 2003-2014 commodity supercycle
     period: [2003, 2014]
     description_es: Auge de precios de materias primas y su efecto sobre América Latina.
     synonyms_es: [superciclo de materias primas, auge de las materias primas, boom de las materias primas, commodity boom, commodities supercycle]
+    synonyms_en: [commodity boom, commodity supercycle, commodity prices boom]
 
   - id: mossadegh_nationalization
     name_es: Nacionalización petrolera iraní y Mosaddegh
+    name_en: Iranian oil nationalization and Mosaddegh
     period: [1951, 1953]
     description_es: Nacionalización de la Anglo-Iranian Oil Company, boicot británico y golpe de 1953.
     synonyms_es: [nacionalizacion del petroleo irani, nacionalizacion petrolera irani, mosaddegh, mossadegh, golpe de estado en iran de 1953, 1953 iranian coup]
+    synonyms_en: [mosaddegh, anglo-iranian oil company, abadan crisis, 1953 iranian coup]
 
   - id: iran_revolution_1979
     name_es: Revolución iraní de 1979
+    name_en: 1979 Iranian Revolution
     period: [1978, 1981]
     description_es: Revolución islámica, caída del sha y segundo choque petrolero.
     synonyms_es: [revolucion irani, revolucion islamica de iran, revolucion irani de 1979, iranian revolution]
+    synonyms_en: [iranian revolution, islamic revolution, 1979 oil crisis]
 
   - id: iran_iraq_sanctions
     name_es: Sanciones económicas a Irán e Irak
+    name_en: Economic sanctions on Iran and Iraq
     period: [1979, 2020]
     description_es: Sanciones internacionales contra Irán desde 1979 y contra Irak en 1990-2003.
     synonyms_es: [sanciones a iran, sanciones contra iran, sanciones a irak, sanciones contra irak, iran sanctions, iraq sanctions]
+    synonyms_en: [sanctions against iran, sanctions against iraq, oil-for-food programme]
 
   - id: opec_founding
     name_es: Fundación y poder de la OPEP
+    name_en: Founding and power of OPEC
     period: [1960, 1980]
     description_es: Creación de la OPEP y su control creciente del mercado del petróleo.
     synonyms_es: [opep, fundacion de la opep, organizacion de paises exportadores de petroleo, opec]
+    synonyms_en: [opec, organization of the petroleum exporting countries, oil cartel]
 
   - id: gulf_sovereign_funds
     name_es: Fondos soberanos del Golfo
+    name_en: Gulf sovereign wealth funds
     period: [1953, 2020]
     description_es: Fondos soberanos de los países exportadores de petróleo del Golfo.
     synonyms_es: [fondos soberanos, fondos soberanos del golfo, fondos de riqueza soberana, sovereign wealth funds]
+    synonyms_en: [sovereign wealth fund, sovereign wealth funds, petrodollars, gulf cooperation council]
 
   - id: turkey_crises
     name_es: Crisis económicas de Turquía
+    name_en: Turkey's economic crises
     period: [1999, 2018]
     description_es: Crisis financiera de 2001 y episodios cambiarios posteriores hasta 2018.
     synonyms_es: [crisis turca, crisis de turquia, crisis turca de 2001, crisis de la lira turca, turkish crises, turkish financial crisis of 2001]
+    synonyms_en: [turkish currency crisis, turkish lira, 2001 turkish crisis, economy of turkey]
 
   - id: israel_stabilization_1985
     name_es: Plan de estabilización de Israel de 1985
+    name_en: Israel's 1985 stabilization plan
     period: [1980, 1985]
     description_es: Plan que frenó la alta inflación israelí en 1985.
     synonyms_es: [plan de estabilizacion de israel, estabilizacion israeli de 1985, israel 1985 stabilization]
+    synonyms_en: [israeli stabilization plan, 1985 economic stabilization plan, israeli hyperinflation]
 
   - id: australia_recession_1991
     name_es: Recesión de Australia de 1991
+    name_en: Australia's 1991 recession
     period: [1989, 1993]
     description_es: Recesión australiana de principios de los noventa tras el boom financiero de los ochenta.
     synonyms_es: [recesion de australia de 1991, recesion australiana, australia early 1990s recession]
+    synonyms_en: [early 1990s recession in australia, recession we had to have, australian recession]
 
   - id: rogernomics
     name_es: Rogernomics en Nueva Zelanda
+    name_en: Rogernomics in New Zealand
     period: [1984, 1993]
     description_es: Reformas de mercado radicales del gobierno laborista neozelandés a partir de 1984.
     synonyms_es: [rogernomics, reformas neozelandesas, reformas de nueva zelanda de 1984]
+    synonyms_en: [rogernomics, new zealand economic reforms, roger douglas]
 
   - id: soviet_planning
     name_es: Planificación soviética y NEP
+    name_en: Soviet planning and the NEP
     period: [1921, 1991]
     description_es: Nueva Política Económica, planes quinquenales y funcionamiento de la economía planificada soviética.
     synonyms_es: [nep, nueva politica economica, planes quinquenales sovieticos, planes quinquenales de la urss, economia planificada sovietica, soviet five-year plans]
+    synonyms_en: [new economic policy, gosplan, soviet planned economy, five-year plan]
 
   - id: soviet_collectivization
     name_es: Colectivización soviética y Holodomor
+    name_en: Soviet collectivization and the Holodomor
     period: [1928, 1940]
     description_es: Colectivización forzosa de la agricultura soviética y hambruna ucraniana de 1932-1933.
     synonyms_es: [colectivizacion sovietica, colectivizacion forzosa en la urss, holodomor, hambruna ucraniana, soviet collectivization]
+    synonyms_en: [collectivization, holodomor, kulaks, soviet famine]
 
   - id: brezhnev_stagnation
     name_es: Era del estancamiento soviético
+    name_en: Era of Soviet stagnation
     period: [1964, 1985]
     description_es: Ralentización de la economía soviética bajo Brézhnev.
     synonyms_es: [era del estancamiento, estancamiento brezhnev, estancamiento sovietico, brezhnev stagnation, era of stagnation]
+    synonyms_en: [era of stagnation, brezhnev stagnation, kosygin reform]
 
   - id: yugoslavia_economy
     name_es: Economía de la Yugoslavia socialista
+    name_en: Economy of socialist Yugoslavia
     period: [1945, 1991]
     description_es: Autogestión obrera, socialismo de mercado y desintegración económica yugoslava.
     synonyms_es: [economia yugoslava, autogestion yugoslava, yugoslavia socialista, economy of yugoslavia]
+    synonyms_en: [yugoslav self-management, "workers' self-management", economy of yugoslavia]
 
   - id: german_reunification
     name_es: Reunificación alemana
+    name_en: German reunification
     period: [1989, 1995]
     description_es: Unión monetaria de 1990, privatizaciones de la Treuhand y costes de la reunificación.
     synonyms_es: [reunificacion alemana, unificacion alemana, treuhand, union monetaria alemana, german reunification]
+    synonyms_en: [german reunification, treuhandanstalt, monetary union of 1990, fall of the berlin wall]
 
   - id: cold_war_end
     name_es: Fin de la Guerra Fría
+    name_en: End of the Cold War
     period: [1985, 1992]
     description_es: Caída del Muro, perestroika y disolución de la Unión Soviética.
     synonyms_es: [fin de la guerra fria, caida del muro de berlin, disolucion de la urss, perestroika, collapse of the soviet union, end of the cold war]
+    synonyms_en: [end of the cold war, dissolution of the soviet union, collapse of the soviet union]
 
   - id: uk_1976_imf_crisis
     name_es: Crisis del FMI en el Reino Unido de 1976
+    name_en: 1976 UK IMF crisis
     period: [1975, 1976]
     description_es: Rescate del FMI al Reino Unido en 1976, recorte del gasto e Invierno del Descontento.
     synonyms_es: [crisis del fmi en el reino unido, rescate del fmi al reino unido de 1976, invierno del descontento, winter of discontent, 1976 uk imf crisis]
+    synonyms_en: [1976 imf crisis, sterling crisis, winter of discontent]
 
   - id: thatcherism
     name_es: Thatcherismo
+    name_en: Thatcherism
     period: [1979, 1990]
     description_es: Privatizaciones, monetarismo y reformas sindicales del gobierno de Thatcher.
     synonyms_es: [thatcherismo, thatcherismo en el reino unido, reformas de thatcher, politica economica de thatcher, thatcherism]
+    synonyms_en: [thatcherism, margaret thatcher, monetarism, privatisation]
 
   - id: brexit
     name_es: Brexit
+    name_en: Brexit
     period: [2016, 2024]
     description_es: Salida del Reino Unido de la Unión Europea y efectos económicos.
     synonyms_es: [brexit, salida del reino unido de la ue, efectos economicos del brexit, economic effects of brexit]
+    synonyms_en: [brexit, brexit referendum, withdrawal agreement]
 
   - id: nordic_banking_crisis_1990
     name_es: Crisis bancarias nórdicas de 1990-1993
+    name_en: Nordic banking crises of 1990-1993
     period: [1990, 1993]
     description_es: Crisis bancarias de Suecia, Finlandia y Noruega tras la desregulación financiera.
     synonyms_es: [crisis bancaria nordica, crisis bancarias nordicas, crisis bancaria sueca, crisis sueca de 1991, nordic banking crisis, swedish banking crisis]
+    synonyms_en: [nordic banking crisis, swedish banking crisis, finnish banking crisis, finnish depression]
 
   - id: nordic_model
     name_es: Modelo nórdico
+    name_en: Nordic model
     period: [1945, 2020]
     description_es: Estado del bienestar, negociación colectiva y economía de mercado en los países nórdicos.
     synonyms_es: [modelo nordico, modelo escandinavo, estado del bienestar nordico, nordic model]
+    synonyms_en: [nordic model, scandinavian welfare state, swedish model]
 
   - id: ireland_celtic_tiger
     name_es: Tigre Celta y crisis bancaria irlandesa
+    name_en: Celtic Tiger and the Irish banking crisis
     period: [1994, 2010]
     description_es: Boom irlandés de los noventa y dosmiles, burbuja inmobiliaria y crisis bancaria de 2008.
     synonyms_es: [tigre celta, celtic tiger, crisis bancaria irlandesa, crisis de irlanda, irish banking crisis]
+    synonyms_en: [celtic tiger, irish banking crisis, post-2008 irish economic downturn]
 
   - id: iceland_crisis_2008
     name_es: Crisis financiera de Islandia
+    name_en: Icelandic financial crisis
     period: [2007, 2011]
     description_es: Colapso de los tres grandes bancos islandeses, control de capitales y recuperación.
     synonyms_es: [crisis de islandia, crisis financiera de islandia, icelandic financial crisis, kaupthing, landsbanki]
+    synonyms_en: [icelandic financial crisis, icelandic banks, icesave]
 
   - id: italy_public_debt
     name_es: Deuda pública de Italia
+    name_en: Italy's public debt
     period: [1970, 2019]
     description_es: Acumulación de la elevada deuda pública italiana y sus riesgos.
     synonyms_es: [deuda publica de italia, deuda publica italiana, deuda italiana, italian public debt]
+    synonyms_en: [italian public debt, italian debt, economy of italy]
 
   - id: manhattan_project
     name_es: Proyecto Manhattan
+    name_en: Manhattan Project
     period: [1939, 1952]
     description_es: "Programa nuclear aliado de la Segunda Guerra Mundial: coste, movilización industrial y herencia."
     synonyms_es: [proyecto manhattan, manhattan project, bomba atomica, programa nuclear aliado]
+    synonyms_en: [manhattan project, atomic bomb, los alamos]
 
   - id: physics_20th_century
     name_es: Revolución de la física del siglo XX
+    name_en: Revolution in 20th-century physics
     period: [1896, 1950]
     description_es: Relatividad, mecánica cuántica y física nuclear y su influencia en la tecnología y la economía.
     synonyms_es: [revolucion de la fisica, fisica del siglo xx, relatividad, mecanica cuantica, fisica nuclear, 20th century physics]
+    synonyms_en: [quantum mechanics, theory of relativity, nuclear physics]
 
   - id: cold_war_arms_race
     name_es: Carrera armamentista de la Guerra Fría
+    name_en: Cold War arms race
     period: [1945, 1991]
     description_es: Gasto militar, complejo militar-industrial, tratados de control de armas y política de contención.
     synonyms_es: [carrera armamentista, carrera armamentistica, guerra fria, complejo militar-industrial, doctrina truman, otan, salt, cold war arms race]
+    synonyms_en: [arms race, nuclear arms race, military spending, military-industrial complex]
 
   - id: space_race
     name_es: Carrera espacial
+    name_en: Space Race
     period: [1955, 1975]
     description_es: Competencia EE. UU.-URSS desde el Sputnik hasta el programa Apolo y su coste.
     synonyms_es: [carrera espacial, sputnik, programa apolo, space race, apollo program, nasa]
+    synonyms_en: [space race, apollo program, sputnik, nasa budget]
 
   - id: semiconductor_revolution
     name_es: Revolución de los semiconductores
+    name_en: Semiconductor revolution
     period: [1947, 2020]
     description_es: Del transistor al circuito integrado y la industria de chips.
     synonyms_es: [revolucion de los semiconductores, semiconductores, transistor, circuito integrado, ley de moore, semiconductor industry]
+    synonyms_en: [semiconductor, integrated circuit, transistor, silicon valley]
 
   - id: internet_arpanet
     name_es: ARPANET e historia de internet
+    name_en: ARPANET and the history of the internet
     period: [1960, 2010]
     description_es: Del proyecto ARPANET a la internet comercial.
     synonyms_es: [arpanet, historia de internet, origenes de internet, history of the internet]
+    synonyms_en: [arpanet, history of the internet, world wide web]
 
   - id: civil_nuclear_power
     name_es: Energía nuclear civil
+    name_en: Civil nuclear power
     period: [1953, 1970]
     description_es: Átomos para la Paz y despliegue de la energía nuclear civil.
     synonyms_es: [energia nuclear civil, atomos para la paz, atoms for peace, energia nuclear, civil nuclear power]
+    synonyms_en: [nuclear power, nuclear energy, nuclear reactor, atoms for peace]
 
   - id: ww2_war_economy
     name_es: Economía de guerra de la Segunda Guerra Mundial
+    name_en: Second World War economy
     period: [1939, 1945]
     description_es: Movilización industrial, Préstamo y Arriendo y financiación de la guerra.
     synonyms_es: [economia de guerra de la segunda guerra mundial, segunda guerra mundial, prestamo y arriendo, lend-lease, world war ii economy]
+    synonyms_en: [second world war, world war ii, war economy, lend-lease]
 
   - id: green_revolution
     name_es: Revolución Verde
+    name_en: Green Revolution
     period: [1943, 1980]
     description_es: Variedades de alto rendimiento y fertilizantes que elevaron la producción agrícola, desde México hasta la India.
     synonyms_es: [revolucion verde, revolucion verde en la india, green revolution, borlaug]
+    synonyms_en: [green revolution, high-yielding varieties, norman borlaug]
 
   - id: container_shipping
     name_es: Contenedorización y transporte marítimo
+    name_en: Containerization and shipping
     period: [1956, 2010]
     description_es: Contenedor estandarizado, reducción de costes de transporte y globalización comercial.
     synonyms_es: [contenedorizacion, contenedor maritimo, transporte en contenedores, containerization, container shipping]
+    synonyms_en: [containerization, container shipping, shipping container, maritime transport]
 
   - id: industrial_revolutions
     name_es: Segunda Revolución Industrial
+    name_en: Second Industrial Revolution
     period: [1870, 1914]
     description_es: Electricidad, acero, química y producción en masa a finales del siglo XIX.
     synonyms_es: [segunda revolucion industrial, second industrial revolution, industrial revolutions]
+    synonyms_en: [second industrial revolution, industrial revolution, electrification, mass production]

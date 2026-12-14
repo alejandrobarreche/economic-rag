@@ -86,7 +86,7 @@ Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba 
 |---|---|---|---|
 | Fragmentación | `recursive`, 1.000 caracteres con 200 de solapamiento | `memoria eval --set indexing.chunking.chunk_size=500` y `strategy=markdown_sections` | Fase 6 |
 | Búsqueda híbrida | Top 20 denso + top 20 BM25, RRF `k = 60`, top 8 final | `retrieval_hit` con distintos `top_k` | Fases 4 y 6 |
-| Idioma de los textos | Mezcla de español e inglés; e5 es multilingüe pero BM25 no cruza idiomas | `retrieval_hit` de las preguntas cuyos textos están en inglés | Fase 4 |
+| Idioma de los textos | Mezcla de español e inglés. La búsqueda densa (Qwen3, multilingüe) y el reranker usan la consulta en español; BM25, que no cruza idiomas, recibe además `name_en` y `synonyms_en` de los episodios e indicadores de la subpregunta y `query_en` si el intérprete es el LLM. Los términos en inglés no van a la densa para no diluir el vector | `retrieval_hit` de las preguntas cuyos textos están en inglés | Fase 4 |
 | Reranker | Activado: Nemotron 3.5 Rerank 8B gratis por OpenRouter (`provider: api`), reordena los 30 primeros de la fusión; umbral `min_rerank_score: 0.08` calibrado a ojo (relevantes 0,09–0,23, dudosos 0,05–0,07) | Con el banco cuando haya eval; alternativa local con `--set retrieval.reranker.provider=cross_encoder retrieval.reranker.model=BAAI/bge-reranker-v2-m3` (recalibrar el umbral) | Fase 4 |
 | Umbral de la puerta | `min_dense_similarity: 0.80` provisional | Similitudes reales de preguntas con y sin respuesta en las trazas | Fase 5 |
 | Intérprete | Reglas sobre el catálogo | `type_accuracy` con `--set pipeline.interpreter=llm` | Fase 4 |

@@ -59,6 +59,11 @@ class IndicatorDef(Contract):
         default=None, description="Indicador de ponderación (obligatorio si weighted_mean)"
     )
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    name_en: str | None = Field(default=None, description="Nombre en inglés")
+    synonyms_en: list[str] = Field(
+        default_factory=list,
+        description="Términos en inglés que se añaden a la búsqueda léxica (textos en inglés)",
+    )
 
     @model_validator(mode="after")
     def _check_weight(self) -> IndicatorDef:
@@ -124,6 +129,11 @@ class EpisodeDef(Contract):
     name_es: str = Field(description="Nombre en español")
     period: tuple[int, int] = Field(description="Primer y último año")
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    name_en: str | None = Field(default=None, description="Nombre en inglés")
+    synonyms_en: list[str] = Field(
+        default_factory=list,
+        description="Términos en inglés que se añaden a la búsqueda léxica (textos en inglés)",
+    )
     description_es: str = Field(description="Descripción breve")
     events: list[EventDef] = Field(default_factory=list, description="Hechos concretos")
 
@@ -160,6 +170,8 @@ class Catalog(Contract):
                 (t.code, [t.code, t.name_es, *t.synonyms_es]) for t in self.territories
             ],
             "episodes": [(e.id, [e.id, e.name_es, *e.synonyms_es]) for e in self.episodes],
+            "indicators_en": [(i.id, [i.id, *i.synonyms_en]) for i in self.indicators],
+            "episodes_en": [(e.id, [e.id, *e.synonyms_en]) for e in self.episodes],
             "events": [
                 (ev.id, [ev.id, ev.name_es, *ev.synonyms_es])
                 for e in self.episodes

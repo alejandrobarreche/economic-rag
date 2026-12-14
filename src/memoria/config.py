@@ -557,6 +557,15 @@ def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> 
                         f"«{comp}» no existe o también tiene componentes",
                     )
                 )
+    for file, entries in (
+        ("config/indicators.yaml", catalog.indicators),
+        ("config/episodes.yaml", catalog.episodes),
+    ):
+        for entry in entries:
+            if not entry.name_en or not entry.synonyms_en:
+                problems.append(
+                    ConfigProblem(file, f"{entry.id}.name_en", "faltan name_en o synonyms_en")
+                )
     for ep in catalog.episodes:
         if ep.period[0] > ep.period[1]:
             problems.append(ConfigProblem("config/episodes.yaml", f"{ep.id}.period", "invertido"))

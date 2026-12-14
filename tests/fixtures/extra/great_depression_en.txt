@@ -1,0 +1,11 @@
+---
+title: The Great Depression (synthetic text)
+period: [1929, 1939]
+episodes: [great_depression]
+language: en
+---
+# The Great Depression
+
+SYNTHETIC TEST TEXT. Its content is invented and only serves the tests.
+
+The Wall Street crash of October 1929 wiped out stock market wealth and was followed by waves of bank failures across the country. Deflation raised the real burden of debts, and unemployment reached levels never seen before.

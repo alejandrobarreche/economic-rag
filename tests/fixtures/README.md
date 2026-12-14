@@ -9,5 +9,6 @@
 | `raw/fx_unemployment/` | CSV ancho con una tasa de desempleo ficticia de ESP, 2005–2016 |
 | `raw/fx_gdp/` | CSV largo con un PIB real ficticio de ESP, DEU y FRA |
 | `raw/fx_gdp_alt/` | Segundo CSV largo que repite valores con diferencias, para provocar conflictos |
+| `extra/` | Textos que algunos tests añaden a un proyecto propio (`fresh_project`), no a la fixture compartida: `great_depression_en.txt` (inglés, búsqueda bilingüe) |
 
 `tests/conftest.py` copia estos archivos a un proyecto temporal; nunca se escriben en `data/`.

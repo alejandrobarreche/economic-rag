@@ -28,11 +28,24 @@ from memoria.pipeline.data_tool import collect_data_evidence
 from memoria.pipeline.rerank import get_reranker
 
 
-def text_query(sq: SubQuestion, catalog: Catalog) -> str:
-    """Consulta de texto: la subpregunta y el nombre de sus episodios."""
-    names = [catalog.episode(e).name_es for e in sq.episodes if catalog.episode(e)]
-    extra = [n for n in names if n.lower() not in sq.text.lower()]
-    return " ".join([sq.text, *extra])
+def text_query(sq: SubQuestion, catalog: Catalog, *, english: bool = False) -> str:
+    """Consulta de texto: la subpregunta y el nombre de sus episodios.
+
+    Con ``english``, añade los términos en inglés (``name_en`` y ``synonyms_en``) de sus
+    episodios e indicadores y la consulta en inglés del plan (``query_en``), para que BM25,
+    que no cruza idiomas, encuentre también los textos en inglés. La búsqueda densa y el
+    reranker usan la consulta sin ellos: el modelo ya es multilingüe y los términos de
+    más diluirían el vector.
+    """
+    episodes = [ep for e in sq.episodes if (ep := catalog.episode(e))]
+    extra = [ep.name_es for ep in episodes if ep.name_es.lower() not in sq.text.lower()]
+    if english:
+        indicators = [ind for i in sq.indicators if (ind := catalog.indicator(i))]
+        for entry in [*episodes, *indicators]:
+            extra += [t for t in [entry.name_en, *entry.synonyms_en] if t]
+        if sq.query_en:
+            extra.append(sq.query_en)
+    return " ".join(dict.fromkeys([sq.text, *extra]))
 
 
 @dataclass
@@ -80,7 +93,9 @@ class Retriever:
         dense = idx.vector_store.search(vector, cfg.top_k_dense, filters)
         lexical = [
             hit
-            for hit in idx.bm25.search(query, cfg.top_k_bm25 * 3)
+            for hit in idx.bm25.search(
+                text_query(sq, self.catalog, english=True), cfg.top_k_bm25 * 3
+            )
             if filters.matches(idx.chunks[hit.chunk_id])
         ][: cfg.top_k_bm25]
         fused = rrf_fuse([[h.chunk_id for h in dense], [h.chunk_id for h in lexical]], cfg.rrf_k)

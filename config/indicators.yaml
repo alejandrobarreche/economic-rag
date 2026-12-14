@@ -3,6 +3,7 @@
 indicators:
   - id: gdp_nominal
     name_es: PIB nominal
+    name_en: Nominal GDP
     description_es: Producto interior bruto a precios corrientes.
     measure: level
     price_basis: nominal
@@ -11,9 +12,11 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [pib nominal, pib a precios corrientes, producto interior bruto nominal, pib corriente]
+    synonyms_en: [nominal gdp, gdp at current prices, current price gdp]
 
   - id: gdp_real
     name_es: PIB real
+    name_en: Real GDP
     description_es: Producto interior bruto a precios constantes de un año base.
     measure: level
     price_basis: real
@@ -22,9 +25,11 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [pib real, pib a precios constantes, producto interior bruto real, pib, producto interior bruto]
+    synonyms_en: [real gdp, gdp at constant prices, constant price gdp]
 
   - id: gdp_real_growth
     name_es: Crecimiento del PIB real
+    name_en: Real GDP growth
     description_es: Variación porcentual anual del PIB a precios constantes.
     measure: growth_rate
     price_basis: real
@@ -33,9 +38,11 @@ indicators:
     aggregation: weighted_mean
     weight_indicator: gdp_real
     synonyms_es: [crecimiento del pib real, crecimiento del pib, crecimiento real del pib, tasa de crecimiento del pib, crecimiento economico, variacion del pib]
+    synonyms_en: [real gdp growth, economic growth, gdp growth rate, output growth]
 
   - id: gdp_real_pc
     name_es: PIB real por habitante
+    name_en: Real GDP per capita
     description_es: PIB a precios constantes dividido entre la población.
     measure: level
     price_basis: real
@@ -44,9 +51,11 @@ indicators:
     aggregation: weighted_mean
     weight_indicator: population
     synonyms_es: [pib real per capita, pib real por habitante, renta por habitante, pib per capita, pib por habitante, renta per capita]
+    synonyms_en: [real gdp per capita, gdp per capita, income per capita, per capita income]
 
   - id: inflation_cpi
     name_es: Inflación (IPC)
+    name_en: Inflation (CPI)
     description_es: Variación porcentual anual del índice de precios al consumo.
     measure: growth_rate
     price_basis: not_applicable
@@ -55,9 +64,11 @@ indicators:
     aggregation: source_only
     weight_indicator: null
     synonyms_es: [inflacion, tasa de inflacion, ipc, indice de precios al consumo, subida de precios]
+    synonyms_en: [inflation, consumer price inflation, cpi inflation, inflation rate]
 
   - id: cpi_index
     name_es: Nivel del índice de precios
+    name_en: Consumer price index level
     description_es: Nivel del índice de precios al consumo; su variación anual es la inflación.
     measure: index
     price_basis: not_applicable
@@ -66,9 +77,11 @@ indicators:
     aggregation: source_only
     weight_indicator: null
     synonyms_es: [nivel de precios, nivel general de precios]
+    synonyms_en: [consumer price index, price level, cpi]
 
   - id: unemployment_rate
     name_es: Tasa de desempleo
+    name_en: Unemployment rate
     description_es: Porcentaje de la población activa sin empleo.
     measure: ratio
     price_basis: not_applicable
@@ -77,9 +90,11 @@ indicators:
     aggregation: source_only
     weight_indicator: null
     synonyms_es: [desempleo, tasa de desempleo, paro, tasa de paro, desocupacion]
+    synonyms_en: [unemployment rate, unemployment, jobless rate]
 
   - id: public_debt_gdp
     name_es: Deuda pública sobre el PIB
+    name_en: Public debt to GDP
     description_es: Deuda bruta de las administraciones públicas en porcentaje del PIB.
     measure: ratio
     price_basis: not_applicable
@@ -88,9 +103,11 @@ indicators:
     aggregation: weighted_mean
     weight_indicator: gdp_nominal
     synonyms_es: [deuda publica, deuda publica sobre el pib, deuda publica en porcentaje del pib, endeudamiento publico, deuda del estado]
+    synonyms_en: [public debt, government debt, debt-to-gdp ratio, sovereign debt]
 
   - id: exports_gs
     name_es: Exportaciones de bienes y servicios
+    name_en: Exports of goods and services
     description_es: Valor de las exportaciones de bienes y servicios a precios corrientes.
     measure: level
     price_basis: nominal
@@ -99,9 +116,11 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [exportaciones, exportaciones de bienes y servicios, ventas al exterior]
+    synonyms_en: [exports, exports of goods and services]
 
   - id: imports_gs
     name_es: Importaciones de bienes y servicios
+    name_en: Imports of goods and services
     description_es: Valor de las importaciones de bienes y servicios a precios corrientes.
     measure: level
     price_basis: nominal
@@ -110,9 +129,11 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [importaciones, importaciones de bienes y servicios, compras al exterior]
+    synonyms_en: [imports, imports of goods and services]
 
   - id: trade_gdp
     name_es: Comercio exterior sobre el PIB
+    name_en: Trade openness (% of GDP)
     description_es: Suma de exportaciones e importaciones de bienes y servicios en porcentaje del PIB.
     measure: ratio
     price_basis: not_applicable
@@ -121,9 +142,11 @@ indicators:
     aggregation: source_only
     weight_indicator: null
     synonyms_es: [comercio exterior, comercio internacional, apertura comercial, grado de apertura]
+    synonyms_en: [trade openness, trade to gdp, trade as a share of gdp]
 
   - id: oil_price
     name_es: Precio del petróleo
+    name_en: Oil price
     description_es: Precio del barril de crudo WTI (West Texas Intermediate) en dólares corrientes.
     measure: level
     price_basis: nominal
@@ -132,9 +155,11 @@ indicators:
     aggregation: source_only
     weight_indicator: null
     synonyms_es: [precio del petroleo, petroleo, crudo, barril de petroleo, wti]
+    synonyms_en: [oil price, crude oil price, price of oil, brent]
 
   - id: population
     name_es: Población
+    name_en: Population
     description_es: Población total residente.
     measure: level
     price_basis: not_applicable
@@ -143,3 +168,4 @@ indicators:
     aggregation: sum
     weight_indicator: null
     synonyms_es: [poblacion, numero de habitantes, poblacion total]
+    synonyms_en: [population, total population]

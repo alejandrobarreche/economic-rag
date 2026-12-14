@@ -30,6 +30,11 @@ class SubQuestion(Contract):
     period: tuple[int, int] | None = Field(default=None, description="Primer y último año")
     territories: list[str] = Field(default_factory=list, description="Códigos de territorio")
     indicators: list[str] = Field(default_factory=list, description="Ids de indicador")
+    query_en: str | None = Field(
+        default=None,
+        description="La subpregunta reformulada en inglés para buscar textos en inglés "
+        "(solo con el intérprete LLM; opcional)",
+    )
 
 
 class QueryPlan(Contract):

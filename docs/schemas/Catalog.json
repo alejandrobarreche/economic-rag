@@ -49,6 +49,27 @@
           "title": "Synonyms Es",
           "type": "array"
         },
+        "name_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nombre en inglés",
+          "title": "Name En"
+        },
+        "synonyms_en": {
+          "description": "Términos en inglés que se añaden a la búsqueda léxica (textos en inglés)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms En",
+          "type": "array"
+        },
         "description_es": {
           "description": "Descripción breve",
           "title": "Description Es",
@@ -194,6 +215,27 @@
             "type": "string"
           },
           "title": "Synonyms Es",
+          "type": "array"
+        },
+        "name_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Nombre en inglés",
+          "title": "Name En"
+        },
+        "synonyms_en": {
+          "description": "Términos en inglés que se añaden a la búsqueda léxica (textos en inglés)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Synonyms En",
           "type": "array"
         }
       },
