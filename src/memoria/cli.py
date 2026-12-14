@@ -376,12 +376,19 @@ def eval_command(
 @app.command()
 def coverage(
     indicator: str | None = typer.Option(None, "--indicator", help="Solo este indicador"),
+    text: bool = typer.Option(False, "--text", help="Fragmentos indexados por episodio"),
 ) -> None:
-    """Cobertura indicador × territorio: primer y último año, observaciones y fuentes."""
+    """Cobertura de datos por indicador y territorio, o de texto por episodio."""
     from memoria.data.queries import coverage as coverage_rows
     from memoria.data.store import WarehouseNotFoundError, connect
 
     settings = _settings()
+    if text:
+        if indicator is not None:
+            _fail("--indicator solo se aplica a la cobertura de datos.")
+            return
+        _text_coverage(settings)
+        return
     try:
         con = connect(settings)
     except WarehouseNotFoundError:
@@ -402,6 +409,34 @@ def coverage(
             r.indicator_id, r.territory, str(r.first_year), str(r.last_year), str(r.n), r.sources
         )
     console.print(table)
+
+
+def _text_coverage(settings: Settings) -> None:
+    from collections import Counter
+
+    import pyarrow.parquet as pq
+
+    from memoria.config import index_dir, load_catalog
+    from memoria.indexing.run import CHUNKS_FILE
+
+    path = index_dir(settings) / CHUNKS_FILE
+    if not path.exists():
+        console.print("Sin índice de texto (ejecuta `memoria index`).")
+        return
+    counts: Counter[str] = Counter()
+    untagged = 0
+    for batch in pq.ParquetFile(path).iter_batches(columns=["episodes"]):
+        for episodes in batch.column(0).to_pylist():
+            counts.update(set(episodes or []))
+            untagged += not episodes
+    table = Table(title="Cobertura de texto por episodio (menor a mayor)")
+    table.add_column("ID")
+    table.add_column("Episodio")
+    table.add_column("Fragmentos", justify="right")
+    for ep in sorted(load_catalog(settings.root).episodes, key=lambda e: (counts[e.id], e.id)):
+        table.add_row(ep.id, ep.name_es, str(counts[ep.id]))
+    console.print(table)
+    console.print(f"Fragmentos sin etiqueta de episodio: {untagged}")
 
 
 @app.command()

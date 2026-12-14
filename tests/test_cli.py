@@ -134,6 +134,17 @@ def test_coverage_command(project_copy: Path) -> None:
     assert "fx_gdp_alt" in result.output and "unemployment_rate" not in result.output
 
 
+def test_text_coverage_includes_episodes_without_fragments(project_copy: Path) -> None:
+    result = runner.invoke(
+        app, ["coverage", "--text"], env={**_env(project_copy), "COLUMNS": "160"}
+    )
+    assert result.exit_code == 0, result.output
+    empty = next(line for line in result.output.splitlines() if "great_depression" in line)
+    covered = next(line for line in result.output.splitlines() if "bretton_woods_postwar" in line)
+    assert int(empty.split("│")[-2]) == 0
+    assert int(covered.split("│")[-2]) > 0
+
+
 def test_build_and_ingest_commands(fresh_project: Path) -> None:
     result = runner.invoke(app, ["build"], env=_env(fresh_project))
     assert result.exit_code == 0, result.output
