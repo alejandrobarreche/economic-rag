@@ -198,6 +198,12 @@ class PipelineSettings(_Section):
     save_prompts: bool = Field(
         default=True, description="Guardar en la traza el prompt completo de cada llamada"
     )
+    max_rows_to_llm: int | None = Field(
+        default=None,
+        gt=0,
+        description="Filas de una evidencia de datos a partir de las cuales al LLM solo van "
+        "las estadísticas y los años clave; None = todas",
+    )
     replay_on_failure: bool = Field(
         default=False,
         description="Si el LLM o el reranker fallan (429, red, timeout), usar la respuesta "

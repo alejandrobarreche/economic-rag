@@ -53,7 +53,7 @@
 
 ### Etapa 5 · Redactar
 
-Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` en JSON con la pregunta, el tipo y cómo se organiza (`type_guidance`), las secciones de la plantilla con lo que va en cada una (`guidance`), las subpreguntas, las evidencias (texto, o filas y estadísticas de datos), **la lista explícita de marcadores** de cada evidencia de datos, los huecos y, en un reintento, los fallos del borrador anterior. El LLM devuelve un `Draft`. `render.py` sustituye después cada marcador por el valor real.
+Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` en JSON con la pregunta, el tipo y cómo se organiza (`type_guidance`), las secciones de la plantilla con lo que va en cada una (`guidance`), las subpreguntas, las evidencias (texto, o filas y estadísticas de datos), **la lista explícita de marcadores** de cada evidencia de datos, los huecos y, en un reintento, los fallos del borrador anterior. En una serie con más de `pipeline.max_rows_to_llm` filas solo van las de inicio, fin, máximo, mínimo y los años de la pregunta, con `rows_omitted`; los marcadores de todos los años siguen siendo válidos. Si alguna evidencia de texto contiene términos de `config/glossary.yaml`, van en `glossary`. El LLM devuelve un `Draft`. `render.py` sustituye después cada marcador por el valor real.
 
 ### Etapa 6 · Verificar
 

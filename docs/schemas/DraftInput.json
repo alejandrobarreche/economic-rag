@@ -285,6 +285,13 @@
           "title": "Rows",
           "type": "array"
         },
+        "rows_omitted": {
+          "default": 0,
+          "description": "Filas no enviadas (series largas): las resumen las estadísticas, y sus marcadores de periodo siguen siendo válidos",
+          "minimum": 0,
+          "title": "Rows Omitted",
+          "type": "integer"
+        },
         "stats": {
           "description": "Estadísticas por serie",
           "items": {

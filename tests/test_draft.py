@@ -125,3 +125,45 @@ def test_glossary_terms_only_from_sent_evidence(project_root: Path) -> None:
         glossary=glossary,
     )  # fmt: skip
     assert draft_input.glossary == {"sovereign debt": "deuda soberana", "bailout": "rescate"}
+
+
+def test_long_series_are_trimmed_but_all_markers_verify(project_root: Path) -> None:
+    from memoria.contracts import Claim, DataRow, Draft
+    from memoria.data.stats import compute_series_stats
+    from memoria.pipeline.verify import verify_draft
+
+    values = {y: 10.0 + (y - 2000) for y in range(2000, 2020)}
+    values[2008] = 99.0  # máximo
+    values[2003] = 1.0  # mínimo
+    rows = [
+        DataRow(indicator_id="unemployment_rate", territory="ESP", period=str(y), value=v,
+                unit="%", price_basis="not_applicable", source_id="s")
+        for y, v in values.items()
+    ]  # fmt: skip
+    ev = Evidence(
+        evidence_id="E1", kind="data", subquestion_ids=["q1"], period=(2000, 2019), rows=rows,
+        citation=Citation(source_id="s", title="T", publisher="P"),
+        stats=[compute_series_stats(rows, (2000, 2019))],
+    )  # fmt: skip
+    sq = SubQuestion(id="q1", text="?", type="quantitative", period=(2000, 2019),
+                     territories=["ESP"], indicators=["unemployment_rate"])  # fmt: skip
+    vplan = ValidatedPlan(
+        plan=QueryPlan(question="¿Cómo evolucionó el paro entre 2000 y 2019, y en 2012?",
+                       type="quantitative", template="quantitative", subquestions=[sq])
+    )  # fmt: skip
+    evidence_set = EvidenceSet(evidences=[ev])
+    template = _templates(project_root)["quantitative"]
+
+    [card] = build_draft_input(vplan, evidence_set, template, max_rows=15).evidences
+    assert [r.period for r in card.rows] == ["2000", "2003", "2008", "2012", "2019"]
+    assert card.rows_omitted == 15
+    assert "{{E1:ESP:2008}}" in card.markers and "{{E1:ESP:2010}}" not in card.markers
+    assert "{{E1:ESP:mean}}" in card.markers and "{{E1:ESP:cagr}}" in card.markers
+
+    [full] = build_draft_input(vplan, evidence_set, template, max_rows=None).evidences
+    assert len(full.rows) == 20 and full.rows_omitted == 0
+
+    claim = Claim(claim_id="c1", section="data", subquestion_id="q1", kind="figure",
+                  text="En 2010 el paro era de {{E1:ESP:2010}}.", evidence_ids=["E1"])  # fmt: skip
+    report = verify_draft(Draft(claims=[claim]), vplan, evidence_set)
+    assert report.passed, report.results

@@ -120,6 +120,12 @@ class EvidenceForLLM(Contract):
         description="Fragmento siguiente del mismo documento; forma parte de la evidencia",
     )
     rows: list[DataRow] = Field(default_factory=list, description="Filas (evidencias de datos)")
+    rows_omitted: int = Field(
+        default=0,
+        ge=0,
+        description="Filas no enviadas (series largas): las resumen las estadísticas, y sus "
+        "marcadores de periodo siguen siendo válidos",
+    )
     stats: list[SeriesStats] = Field(default_factory=list, description="Estadísticas por serie")
     markers: dict[str, str] = Field(
         default_factory=dict,

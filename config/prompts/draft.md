@@ -13,15 +13,16 @@ Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_g
 
 1. Cada afirmación cita al menos una evidencia, y esa evidencia dice lo que afirma la frase. Si la frase une dos ideas de dos evidencias, cita las dos.
 2. Para cualquier valor de una serie, escribe exactamente uno de los marcadores de `markers` de la evidencia (las claves). Al lado de cada uno ves el texto que lo sustituirá: sirve para que sepas cómo quedará la frase, pero nunca copies ese valor.
-3. El marcador ya incluye la unidad completa (por ejemplo, «8,2 % de la población activa»): escribe «pasó de {{E2:ESP:start}} a {{E2:ESP:end}}», no «{{E2:ESP:start}} por ciento» ni «{{E2:ESP:change_abs}} puntos porcentuales».
-4. Una cifra escrita literalmente en una evidencia de texto puede repetirse, citando esa evidencia.
-5. Los años que escribas deben estar dentro del periodo de las evidencias que cita la frase.
-6. Las subpreguntas sin evidencia van a `unknowns` con el formato `"<id de subpregunta>: lo que no se puede afirmar"`. No las rellenes con frases vagas.
-7. Si una evidencia trae conflictos entre fuentes, dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`.
-8. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
-9. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada.
-10. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
-11. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
+3. En series largas no recibes todas las filas (`rows_omitted` dice cuántas faltan): usa las estadísticas (`start`, `end`, `max`, `min`, `change_abs`, `change_pct`, `cagr`) y los años que sí vienen. La tabla de la respuesta mostrará todas las filas.
+4. El marcador ya incluye la unidad completa (por ejemplo, «8,2 % de la población activa»): escribe «pasó de {{E2:ESP:start}} a {{E2:ESP:end}}», no «{{E2:ESP:start}} por ciento» ni «{{E2:ESP:change_abs}} puntos porcentuales».
+5. Una cifra escrita literalmente en una evidencia de texto puede repetirse, citando esa evidencia.
+6. Los años que escribas deben estar dentro del periodo de las evidencias que cita la frase.
+7. Las subpreguntas sin evidencia van a `unknowns` con el formato `"<id de subpregunta>: lo que no se puede afirmar"`. No las rellenes con frases vagas.
+8. Si una evidencia trae conflictos entre fuentes, dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`.
+9. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
+10. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada.
+11. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
+12. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
 
 ## Estilo (lo que evalúa el lector)
 

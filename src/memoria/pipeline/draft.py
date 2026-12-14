@@ -5,12 +5,15 @@ from __future__ import annotations
 import re
 
 from memoria.config import Settings, load_system_prompt
+from memoria.constants import MARKER_STATS
 from memoria.contracts import (
     AnswerTemplate,
     Citation,
     Claim,
+    DataRow,
     Draft,
     DraftInput,
+    Evidence,
     EvidenceForLLM,
     EvidenceKind,
     EvidenceSet,
@@ -24,7 +27,7 @@ from memoria.contracts import (
     ValidatedPlan,
 )
 from memoria.llm.base import LLMClient, schema_text, with_prompts
-from memoria.pipeline.render import marker_previews, render_claim
+from memoria.pipeline.render import MARKER_RE, marker_previews, render_claim
 
 
 def page_text(citation: Citation) -> str | None:
@@ -46,14 +49,55 @@ def select_glossary(glossary: Glossary, texts: list[str]) -> dict[str, str]:
     }
 
 
+YEAR_IN_QUESTION_RE = re.compile(r"\b(1[89]\d{2}|20\d{2})\b")
+
+
+def rows_for_llm(ev: Evidence, max_rows: int | None, wanted_years: set[str]) -> list[DataRow]:
+    """Filas que se envían al LLM.
+
+    Con más de ``max_rows`` filas, solo las de los periodos de inicio, fin, máximo y mínimo
+    de cada serie y las de los años que nombra la pregunta; el resto lo resumen las
+    estadísticas. Los marcadores de todos los años siguen siendo válidos.
+    """
+    if max_rows is None or len(ev.rows) <= max_rows:
+        return ev.rows
+    keep = {
+        (s.territory, p)
+        for s in ev.stats
+        for p in (s.start_period, s.end_period, s.max_period, s.min_period)
+    }
+    return [r for r in ev.rows if (r.territory, r.period) in keep or r.period[:4] in wanted_years]
+
+
+def _markers_for_rows(ev: Evidence, rows: list[DataRow]) -> dict[str, str]:
+    """Vista previa de los marcadores de las filas enviadas y de todas las estadísticas."""
+    sent = {(r.territory, r.period) for r in rows}
+    previews = marker_previews(ev)
+    return {
+        marker: text
+        for marker, text in previews.items()
+        if (key := MARKER_RE.fullmatch(marker).groups())[2] in MARKER_STATS
+        or (key[1], key[2]) in sent
+    }
+
+
 def build_draft_input(
     vplan: ValidatedPlan,
     evidence_set: EvidenceSet,
     template: AnswerTemplate,
     previous_failures: list[str] | None = None,
     glossary: Glossary | None = None,
+    max_rows: int | None = None,
 ) -> DraftInput:
-    """Pregunta, plan, plantilla, evidencias con sus marcadores y huecos."""
+    """Pregunta, plan, plantilla, evidencias con sus marcadores y huecos.
+
+    ``max_rows``: con más filas, una evidencia de datos se envía recortada
+    (:func:`rows_for_llm`); ``rows_omitted`` dice cuántas faltan.
+    """
+    wanted = set(YEAR_IN_QUESTION_RE.findall(vplan.plan.question))
+    sent_rows = {
+        ev.evidence_id: rows_for_llm(ev, max_rows, wanted) for ev in evidence_set.evidences
+    }
     evidences = [
         EvidenceForLLM(
             evidence_id=ev.evidence_id,
@@ -69,9 +113,10 @@ def build_draft_input(
             text=ev.text if ev.kind == EvidenceKind.text else None,
             context_before=ev.context_before,
             context_after=ev.context_after,
-            rows=ev.rows,
+            rows=sent_rows[ev.evidence_id],
+            rows_omitted=len(ev.rows) - len(sent_rows[ev.evidence_id]),
             stats=ev.stats,
-            markers=marker_previews(ev),
+            markers=_markers_for_rows(ev, sent_rows[ev.evidence_id]),
             conflicts=ev.conflicts,
             aggregation_note=ev.aggregation_note,
         )

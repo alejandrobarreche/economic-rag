@@ -82,7 +82,14 @@ def _draft_with_verification(
     report = VerificationReport(passed=False)
     attempts = 1 + settings.pipeline.max_draft_retries
     for attempt in range(1, attempts + 1):
-        draft_input = build_draft_input(vplan, evidence_set, template, failures, glossary)
+        draft_input = build_draft_input(
+            vplan,
+            evidence_set,
+            template,
+            failures,
+            glossary,
+            max_rows=settings.pipeline.max_rows_to_llm,
+        )
         try:
             draft, call = request_draft(llm, settings, draft_input, attempt)
         except LLMOutputError as exc:

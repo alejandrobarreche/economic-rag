@@ -56,6 +56,7 @@ pipeline:
   semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true
   save_prompts: true              # la traza guarda el prompt completo enviado al LLM
+  max_rows_to_llm: 15             # series más largas: al LLM van estadísticas y años clave
   replay_on_failure: true         # si el LLM o el reranker fallan, usa la respuesta guardada
 
 ingest:
