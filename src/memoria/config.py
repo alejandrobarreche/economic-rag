@@ -137,6 +137,16 @@ class GateSettings(_Section):
 
     min_dense_similarity: float = Field(description="Similitud densa mínima de un fragmento")
     min_rerank_score: float = Field(description="Puntuación mínima del reranker")
+    min_rerank_ratio: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="Fracción mínima de la mejor puntuación del reranker en la subpregunta",
+    )
+    require_dense_with_rerank: bool = Field(
+        default=False,
+        description="Con reranker, exigir también min_dense_similarity (doble llave)",
+    )
     min_evidence_per_subquestion: int = Field(ge=1, description="Fragmentos mínimos")
     min_period_coverage: float = Field(ge=0, le=1, description="Fracción de años con dato")
 

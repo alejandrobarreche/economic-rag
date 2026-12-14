@@ -34,7 +34,9 @@
 
 ### Etapa 3 · Recuperar
 
-- **Texto** (subpreguntas sin indicadores): búsqueda densa (`top_k_dense`) y BM25 (`top_k_bm25`) con filtros por periodo y episodio, fusión RRF (`k = rrf_k`) y `top_k_final`. Se guarda la similitud densa (coseno) de cada fragmento para la puerta. Con `retrieval.reranker.enabled`, el reranker registrado en `retrieval.reranker.provider` (`api` por OpenRouter o `cross_encoder` local) reordena los `candidates` primeros de la fusión antes de cortar a `top_k_final`, y su puntuación sustituye a la densa en la puerta.
+- **Texto** (subpreguntas sin indicadores): búsqueda densa (`top_k_dense`) y BM25 (`top_k_bm25`) con filtros por periodo y episodio, fusión RRF (`k = rrf_k`) y `top_k_final`. BM25 recibe además los términos en inglés (`name_en`, `synonyms_en`) de los episodios e indicadores y `query_en` del intérprete LLM; la densa y el reranker, solo la consulta en español. Se guarda la similitud densa (coseno) de cada fragmento para la puerta. Con `retrieval.reranker.enabled`, el reranker registrado en `retrieval.reranker.provider` (`api` por OpenRouter o `cross_encoder` local) reordena los `candidates` primeros de la fusión antes de cortar a `top_k_final`.
+- **Variedad**: como mucho `max_per_document` fragmentos por documento; las copias (coseno ≥ `dedup_similarity`) y lo que sobra del mismo artículo en otro idioma (`same_article`) se anotan en `Evidence.concordant` y no se envían al LLM.
+- **Caché**: las puntuaciones del reranker y las respuestas del LLM se guardan en `data/cache/` (`retrieval.reranker.cache`, `llm.cache`); con `pipeline.replay_on_failure`, si la API falla se usa la guardada y `Answer.replayed` lo dice.
 - **Datos** (subpreguntas con indicadores): `data/queries.py` con plantillas SQL y parámetros enlazados (`?`). El LLM nunca escribe SQL. Agregados: primero el publicado por la fuente (`source_codes`); si no, se calcula con `members` y el método del catálogo solo para los periodos en que todos los miembros tienen dato, con `aggregation_note`.
 - Una evidencia de datos por indicador y fuente, con filas, estadísticas por territorio (`SeriesStats`), conflictos con otras fuentes (`Conflict`, sin promediar) y el SQL exacto con sus parámetros.
 - Las evidencias se numeran `E1…En` por orden de subpregunta.
@@ -43,7 +45,7 @@
 
 | Subpregunta | Suficiente si |
 |---|---|
-| Texto | Al menos `min_evidence_per_subquestion` fragmentos con similitud ≥ `min_dense_similarity` (o ≥ `min_rerank_score` con reranker). Los que no llegan se descartan |
+| Texto | Al menos `min_evidence_per_subquestion` fragmentos con similitud ≥ `min_dense_similarity`. Con reranker, además: puntuación ≥ `min_rerank_score` y ≥ `min_rerank_ratio` × la mejor de la subpregunta; la similitud densa solo se exige con `require_dense_with_rerank`. Los que no llegan se descartan |
 | Datos | Para cada indicador × territorio, la fracción de años pedidos con dato ≥ `min_period_coverage`. Los años que faltan van a `missing_periods` |
 
 `GateDecision.status`: `sufficient` (todas), `partial` (alguna) o `insufficient` (ninguna). Con `insufficient` no se llama al LLM. Las subpreguntas sin evidencia van a `EvidenceSet.gaps`.

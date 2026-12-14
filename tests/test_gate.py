@@ -174,3 +174,49 @@ def test_reranker_reorders_candidates_and_drives_gate(project_root: Path, catalo
     strict.retrieval.gate.min_rerank_score = 1.0
     decision, _ = apply_gate(plan, evidence, strict, catalog)
     assert decision.per_subquestion["q1"] == GateStatus.insufficient
+
+
+def _reranked(eid: str, rerank: float, dense: float) -> Evidence:
+    return _text(eid, "q1", dense).model_copy(
+        update={"rerank_score": rerank, "score_kind": ScoreKind.rerank}
+    )
+
+
+def _gate(project_root: Path, catalog: Catalog, evidences: list[Evidence], *overrides: str):
+    settings = get_settings(
+        [
+            "retrieval.reranker.enabled=true",
+            "retrieval.gate.min_rerank_score=0.08",
+            "retrieval.gate.min_dense_similarity=0.5",
+            *overrides,
+        ],
+        root=project_root,
+    )
+    decision, kept = apply_gate(_plan(SQ_TEXT), EvidenceSet(evidences=evidences), settings, catalog)
+    return decision, [e.chunk_id for e in kept.evidences]
+
+
+def test_gate_relative_rerank_threshold(project_root: Path, catalog: Catalog) -> None:
+    evs = [_reranked("E1", 0.20, 0.7), _reranked("E2", 0.09, 0.7), _reranked("E3", 0.12, 0.7)]
+    _, kept = _gate(project_root, catalog, evs, "retrieval.gate.min_rerank_ratio=0.5")
+    assert kept == ["cE1", "cE3"]  # 0,09 < 0,5 × 0,20 aunque supere 0,08
+    _, kept = _gate(project_root, catalog, evs, "retrieval.gate.min_rerank_ratio=null")
+    assert kept == ["cE1", "cE2", "cE3"]
+
+
+def test_gate_double_key(project_root: Path, catalog: Catalog) -> None:
+    evs = [_reranked("E1", 0.20, 0.7), _reranked("E2", 0.19, 0.3)]
+    on = ("retrieval.gate.require_dense_with_rerank=true", "retrieval.gate.min_rerank_ratio=0.5")
+    _, kept = _gate(project_root, catalog, evs, *on)
+    assert kept == ["cE1"]  # E2: el reranker la acepta, pero la similitud densa no llega
+    off = ("retrieval.gate.require_dense_with_rerank=false", "retrieval.gate.min_rerank_ratio=0.5")
+    _, kept = _gate(project_root, catalog, evs, *off)
+    assert kept == ["cE1", "cE2"]
+
+
+def test_gate_double_key_insufficient(project_root: Path, catalog: Catalog) -> None:
+    evs = [_reranked("E1", 0.20, 0.3)]
+    decision, kept = _gate(
+        project_root, catalog, evs, "retrieval.gate.require_dense_with_rerank=true"
+    )
+    assert decision.status == GateStatus.insufficient and kept == []

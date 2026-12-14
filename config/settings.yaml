@@ -42,6 +42,8 @@ retrieval:
   gate:
     min_dense_similarity: 0.58    # Qwen3-0.6B: con respuesta 0,65–0,79, sin ella 0,33–0,52 (experiments/embeddings/similarity.py); se afina en la Fase 6
     min_rerank_score: 0.08        # Nemotron Rerank 8B: relevantes 0,09–0,23, dudosos 0,05–0,07 (3 preguntas, 14-12)
+    min_rerank_ratio: 0.5         # y al menos la mitad de la mejor puntuación de su subpregunta
+    require_dense_with_rerank: true  # con reranker, también min_dense_similarity (doble llave)
     min_evidence_per_subquestion: 1
     min_period_coverage: 0.8      # fracción de años pedidos con dato
   conflicts:

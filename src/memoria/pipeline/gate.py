@@ -5,6 +5,7 @@ from __future__ import annotations
 from memoria.config import Settings
 from memoria.contracts import (
     Catalog,
+    Evidence,
     EvidenceKind,
     EvidenceSet,
     GateDecision,
@@ -24,12 +25,31 @@ def _topic(sq: SubQuestion, catalog: Catalog) -> str:
     return ", ".join(names) if names else sq.text.strip("¿?")
 
 
+def text_passes(ev: Evidence, siblings: list[Evidence], settings: Settings) -> bool:
+    """¿Llega un fragmento de texto a los umbrales de la puerta?
+
+    Sin reranker: similitud densa ≥ ``min_dense_similarity``. Con reranker:
+    puntuación ≥ ``min_rerank_score`` y ≥ ``min_rerank_ratio`` × la mejor puntuación de
+    los fragmentos de su subpregunta (``siblings``); con ``require_dense_with_rerank``,
+    además, la similitud densa mínima (doble llave).
+    """
+    gate = settings.retrieval.gate
+    dense_ok = ev.dense_similarity is not None and ev.dense_similarity >= gate.min_dense_similarity
+    if not settings.retrieval.reranker.enabled:
+        return dense_ok
+    if ev.rerank_score is None or ev.rerank_score < gate.min_rerank_score:
+        return False
+    best = max((e.rerank_score for e in siblings if e.rerank_score is not None), default=0.0)
+    if gate.min_rerank_ratio and ev.rerank_score < gate.min_rerank_ratio * best:
+        return False
+    return dense_ok or not gate.require_dense_with_rerank
+
+
 def apply_gate(
     vplan: ValidatedPlan, evidence_set: EvidenceSet, settings: Settings, catalog: Catalog
 ) -> tuple[GateDecision, EvidenceSet]:
     """Filtra las evidencias por umbral y decide ``sufficient``, ``partial`` o ``insufficient``."""
     gate = settings.retrieval.gate
-    use_rerank = settings.retrieval.reranker.enabled
     per_sq: dict[str, GateStatus] = {}
     reasons: dict[str, str] = {}
     gaps = dict(evidence_set.gaps)
@@ -39,12 +59,8 @@ def apply_gate(
     for sq in vplan.plan.subquestions:
         evs = [e for e in evidence_set.evidences if sq.id in e.subquestion_ids]
         if not sq.indicators:
-            threshold = gate.min_rerank_score if use_rerank else gate.min_dense_similarity
-            passing = []
-            for ev in (e for e in evs if e.kind == EvidenceKind.text):
-                score = ev.rerank_score if use_rerank else ev.dense_similarity
-                if score is not None and score >= threshold:
-                    passing.append(ev)
+            texts = [e for e in evs if e.kind == EvidenceKind.text]
+            passing = [e for e in texts if text_passes(e, texts, settings)]
             if len(passing) >= gate.min_evidence_per_subquestion:
                 per_sq[sq.id] = GateStatus.sufficient
                 keep_ids |= {e.evidence_id for e in passing}
