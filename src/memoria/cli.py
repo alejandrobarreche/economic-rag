@@ -373,6 +373,24 @@ def coverage(
 
 
 @app.command()
+def suggest(
+    n: int = typer.Option(9, "--n", help="Cuántas preguntas"),
+    seed: int | None = typer.Option(None, "--seed", help="Muestra al azar reproducible"),
+) -> None:
+    """Preguntas que el corpus puede responder, sacadas de la cobertura (sin LLM)."""
+    from memoria.data.store import WarehouseNotFoundError
+    from memoria.suggest import suggest_questions
+
+    try:
+        questions = suggest_questions(_settings(), n=n, seed=seed)
+    except WarehouseNotFoundError:
+        _fail("Sin datos ingeridos todavía (ejecuta `memoria ingest`).")
+        return
+    for i, q in enumerate(questions, start=1):
+        console.print(f"{i}. {q.question}  [dim]({q.type.value} · {q.reason})[/]")
+
+
+@app.command()
 def docs() -> None:
     """Regenera docs/fuentes.md, docs/cobertura.md, docs/schemas/ y docs/diagramas/."""
     from memoria.docs_gen import generate_docs

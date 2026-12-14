@@ -79,3 +79,11 @@ class ValidatedPlan(Contract):
     def answerable(self) -> bool:
         """Verdadero si queda alguna subpregunta que recuperar."""
         return self.plan.type != QuestionType.out_of_scope and bool(self.plan.subquestions)
+
+
+class SuggestedQuestion(Contract):
+    """Pregunta sugerida a partir de la cobertura del corpus (``memoria suggest``)."""
+
+    question: str = Field(description="Pregunta en español")
+    type: QuestionType = Field(description="Tipo que le asigna el intérprete")
+    reason: str = Field(description="Qué hay en el corpus para responderla")

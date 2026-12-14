@@ -75,6 +75,26 @@
           "title": "Description Es",
           "type": "string"
         },
+        "article_es": {
+          "anyOf": [
+            {
+              "enum": [
+                "el",
+                "la",
+                "los",
+                "las",
+                ""
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Artículo para las preguntas sugeridas cuando la regla falla («» = ninguno)",
+          "title": "Article Es"
+        },
         "events": {
           "description": "Hechos concretos",
           "items": {
@@ -137,6 +157,26 @@
           },
           "title": "Synonyms Es",
           "type": "array"
+        },
+        "article_es": {
+          "anyOf": [
+            {
+              "enum": [
+                "el",
+                "la",
+                "los",
+                "las",
+                ""
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Artículo para las preguntas sugeridas cuando la regla falla («» = ninguno)",
+          "title": "Article Es"
         }
       },
       "required": [

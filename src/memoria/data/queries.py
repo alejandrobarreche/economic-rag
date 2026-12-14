@@ -261,6 +261,17 @@ def document_titles(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
     return dict(con.execute(DOCUMENT_TITLES_SQL).fetchall())
 
 
+EPISODE_DOCUMENTS_SQL = """
+SELECT episode, count(*) FROM (SELECT unnest(episodes) AS episode FROM documents)
+GROUP BY episode ORDER BY count(*) DESC, episode
+""".strip()
+
+
+def episode_documents(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
+    """Documentos por episodio, de más a menos."""
+    return dict(con.execute(EPISODE_DOCUMENTS_SQL).fetchall())
+
+
 CORPUS_DOCUMENTS_SQL = """
 SELECT language, count(*) FROM documents GROUP BY language ORDER BY count(*) DESC
 """.strip()

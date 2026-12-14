@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field, model_validator
 
@@ -109,6 +110,9 @@ class TerritoryDef(Contract):
         return self.type != TerritoryType.country
 
 
+Article = Literal["el", "la", "los", "las", ""]
+
+
 class EventDef(Contract):
     """Hecho concreto dentro de un episodio, con su territorio y fechas (p. ej. los Pactos
     de la Moncloa): al nombrarlo, la pregunta hereda episodio, territorio y periodo."""
@@ -120,6 +124,10 @@ class EventDef(Contract):
         default_factory=list, description="Territorios a los que se refiere (vacío: varios)"
     )
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    article_es: Article | None = Field(
+        default=None,
+        description="Artículo para las preguntas sugeridas cuando la regla falla («» = ninguno)",
+    )
 
 
 class EpisodeDef(Contract):
@@ -135,6 +143,10 @@ class EpisodeDef(Contract):
         description="Términos en inglés que se añaden a la búsqueda léxica (textos en inglés)",
     )
     description_es: str = Field(description="Descripción breve")
+    article_es: Article | None = Field(
+        default=None,
+        description="Artículo para las preguntas sugeridas cuando la regla falla («» = ninguno)",
+    )
     events: list[EventDef] = Field(default_factory=list, description="Hechos concretos")
 
 

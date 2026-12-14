@@ -50,6 +50,7 @@ memoria warmup                           # Precarga índice, embedder y reranker
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
+memoria suggest [--n 9] [--seed s]       # Preguntas que el corpus puede responder (sin LLM)
 memoria quality                          # Informe de calidad por etapas y resumen de marcas de lectura
 memoria panel                            # Panel de calidad y marcas de respuestas en http://127.0.0.1:8765 (grupo web)
 memoria docs                             # Regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/

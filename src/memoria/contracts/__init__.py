@@ -113,6 +113,7 @@ from memoria.contracts.query import (
     QueryPlan,
     QuestionType,
     SubQuestion,
+    SuggestedQuestion,
     ValidatedPlan,
 )
 from memoria.contracts.sources import (
@@ -272,6 +273,7 @@ __all__ = [
     "SourceStatus",
     "Stage",
     "SubQuestion",
+    "SuggestedQuestion",
     "TabularLayout",
     "TabularMapping",
     "TemplateSection",

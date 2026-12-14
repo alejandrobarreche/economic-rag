@@ -18,6 +18,7 @@ episodes:
 
   - id: bretton_woods_postwar
     name_es: Bretton Woods y reconstrucción de posguerra
+    article_es: ""
     name_en: Bretton Woods and postwar reconstruction
     period: [1944, 1971]
     description_es: Sistema de tipos de cambio fijos ligados al dólar, reconstrucción y crecimiento de posguerra.
@@ -32,7 +33,7 @@ episodes:
     synonyms_es: [crisis del petroleo, crisis petroleras, estanflacion, choque del petroleo, shock del petroleo, crisis de la opep]
     synonyms_en: [oil crisis, oil shock, stagflation, opec embargo]
     events:
-      - {id: moncloa_pacts, name_es: Pactos de la Moncloa, period: [1977, 1978], territories: [ESP], synonyms_es: [acuerdos de la moncloa]}
+      - {id: moncloa_pacts, name_es: Pactos de la Moncloa, article_es: los, period: [1977, 1978], territories: [ESP], synonyms_es: [acuerdos de la moncloa]}
 
   - id: latam_debt_crisis
     name_es: Crisis de la deuda latinoamericana
@@ -112,6 +113,7 @@ episodes:
 
   - id: black_monday_1987
     name_es: Lunes Negro de 1987
+    article_es: el
     name_en: Black Monday 1987
     period: [1987, 1988]
     description_es: Desplome bursátil mundial del 19 de octubre de 1987 y respuesta de los bancos centrales.
@@ -336,6 +338,7 @@ episodes:
 
   - id: south_africa_apartheid
     name_es: "Sudáfrica: oro, apartheid y sanciones"
+    article_es: ""
     name_en: "South Africa: gold, apartheid and sanctions"
     period: [1886, 1994]
     description_es: Fiebre del oro del Witwatersrand, economía del apartheid y presión de las sanciones internacionales.
@@ -344,6 +347,7 @@ episodes:
 
   - id: zimbabwe_crisis
     name_es: Rodesia y crisis de Zimbabue
+    article_es: ""
     name_en: Rhodesia and the Zimbabwe crisis
     period: [1965, 2009]
     description_es: Rodesia bajo sanciones, reforma agraria de 2000 e hiperinflación de Zimbabue.
@@ -640,6 +644,7 @@ episodes:
 
   - id: rogernomics
     name_es: Rogernomics en Nueva Zelanda
+    article_es: ""
     name_en: Rogernomics in New Zealand
     period: [1984, 1993]
     description_es: Reformas de mercado radicales del gobierno laborista neozelandés a partir de 1984.
