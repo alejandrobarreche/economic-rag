@@ -69,6 +69,9 @@ ingest:
     context_chars: 60
     timeout_s: 30
 
+suggest:
+  span_years: 30                  # memoria suggest: años de las preguntas cuantitativas
+
 llm:
   provider: openai_compatible     # none | fake | ollama | openai_compatible
   model: nvidia/nemotron-3.5-super-vl:free

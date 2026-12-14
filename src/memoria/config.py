@@ -255,6 +255,16 @@ class TextRepairSettings(_Section):
     timeout_s: int = Field(default=30, gt=0, description="Tiempo máximo por llamada")
 
 
+class SuggestSettings(_Section):
+    """Preguntas sugeridas (``memoria suggest``)."""
+
+    span_years: int = Field(
+        default=30,
+        gt=0,
+        description="Años de las preguntas cuantitativas, hasta el último con datos",
+    )
+
+
 class IngestSettings(_Section):
     """Ingesta."""
 
@@ -270,6 +280,7 @@ class Settings(_Section):
     pipeline: PipelineSettings
     llm: LLMSettings
     ingest: IngestSettings = Field(default_factory=IngestSettings)
+    suggest: SuggestSettings = Field(default_factory=SuggestSettings)
 
     _root: Path = PrivateAttr(default=Path("."))
 

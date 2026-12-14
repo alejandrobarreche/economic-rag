@@ -24,7 +24,6 @@ QUALITATIVE = "¿Qué causas y consecuencias económicas tuvo {episode}?"
 QUANTITATIVE = "¿Cómo evolucionó {indicator} en {territory} entre {start} y {end}?"
 MIXED = "¿Cómo evolucionó {indicator} en {territory} en torno a {event} y por qué?"
 MIXED_MEASURES = {Measure.growth_rate, Measure.ratio}  # lo que un texto puede explicar
-QUANTITATIVE_SPAN = 30  # años de las preguntas cuantitativas, hasta el último con datos
 
 
 def _interleave(groups: dict[str, list]) -> list:
@@ -46,14 +45,16 @@ def _qualitative(catalog: Catalog, docs: dict[str, int]) -> Iterator[tuple[str, 
             yield text, f"{n} documentos del episodio «{ep.name_es}»"
 
 
-def _quantitative(catalog: Catalog, rows: list[CoverageRow]) -> Iterator[tuple[str, str]]:
+def _quantitative(
+    catalog: Catalog, rows: list[CoverageRow], span: int
+) -> Iterator[tuple[str, str]]:
     countries = [r for r in rows if (t := catalog.territory(r.territory)) and not t.is_aggregate]
     by_indicator: dict[str, list[CoverageRow]] = {}
     for r in sorted(countries, key=lambda r: (-r.n, r.indicator_id, r.territory)):
         by_indicator.setdefault(r.indicator_id, []).append(r)
     for r in _interleave(by_indicator):
         ind, ter = catalog.indicator(r.indicator_id), catalog.territory(r.territory)
-        start = max(r.first_year, r.last_year - QUANTITATIVE_SPAN)
+        start = max(r.first_year, r.last_year - span)
         text = QUANTITATIVE.format(
             indicator=phrase(ind.name_es, common=True),
             territory=ter.name_es,
@@ -105,8 +106,12 @@ def suggest_questions(
         docs, rows = episode_documents(con), coverage(con)
     finally:
         con.close()
-    pools = [list(_qualitative(catalog, docs)), list(_quantitative(catalog, rows)),
-             list(_mixed(catalog, rows))]  # fmt: skip
+    span = settings.suggest.span_years
+    pools = [
+        list(_qualitative(catalog, docs)),
+        list(_quantitative(catalog, rows, span)),
+        list(_mixed(catalog, rows)),
+    ]
     if seed is not None:
         rng = random.Random(seed)
         for pool in pools:
