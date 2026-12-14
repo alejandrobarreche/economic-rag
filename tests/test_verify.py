@@ -296,6 +296,7 @@ def test_dates_coherent() -> None:
         ("Monthly inflation was 35,974.9%.", "La inflación mensual fue del 35 974,9 %.", True),
         ("Deposits above $250,000.", "Depósitos de más de 250 000 dólares.", True),
         ("SVB sold $21 billion in securities.", "Vendió 22 000 millones de dólares.", False),
+        ("SVB sold $21 billion in securities.", "Vendió 21 millones de dólares.", False),
         ("Prices rose 84 percent.", "Los precios subieron un 8,4 %.", False),
     ],
 )

@@ -56,12 +56,40 @@ def _comparison(evidence: Evidence, territory: str, key: str) -> ResolvedValue |
     if op is None:
         return None
     first, _, second = (t.strip() for t in territory.partition(op))
-    if not first or not second or first == second:
+    if not first or not second or first == second or any(c in first + second for c in "-/"):
         raise MarkerError(f"comparación mal formada: «{territory}»")
     a = resolve_marker(evidence, first, key)
     b = resolve_marker(evidence, second, key)
-    if a.unit != b.unit:
-        raise MarkerError(f"{first} y {second} no tienen la misma unidad")
+    rows = {
+        code: {r.period: r for r in evidence.rows if r.territory == code}
+        for code in (first, second)
+    }
+    if key in MARKER_STATS:
+        periods = {code: sorted(series) for code, series in rows.items()}
+        if key == "start":
+            comparable = periods[first][0] == periods[second][0]
+        elif key == "end":
+            comparable = periods[first][-1] == periods[second][-1]
+        else:
+            comparable = periods[first] == periods[second]
+        if not comparable:
+            raise MarkerError(f"{first} y {second} no cubren el mismo periodo para «{key}»")
+        used = [
+            row
+            for series in rows.values()
+            for row in (
+                [series[min(series)]]
+                if key == "start"
+                else [series[max(series)]]
+                if key == "end"
+                else series.values()
+            )
+        ]
+    else:
+        used = [series[key] for series in rows.values()]
+    definitions = {(r.indicator_id, r.unit, r.price_basis, r.base_year, r.source_id) for r in used}
+    if len(definitions) != 1:
+        raise MarkerError(f"{first} y {second} no tienen la misma definición de serie")
     percent = is_percent_unit(a.unit)
     if op == "-":
         return ResolvedValue(a.value - b.value, "p. p." if percent else a.unit)

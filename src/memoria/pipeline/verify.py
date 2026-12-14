@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
+from decimal import Decimal
 
 from memoria import constants as C
 from memoria.constants import MARKER_STATS
@@ -52,14 +53,14 @@ QUANTITY_RE = re.compile(
     rf"(?<![\w.,])({_NUM})(?!\w)(?:[ \u00a0\u202f]?(mil millones|millones|millon|billones|"
     r"billon|mil|trillion|billion|million|thousand|bn)\b)?"
 )
-SCALES = {
-    "mil": 1e3, "thousand": 1e3, "millon": 1e6, "millones": 1e6, "million": 1e6,
-    "mil millones": 1e9, "billion": 1e9, "bn": 1e9, "billon": 1e12, "billones": 1e12,
-    "trillion": 1e12,
+SCALE_EXPONENTS = {
+    "mil": 3, "thousand": 3, "millon": 6, "millones": 6, "million": 6,
+    "mil millones": 9, "billion": 9, "bn": 9, "billon": 12, "billones": 12,
+    "trillion": 12,
 }  # fmt: skip
 
 
-def _readings(number: str) -> set[float]:
+def _readings(number: str) -> set[Decimal]:
     """Valores posibles de una cifra escrita en español o en inglés: «3.600» es 3600 o
     3,6; «35,974.9», 35974,9; «21 000», 21000."""
     digits = re.sub(r"[ \u00a0\u202f]", "", number)
@@ -71,31 +72,18 @@ def _readings(number: str) -> set[float]:
             continue
         if any(len(g) != 3 for g in groups[1:]) or not groups[0]:
             continue
-        values.add(float("".join(groups) + (f".{fraction}" if fraction else "")))
+        values.add(Decimal("".join(groups) + (f".{fraction}" if fraction else "")))
     return values
 
 
-def _key(value: float) -> str:
-    return f"{value:.9g}"
-
-
-def quantities(text: str) -> list[tuple[str, set[str]]]:
-    """(cifra tal como aparece, claves de sus valores posibles con y sin la escala)."""
+def quantities(text: str) -> list[tuple[str, str | None, set[Decimal]]]:
+    """Cifras y sus valores posibles, aplicando la escala cuando está escrita."""
     found = []
     for match in QUANTITY_RE.finditer(normalize_text(text)):
         number, scale = match.group(1), match.group(2)
-        values = _readings(number)
-        keys = {_key(v) for v in values}
-        if scale:
-            keys |= {_key(v * SCALES[scale]) for v in values}
-        found.append((number, keys))
+        factor = 10 ** SCALE_EXPONENTS.get(scale, 0)
+        found.append((number, scale, {v * factor for v in _readings(number)}))
     return found
-
-
-def _quantity_in(keys: set[str], texts: list[str]) -> bool:
-    """¿Dice algún texto citado la misma cantidad, aunque con otra escala o separadores?
-    «21 000 millones» = «$21 billion»; «250 000 dólares» = «$250,000»."""
-    return any(keys & k for t in texts for _, k in quantities(t))
 
 
 def _metadata_years(cited: list[Evidence]) -> set[int]:
@@ -164,12 +152,16 @@ def check_claim(
         f"{ev.citation.title} {r.unit}" for ev in cited if ev.kind == EvidenceKind.data
         for r in ev.rows[:1]
     ]  # fmt: skip
+    cited_quantities = [q for text in sources for q in quantities(text)]
     literal_bad = [
         number
-        for number, keys in quantities(plain)
+        for number, scale, values in quantities(plain)
         if not YEAR_RE.match(number)
-        and not any(_literal_in(number, t) for t in sources)
-        and not _quantity_in(keys, sources)
+        and not any(values & cited for _, _, cited in cited_quantities)
+        and not (
+            scale is None
+            and any(number == raw for raw, other_scale, _ in cited_quantities if not other_scale)
+        )
     ]
     add(
         C.CHECK_NO_LITERAL_NUMBERS,

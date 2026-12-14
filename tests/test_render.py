@@ -129,3 +129,5 @@ def test_comparison_markers_between_territories() -> None:
     )
     assert render_text("{{E1:ESP/EMU:end}}", EvidenceSet(evidences=[gdp])) == "74,0 %"
     assert render_text("{{E1:ESP-EMU:start}}", EvidenceSet(evidences=[gdp])) == "-22,00 dólares"
+    mismatched = evidence(rows("ESP", "dólares", {2000: 78}), rows("EMU", "dólares", {2012: 100}))
+    assert "{{E1:ESP/EMU:end}}" not in markers_for(mismatched)
