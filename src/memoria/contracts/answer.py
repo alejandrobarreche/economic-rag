@@ -18,6 +18,14 @@ from memoria.contracts.query import QuestionType, SubQuestion
 from memoria.contracts.sources import SourceCategory
 
 
+class SemanticVerdictKind(StrEnum):
+    """Juicio del LLM sobre una afirmación frente a su evidencia."""
+
+    supported = "supported"
+    partial = "partial"
+    unsupported = "unsupported"
+
+
 class ClaimKind(StrEnum):
     """Tipo de afirmación."""
 
@@ -37,6 +45,15 @@ class Claim(Contract):
     )
     evidence_ids: list[str] = Field(description="Evidencias citadas")
     kind: ClaimKind = Field(description="fact | figure | interpretation")
+    support: SemanticVerdictKind | None = Field(
+        default=None,
+        description="Juicio de la comprobación semántica (lo pone la aplicación, no el LLM): "
+        "partial marca las afirmaciones que la evidencia respalda solo en parte",
+    )
+    rescued: bool = Field(
+        default=False,
+        description="Reescrita por la aplicación tras fallar la comprobación semántica",
+    )
 
 
 class Draft(Contract):
@@ -172,14 +189,6 @@ class SemanticCheckInput(Contract):
     claims: list[SemanticClaimInput] = Field(description="Afirmaciones a juzgar")
 
 
-class SemanticVerdictKind(StrEnum):
-    """Juicio del LLM sobre una afirmación frente a su evidencia."""
-
-    supported = "supported"
-    partial = "partial"
-    unsupported = "unsupported"
-
-
 class SemanticVerdict(Contract):
     """Juicio sobre una afirmación."""
 
@@ -192,6 +201,38 @@ class SemanticCheckResult(Contract):
     """Respuesta del LLM a la comprobación semántica."""
 
     verdicts: list[SemanticVerdict] = Field(default_factory=list, description="Juicios")
+
+
+class RewriteClaimInput(Contract):
+    """Afirmación rechazada que hay que reescribir, con sus evidencias."""
+
+    claim_id: str = Field(description="Afirmación")
+    text: str = Field(description="Texto con marcadores, tal como se redactó")
+    kind: ClaimKind = Field(description="fact | figure | interpretation")
+    evidence: list[str] = Field(description="Texto o resumen de cada evidencia citada")
+    markers: dict[str, str] = Field(
+        default_factory=dict, description="Marcadores válidos de sus evidencias de datos"
+    )
+    reason: str = Field(default="", description="Por qué no la respalda la evidencia")
+
+
+class RewriteInput(Contract):
+    """Lo que se envía al LLM para rescatar afirmaciones (tarea ``rewrite``)."""
+
+    claims: list[RewriteClaimInput] = Field(description="Afirmaciones que reescribir")
+
+
+class RewrittenClaim(Contract):
+    """Afirmación reescrita."""
+
+    claim_id: str = Field(description="La misma afirmación")
+    text: str = Field(description="Texto nuevo, limitado a lo que dicen sus evidencias")
+
+
+class RewriteResult(Contract):
+    """Respuesta del LLM a la tarea ``rewrite``."""
+
+    claims: list[RewrittenClaim] = Field(default_factory=list, description="Afirmaciones")
 
 
 class AnswerStatus(StrEnum):

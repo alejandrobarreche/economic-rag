@@ -15,6 +15,7 @@ from memoria.contracts import (
     Evidence,
     EvidenceSet,
     QueryPlan,
+    SemanticVerdict,
     SemanticVerdictKind,
     SubQuestion,
     ValidatedPlan,
@@ -136,7 +137,10 @@ def test_conflicts_disclosed() -> None:
 
 def test_semantic_results() -> None:
     results = semantic_results(
-        {"c1": SemanticVerdictKind.supported, "c2": SemanticVerdictKind.unsupported}
+        {
+            "c1": SemanticVerdict(claim_id="c1", verdict=SemanticVerdictKind.supported),
+            "c2": SemanticVerdict(claim_id="c2", verdict=SemanticVerdictKind.unsupported),
+        }
     )
     assert [(r.claim_id, r.passed, r.check) for r in results] == [
         ("c1", True, C.CHECK_SEMANTIC_SUPPORT),

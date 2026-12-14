@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
+from memoria import constants as C
 from memoria.config import (
     Settings,
     index_hash,
@@ -20,9 +21,11 @@ from memoria.config import (
 from memoria.contracts import (
     Answer,
     Catalog,
+    Claim,
     Draft,
     EvidenceSet,
     GateStatus,
+    SemanticVerdictKind,
     Trace,
     ValidatedPlan,
     VerificationReport,
@@ -30,12 +33,23 @@ from memoria.contracts import (
 from memoria.llm.base import LLMClient, LLMError, LLMOutputError
 from memoria.llm.factory import get_llm
 from memoria.pipeline.assemble import abstention, evidence_only_answer, full_answer
-from memoria.pipeline.draft import build_draft_input, request_draft, request_semantic_check
+from memoria.pipeline.draft import (
+    build_draft_input,
+    request_draft,
+    request_rewrite,
+    request_semantic_check,
+)
 from memoria.pipeline.gate import apply_gate
 from memoria.pipeline.interpret import HeuristicInterpreter, get_interpreter
 from memoria.pipeline.retrieve import retrieve
 from memoria.pipeline.validate import validate_plan
-from memoria.pipeline.verify import build_report, failure_messages, semantic_results, verify_draft
+from memoria.pipeline.verify import (
+    build_report,
+    check_claim,
+    failure_messages,
+    semantic_results,
+    verify_draft,
+)
 
 
 @contextmanager
@@ -67,6 +81,67 @@ def _abstain_reason(vplan: ValidatedPlan, evidence_set: EvidenceSet | None = Non
     return " ".join(dict.fromkeys(details))
 
 
+def _semantic_only_failures(report: VerificationReport) -> set[str]:
+    """Afirmaciones cuyo único fallo es la comprobación semántica."""
+    failing: dict[str, set[str]] = {}
+    for r in report.results:
+        if not r.passed and r.claim_id:
+            failing.setdefault(r.claim_id, set()).add(r.check)
+    return {cid for cid, checks in failing.items() if checks == {C.CHECK_SEMANTIC_SUPPORT}}
+
+
+def _rescue_claims(
+    llm: LLMClient,
+    settings: Settings,
+    vplan: ValidatedPlan,
+    evidence_set: EvidenceSet,
+    claims: list[Claim],
+    report: VerificationReport,
+    trace: Trace,
+    attempt: int,
+) -> dict[str, Claim]:
+    """Reescribe las afirmaciones rechazadas solo por la comprobación semántica y vuelve a
+    verificarlas (código y comprobación semántica). Devuelve las que pasan, por id."""
+    reasons = {
+        r.claim_id: r.detail
+        for r in report.results
+        if r.check == C.CHECK_SEMANTIC_SUPPORT and not r.passed and r.claim_id
+    }
+    try:
+        texts, call = request_rewrite(llm, settings, claims, reasons, evidence_set, attempt)
+    except LLMOutputError as exc:
+        trace.notes.append(f"Reescritura no válida: {exc}")
+        return {}
+    trace.llm_calls.append(call)
+    periods = {sq.id: [sq.period] if sq.period else [] for sq in vplan.plan.subquestions}
+    candidates = [
+        c.model_copy(update={"text": texts[c.claim_id], "rescued": True})
+        for c in claims
+        if texts.get(c.claim_id)
+    ]
+    candidates = [
+        c
+        for c in candidates
+        if all(r.passed for r in check_claim(c, evidence_set, periods.get(c.subquestion_id, [])))
+    ]
+    if not candidates:
+        return {}
+    try:
+        verdicts, sem_call = request_semantic_check(
+            llm, settings, candidates, evidence_set, attempt
+        )
+    except LLMOutputError as exc:
+        trace.notes.append(f"Comprobación semántica de la reescritura no válida: {exc}")
+        return {}
+    trace.llm_calls.append(sem_call)
+    rescued = {}
+    for c in candidates:
+        verdict = verdicts.get(c.claim_id)
+        if verdict is not None and verdict.verdict != SemanticVerdictKind.unsupported:
+            rescued[c.claim_id] = c.model_copy(update={"support": verdict.verdict})
+    return rescued
+
+
 def _draft_with_verification(
     llm: LLMClient,
     settings: Settings,
@@ -74,7 +149,7 @@ def _draft_with_verification(
     evidence_set: EvidenceSet,
     trace: Trace,
 ) -> Draft:
-    """Redacta, verifica y reintenta; al final elimina lo que no pasa."""
+    """Redacta, verifica y reintenta; al final rescata o elimina lo que no pasa."""
     template = load_templates(settings.root).templates[vplan.plan.template]
     glossary = load_glossary(settings.root)
     failures: list[str] = []
@@ -97,6 +172,9 @@ def _draft_with_verification(
             failures = [f"La respuesta no era un Draft válido: {exc}"]
             draft = Draft()
             continue
+        # support y rescued los pone la aplicación, nunca el LLM.
+        for claim in draft.claims:
+            claim.support, claim.rescued = None, False
         trace.llm_calls.append(call)
         trace.drafts.append(draft)
         report = verify_draft(draft, vplan, evidence_set)
@@ -109,6 +187,9 @@ def _draft_with_verification(
                 trace.notes.append(f"Comprobación semántica {attempt} no válida: {exc}")
             else:
                 trace.llm_calls.append(sem_call)
+                for claim in draft.claims:
+                    if claim.claim_id in verdicts:
+                        claim.support = verdicts[claim.claim_id].verdict
                 report = build_report(report.results + semantic_results(verdicts))
         trace.verifications.append(report)
         if report.passed:
@@ -116,7 +197,17 @@ def _draft_with_verification(
         failures = failure_messages(report)
 
     failed = set(report.failed_claim_ids)
-    claims = [c for c in draft.claims if c.claim_id not in failed]
+    rescuable = _semantic_only_failures(report) & failed
+    rescued: dict[str, Claim] = {}
+    if settings.pipeline.rescue_claims and rescuable:
+        targets = [c for c in draft.claims if c.claim_id in rescuable]
+        rescued = _rescue_claims(
+            llm, settings, vplan, evidence_set, targets, report, trace, attempts + 1
+        )
+        if rescued:
+            trace.notes.append(f"Afirmaciones rescatadas al reescribirlas: {sorted(rescued)}")
+        failed -= set(rescued)
+    claims = [rescued.get(c.claim_id, c) for c in draft.claims if c.claim_id not in failed]
     unknowns = list(draft.unknowns)
     for sq in vplan.plan.subquestions:
         covered = any(c.subquestion_id == sq.id for c in claims)
@@ -208,6 +299,7 @@ def answer_question(
 
     with _timed(trace, "draft_verify"):
         draft = _draft_with_verification(llm, settings, vplan, evidence_set, trace)
+        trace.final_draft = draft
 
     with _timed(trace, "assemble"):
         template = load_templates(settings.root).templates[vplan.plan.template]

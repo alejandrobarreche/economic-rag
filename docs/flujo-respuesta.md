@@ -57,7 +57,12 @@ Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` 
 
 ### Etapa 6 · Verificar
 
-Comprobaciones en código (sección 3). Si alguna falla, se reintenta la redacción una vez (`max_draft_retries`) con la lista de fallos. Si vuelve a fallar, se eliminan las afirmaciones que fallan y las subpreguntas que se quedan sin afirmaciones pasan a «Lo que no puedo afirmar».
+Comprobaciones en código (sección 3). Si alguna falla, se reintenta la redacción una vez (`max_draft_retries`) con la lista de fallos. Si vuelve a fallar:
+
+- Con `pipeline.rescue_claims`, las afirmaciones cuyo único fallo es `semantic_support` se envían al LLM con la tarea `rewrite` (`config/prompts/rewrite.md`) para limitarlas a lo que dice su evidencia; se verifican otra vez en código y con la comprobación semántica, y las que pasan quedan con `rescued: true`.
+- Las demás afirmaciones que fallan se eliminan y las subpreguntas que se quedan sin afirmaciones pasan a «Lo que no puedo afirmar».
+
+Cada afirmación guarda el veredicto semántico en `support` (`partial` = respaldada en parte, para que la interfaz pueda señalarla). El borrador final queda en `Trace.final_draft`.
 
 ### Etapa 7 · Ensamblar
 
@@ -123,6 +128,7 @@ Siempre se añaden al final «Fuentes» y, si hay huecos, «Lo que no puedo afir
 | Normal con `pipeline.semantic_check: false` | 1 (redactar) |
 | Normal con `pipeline.interpreter: llm` | 3 (interpretar + redactar + comprobar) |
 | Con un reintento de redacción | Hasta 4 (6 si además el intérprete LLM reintenta) |
+| Con rescate de afirmaciones (`rescue_claims`) | 2 más: reescribir y volver a comprobar |
 
 El diagrama con la configuración actual, con cada paso opcional encendido o apagado en su sitio, se genera en [`diagramas/flujo-respuesta.md`](diagramas/flujo-respuesta.md) (`memoria docs`). Para ver una variante: `memoria diagram --set pipeline.semantic_check=false`.
 

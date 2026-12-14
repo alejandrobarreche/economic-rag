@@ -384,6 +384,24 @@
         "kind": {
           "$ref": "#/$defs/ClaimKind",
           "description": "fact | figure | interpretation"
+        },
+        "support": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticVerdictKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Juicio de la comprobación semántica (lo pone la aplicación, no el LLM): partial marca las afirmaciones que la evidencia respalda solo en parte"
+        },
+        "rescued": {
+          "default": false,
+          "description": "Reescrita por la aplicación tras fallar la comprobación semántica",
+          "title": "Rescued",
+          "type": "boolean"
         }
       },
       "required": [
@@ -927,7 +945,7 @@
       "properties": {
         "task": {
           "$ref": "#/$defs/LLMTask",
-          "description": "interpret | draft | semantic_check | text_repair"
+          "description": "interpret | draft | semantic_check | rewrite | text_repair"
         },
         "model": {
           "description": "Modelo usado",
@@ -1013,6 +1031,7 @@
         "interpret",
         "draft",
         "semantic_check",
+        "rewrite",
         "text_repair"
       ],
       "title": "LLMTask",
@@ -1197,6 +1216,16 @@
         "none"
       ],
       "title": "ScoreKind",
+      "type": "string"
+    },
+    "SemanticVerdictKind": {
+      "description": "Juicio del LLM sobre una afirmación frente a su evidencia.",
+      "enum": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "title": "SemanticVerdictKind",
       "type": "string"
     },
     "SeriesStats": {
@@ -1608,6 +1637,18 @@
       },
       "title": "Verifications",
       "type": "array"
+    },
+    "final_draft": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Draft"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Afirmaciones que llegan a la respuesta, con su respaldo (support)"
     },
     "answer": {
       "anyOf": [

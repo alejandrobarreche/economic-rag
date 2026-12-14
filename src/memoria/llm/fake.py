@@ -21,6 +21,9 @@ from memoria.contracts import (
     EvidenceKind,
     LLMCall,
     LLMTask,
+    RewriteInput,
+    RewriteResult,
+    RewrittenClaim,
     SemanticCheckInput,
     SemanticCheckResult,
     SemanticVerdict,
@@ -50,6 +53,7 @@ class FakeLLM:
     - ``interpret``: delega en el intérprete heurístico.
     - ``draft``: una afirmación por evidencia, con marcadores válidos para las de datos.
     - ``semantic_check``: todo ``supported``.
+    - ``rewrite``: devuelve las mismas frases.
     - ``text_repair``: el carácter que darían las reglas.
 
     ``responses`` permite inyectar, por tarea, respuestas (o excepciones) que se consumen
@@ -85,6 +89,8 @@ class FakeLLM:
             result = schema.model_validate(self._draft(user).model_dump())
         elif task == LLMTask.semantic_check:
             result = schema.model_validate(self._semantic(user).model_dump())
+        elif task == LLMTask.rewrite:
+            result = schema.model_validate(self._rewrite(user).model_dump())
         elif task == LLMTask.text_repair:
             result = schema.model_validate(self._text_repair(user).model_dump())
         else:
@@ -166,6 +172,12 @@ class FakeLLM:
                 )
         unknowns = [f"{sq}: {gap}" for sq, gap in request.gaps.items()]
         return Draft(claims=claims, unknowns=unknowns, conflicts_disclosed=disclosed)
+
+    def _rewrite(self, user: str) -> RewriteResult:
+        request = RewriteInput.model_validate_json(user)
+        return RewriteResult(
+            claims=[RewrittenClaim(claim_id=c.claim_id, text=c.text) for c in request.claims]
+        )
 
     def _semantic(self, user: str) -> SemanticCheckResult:
         request = SemanticCheckInput.model_validate_json(user)

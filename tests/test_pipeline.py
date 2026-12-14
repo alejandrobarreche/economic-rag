@@ -218,3 +218,57 @@ def test_conflict_notes_are_grouped() -> None:
     notes = conflict_notes(evidence)
     assert len(notes) == 1
     assert "3 periodos entre 2000 y 2002" in notes[0] and "(a, b)" in notes[0]
+
+
+def _rejecting(settings: Settings, catalog: Catalog, *extra) -> FakeLLM:
+    """FakeLLM cuya comprobación semántica rechaza c1 en los dos borradores."""
+    no = SemanticCheckResult(
+        verdicts=[SemanticVerdict(claim_id="c1", verdict=SemanticVerdictKind.unsupported,
+                                  reason="la evidencia no dice que fuera récord")]
+    )  # fmt: skip
+    responses = {LLMTask.semantic_check: [no, no, *extra[:1]]}
+    if len(extra) > 1:
+        responses[LLMTask.rewrite] = [extra[1]]
+    return FakeLLM(settings, catalog=catalog, responses=responses)
+
+
+def test_rejected_claim_is_rescued(settings: Settings, catalog: Catalog) -> None:
+    from memoria.contracts import RewriteResult, RewrittenClaim
+
+    rewritten = RewriteResult(
+        claims=[RewrittenClaim(claim_id="c1",
+                               text="La serie de ESP terminó en {{E1:ESP:end}}.")]
+    )  # fmt: skip
+    partial = SemanticCheckResult(
+        verdicts=[SemanticVerdict(claim_id="c1", verdict=SemanticVerdictKind.partial)]
+    )
+    llm = _rejecting(settings, catalog, partial, rewritten)
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert [c.task for c in trace.llm_calls][-2:] == [LLMTask.rewrite, LLMTask.semantic_check]
+    [claim] = trace.final_draft.claims
+    assert claim.rescued and claim.support == SemanticVerdictKind.partial
+    assert claim.text == "La serie de ESP terminó en {{E1:ESP:end}}."
+    assert answer.status == AnswerStatus.complete
+    assert "rescatadas" in " ".join(trace.notes)
+
+
+def test_rejected_claim_is_removed_if_rewrite_fails(settings: Settings, catalog: Catalog) -> None:
+    still_no = SemanticCheckResult(
+        verdicts=[SemanticVerdict(claim_id="c1", verdict=SemanticVerdictKind.unsupported)]
+    )
+    llm = _rejecting(settings, catalog, still_no)  # rewrite por defecto: el mismo texto
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert LLMTask.rewrite in [c.task for c in trace.llm_calls]
+    assert trace.final_draft.claims == []
+    assert answer.status == AnswerStatus.insufficient
+    assert "eliminadas" in " ".join(trace.notes)
+
+
+def test_partial_verdict_is_kept_on_the_claim(settings: Settings, catalog: Catalog) -> None:
+    partial = SemanticCheckResult(
+        verdicts=[SemanticVerdict(claim_id="c1", verdict=SemanticVerdictKind.partial)]
+    )
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.semantic_check: [partial]})
+    _, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert trace.final_draft.claims[0].support == SemanticVerdictKind.partial
+    assert not trace.final_draft.claims[0].rescued

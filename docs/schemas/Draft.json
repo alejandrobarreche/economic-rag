@@ -36,6 +36,24 @@
         "kind": {
           "$ref": "#/$defs/ClaimKind",
           "description": "fact | figure | interpretation"
+        },
+        "support": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticVerdictKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Juicio de la comprobación semántica (lo pone la aplicación, no el LLM): partial marca las afirmaciones que la evidencia respalda solo en parte"
+        },
+        "rescued": {
+          "default": false,
+          "description": "Reescrita por la aplicación tras fallar la comprobación semántica",
+          "title": "Rescued",
+          "type": "boolean"
         }
       },
       "required": [
@@ -57,6 +75,16 @@
         "interpretation"
       ],
       "title": "ClaimKind",
+      "type": "string"
+    },
+    "SemanticVerdictKind": {
+      "description": "Juicio del LLM sobre una afirmación frente a su evidencia.",
+      "enum": [
+        "supported",
+        "partial",
+        "unsupported"
+      ],
+      "title": "SemanticVerdictKind",
       "type": "string"
     }
   },

@@ -1,0 +1,82 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "ClaimKind": {
+      "description": "Tipo de afirmación.",
+      "enum": [
+        "fact",
+        "figure",
+        "interpretation"
+      ],
+      "title": "ClaimKind",
+      "type": "string"
+    },
+    "RewriteClaimInput": {
+      "additionalProperties": false,
+      "description": "Afirmación rechazada que hay que reescribir, con sus evidencias.",
+      "properties": {
+        "claim_id": {
+          "description": "Afirmación",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto con marcadores, tal como se redactó",
+          "title": "Text",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ClaimKind",
+          "description": "fact | figure | interpretation"
+        },
+        "evidence": {
+          "description": "Texto o resumen de cada evidencia citada",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "markers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Marcadores válidos de sus evidencias de datos",
+          "title": "Markers",
+          "type": "object"
+        },
+        "reason": {
+          "default": "",
+          "description": "Por qué no la respalda la evidencia",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "text",
+        "kind",
+        "evidence"
+      ],
+      "title": "RewriteClaimInput",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Lo que se envía al LLM para rescatar afirmaciones (tarea ``rewrite``).",
+  "properties": {
+    "claims": {
+      "description": "Afirmaciones que reescribir",
+      "items": {
+        "$ref": "#/$defs/RewriteClaimInput"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claims"
+  ],
+  "title": "RewriteInput",
+  "type": "object"
+}

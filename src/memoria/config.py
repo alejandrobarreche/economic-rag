@@ -198,6 +198,11 @@ class PipelineSettings(_Section):
     save_prompts: bool = Field(
         default=True, description="Guardar en la traza el prompt completo de cada llamada"
     )
+    rescue_claims: bool = Field(
+        default=False,
+        description="Reescribir con el LLM (tarea rewrite) las afirmaciones que solo fallan la "
+        "comprobación semántica, en vez de eliminarlas",
+    )
     max_rows_to_llm: int | None = Field(
         default=None,
         gt=0,
@@ -584,7 +589,7 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
     except (ConfigError, ValidationError, yaml.YAMLError) as exc:
         problems.append(ConfigProblem("config/export.yaml", "(archivo)", str(exc)))
 
-    for prompt in ("interpret", "draft", "text_repair"):
+    for prompt in ("system", "interpret", "draft", "semantic_check", "rewrite", "text_repair"):
         if not (project_root / "config" / "prompts" / f"{prompt}.md").is_file():
             problems.append(ConfigProblem(f"config/prompts/{prompt}.md", "(archivo)", "no existe"))
 

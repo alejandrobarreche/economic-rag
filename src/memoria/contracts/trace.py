@@ -19,6 +19,7 @@ class LLMTask(StrEnum):
     interpret = "interpret"
     draft = "draft"
     semantic_check = "semantic_check"
+    rewrite = "rewrite"
     text_repair = "text_repair"
 
 
@@ -33,7 +34,7 @@ class CallOrigin(StrEnum):
 class LLMCall(Contract):
     """Registro de una llamada al LLM (sin claves ni contenido sensible)."""
 
-    task: LLMTask = Field(description="interpret | draft | semantic_check | text_repair")
+    task: LLMTask = Field(description="interpret | draft | semantic_check | rewrite | text_repair")
     model: str = Field(description="Modelo usado")
     prompt_sha256: str = Field(description="Huella del prompt enviado")
     input_tokens: int = Field(ge=0, description="Tokens de entrada")
@@ -79,6 +80,10 @@ class Trace(Contract):
     drafts: list[Draft] = Field(default_factory=list, description="Borradores del LLM")
     verifications: list[VerificationReport] = Field(
         default_factory=list, description="Verificación de cada borrador"
+    )
+    final_draft: Draft | None = Field(
+        default=None,
+        description="Afirmaciones que llegan a la respuesta, con su respaldo (support)",
     )
     answer: Answer | None = Field(default=None, description="Respuesta final")
     llm_calls: list[LLMCall] = Field(default_factory=list, description="Llamadas al LLM")

@@ -76,5 +76,5 @@ flowchart TD
 | Comprobación semántica con el LLM | `pipeline.semantic_check` | **encendido** |
 
 Llamadas al LLM cuando la puerta deja pasar: **2** en el caso normal y hasta
-**4** con reintentos (`pipeline.max_draft_retries: 1`).
+**6** con reintentos (`pipeline.max_draft_retries: 1`).
 Fuera de alcance, puerta `insufficient` o `--evidence-only`: 0. Proveedor: `openai_compatible`.

@@ -40,7 +40,10 @@ def llm_calls(settings: Settings) -> tuple[int, int]:
     semantic = settings.pipeline.semantic_check
     attempts = 1 + settings.pipeline.max_draft_retries
     typical = int(interpret_llm) + 1 + int(semantic)
-    maximum = (LLM_INTERPRETER_ATTEMPTS if interpret_llm else 0) + attempts * (1 + int(semantic))
+    rescue = 2 if semantic and settings.pipeline.rescue_claims else 0  # rewrite + semantic_check
+    maximum = (
+        (LLM_INTERPRETER_ATTEMPTS if interpret_llm else 0) + attempts * (1 + int(semantic)) + rescue
+    )
     return typical, maximum
 
 

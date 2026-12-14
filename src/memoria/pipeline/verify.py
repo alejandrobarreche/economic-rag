@@ -14,6 +14,7 @@ from memoria.contracts import (
     EvidenceKind,
     EvidenceSet,
     PriceBasis,
+    SemanticVerdict,
     SemanticVerdictKind,
     ValidatedPlan,
     VerificationReport,
@@ -202,19 +203,16 @@ def build_report(results: list[CheckResult]) -> VerificationReport:
     )
 
 
-def semantic_results(verdicts: dict[str, SemanticVerdictKind]) -> list[CheckResult]:
+def semantic_results(verdicts: dict[str, SemanticVerdict]) -> list[CheckResult]:
     """Resultados de la comprobación semántica: falla lo que el LLM juzga ``unsupported``."""
-    return [
-        CheckResult(
-            check=C.CHECK_SEMANTIC_SUPPORT,
-            claim_id=claim_id,
-            passed=verdict != SemanticVerdictKind.unsupported,
-            detail=""
-            if verdict != SemanticVerdictKind.unsupported
-            else "el LLM no la ve respaldada",
+    results = []
+    for claim_id, v in verdicts.items():
+        ok = v.verdict != SemanticVerdictKind.unsupported
+        detail = "" if ok else f"el LLM no la ve respaldada{f': {v.reason}' if v.reason else ''}"
+        results.append(
+            CheckResult(check=C.CHECK_SEMANTIC_SUPPORT, claim_id=claim_id, passed=ok, detail=detail)
         )
-        for claim_id, verdict in verdicts.items()
-    ]
+    return results
 
 
 def failure_messages(report: VerificationReport) -> list[str]:

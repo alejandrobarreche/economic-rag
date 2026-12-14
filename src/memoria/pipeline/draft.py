@@ -20,10 +20,13 @@ from memoria.contracts import (
     Glossary,
     LLMCall,
     LLMTask,
+    RewriteClaimInput,
+    RewriteInput,
+    RewriteResult,
     SemanticCheckInput,
     SemanticCheckResult,
     SemanticClaimInput,
-    SemanticVerdictKind,
+    SemanticVerdict,
     ValidatedPlan,
 )
 from memoria.llm.base import LLMClient, schema_text, with_prompts
@@ -163,25 +166,29 @@ def semantic_system_prompt(settings: Settings) -> str:
     )
 
 
+def evidence_summary(claim: Claim, evidence_set: EvidenceSet) -> list[str]:
+    """Texto (con su contexto) o filas de cada evidencia citada por la afirmación."""
+    return [
+        ev.full_text or "; ".join(f"{r.territory} {r.period}: {r.value} {r.unit}" for r in ev.rows)
+        for eid in claim.evidence_ids
+        if (ev := evidence_set.get(eid)) is not None
+    ]
+
+
 def request_semantic_check(
     llm: LLMClient,
     settings: Settings,
     claims: list[Claim],
     evidence_set: EvidenceSet,
     attempt: int = 1,
-) -> tuple[dict[str, SemanticVerdictKind], LLMCall]:
+) -> tuple[dict[str, SemanticVerdict], LLMCall]:
     """Tercera llamada (``pipeline.semantic_check``); ``attempt`` es el borrador que revisa."""
     payload = SemanticCheckInput(
         claims=[
             SemanticClaimInput(
                 claim_id=c.claim_id,
                 text=render_claim(c, evidence_set),
-                evidence=[
-                    ev.full_text
-                    or "; ".join(f"{r.territory} {r.period}: {r.value} {r.unit}" for r in ev.rows)
-                    for eid in c.evidence_ids
-                    if (ev := evidence_set.get(eid)) is not None
-                ],
+                evidence=evidence_summary(c, evidence_set),
             )
             for c in claims
         ]
@@ -191,4 +198,46 @@ def request_semantic_check(
         LLMTask.semantic_check, system, user, SemanticCheckResult, attempt=attempt
     )
     call = with_prompts(call, system, user, settings.pipeline.save_prompts)
-    return {v.claim_id: v.verdict for v in result.verdicts}, call
+    return {v.claim_id: v for v in result.verdicts}, call
+
+
+def rewrite_system_prompt(settings: Settings) -> str:
+    """Instrucciones de la tarea ``rewrite`` y esquema de ``RewriteResult``."""
+    return (
+        f"{load_system_prompt('rewrite', settings.root)}\n\n"
+        f"## Esquema JSON de RewriteResult\n{schema_text(RewriteResult)}"
+    )
+
+
+def request_rewrite(
+    llm: LLMClient,
+    settings: Settings,
+    claims: list[Claim],
+    reasons: dict[str, str],
+    evidence_set: EvidenceSet,
+    attempt: int,
+) -> tuple[dict[str, str], LLMCall]:
+    """Pide reescribir ``claims`` limitándolas a su evidencia; devuelve id → texto nuevo."""
+    payload = RewriteInput(
+        claims=[
+            RewriteClaimInput(
+                claim_id=c.claim_id,
+                text=c.text,
+                kind=c.kind,
+                evidence=evidence_summary(c, evidence_set),
+                markers={
+                    m: t
+                    for eid in c.evidence_ids
+                    if (ev := evidence_set.get(eid)) is not None
+                    for m, t in marker_previews(ev).items()
+                },
+                reason=reasons.get(c.claim_id, ""),
+            )
+            for c in claims
+        ]
+    )
+    system, user = rewrite_system_prompt(settings), payload.model_dump_json()
+    result, call = llm.generate_json(LLMTask.rewrite, system, user, RewriteResult, attempt=attempt)
+    call = with_prompts(call, system, user, settings.pipeline.save_prompts)
+    wanted = {c.claim_id for c in claims}
+    return {r.claim_id: r.text.strip() for r in result.claims if r.claim_id in wanted}, call

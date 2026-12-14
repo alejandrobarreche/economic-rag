@@ -1,0 +1,41 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "RewrittenClaim": {
+      "additionalProperties": false,
+      "description": "Afirmación reescrita.",
+      "properties": {
+        "claim_id": {
+          "description": "La misma afirmación",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "text": {
+          "description": "Texto nuevo, limitado a lo que dicen sus evidencias",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "text"
+      ],
+      "title": "RewrittenClaim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Respuesta del LLM a la tarea ``rewrite``.",
+  "properties": {
+    "claims": {
+      "description": "Afirmaciones",
+      "items": {
+        "$ref": "#/$defs/RewrittenClaim"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
+  "title": "RewriteResult",
+  "type": "object"
+}
