@@ -2,3 +2,9 @@ run_id,timestamp,bank,git_commit,settings_hash,index_hash,overrides,interpreter,
 20261214-170637-4bbb81,2026-12-14T17:06:37+00:00,v2,f081517,d3b7197bfc34,2c28b85db1c4,llm.provider=none,heuristic,none,nvidia/nemotron-3.5-super-vl:free,30,0.8333,0.6667,,,,1.877,0,0,0
 20261214-171544-9e63cb,2026-12-14T17:15:44+00:00,,370302a,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,18,0.8333,1.0,,0.8846,0.9615,13.811,36,250132,20891
 20261214-172207-40eaa1,2026-12-14T17:22:07+00:00,v2,370302a,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,30,0.7333,0.6667,,0.9545,0.9351,12.51,72,399770,34824
+20261214-180302-7998d5,2026-12-14T18:03:02+00:00,,eb15ea0,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,18,0.8889,1.0,,0.8734,0.9367,13.225,36,259695,23096
+20261214-181047-a0597d,2026-12-14T18:10:47+00:00,v2,eb15ea0,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,30,0.7,0.7667,,0.9563,0.9437,15.421,73,435696,38223
+20261214-181300-b0fb80,2026-12-14T18:13:00+00:00,,a6705d7,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,18,0.8889,1.0,,0.8734,0.9494,3.095,35,258670,22478
+20261214-181437-121c5d,2026-12-14T18:14:37+00:00,v2,a6705d7,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,30,0.7333,0.7667,,0.9563,0.9563,3.169,76,444600,38513
+20261214-181535-635089,2026-12-14T18:15:35+00:00,,a6705d7,a2895641232f,2c28b85db1c4,retrieval.gate.min_rerank_score=0.07,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,18,0.8889,1.0,,0.878,0.9512,3.058,35,260835,22522
+20261214-181938-4f9f2d,2026-12-14T18:19:38+00:00,v2,a6705d7,a2895641232f,2c28b85db1c4,retrieval.gate.min_rerank_score=0.07,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,30,0.8,0.7667,,0.9503,0.9558,8.008,81,494800,45885
