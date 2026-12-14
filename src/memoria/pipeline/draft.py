@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from memoria.config import Settings, load_system_prompt
 from memoria.contracts import (
     AnswerTemplate,
@@ -12,6 +14,7 @@ from memoria.contracts import (
     EvidenceForLLM,
     EvidenceKind,
     EvidenceSet,
+    Glossary,
     LLMCall,
     LLMTask,
     SemanticCheckInput,
@@ -33,11 +36,22 @@ def page_text(citation: Citation) -> str | None:
     return f"pp. {citation.page_start}–{citation.page_end}"
 
 
+def select_glossary(glossary: Glossary, texts: list[str]) -> dict[str, str]:
+    """Términos del glosario que aparecen (palabra completa, sin mayúsculas) en ``texts``."""
+    corpus = "\n".join(texts).lower()
+    return {
+        t.en: t.es
+        for t in glossary.terms
+        if re.search(rf"(?<![\w-]){re.escape(t.en.lower())}(?![\w-])", corpus)
+    }
+
+
 def build_draft_input(
     vplan: ValidatedPlan,
     evidence_set: EvidenceSet,
     template: AnswerTemplate,
     previous_failures: list[str] | None = None,
+    glossary: Glossary | None = None,
 ) -> DraftInput:
     """Pregunta, plan, plantilla, evidencias con sus marcadores y huecos."""
     evidences = [
@@ -71,6 +85,10 @@ def build_draft_input(
         subquestions=vplan.plan.subquestions,
         evidences=evidences,
         gaps=evidence_set.gaps,
+        glossary=select_glossary(
+            glossary or Glossary(),
+            [e.full_text for e in evidence_set.evidences if e.kind == EvidenceKind.text],
+        ),
         previous_failures=previous_failures or [],
     )
 

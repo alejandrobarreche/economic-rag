@@ -99,3 +99,29 @@ def test_corpus_inventory_is_short_and_factual(project_root: Path) -> None:
     assert "**Bases estadísticas**: 3" in text
     assert "Tasa de desempleo" in text
     assert "documentos" in text.lower() and "Series" in text
+
+
+def test_glossary_terms_only_from_sent_evidence(project_root: Path) -> None:
+    from memoria.config import load_glossary
+    from memoria.pipeline.draft import select_glossary
+
+    glossary = load_glossary(project_root)
+    assert len(glossary.terms) >= 60
+    texts = ["The Fed launched Quantitative Easing after the bank run.", "Pegged rates."]
+    selected = select_glossary(glossary, texts)
+    assert selected == {
+        "quantitative easing": "expansión cuantitativa",
+        "bank run": "pánico bancario",
+        "easing": "relajación monetaria",
+    }  # «peg» no está como palabra completa en «Pegged»
+
+    ev = Evidence(
+        evidence_id="E1", kind="text", subquestion_ids=["q1"], text="A sovereign debt crisis.",
+        context_after="Then came the bailout.",
+        citation=Citation(source_id="s", title="T", publisher="P"),
+    )  # fmt: skip
+    draft_input = build_draft_input(
+        VPLAN, EvidenceSet(evidences=[ev]), _templates(project_root)["qualitative"],
+        glossary=glossary,
+    )  # fmt: skip
+    assert draft_input.glossary == {"sovereign debt": "deuda soberana", "bailout": "rescate"}

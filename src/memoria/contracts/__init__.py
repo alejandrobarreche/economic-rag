@@ -71,6 +71,7 @@ from memoria.contracts.evidence import (
     SeriesStats,
 )
 from memoria.contracts.export import ExportColumn, ExportConfig, ExportField
+from memoria.contracts.glossary import Glossary, GlossaryTerm
 from memoria.contracts.observations import Frequency, Observation, parse_period
 from memoria.contracts.quality import (
     DocumentInfo,
@@ -137,6 +138,7 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     EvalQuestionSet,
     EvalRun,
     ExportConfig,
+    Glossary,
 )
 
 __all__ = [
@@ -191,6 +193,8 @@ __all__ = [
     "Frequency",
     "GateDecision",
     "GateStatus",
+    "Glossary",
+    "GlossaryTerm",
     "InboxFile",
     "IndicatorDef",
     "LLMCall",

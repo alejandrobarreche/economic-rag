@@ -24,6 +24,7 @@ from memoria.contracts import (
     Catalog,
     EpisodeDef,
     ExportConfig,
+    Glossary,
     IndicatorDef,
     Measure,
     PriceBasis,
@@ -440,6 +441,11 @@ def load_templates(root: Path | str | None = None) -> AnswerTemplates:
     return AnswerTemplates.model_validate(read_yaml(_config_path(root, "answer_templates.yaml")))
 
 
+def load_glossary(root: Path | str | None = None) -> Glossary:
+    """Carga ``config/glossary.yaml`` (inglés → español)."""
+    return Glossary.model_validate(read_yaml(_config_path(root, "glossary.yaml")))
+
+
 def load_export_config(root: Path | str | None = None) -> ExportConfig:
     """Carga ``config/export.yaml`` (columnas del Excel de ``memoria export``)."""
     return ExportConfig.model_validate(read_yaml(_config_path(root, "export.yaml")))
@@ -561,6 +567,11 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
         load_templates(project_root)
     except (ConfigError, ValidationError, yaml.YAMLError) as exc:
         problems.append(ConfigProblem("config/answer_templates.yaml", "(archivo)", str(exc)))
+
+    try:
+        load_glossary(project_root)
+    except (ConfigError, ValidationError, yaml.YAMLError) as exc:
+        problems.append(ConfigProblem("config/glossary.yaml", "(archivo)", str(exc)))
 
     try:
         load_export_config(project_root)

@@ -1,0 +1,43 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "GlossaryTerm": {
+      "additionalProperties": false,
+      "description": "Un término en inglés y cómo se dice en español.",
+      "properties": {
+        "en": {
+          "description": "Término en inglés",
+          "minLength": 1,
+          "title": "En",
+          "type": "string"
+        },
+        "es": {
+          "description": "Traducción en español",
+          "minLength": 1,
+          "title": "Es",
+          "type": "string"
+        }
+      },
+      "required": [
+        "en",
+        "es"
+      ],
+      "title": "GlossaryTerm",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``config/glossary.yaml``.",
+  "properties": {
+    "terms": {
+      "description": "Términos",
+      "items": {
+        "$ref": "#/$defs/GlossaryTerm"
+      },
+      "title": "Terms",
+      "type": "array"
+    }
+  },
+  "title": "Glossary",
+  "type": "object"
+}

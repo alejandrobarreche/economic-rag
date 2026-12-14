@@ -675,6 +675,14 @@
       "title": "Gaps",
       "type": "object"
     },
+    "glossary": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Términos en inglés de las evidencias → cómo decirlos en español",
+      "title": "Glossary",
+      "type": "object"
+    },
     "previous_failures": {
       "description": "Fallos del borrador anterior (solo en reintentos)",
       "items": {

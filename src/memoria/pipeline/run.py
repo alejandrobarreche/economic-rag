@@ -9,7 +9,14 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 
-from memoria.config import Settings, index_hash, load_catalog, load_templates, settings_hash
+from memoria.config import (
+    Settings,
+    index_hash,
+    load_catalog,
+    load_glossary,
+    load_templates,
+    settings_hash,
+)
 from memoria.contracts import (
     Answer,
     Catalog,
@@ -69,12 +76,13 @@ def _draft_with_verification(
 ) -> Draft:
     """Redacta, verifica y reintenta; al final elimina lo que no pasa."""
     template = load_templates(settings.root).templates[vplan.plan.template]
+    glossary = load_glossary(settings.root)
     failures: list[str] = []
     draft = Draft()
     report = VerificationReport(passed=False)
     attempts = 1 + settings.pipeline.max_draft_retries
     for attempt in range(1, attempts + 1):
-        draft_input = build_draft_input(vplan, evidence_set, template, failures)
+        draft_input = build_draft_input(vplan, evidence_set, template, failures, glossary)
         try:
             draft, call = request_draft(llm, settings, draft_input, attempt)
         except LLMOutputError as exc:

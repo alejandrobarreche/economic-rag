@@ -143,6 +143,10 @@ class DraftInput(Contract):
     subquestions: list[SubQuestion] = Field(description="Subpreguntas del plan validado")
     evidences: list[EvidenceForLLM] = Field(description="Evidencias numeradas")
     gaps: dict[str, str] = Field(default_factory=dict, description="Subpreguntas sin evidencia")
+    glossary: dict[str, str] = Field(
+        default_factory=dict,
+        description="Términos en inglés de las evidencias → cómo decirlos en español",
+    )
     previous_failures: list[str] = Field(
         default_factory=list, description="Fallos del borrador anterior (solo en reintentos)"
     )

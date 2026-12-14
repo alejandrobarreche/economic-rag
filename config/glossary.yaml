@@ -1,0 +1,84 @@
+# Glosario inglés → español para la redacción (contrato Glossary). Al redactar solo se
+# envían al LLM los términos que aparecen en las evidencias de esa pregunta.
+terms:
+  - {en: quantitative easing, es: expansión cuantitativa}
+  - {en: bailout, es: rescate}
+  - {en: bail-in, es: recapitalización interna}
+  - {en: peg, es: paridad fija}
+  - {en: currency board, es: caja de conversión}
+  - {en: sovereign debt, es: deuda soberana}
+  - {en: sovereign default, es: impago soberano}
+  - {en: default, es: impago}
+  - {en: debt restructuring, es: reestructuración de la deuda}
+  - {en: haircut, es: quita}
+  - {en: bank run, es: pánico bancario}
+  - {en: lender of last resort, es: prestamista de última instancia}
+  - {en: deposit insurance, es: seguro de depósitos}
+  - {en: subprime mortgage, es: hipoteca de alto riesgo}
+  - {en: mortgage-backed securities, es: bonos de titulización hipotecaria}
+  - {en: securitization, es: titulización}
+  - {en: credit crunch, es: restricción del crédito}
+  - {en: leverage, es: apalancamiento}
+  - {en: deleveraging, es: desapalancamiento}
+  - {en: shadow banking, es: banca en la sombra}
+  - {en: too big to fail, es: demasiado grande para caer}
+  - {en: moral hazard, es: riesgo moral}
+  - {en: stress test, es: prueba de resistencia}
+  - {en: capital requirements, es: requisitos de capital}
+  - {en: federal funds rate, es: tipo de los fondos federales}
+  - {en: interest rate, es: tipo de interés}
+  - {en: policy rate, es: tipo de interés oficial}
+  - {en: zero lower bound, es: límite inferior cero de los tipos}
+  - {en: forward guidance, es: indicaciones sobre la orientación futura de la política monetaria}
+  - {en: tightening, es: endurecimiento monetario}
+  - {en: easing, es: relajación monetaria}
+  - {en: money supply, es: oferta monetaria}
+  - {en: liquidity trap, es: trampa de liquidez}
+  - {en: inflation targeting, es: objetivo de inflación}
+  - {en: price stability, es: estabilidad de precios}
+  - {en: stagflation, es: estanflación}
+  - {en: deflation, es: deflación}
+  - {en: hyperinflation, es: hiperinflación}
+  - {en: exchange rate, es: tipo de cambio}
+  - {en: floating exchange rate, es: tipo de cambio flotante}
+  - {en: fixed exchange rate, es: tipo de cambio fijo}
+  - {en: devaluation, es: devaluación}
+  - {en: gold standard, es: patrón oro}
+  - {en: convertibility, es: convertibilidad}
+  - {en: balance of payments, es: balanza de pagos}
+  - {en: current account, es: balanza por cuenta corriente}
+  - {en: capital flight, es: fuga de capitales}
+  - {en: capital controls, es: controles de capitales}
+  - {en: sudden stop, es: frenazo súbito de la financiación exterior}
+  - {en: contagion, es: contagio}
+  - {en: spillover, es: efecto de contagio}
+  - {en: austerity, es: austeridad}
+  - {en: fiscal stimulus, es: estímulo fiscal}
+  - {en: fiscal deficit, es: déficit público}
+  - {en: budget deficit, es: déficit presupuestario}
+  - {en: public debt, es: deuda pública}
+  - {en: fiscal multiplier, es: multiplicador fiscal}
+  - {en: structural adjustment, es: ajuste estructural}
+  - {en: conditionality, es: condicionalidad}
+  - {en: stand-by arrangement, es: acuerdo de derecho de giro}
+  - {en: special drawing rights, es: derechos especiales de giro}
+  - {en: output gap, es: brecha de producción}
+  - {en: potential output, es: producción potencial}
+  - {en: recession, es: recesión}
+  - {en: depression, es: depresión}
+  - {en: recovery, es: recuperación}
+  - {en: unemployment rate, es: tasa de paro}
+  - {en: labor market, es: mercado laboral}
+  - {en: wage-price spiral, es: espiral de precios y salarios}
+  - {en: terms of trade, es: relación real de intercambio}
+  - {en: tariff, es: arancel}
+  - {en: trade war, es: guerra comercial}
+  - {en: import substitution, es: sustitución de importaciones}
+  - {en: asset bubble, es: burbuja de activos}
+  - {en: housing bubble, es: burbuja inmobiliaria}
+  - {en: savings and loan, es: cajas de ahorro y préstamo}
+  - {en: Treasury, es: Tesoro}
+  - {en: Federal Reserve, es: Reserva Federal}
+  - {en: Bank for International Settlements, es: Banco de Pagos Internacionales}
+  - {en: International Monetary Fund, es: Fondo Monetario Internacional}
+  - {en: World Bank, es: Banco Mundial}

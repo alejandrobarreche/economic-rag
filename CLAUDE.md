@@ -71,6 +71,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos |
 | `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
 | `config/export.yaml` | Columnas del Excel de `memoria export` |
+| `config/glossary.yaml` | Glosario inglés → español que recibe el LLM al redactar |
 | `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
 | `src/memoria/ingest/adapters/` | Un adaptador por formato |
 | `src/memoria/indexing/` | Fragmentación, embeddings, Qdrant y BM25 |
