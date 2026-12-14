@@ -1,0 +1,150 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "ScoreSpread": {
+      "additionalProperties": false,
+      "description": "Distribución de una puntuación en un grupo de evidencias.",
+      "properties": {
+        "n": {
+          "description": "Evidencias con puntuación",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mínimo",
+          "title": "Min"
+        },
+        "p10": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentil 10",
+          "title": "P10"
+        },
+        "median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mediana",
+          "title": "Median"
+        },
+        "p90": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentil 90",
+          "title": "P90"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Máximo",
+          "title": "Max"
+        }
+      },
+      "required": [
+        "n"
+      ],
+      "title": "ScoreSpread",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Resumen de las marcas vigentes para calibrar los umbrales de la puerta.",
+  "properties": {
+    "traces": {
+      "description": "Respuestas con alguna marca",
+      "minimum": 0,
+      "title": "Traces",
+      "type": "integer"
+    },
+    "useful": {
+      "description": "Evidencias útiles",
+      "minimum": 0,
+      "title": "Useful",
+      "type": "integer"
+    },
+    "surplus": {
+      "description": "Evidencias sobrantes",
+      "minimum": 0,
+      "title": "Surplus",
+      "type": "integer"
+    },
+    "good_claims": {
+      "description": "Afirmaciones bien redactadas",
+      "minimum": 0,
+      "title": "Good Claims",
+      "type": "integer"
+    },
+    "bad_claims": {
+      "description": "Afirmaciones mal redactadas",
+      "minimum": 0,
+      "title": "Bad Claims",
+      "type": "integer"
+    },
+    "rerank_useful": {
+      "$ref": "#/$defs/ScoreSpread",
+      "description": "Reranker en las evidencias útiles"
+    },
+    "rerank_surplus": {
+      "$ref": "#/$defs/ScoreSpread",
+      "description": "Reranker en las sobrantes"
+    },
+    "dense_useful": {
+      "$ref": "#/$defs/ScoreSpread",
+      "description": "Similitud densa en las útiles"
+    },
+    "dense_surplus": {
+      "$ref": "#/$defs/ScoreSpread",
+      "description": "Similitud densa en las sobrantes"
+    }
+  },
+  "required": [
+    "traces",
+    "useful",
+    "surplus",
+    "good_claims",
+    "bad_claims",
+    "rerank_useful",
+    "rerank_surplus",
+    "dense_useful",
+    "dense_surplus"
+  ],
+  "title": "MarkSummary",
+  "type": "object"
+}

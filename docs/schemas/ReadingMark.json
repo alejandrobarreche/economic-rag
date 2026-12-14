@@ -1,0 +1,126 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "MarkTarget": {
+      "description": "Qué se marca.",
+      "enum": [
+        "evidence",
+        "claim"
+      ],
+      "title": "MarkTarget",
+      "type": "string"
+    },
+    "MarkVerdict": {
+      "description": "Juicio del lector: useful/surplus para evidencias, good/bad para afirmaciones.",
+      "enum": [
+        "useful",
+        "surplus",
+        "good",
+        "bad"
+      ],
+      "title": "MarkVerdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Marca guardada, con las puntuaciones de la evidencia al marcarla.",
+  "properties": {
+    "trace_id": {
+      "description": "Traza de la respuesta",
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "target": {
+      "$ref": "#/$defs/MarkTarget",
+      "description": "evidence | claim"
+    },
+    "target_id": {
+      "description": "E1, E2… o c1, c2…",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "verdict": {
+      "$ref": "#/$defs/MarkVerdict",
+      "description": "useful | surplus (evidencia), good | bad (afirmación)"
+    },
+    "note": {
+      "default": "",
+      "description": "Nota libre",
+      "title": "Note",
+      "type": "string"
+    },
+    "question": {
+      "default": "",
+      "description": "Pregunta de la traza",
+      "title": "Question",
+      "type": "string"
+    },
+    "chunk_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fragmento de la evidencia",
+      "title": "Chunk Id"
+    },
+    "rerank_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Puntuación del reranker",
+      "title": "Rerank Score"
+    },
+    "dense_similarity": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Similitud densa",
+      "title": "Dense Similarity"
+    },
+    "claim_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Texto de la afirmación marcada",
+      "title": "Claim Text"
+    },
+    "marked_at": {
+      "description": "Fecha y hora (UTC)",
+      "format": "date-time",
+      "title": "Marked At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trace_id",
+    "target",
+    "target_id",
+    "verdict",
+    "marked_at"
+  ],
+  "title": "ReadingMark",
+  "type": "object"
+}

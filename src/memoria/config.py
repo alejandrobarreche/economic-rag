@@ -297,6 +297,7 @@ class ProjectPaths:
     index_root: Path
     traces: Path
     cache: Path
+    reviews: Path
     warehouse: Path
     eval: Path
     docs: Path
@@ -316,6 +317,7 @@ class ProjectPaths:
             index_root=data / "index",
             traces=data / "traces",
             cache=data / "cache",
+            reviews=data / "reviews",
             warehouse=data / "warehouse.duckdb",
             eval=root / "eval",
             docs=root / "docs",

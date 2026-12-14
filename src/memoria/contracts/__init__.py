@@ -76,6 +76,18 @@ from memoria.contracts.evidence import (
 )
 from memoria.contracts.export import ExportColumn, ExportConfig, ExportField
 from memoria.contracts.glossary import Glossary, GlossaryTerm
+from memoria.contracts.marks import (
+    ClaimView,
+    EvidenceView,
+    MarkInput,
+    MarkSummary,
+    MarkTarget,
+    MarkVerdict,
+    ReadingMark,
+    ScoreSpread,
+    TraceListItem,
+    TraceView,
+)
 from memoria.contracts.observations import Frequency, Observation, parse_period
 from memoria.contracts.quality import (
     DocumentInfo,
@@ -145,6 +157,8 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     EvalRun,
     ExportConfig,
     Glossary,
+    ReadingMark,
+    MarkSummary,
 )
 
 __all__ = [
@@ -168,6 +182,7 @@ __all__ = [
     "Citation",
     "Claim",
     "ClaimKind",
+    "ClaimView",
     "ConcordanceReason",
     "ConcordantSource",
     "Conflict",
@@ -191,6 +206,7 @@ __all__ = [
     "EvidenceForLLM",
     "EvidenceKind",
     "EvidenceSet",
+    "EvidenceView",
     "ExpectedStatus",
     "ExportColumn",
     "ExportConfig",
@@ -205,6 +221,10 @@ __all__ = [
     "IndicatorDef",
     "LLMCall",
     "LLMTask",
+    "MarkInput",
+    "MarkSummary",
+    "MarkTarget",
+    "MarkVerdict",
     "Measure",
     "Metric",
     "Observation",
@@ -220,6 +240,7 @@ __all__ = [
     "QuestionType",
     "RawFile",
     "RawFileMeta",
+    "ReadingMark",
     "RepairMethod",
     "RerankCall",
     "ReviewInput",
@@ -230,6 +251,7 @@ __all__ = [
     "RewriteResult",
     "RewrittenClaim",
     "ScoreKind",
+    "ScoreSpread",
     "SemanticCheckInput",
     "SemanticCheckResult",
     "SemanticClaimInput",
@@ -256,6 +278,8 @@ __all__ = [
     "TerritoryDef",
     "TerritoryType",
     "Trace",
+    "TraceListItem",
+    "TraceView",
     "ValidatedPlan",
     "normalize_text",
     "parse_period",

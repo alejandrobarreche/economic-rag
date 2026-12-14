@@ -50,8 +50,8 @@ memoria warmup                           # Precarga índice, embedder y reranker
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
-memoria quality                          # Informe de calidad por etapas en la terminal
-memoria panel                            # Panel de calidad en http://127.0.0.1:8765 (grupo web)
+memoria quality                          # Informe de calidad por etapas y resumen de marcas de lectura
+memoria panel                            # Panel de calidad y marcas de respuestas en http://127.0.0.1:8765 (grupo web)
 memoria docs                             # Regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
 memoria diagram [--set …]                # Diagrama Mermaid del flujo con esa configuración
 pytest                                   # Tests
@@ -80,7 +80,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y proveedores |
 | `eval/` | `questions.yaml` y `experiments.csv` |
 | `data/raw/` | Originales versionados, solo lectura |
-| `data/interim/`, `data/index/`, `data/traces/`, `data/warehouse.duckdb` | Derivados fuera de git |
+| `data/interim/`, `data/index/`, `data/traces/`, `data/cache/`, `data/reviews/`, `data/warehouse.duckdb` | Derivados y marcas locales, fuera de git |
 
 ## Convenciones
 

@@ -42,6 +42,7 @@ from memoria.contracts import (
     SourceStatus,
     Stage,
 )
+from memoria.quality.marks import read_marks, summarize_marks
 from memoria.quality.reviews import read_reviews, summarize
 
 MAX_EXAMPLES = 20
@@ -857,4 +858,5 @@ def build_report(settings: Settings, snap: Snapshot | None = None) -> QualityRep
         sources=source_progress(snap, stages),
         inbox=inbox_files,
         reviews=summarize(read_reviews(settings), text_docs),
+        marks=summarize_marks(read_marks(settings)),
     )

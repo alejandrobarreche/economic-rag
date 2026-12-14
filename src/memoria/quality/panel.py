@@ -15,13 +15,26 @@ from memoria.config import Settings
 from memoria.contracts import (
     Document,
     DocumentInfo,
+    MarkInput,
+    MarkSummary,
     PageReview,
     PageView,
     QualityReport,
+    ReadingMark,
     ReviewInput,
     SeriesLine,
     SeriesOption,
     SeriesPoint,
+    TraceListItem,
+    TraceView,
+)
+from memoria.quality.marks import (
+    MarkError,
+    list_traces,
+    read_marks,
+    save_mark,
+    summarize_marks,
+    trace_view,
 )
 from memoria.quality.report import Snapshot, build_report, load_snapshot
 from memoria.quality.reviews import latest_reviews, page_text, read_reviews, save_review
@@ -175,6 +188,28 @@ def create_app(settings: Settings):
         snap, _ = state.ensure()
         state.report = build_report(settings, snap)
         return saved
+
+    @app.get("/api/traces", response_model=list[TraceListItem])
+    def traces(limit: int = 100) -> list[TraceListItem]:
+        return list_traces(settings, limit)
+
+    @app.get("/api/traces/{trace_id}", response_model=TraceView)
+    def trace(trace_id: str) -> TraceView:
+        try:
+            return trace_view(settings, trace_id)
+        except MarkError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.post("/api/marks", response_model=ReadingMark)
+    def mark(body: MarkInput) -> ReadingMark:
+        try:
+            return save_mark(settings, body)
+        except MarkError as exc:
+            raise HTTPException(404, str(exc)) from exc
+
+    @app.get("/api/marks/summary", response_model=MarkSummary)
+    def marks_summary() -> MarkSummary:
+        return summarize_marks(read_marks(settings))
 
     @app.get("/api/series/options", response_model=list[SeriesOption])
     def series_options() -> list[SeriesOption]:

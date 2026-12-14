@@ -397,6 +397,7 @@ def diagram(overrides: list[str] | None = SetOption) -> None:
 @app.command()
 def quality() -> None:
     """Informe de calidad por etapas: bandeja, fuentes, textos, datos, fragmentos e índice."""
+    from memoria.quality.marks import marks_lines
     from memoria.quality.report import build_report
 
     report = build_report(_settings())
@@ -409,6 +410,8 @@ def quality() -> None:
                 console.print(f"  [{colors[c.severity]}]{c.severity:5}[/] {c.title}: {c.message}")
     r = report.reviews
     console.print(f"\nPáginas revisadas a mano: {r.reviewed} de {r.population}")
+    for line in marks_lines(report.marks):
+        console.print(line)
 
 
 @app.command()

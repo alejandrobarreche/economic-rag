@@ -9,6 +9,7 @@ from pydantic import Field
 
 from memoria.contracts.base import Contract
 from memoria.contracts.documents import Chunk
+from memoria.contracts.marks import MarkSummary
 
 
 class Severity(StrEnum):
@@ -144,6 +145,9 @@ class QualityReport(Contract):
     sources: list[SourceProgress] = Field(description="Estado por fuente")
     inbox: list[InboxFile] = Field(description="Archivos de la bandeja")
     reviews: ReviewSummary = Field(description="Revisión manual de páginas")
+    marks: MarkSummary | None = Field(
+        default=None, description="Marcas de lectura de respuestas (data/reviews/)"
+    )
 
 
 # ── panel de calidad ────────────────────────────────────────────────────────

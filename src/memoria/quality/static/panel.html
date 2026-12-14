@@ -112,6 +112,16 @@ svg text { fill: var(--muted); font-size: 11px; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 8px; }
 .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; }
 .empty { color: var(--muted); padding: 30px; text-align: center; }
+.answers { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .answers { grid-template-columns: 1fr; } }
+.tlist .item { padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.tlist .item:hover, .tlist .item.sel { background: var(--accent-soft); }
+.tlist .item .meta { color: var(--muted); font-size: 12px; }
+.markrow { border-top: 1px solid var(--line); padding: 10px 0; }
+.markrow .head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.markrow .body { font-size: 13.5px; margin: 6px 0; white-space: pre-wrap; max-height: 160px; overflow: auto; }
+.markrow .verdicts button { padding: 4px 10px; font-size: 13px; }
+.markrow input[type=text] { flex: 1; min-width: 180px; font-size: 13px; padding: 4px 8px; }
 #toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: var(--bg);
   padding: 10px 14px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 #toast.show { opacity: 1; }
@@ -126,6 +136,7 @@ svg text { fill: var(--muted); font-size: 11px; }
     <button data-view="sources">Fuentes</button>
     <button data-view="review">Revisar páginas</button>
     <button data-view="series">Series</button>
+    <button data-view="answers">Leer respuestas</button>
     <button data-view="guide">Qué se puede controlar</button>
   </nav>
   <div class="spacer"></div>
@@ -198,6 +209,19 @@ svg text { fill: var(--muted); font-size: 11px; }
   <div class="card"><div id="chart" class="empty">Elige indicador y territorio.</div></div>
 </section>
 
+<section class="view" id="v-answers">
+  <h2>Leer respuestas</h2>
+  <p class="lead">Marca cada evidencia como útil o sobrante y cada afirmación como bien o mal
+    escrita. Las marcas se guardan en <code>data/reviews/marks.jsonl</code> con las puntuaciones
+    del reranker y la similitud densa de la evidencia; <code>memoria quality</code> compara las de
+    las útiles con las de las sobrantes para recalibrar los umbrales de la puerta sin eval.</p>
+  <div class="card" style="margin-bottom:16px" id="markssummary"></div>
+  <div class="answers">
+    <div class="card tlist" id="tracelist"><div class="empty">Cargando…</div></div>
+    <div class="card" id="tracebox"><div class="empty">Elige una respuesta.</div></div>
+  </div>
+</section>
+
 <section class="view" id="v-guide">
   <h2>Hasta dónde se puede controlar la calidad</h2>
   <p class="lead">Cuatro niveles, de lo automático y barato a lo manual y fiable.</p>
@@ -254,6 +278,7 @@ function show(view) {
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
   document.querySelectorAll("section.view").forEach(s => s.classList.toggle("active", s.id === "v-" + view));
   if (view === "series" && !seriesOptions.length) loadSeriesOptions();
+  if (view === "answers") loadTraces();
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => show(b.dataset.view));
 
@@ -472,6 +497,67 @@ async function drawSeries() {
   $("#chart").innerHTML = svg + `<div class="legend">${lines.map((l, i) => `<span><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(l.source_id)} · ${l.points.length} años · ${l.points[0].year}–${l.points.at(-1).year}</span>`).join("")}</div>
     <p class="small muted">${units.length > 1 ? "⚠ Unidades distintas: " : "Unidad: "}${units.map(esc).join(" · ")}. Pasa el ratón por un punto para ver su valor.</p>`;
   $("#seriesinfo").textContent = `${lines.length} fuente${lines.length > 1 ? "s" : ""}`;
+}
+
+// ── Leer respuestas ─────────────────────────────────────────────────────────
+const STATUS = {complete: "completa", partial: "parcial", insufficient: "abstención"};
+const VERDICT_LABEL = {useful: "Útil", surplus: "Sobrante", good: "Bien", bad: "Mal"};
+let currentTrace = null;
+const num = v => v == null ? "—" : v.toFixed(3);
+
+async function loadMarksSummary() {
+  const m = await api("/api/marks/summary");
+  const row = (label, s) => `<tr><td>${label}</td><td class="num">${s.n}</td><td class="num">${num(s.min)}</td><td class="num">${num(s.p10)}</td><td class="num">${num(s.median)}</td><td class="num">${num(s.p90)}</td><td class="num">${num(s.max)}</td></tr>`;
+  $("#markssummary").innerHTML = `<h3>Resumen de marcas · ${m.traces} respuestas</h3>
+    <p class="small muted">Evidencias útiles ${m.useful} · sobrantes ${m.surplus} · afirmaciones bien ${m.good_claims} · mal ${m.bad_claims}</p>
+    <table><tr><th>Puntuación</th><th class="num">n</th><th class="num">mín</th><th class="num">p10</th><th class="num">mediana</th><th class="num">p90</th><th class="num">máx</th></tr>
+    ${row("Reranker · útiles", m.rerank_useful)}${row("Reranker · sobrantes", m.rerank_surplus)}
+    ${row("Densa · útiles", m.dense_useful)}${row("Densa · sobrantes", m.dense_surplus)}</table>`;
+}
+
+async function loadTraces() {
+  try {
+    await loadMarksSummary();
+    const items = await api("/api/traces");
+    $("#tracelist").innerHTML = items.length ? items.map(t => `<div class="item${t.trace_id === currentTrace ? " sel" : ""}" data-id="${esc(t.trace_id)}">
+      <div>${esc(t.question)}</div><div class="meta">${new Date(t.created_at).toLocaleString("es-ES")} · ${esc(STATUS[t.status] || t.status)} · ${t.marks} marcas</div></div>`).join("")
+      : `<div class="empty">No hay trazas en data/traces/. Pregunta con <code>memoria ask</code>.</div>`;
+    document.querySelectorAll("#tracelist .item").forEach(el => el.onclick = () => openTrace(el.dataset.id));
+  } catch (e) { toast("Error: " + e.message); }
+}
+
+function markRow(target, id, head, body, mark, options) {
+  return `<div class="markrow" data-target="${target}" data-id="${esc(id)}">
+    <div class="head"><b>${esc(id)}</b>${head}</div>
+    <div class="body">${esc(body)}</div>
+    <div class="verdicts">${options.map(v => `<button class="v-${v === "useful" || v === "good" ? "ok" : "bad"}${mark?.verdict === v ? " sel" : ""}" data-v="${v}">${VERDICT_LABEL[v]}</button>`).join("")}
+      <input type="text" placeholder="Nota (opcional)" value="${esc(mark?.note || "")}"></div></div>`;
+}
+
+async function openTrace(id) {
+  currentTrace = id;
+  document.querySelectorAll("#tracelist .item").forEach(el => el.classList.toggle("sel", el.dataset.id === id));
+  const t = await api(`/api/traces/${encodeURIComponent(id)}`);
+  const evs = t.evidences.map(e => markRow("evidence", e.evidence_id,
+    ` <span class="small muted">${esc(e.kind === "data" ? "datos" : "texto")} · ${esc(e.title)} · reranker ${num(e.rerank_score)} · densa ${num(e.dense_similarity)}</span>`,
+    e.text, e.mark, ["useful", "surplus"])).join("");
+  const claims = t.claims.map(c => markRow("claim", c.claim_id,
+    ` <span class="small muted">${esc(c.section)}${c.support ? " · " + esc(c.support) : ""}${c.rescued ? " · rescatada" : ""}</span>`,
+    c.text, c.mark, ["good", "bad"])).join("");
+  $("#tracebox").innerHTML = `<h3>${esc(t.question)}</h3>
+    <p class="small muted">${esc(STATUS[t.status] || t.status)} · traza ${esc(t.trace_id)}</p>
+    <h3 style="margin-top:16px">Evidencias (${t.evidences.length})</h3>${evs || `<p class="muted">Sin evidencias.</p>`}
+    <h3 style="margin-top:16px">Afirmaciones (${t.claims.length})</h3>${claims || `<p class="muted">Sin afirmaciones.</p>`}`;
+  document.querySelectorAll("#tracebox .markrow").forEach(row => row.querySelectorAll("button").forEach(b => b.onclick = async () => {
+    try {
+      await api("/api/marks", {method: "POST", headers: {"content-type": "application/json"},
+        body: JSON.stringify({trace_id: id, target: row.dataset.target, target_id: row.dataset.id,
+          verdict: b.dataset.v, note: row.querySelector("input").value})});
+      row.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b));
+      toast(`${row.dataset.id}: ${VERDICT_LABEL[b.dataset.v]}`);
+      loadMarksSummary();
+    } catch (e) { toast("Error: " + e.message); }
+  }));
 }
 
 load();

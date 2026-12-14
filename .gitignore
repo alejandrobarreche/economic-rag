@@ -10,6 +10,7 @@ data/interim/
 data/index/
 data/traces/
 data/cache/
+data/reviews/
 data/warehouse.duckdb*
 eval/runs/
 bandeja/
