@@ -93,7 +93,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - **Configuración**: lee todo con `memoria.config.get_settings()`; no hardcodees modelos, umbrales ni rutas.
 - **Alternativas**: adaptadores, fragmentadores, embedders, vector stores, intérpretes y LLM se registran por nombre en `memoria.registry`; una alternativa nueva es una clase registrada, no un `if`.
 - **Índices**: cada índice vive en `data/index/<hash>/`, con el hash de la sección `indexing` de la configuración.
-- **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`.
+- **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`. Comparaciones entre territorios de una evidencia: `A-B` (diferencia) y `A/B` (cociente en %, solo niveles).
 - **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio en niveles e índices reales; opcional en tasas de crecimiento real (cada país usa su año base).
 - **Discrepancias**: si dos fuentes dan valores distintos para el mismo indicador, territorio y periodo, conserva ambos; nunca promedies.
 - **Fixtures**: los datos sintéticos de test viven en `tests/fixtures/`, nunca en `data/`.

@@ -89,3 +89,43 @@ def test_marker_previews_show_value_and_unit() -> None:
 def test_long_percent_unit_only_once_per_sentence() -> None:
     text = render_text("Pasó de {{E3:ESP:2008}} a {{E3:ESP:2015}}.", EVIDENCE_SET)
     assert text == "Pasó de 12,0 % de la población activa a 21,5 %."
+
+
+def test_comparison_markers_between_territories() -> None:
+    from memoria.contracts import Citation, DataRow, Evidence, EvidenceSet
+    from memoria.data.stats import compute_series_stats
+    from memoria.pipeline.render import MarkerError, markers_for, render_text, resolve_marker
+
+    def rows(territory: str, unit: str, values: dict[int, float]) -> list[DataRow]:
+        return [
+            DataRow(indicator_id="x", territory=territory, period=str(y), value=v, unit=unit,
+                    price_basis="not_applicable", source_id="s")
+            for y, v in values.items()
+        ]  # fmt: skip
+
+    def evidence(*series: list[DataRow]) -> Evidence:
+        all_rows = [r for s in series for r in s]
+        return Evidence(
+            evidence_id="E1", kind="data", subquestion_ids=["q1"], rows=all_rows,
+            citation=Citation(source_id="s", title="T", publisher="P"),
+            stats=[compute_series_stats(s, (2000, 2012)) for s in series],
+        )  # fmt: skip
+
+    debt = evidence(
+        rows("GRC", "% del PIB", {2012: 159.6}), rows("IRL", "% del PIB", {2012: 119.5})
+    )
+    assert render_text("{{E1:GRC-IRL:2012}}", EvidenceSet(evidences=[debt])) == "40,1 p. p."
+    assert "{{E1:GRC-IRL:end}}" in markers_for(debt)
+    assert not any("/" in m for m in markers_for(debt))  # sin cocientes de tasas
+    try:
+        resolve_marker(debt, "GRC/IRL", "end")
+        raise AssertionError("debía fallar")
+    except MarkerError:
+        pass
+
+    gdp = evidence(
+        rows("ESP", "dólares", {2000: 78.0, 2012: 74.0}),
+        rows("EMU", "dólares", {2000: 100.0, 2012: 100.0}),
+    )
+    assert render_text("{{E1:ESP/EMU:end}}", EvidenceSet(evidences=[gdp])) == "74,0 %"
+    assert render_text("{{E1:ESP-EMU:start}}", EvidenceSet(evidences=[gdp])) == "-22,00 dólares"

@@ -1,15 +1,23 @@
-"""Marcadores ``{{E<n>:<territorio>:<periodo|estadística>}}`` → valores formateados en español."""
+"""Marcadores ``{{E<n>:<territorio>:<periodo|estadística>}}`` → valores formateados en español.
+
+El territorio puede ser una comparación entre dos de la misma evidencia: ``A-B`` (diferencia,
+en puntos porcentuales si la unidad es un porcentaje) o ``A/B`` (A como porcentaje de B, solo
+para niveles)."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from itertools import combinations
 
 from memoria.constants import MARKER_STATS
 from memoria.contracts import Claim, Evidence, EvidenceKind, EvidenceSet
 
 MARKER_RE = re.compile(r"\{\{\s*(E\d+)\s*:\s*([^:{}]+?)\s*:\s*([^{}]+?)\s*\}\}")
 PERCENT_STATS = {"change_pct", "cagr"}
+# Claves con las que se ofrecen comparaciones entre territorios (diferencia y cociente).
+DIFF_KEYS = ("start", "end", "mean", "change_pct")
+RATIO_KEYS = ("start", "end")
 
 
 class MarkerError(ValueError):
@@ -42,12 +50,37 @@ def format_value(value: float, unit: str) -> str:
     return f"{format_number(value, decimals)} {unit}".strip()
 
 
+def _comparison(evidence: Evidence, territory: str, key: str) -> ResolvedValue | None:
+    """``A-B`` o ``A/B``; None si el territorio no es una comparación."""
+    op = "-" if "-" in territory else "/" if "/" in territory else None
+    if op is None:
+        return None
+    first, _, second = (t.strip() for t in territory.partition(op))
+    if not first or not second or first == second:
+        raise MarkerError(f"comparación mal formada: «{territory}»")
+    a = resolve_marker(evidence, first, key)
+    b = resolve_marker(evidence, second, key)
+    if a.unit != b.unit:
+        raise MarkerError(f"{first} y {second} no tienen la misma unidad")
+    percent = is_percent_unit(a.unit)
+    if op == "-":
+        return ResolvedValue(a.value - b.value, "p. p." if percent else a.unit)
+    if percent or key in PERCENT_STATS or key == "change_abs":
+        raise MarkerError("el cociente solo vale para niveles, no para tasas ni variaciones")
+    if b.value == 0:
+        raise MarkerError(f"{second} vale 0 en «{key}»")
+    return ResolvedValue(100 * a.value / b.value, "%")
+
+
 def resolve_marker(evidence: Evidence | None, territory: str, key: str) -> ResolvedValue:
     """Valor de un marcador en una evidencia de datos."""
     if evidence is None:
         raise MarkerError("la evidencia no existe")
     if evidence.kind != EvidenceKind.data:
         raise MarkerError(f"{evidence.evidence_id} no es una evidencia de datos")
+    compared = _comparison(evidence, territory, key)
+    if compared is not None:
+        return compared
     rows = [r for r in evidence.rows if r.territory == territory]
     if not rows:
         raise MarkerError(f"{evidence.evidence_id} no tiene datos de «{territory}»")
@@ -80,6 +113,15 @@ def markers_for(evidence: Evidence) -> list[str]:
             for key in MARKER_STATS
             if getattr(stats, key) is not None
         ]
+    territories = list(dict.fromkeys(s.territory for s in evidence.stats))
+    for a, b in combinations(territories, 2):
+        for op, keys in (("-", DIFF_KEYS), ("/", RATIO_KEYS)):
+            for key in keys:
+                try:
+                    resolve_marker(evidence, f"{a}{op}{b}", key)
+                except MarkerError:
+                    continue
+                markers.append(f"{{{{{eid}:{a}{op}{b}:{key}}}}}")
     return markers
 
 
