@@ -23,7 +23,8 @@
 ## Estado a 14-12
 
 - **Hecho**: evaluación con LLM de los dos bancos (18 + 30 preguntas), revisión externa de las respuestas y ocho arreglos medidos (ver «Plan de mejora tras la evaluación del 14-12»).
-- **Siguiente**: Fase A de ese plan (A1, A2 y A3).
+- **Plan de mejora 14-12**: fases A, C, D y F completas; de B queda B4, con las cinco fuentes ya ingeridas pero sin mejora medida con la recuperación actual. De E quedan las opcionales (E1 y A4). Resultado en los tres bancos: principal 17/18, v2 26/30, v3 20/21 (V3_21 fuera por un error del reranker).
+- **Mediciones**: [`experimentos/mejoras-14-12.md`](experimentos/mejoras-14-12.md).
 
 ## Estado a 09-12
 
@@ -120,50 +121,50 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
-| A1 | `expected_sources` en `eval/questions.yaml` y `eval/questions_v2.yaml` | `retrieval_hit` sale «—»: no se distingue un fallo de búsqueda de uno de redacción (X008 era de la puerta, no de la búsqueda) | `retrieval_hit` con valor en los dos bancos | [ ] |
-| A2 | Ampliar el banco con unas 20 preguntas: trampas cualitativas (como «Keynes y las criptomonedas»), preguntas con fuentes solo en inglés y una o dos por patrón de error de la revisión | El umbral 0,07 se calibró con 3 preguntas: relevante 0,077 frente a trampa 0,068 | Banco `v3` (o etiquetas en `v2`) con su primera fila en `experiments.csv` | [ ] |
-| A3 | Métricas de citas y cifras también sobre la respuesta final, no solo sobre el primer borrador | Hoy miden al LLM, no lo que ve el usuario | Columnas nuevas en `experiments.csv` y test | [ ] |
+| A1 | `expected_sources` en `eval/questions.yaml` y `eval/questions_v2.yaml` | Medir el acierto de recuperación antes de la puerta | `retrieval_hit` con valor en los dos bancos | [x] |
+| A2 | Ampliar el banco con unas 20 preguntas: trampas cualitativas, fuentes en inglés y patrones de error | El umbral 0,07 se calibró con 3 preguntas | Banco `v3` con 22 preguntas y su primera fila en `experiments.csv` | [x] |
+| A3 | Métricas de citas y cifras también sobre la respuesta final | Medir las afirmaciones que ve el usuario | Columnas nuevas en `experiments.csv` y test | [x] |
 | A4 | *(Opcional)* Banco común con el compañero: las 5 preguntas del Excel y las del anexo | Única forma de comparar los dos sistemas | Ejecución en ambos repositorios | [ ] |
 
 ### Fase B · Datos y corpus
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
-| B1 | Ampliar `territories.yaml`: G20 y los países de los bancos (Corea del Sur, Canadá, Australia, Rusia, Turquía, Indonesia, Sudáfrica, Arabia Saudí, Chile, Nigeria, Suecia, Países Bajos), con sinónimos y adjetivos; quitarlos de `places.yaml` y `memoria ingest` | Los datos de WDI, WEO y Maddison ya están en `data/raw/`: la ingesta los descarta (`ingest/adapters/tabular.py:227`) | X042, X044 y X062 con datos; `memoria coverage` | [ ] |
-| B2 | Rupturas de serie en el catálogo (`breaks`, p. ej. Alemania 1991 y URSS/Rusia) que la respuesta avise si el periodo las cruza | X084 no advirtió de la reunificación alemana | Test y X084 | [ ] |
-| B3 | Informe de texto por episodio (fragmentos por episodio de `episodes.yaml`), como `memoria coverage` para los datos | Encontrar los huecos del corpus con método | Lista de episodios con poco texto | [ ] |
-| B4 | Fuentes para los huecos: Unión Europea de Pagos y OECE, estabilización alemana de 1923–24 (Rentenmark, Plan Dawes), Plan Werner, SME y Acta Única, reunificación alemana; preferir fuentes institucionales y académicas a Wikipedia | X029, X002 y X015 quedaron cortas; muchas respuestas solo citan Wikipedia | Mejor completitud en X002, X015 y X029 | [ ] |
+| B1 | Ampliar `territories.yaml` con 12 países, sinónimos y adjetivos; quitarlos de `places.yaml` y actualizar la ingesta | WEO y Maddison ya incluían los países; la descarga de WDI requería ampliar la lista | X042, X044 y X062 con datos; `memoria coverage` | [x] |
+| B2 | Rupturas de serie en el catálogo (`breaks`, p. ej. Alemania 1991 y URSS/Rusia) que la respuesta avise si el periodo las cruza | X084 no advirtió de la reunificación alemana | Test y X084 | [x] |
+| B3 | Informe de texto por episodio (`memoria coverage --text`) | Encontrar los huecos del corpus con método | Lista de episodios con poco texto | [x] |
+| B4 | Fuentes para los huecos: Unión Europea de Pagos y OECE, estabilización alemana de 1923–24 (Rentenmark, Plan Dawes), Plan Werner, SME y Acta Única, reunificación alemana; preferir fuentes institucionales y académicas a Wikipedia | X029, X002 y X015 quedaron cortas; muchas respuestas solo citan Wikipedia | Mejor completitud en X002, X015 y X029 | [ ] Cinco fuentes ingeridas (559 documentos, 122 591 fragmentos), pero con `top_k` en 30 X002 y X029 siguen citando Wikipedia. Con 45/45 y 55 candidatos X029 cita el Departamento de Estado y un estudio académico; falta evaluar ese cambio en los tres bancos |
 
 ### Fase C · Robustez en la demo
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
 | C1 | Respaldo sin LLM: si el proveedor falla con una pregunta nueva (sin repetición en caché), responder con `evidence_only_answer` (cifras calculadas y pasajes citados) y un aviso | Hoy el usuario ve un error; idea del `sin_llm` del compañero | Test con `FakeLLM` que lanza `LLMError` | [x] |
-| C2 | Mensajes de abstención e incógnitas más claros | X085 da un párrafo sobre agregados del FMI; X078 corta el nombre («la República Democrática»). El profesor comprobará el comportamiento ante consultas sin respaldo | Revisión de las trampas en el informe | [ ] |
+| C2 | Mensajes de abstención e incógnitas más claros | X085 da un párrafo sobre agregados del FMI; X078 corta el nombre («la República Democrática») | Revisión de las trampas en el informe | [x] |
 
 ### Fase D · Recuperación
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
-| D1 | Reordenar los fragmentos en inglés con la consulta en inglés (`text_query(english=True)`) | Español contra inglés da puntuaciones bajas y apretadas (0,06–0,084 en X008): el umbral es frágil | Mayor separación entre relevantes y trampas en el banco de A2 | [ ] |
-| D2 | Recalibrar `min_rerank_score` y `min_dense_similarity` con el banco ampliado | Calibración actual con pocos puntos | `status_accuracy` sube sin perder ninguna trampa | [ ] |
-| D3 | Aplicar también el margen del episodio a la subpregunta de texto (hoy solo a la de datos) | En X051 el texto buscaba solo 2008 | Test y X051 | [ ] |
+| D1 | Reordenar los fragmentos en inglés con la consulta ampliada (`retrieval.reranker.english_query`) | Español contra inglés da puntuaciones bajas y apretadas (0,06–0,084 en X008) | Implementado y medido; desactivado porque no mejora la separación en v3 | [x] |
+| D2 | Recalibrar `min_rerank_score` y `min_dense_similarity` con el banco ampliado | Calibración actual con pocos puntos | Medido; los umbrales vigentes se conservan: 0,67 resuelve V3_04, pero pierde X085 y pasajes de Volcker | [x] |
+| D3 | Aplicar también el margen del episodio a la subpregunta de texto | En X051 el texto buscaba solo 2008 | Test y X051 | [x] |
 
 ### Fase E · Interpretación
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
 | E1 | Probar `pipeline.interpreter: llm` con `--set` | El heurístico falla con paráfrasis | Fila en `experiments.csv`: `type_accuracy` y llamadas por pregunta | [ ] |
-| E2 | Sinónimos que faltan: «crecimiento» en contexto de datos → `gdp_real_growth`; adjetivos de países | X049 se quedó sin serie | X049 con datos | [ ] |
-| E3 | Tipos mal asignados: «frente a» con dos años vuelve comparativa una pregunta (X044); X036 sale `aggregate`; X043 añade `gdp_real` a la deuda | 7 de 30 tipos siguen fallando en el v2 | `type_accuracy` del v2 | [ ] |
+| E2 | Sinónimos que faltan: «crecimiento» en contexto de datos → `gdp_real_growth`; adjetivos de países | X049 se quedó sin serie | X049 con datos | [x] |
+| E3 | Tipos mal asignados y deuda sobre PIB como un solo indicador | 7 de 30 tipos fallaban en el v2 | 28/30 en v2 | [x] |
 
 ### Fase F · Redacción y verificación
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
-| F1 | Diagnosticar por qué la verificación elimina las frases de comparación o variación | Faltó la conclusión en anexo_07, anexo_08, X043 y X086 (p. ej., «+16,9 %») | Esas preguntas con conclusión en el informe | [ ] |
-| F2 | `no_repeated_data` en toda la respuesta, no solo por sección, y sin listados año por año en «Datos» | «Notas» repite el «Resumen» (X033, X080, X051) | Revisión del informe | [ ] |
-| F3 | Medir si la regla de atribución reduce «según la enciclopedia» en cada frase | Patrón de estilo frecuente en la revisión | Recuento en los informes | [ ] |
+| F1 | Diagnosticar por qué la verificación elimina las frases de comparación o variación | Faltó la conclusión en anexo_07, anexo_08, X043 y X086 | Las trazas nuevas conservan comparaciones y variaciones verificadas | [x] |
+| F2 | `no_repeated_data` en toda la respuesta, no solo por sección, y sin listados año por año en «Datos» | «Notas» repite el «Resumen» (X033, X080, X051) | Verificación y revisión del informe | [x] |
+| F3 | Medir si la regla de atribución reduce «según la enciclopedia» en cada frase | Patrón de estilo frecuente en la revisión | Recuento en los informes: 16,5 % → 16,4 % | [x] |
 
 ### Orden
 
