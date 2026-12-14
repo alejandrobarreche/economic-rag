@@ -12,7 +12,7 @@ Asistente RAG que responde preguntas de historia económica (1900–hoy) con evi
 
 **Nunca**
 - No uses Dify ni plataformas RAG externas: ingesta, embeddings y recuperación deben estar en este repo.
-- No llames a APIs, web ni herramientas de navegación al responder; descarga solo con `memoria fetch`.
+- No llames a APIs, web ni herramientas de navegación al responder, salvo el LLM y el reranker de `settings.yaml`; descarga solo con `memoria fetch`.
 - No dejes que el LLM escriba SQL ni cifras: rellena parámetros de `src/memoria/data/queries.py` y usa marcadores.
 - No uses más de un LLM ni el LLM en la ingesta; para imágenes y escaneados usa el OCR de Docling.
 - No modifiques `data/raw/`: es de solo lectura; todo lo derivado se regenera.
@@ -111,6 +111,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - `docs/fuentes.md`, `docs/cobertura.md`, `docs/schemas/` y `docs/diagramas/` se generan: tras cambiar un contrato, un catálogo, una fuente o `settings.yaml`, ejecuta `memoria docs`.
 - El modelo de embeddings (Qwen3-Embedding-0.6B) lleva una instrucción delante de cada pregunta (`query_prefix`) y nada en los pasajes; la aplica `indexing/embeddings.py` desde la configuración. Si cambias de modelo, revisa los prefijos y recalibra `min_dense_similarity`.
 - Docling y sentence-transformers descargan modelos de varios cientos de MB la primera vez.
+- LLM y reranker van por OpenRouter (`openai_compatible` y `api`) con `LLM_API_KEY` y `LLM_BASE_URL` de `.env`; los tests usan `httpx.MockTransport`, nunca la red. El gratis permite unas 50 peticiones al día y una pregunta gasta de 3 a 5.
 - Con `llm.provider: none`, `memoria ask` solo funciona con `--evidence-only`.
 - Los archivos de más de 20 MB no se versionan en `data/raw/`: se listan con URL en `config/sources.yaml` y se descargan con `memoria fetch`.
 

@@ -23,15 +23,15 @@ flowchart TD
 
     subgraph E3["3 · Recuperar"]
         RT["Texto: densa en Qdrant (top 20)<br/>+ BM25 (top 20)<br/>fusión RRF k = 60"]
-        RR["Reranker cross-encoder<br/><i>apagado: retrieval.reranker.enabled: false</i>"]
+        RR["Reranker api<br/>30 candidatos"]
         RD["Datos: plantillas SQL en DuckDB<br/>estadísticas y conflictos"]
-        RT -.-> RR
+        RT --> RR
     end
     V --> RT
     V --> RD
     G{"4 · Puerta de<br/>suficiencia"}
-    RT --> G
-    RR -.-> G
+    RT -.-> G
+    RR --> G
     RD --> G
     ABS["Abstención<br/>«No dispongo de evidencia suficiente para responder»<br/>0 llamadas"]
     EO["Solo evidencias<br/>0 llamadas"]
@@ -64,7 +64,7 @@ flowchart TD
     class IH,V,RT,RD,G,VC,A code
     class D llm
     class IL off
-    class RR off
+    class RR code
     class VS llm
     class ABS,EO stop
 ```
@@ -72,11 +72,9 @@ flowchart TD
 | Paso opcional | Clave | Estado |
 |---|---|---|
 | Interpretar con el LLM | `pipeline.interpreter` | apagado |
-| Reranker | `retrieval.reranker.enabled` | apagado |
+| Reranker | `retrieval.reranker.enabled` | **encendido** |
 | Comprobación semántica con el LLM | `pipeline.semantic_check` | **encendido** |
 
 Llamadas al LLM cuando la puerta deja pasar: **2** en el caso normal y hasta
 **4** con reintentos (`pipeline.max_draft_retries: 1`).
-Fuera de alcance, puerta `insufficient` o `--evidence-only`: 0. Proveedor: `none`.
-
-> Con `llm.provider: none` solo funciona `memoria ask --evidence-only`.
+Fuera de alcance, puerta `insufficient` o `--evidence-only`: 0. Proveedor: `openai_compatible`.

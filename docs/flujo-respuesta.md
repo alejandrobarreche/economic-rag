@@ -34,7 +34,7 @@
 
 ### Etapa 3 · Recuperar
 
-- **Texto** (subpreguntas sin indicadores): búsqueda densa (`top_k_dense`) y BM25 (`top_k_bm25`) con filtros por periodo y episodio, fusión RRF (`k = rrf_k`) y `top_k_final`. Se guarda la similitud densa (coseno) de cada fragmento para la puerta. Con `retrieval.reranker.enabled`, un cross-encoder reordena y su puntuación sustituye a la densa en la puerta.
+- **Texto** (subpreguntas sin indicadores): búsqueda densa (`top_k_dense`) y BM25 (`top_k_bm25`) con filtros por periodo y episodio, fusión RRF (`k = rrf_k`) y `top_k_final`. Se guarda la similitud densa (coseno) de cada fragmento para la puerta. Con `retrieval.reranker.enabled`, el reranker registrado en `retrieval.reranker.provider` (`api` por OpenRouter o `cross_encoder` local) reordena los `candidates` primeros de la fusión antes de cortar a `top_k_final`, y su puntuación sustituye a la densa en la puerta.
 - **Datos** (subpreguntas con indicadores): `data/queries.py` con plantillas SQL y parámetros enlazados (`?`). El LLM nunca escribe SQL. Agregados: primero el publicado por la fuente (`source_codes`); si no, se calcula con `members` y el método del catálogo solo para los periodos en que todos los miembros tienen dato, con `aggregation_note`.
 - Una evidencia de datos por indicador y fuente, con filas, estadísticas por territorio (`SeriesStats`), conflictos con otras fuentes (`Conflict`, sin promediar) y el SQL exacto con sus parámetros.
 - Las evidencias se numeran `E1…En` por orden de subpregunta.

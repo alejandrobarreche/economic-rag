@@ -28,11 +28,17 @@ retrieval:
   rrf_k: 60
   top_k_final: 8
   reranker:
-    enabled: false
-    model: BAAI/bge-reranker-v2-m3
+    enabled: true
+    provider: api                 # api (OpenRouter /rerank) | cross_encoder (local)
+    model: nvidia/nemotron-3.5-rerank-8b:free   # local: BAAI/bge-reranker-v2-m3
+    candidates: 30                # candidatos de la fusión RRF que se reordenan antes de top_k_final
+    api_key_env: LLM_API_KEY      # la misma clave de OpenRouter que el LLM
+    base_url_env: LLM_BASE_URL
+    timeout_s: 30
+    max_retries: 3
   gate:
     min_dense_similarity: 0.58    # Qwen3-0.6B: con respuesta 0,65–0,79, sin ella 0,33–0,52 (experiments/embeddings/similarity.py); se afina en la Fase 6
-    min_rerank_score: 0.30        # solo si el reranker está activo
+    min_rerank_score: 0.08        # Nemotron Rerank 8B: relevantes 0,09–0,23, dudosos 0,05–0,07 (3 preguntas, 14-12)
     min_evidence_per_subquestion: 1
     min_period_coverage: 0.8      # fracción de años pedidos con dato
   conflicts:
@@ -54,9 +60,14 @@ ingest:
     timeout_s: 30
 
 llm:
-  provider: none                  # none | fake | proveedor elegido en la Fase 2
-  model: null
+  provider: openai_compatible     # none | fake | ollama | openai_compatible
+  model: nvidia/nemotron-3.5-super-vl:free
   temperature: 0
-  max_output_tokens: 2000
-  timeout_s: 60
-  api_key_env: LLM_API_KEY
+  max_output_tokens: 8000         # incluye el razonamiento del modelo
+  timeout_s: 120
+  api_key_env: LLM_API_KEY        # clave en .env
+  base_url_env: LLM_BASE_URL      # URL en .env (OpenRouter: https://openrouter.ai/api/v1)
+  response_format: json_schema    # json_schema | json_object | none
+  reasoning_effort: disabled      # disabled | low | medium | high | null; con razonamiento, 3 min por pregunta
+  max_retries: 3                  # ante 429 y 5xx; el gratis de OpenRouter los da a menudo
+  retry_backoff_s: 2

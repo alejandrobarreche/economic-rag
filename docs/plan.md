@@ -49,14 +49,14 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Interfaz | HTML propio con un backend Python (propuesta: FastAPI + SSE); sin Streamlit, Gradio ni Chainlit. Detalle en `docs/stack.md` §12 |
 | Europa y Asia | Agregados del FMI (WEO), mostrados por separado: Europa = zona euro + Europa emergente y en desarrollo; Asia = Asia emergente y en desarrollo. La respuesta dice qué queda fuera |
 | Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
+| LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter con el proveedor `openai_compatible`, sin razonamiento; clave y URL en `.env` |
+| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter (`provider: api`), activado; la alternativa local `cross_encoder` queda registrada |
 
 ## Decisiones pendientes
 
 | Decisión | Se cierra en | Criterio |
 |---|---|---|
-| Proveedor y modelo del LLM | 10-12, al empezar la Fase 4 | Salida JSON fiable, obedece citas y abstención, buen español, coste, estabilidad en directo. Candidatos y precios en `docs/llm-proveedores.md` |
 | OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
-| Reranker activado o no | Fase 4 | Mejora medida en el banco frente a su coste en tiempo; mejor con puntuaciones calibradas entre 0 y 1. Opciones en `docs/rerankers-proveedores.md` |
 | Embeddings o reranker por API | Fase 6 | Solo si mejoran claramente el banco frente a los locales, y aceptando cambiar la regla de no llamar a APIs al responder. Opciones en `docs/embeddings-proveedores.md` |
 
 ## Mejoras por incorporar
@@ -67,8 +67,8 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 
 | Mejora | Qué se hace | Fase | Prioridad | Hecha cuando | Hecho |
 |---|---|---|---|---|---|
-| LLM real | Proveedor compatible con la API de OpenAI (`base_url`, `model`, `api_key_env`) registrado en `memoria.registry`; sirve para NVIDIA, OpenRouter, DeepInfra, Ollama y los demás | 2 | Alta | `memoria ask` redacta una respuesta con un LLM real | [ ] |
-| JSON fiable | Salida estructurada del proveedor si la tiene; si no, validar contra `Draft` y reintentar una vez con el error | 2 | Alta | Ninguna pregunta del banco falla por JSON mal formado | [ ] |
+| LLM real | Proveedor compatible con la API de OpenAI (`base_url`, `model`, `api_key_env`) registrado en `memoria.registry`; sirve para NVIDIA, OpenRouter, DeepInfra, Ollama y los demás | 2 | Alta | `memoria ask` redacta una respuesta con un LLM real | [x] |
+| JSON fiable | Salida estructurada del proveedor si la tiene; si no, validar contra `Draft` y reintentar una vez con el error | 2 | Alta | Ninguna pregunta del banco falla por JSON mal formado | [x] |
 | Línea base | Primera ejecución de `memoria eval` con el banco completo | 4 | Alta | Hay una fila en `eval/experiments.csv` | [ ] |
 | Consultas bilingües | `name_en` y `synonyms_en` en episodios e indicadores; `text_query()` los añade a la consulta para que BM25 encuentre los textos en inglés | 4 | Alta | `retrieval_hit` sube frente a la línea base | [ ] |
 | Variedad de evidencias | Máximo de fragmentos por documento en `top_k_final`, configurable | 4 | Alta | En «¿Qué se acordó en Bretton Woods?» aparecen al menos 3 documentos distintos y `retrieval_hit` no baja | [ ] |

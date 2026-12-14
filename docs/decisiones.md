@@ -86,11 +86,11 @@ Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba 
 | Fragmentación | `recursive`, 1.000 caracteres con 200 de solapamiento | `memoria eval --set indexing.chunking.chunk_size=500` y `strategy=markdown_sections` | Fase 6 |
 | Búsqueda híbrida | Top 20 denso + top 20 BM25, RRF `k = 60`, top 8 final | `retrieval_hit` con distintos `top_k` | Fases 4 y 6 |
 | Idioma de los textos | Mezcla de español e inglés; e5 es multilingüe pero BM25 no cruza idiomas | `retrieval_hit` de las preguntas cuyos textos están en inglés | Fase 4 |
-| Reranker | Apagado | `--set retrieval.reranker.enabled=true`: mejora frente a latencia | Fase 4 |
+| Reranker | Activado: Nemotron 3.5 Rerank 8B gratis por OpenRouter (`provider: api`), reordena los 30 primeros de la fusión; umbral `min_rerank_score: 0.08` calibrado a ojo (relevantes 0,09–0,23, dudosos 0,05–0,07) | Con el banco cuando haya eval; alternativa local con `--set retrieval.reranker.provider=cross_encoder retrieval.reranker.model=BAAI/bge-reranker-v2-m3` (recalibrar el umbral) | Fase 4 |
 | Umbral de la puerta | `min_dense_similarity: 0.80` provisional | Similitudes reales de preguntas con y sin respuesta en las trazas | Fase 5 |
 | Intérprete | Reglas sobre el catálogo | `type_accuracy` con `--set pipeline.interpreter=llm` | Fase 4 |
 | Comprobación semántica | Activada | Afirmaciones rechazadas por `semantic_support` en las trazas, revisadas a mano: ¿rechazos correctos? Latencia y coste añadidos | Fase 5 |
-| Proveedor del LLM | Sin elegir (`none`) | Criterios de `docs/plan.md` | Fase 2 |
+| Proveedor del LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter (`openai_compatible`), sin razonamiento (`reasoning_effort: disabled`). Elegido el 14-12 entre los gratis: GLM-5.3 y Gemma 4 31B daban 429, Nemotron 3 Ultra tardaba 71 s y Muse Ember agotaba los tokens razonando. Con razonamiento, 3 min por pregunta; sin él, unos 35 s y pasa la verificación | Lectura de respuestas por el equipo; el adaptador sirve para cualquier API compatible con OpenAI cambiando `llm.model` | Fase 4 |
 
 ## 4. Limitaciones conocidas
 
@@ -98,7 +98,8 @@ Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba 
 - **Umbrales provisionales**: `min_dense_similarity: 0.58` para Qwen3-Embedding-0.6B. Con 7 preguntas con respuesta en el corpus la mejor similitud fue 0,65–0,79, y con 4 sin respuesta 0,33–0,52 (la más cercana, hiperinflación de Zimbabue, es económica pero ajena al corpus). Se recalibra al cambiar de modelo y se afina con el banco en la Fase 6; los tests usan 0,15 con `FakeEmbedder`.
 - **Intérprete heurístico**: reconoce sinónimos del catálogo, años, rangos y décadas, pero no paráfrasis complejas, negaciones ni territorios fuera del catálogo salvo nombres propios tras «de/en». Detecta temas ajenos con listas de términos.
 - **Agregados sin definir**: `WLD`, `EMU`, `EUU`, `EUROPE` y `ASIA` no tienen miembros ni códigos de fuente hasta la Fase 1; hasta entonces la puerta se abstiene en esas preguntas.
-- **Sin proveedor de LLM real**: solo `FakeLLM`; el proveedor se elige al final de la Fase 2.
+- **LLM y reranker gratis**: OpenRouter limita el gratis a unas 50 peticiones al día (1.000 con 10 $ de saldo) y a veces devuelve 429; se reintenta 3 veces. Para la demo conviene saldo o un modelo de pago con el mismo adaptador.
+- **Reranker por API**: el enunciado excluye «las llamadas a APIs para recuperar información». El reranker no trae información nueva (puntúa fragmentos del corpus propio), pero se ejecuta al recuperar; si se considera incompatible, se vuelve al reranker local con una línea de `settings.yaml`.
 - **PDF sin probar de punta a punta**: el adaptador Docling no se ha ejecutado en este entorno; el OCR usa las opciones por defecto de Docling.
 - **Qdrant local** admite un solo proceso por carpeta de índice; no sirve para varios usuarios a la vez.
 - **Cobertura temporal por años**: la puerta mide años con dato también en series trimestrales o mensuales.

@@ -54,12 +54,12 @@ Estados: **Firme** (no se espera cambiarlo), **A medir** (punto de partida; se d
 
 | Pieza | Qué usamos | Estado | Alternativa principal |
 |---|---|---|---|
-| LLM | Por elegir (ver 5) | A medir, Fase 2 | — |
+| LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter | Elegido 14-12, provisional | Cualquier modelo compatible con la API de OpenAI |
 | Modelo de embeddings | `Qwen3-Embedding-0.6B` | Velocidad medida; calidad, con el banco en la Fase 4 | Qwen3-Embedding-4B, bge-m3 |
 | Base de datos vectorial | Qdrant en modo local | Firme, con un riesgo (ver 7) | LanceDB |
 | Búsqueda léxica | bm25s | A medir | BM25 dentro de Qdrant |
 | Fusión de resultados | RRF propia | Firme | La RRF de Qdrant |
-| Reranker | Apagado; `bge-reranker-v2-m3` configurado | Cambio propuesto, Fase 4 | Qwen3-Reranker |
+| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter | Elegido 14-12, provisional | `bge-reranker-v2-m3` local |
 | Cifras | DuckDB | Firme | SQLite |
 | PDF y OCR | Docling | A medir, Fase 2 | MinerU, Marker |
 | Fragmentación | Corte por tamaño (`langchain-text-splitters`) | A medir, Fase 6 | Corte por estructura de Docling |

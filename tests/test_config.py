@@ -14,7 +14,7 @@ def test_loads_real_settings() -> None:
     settings = get_settings(root=REPO_ROOT)
     assert settings.project.year_min == 1900
     assert settings.retrieval.rrf_k == 60
-    assert settings.llm.provider == "none"
+    assert settings.llm.provider == "openai_compatible"
     assert settings.root == REPO_ROOT
     assert settings.paths.raw == REPO_ROOT / "data" / "raw"
 
