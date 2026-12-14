@@ -49,8 +49,8 @@ templates:
       - id: data_notes
         title: Notas sobre los datos
         guidance: >-
-          Fuente de cada serie, nominal o real y año base, discrepancias entre fuentes y
-          años sin dato. Sin notas que hacer, vacía.
+          Fuente de cada serie, nominal o real y año base, discrepancias entre fuentes
+          (solo las que trae `conflicts`) y años sin dato. Sin notas que hacer, vacía.
   comparative:
     type_guidance: >-
       Estructura paralela: cada sección trata los mismos ejes para cada episodio o
@@ -121,4 +121,5 @@ templates:
       - id: data_notes
         title: Notas sobre los datos
         guidance: >-
-          Fuente, nominal o real, año base, discrepancias y años sin dato. Sin notas, vacía.
+          Fuente, nominal o real, año base, discrepancias (solo las de `conflicts`) y años
+          sin dato. Sin notas, vacía.

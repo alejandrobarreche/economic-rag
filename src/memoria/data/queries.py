@@ -14,6 +14,7 @@ from datetime import date
 import duckdb
 
 from memoria.contracts import Aggregation, Catalog, Conflict, ConflictValue, DataRow, TerritoryDef
+from memoria.pipeline.render import is_percent_unit
 
 SERIES_SQL = """
 SELECT indicator_id, territory, period, value, unit, price_basis, base_year, source_id,
@@ -227,10 +228,13 @@ def detect_conflicts(rows: list[DataRow], rel_tolerance: float) -> list[Conflict
         key = (row.indicator_id, row.territory, row.period, row.unit, row.base_year or 0)
         grouped[key].setdefault(row.source_id, row.value)
     conflicts = []
-    for (indicator_id, territory, period, _unit, _base), by_source in sorted(grouped.items()):
+    for (indicator_id, territory, period, unit, _base), by_source in sorted(grouped.items()):
         if len(by_source) < 2:
             continue
         values = list(by_source.values())
+        decimals = 1 if is_percent_unit(unit) else 2
+        if len({round(v, decimals) for v in values}) == 1:
+            continue  # con la precisión que se muestra son iguales: «4,1 y 4,1» no discrepan
         mean = sum(values) / len(values)
         spread = max(values) - min(values)
         rel_diff = spread / abs(mean) if mean else (float("inf") if spread else 0.0)

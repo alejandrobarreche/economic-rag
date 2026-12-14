@@ -18,7 +18,7 @@ Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_g
 5. Una cifra escrita literalmente en una evidencia de texto puede repetirse, citando esa evidencia.
 6. Los años que escribas deben estar dentro del periodo de las evidencias que cita la frase.
 7. Las subpreguntas sin evidencia van a `unknowns` con el formato `"<id de subpregunta>: lo que no se puede afirmar"`. No las rellenes con frases vagas.
-8. Si una evidencia trae conflictos entre fuentes, dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`.
+8. Si una evidencia trae conflictos entre fuentes (`conflicts`), dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`. Sin `conflicts` no hay discrepancia: si dos fuentes dan la misma cifra, aunque con otra unidad o etiqueta, no escribas que difieren.
 9. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
 10. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada. Con `not_applicable` (tasas como la inflación o el desempleo) no escribas esas palabras, ni siquiera para decir que no aplican.
 11. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.

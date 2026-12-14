@@ -83,6 +83,20 @@ def test_conflicts_ignore_different_units() -> None:
     assert [{v.source_id for v in c.values} for c in conflicts] == [{"eurostat", "eurostat_bis"}]
 
 
+def test_conflicts_invisible_after_rounding_are_ignored() -> None:
+    """X080: 4,13 % y 4,08 % difieren más del 1 %, pero ambos se muestran como «4,1 %»."""
+
+    def row(source: str, value: float) -> DataRow:
+        return DataRow(
+            indicator_id="inflation_cpi", territory="ESP", period="2008", value=value,
+            unit="%", price_basis="not_applicable", source_id=source,
+        )  # fmt: skip
+
+    assert queries.detect_conflicts([row("imf_weo", 4.13), row("wb_wdi", 4.08)], 0.01) == []
+    [conflict] = queries.detect_conflicts([row("imf_weo", 4.13), row("wb_wdi", 4.24)], 0.01)
+    assert conflict.period == "2008"
+
+
 def test_territory_with_components(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
     assert catalog.expand("EUROPE") == ["EMU", "EMDE_EUROPE"]
     assert catalog.expand("ESP") == ["ESP"]
