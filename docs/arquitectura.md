@@ -55,7 +55,7 @@ flowchart TD
     G -->|insufficient: 0 llamadas| A
     G -->|--evidence-only| A
     G --> D[5 · Redactar<br/>Draft con marcadores]
-    D --> VE[6a · Verificar en código<br/>8 comprobaciones]
+    D --> VE[6a · Verificar en código<br/>10 comprobaciones]
     VE -->|falla: 1 reintento| D
     VE -->|pasa| VS[6b · Comprobación semántica<br/>¿la evidencia respalda cada afirmación?]
     VS -->|unsupported: reintento| D

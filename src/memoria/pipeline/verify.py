@@ -11,6 +11,7 @@ from memoria.contracts import (
     Claim,
     ClaimKind,
     Draft,
+    Evidence,
     EvidenceKind,
     EvidenceSet,
     PriceBasis,
@@ -115,6 +116,8 @@ def check_claim(
         else "",
     )
 
+    add(C.CHECK_DATES_COHERENT, *_dates_coherent(numbers, cited))
+
     norm = normalize_text(plain)
     bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
     problems = []
@@ -124,6 +127,29 @@ def check_claim(
         problems.append("dice «nominal» o «corrientes» pero los datos citados no son nominales")
     add(C.CHECK_PRICE_BASIS_CONSISTENT, not problems, "; ".join(problems))
     return results
+
+
+def _dates_coherent(numbers: list[str], cited: list[Evidence]) -> tuple[bool, str]:
+    """Una afirmación no puede apoyarse solo en textos publicados antes de un año que
+    menciona (un texto de 1998 no sirve para hablar de 2008), salvo que ese año esté
+    escrito en el texto. Solo se comprueba si todas las evidencias citadas son textos con
+    fecha de publicación (de ella solo el año es fiable)."""
+    years = [int(n) for n in numbers if YEAR_RE.match(n)]
+    if not years or not cited:
+        return True, ""
+    if any(ev.kind != EvidenceKind.text or ev.citation.published is None for ev in cited):
+        return True, ""
+    newest = max(ev.citation.published.year for ev in cited)
+    late = [
+        y
+        for y in sorted(set(years))
+        if y > newest and not any(_literal_in(str(y), ev.full_text) for ev in cited)
+    ]
+    if not late:
+        return True, ""
+    return False, (
+        f"habla de {', '.join(map(str, late))} citando solo textos publicados hasta {newest}"
+    )
 
 
 def verify_draft(

@@ -16,6 +16,7 @@ CHECK_SUBQUESTIONS_COVERED = "subquestions_covered"
 CHECK_CONFLICTS_DISCLOSED = "conflicts_disclosed"
 CHECK_SEMANTIC_SUPPORT = "semantic_support"
 CHECK_NO_REPEATED_DATA = "no_repeated_data"
+CHECK_DATES_COHERENT = "dates_coherent"
 
 ALL_CHECKS = (
     CHECK_CITATIONS_EXIST,
@@ -27,6 +28,7 @@ ALL_CHECKS = (
     CHECK_SUBQUESTIONS_COVERED,
     CHECK_CONFLICTS_DISCLOSED,
     CHECK_NO_REPEATED_DATA,
+    CHECK_DATES_COHERENT,
 )
 
 # Estadísticas admitidas en los marcadores {{E<n>:<territorio>:<estadística>}}.

@@ -44,7 +44,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
 | Cambios de configuración | Un solo `config/settings.yaml`; cada índice se guarda con el hash de su configuración |
 | Experimentos | Con `--set clave=valor`, sin ramas; las ramas `exp/…` solo cuando cambia el código |
-| Verificación | 8 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
+| Verificación | 10 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
 | Licencias | Uso privado y no comercial: vale cualquier dato obtenido; la licencia se anota solo como procedencia |
 | Interfaz | HTML propio con un backend Python (propuesta: FastAPI + SSE); sin Streamlit, Gradio ni Chainlit. Detalle en `docs/stack.md` §12 |
 | Europa y Asia | Agregados del FMI (WEO), mostrados por separado: Europa = zona euro + Europa emergente y en desarrollo; Asia = Asia emergente y en desarrollo. La respuesta dice qué queda fuera |
@@ -81,6 +81,7 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 | Certeza y datos repetidos | `draft.md`: tres fórmulas fijas de certeza («las fuentes coinciden…», «según X…», «X sostiene…») y concordancia; nueva comprobación `no_repeated_data` («repite datos de cN») | 5 | Alta | Test de la comprobación nueva | [x] |
 | Menos filas al LLM | Con más de `pipeline.max_rows_to_llm` (15) filas, al LLM van las estadísticas y los años de inicio, fin, máximo, mínimo y los que nombra la pregunta (`rows_omitted`); la verificación y la tabla usan todas | 5 | Media | Test: `DraftInput` recortado y marcadores de años no enviados aceptados | [x] |
 | Rescatar afirmaciones | Lo que solo falla la comprobación semántica tras los reintentos se reescribe (tarea `rewrite`, `rewrite.md`) y se verifica otra vez; si falla, se elimina. `Claim.support` guarda `partial` y `Claim.rescued` la reescritura | 5 | Alta | Tests con `FakeLLM` de los dos caminos | [x] |
+| Coherencia de fechas | Comprobación `dates_coherent`: una afirmación no puede apoyarse solo en textos publicados antes de un año que menciona (salvo que el texto lo escriba); sin fecha no se comprueba | 5 | Media | Test de la comprobación | [x] |
 | Segundo intento antes de abstenerse | Si una búsqueda de texto no pasa la puerta, se repite sin filtro de episodio o con el periodo ampliado | 5 | Alta | Más respuestas `complete` y todas las preguntas trampa siguen en `insufficient` | [ ] |
 | Fragmentos repetidos y muy cortos | Quitar los 48 fragmentos duplicados y unir los 422 de menos de 120 caracteres al fragmento vecino | 4 | Media | `memoria quality` no los marca | [ ] |
 | Reranker local | Probar `bge-reranker-v2-m3` y `Qwen3-Reranker-0.6B` y recalibrar `min_rerank_score` | 4 | Media | Fila en `experiments.csv` con y sin reranker | [ ] |

@@ -94,6 +94,7 @@ Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes
 | `price_basis_consistent` | El texto dice «real», «nominal», «a precios constantes» o «corrientes» y contradice el `price_basis` citado |
 | `subquestions_covered` | Una subpregunta con evidencia no tiene afirmaciones ni entrada en `unknowns` |
 | `conflicts_disclosed` | Se cita una evidencia con conflicto que no está en `conflicts_disclosed` |
+| `dates_coherent` | La afirmación solo cita textos con fecha de publicación y todos son anteriores a un año que menciona (salvo que ese año esté escrito en el texto). Sin fecha, no se comprueba |
 | `no_repeated_data` | Todos los marcadores de la afirmación ya han salido en frases anteriores de la misma sección (detalle: «repite datos de cN») |
 | `semantic_support` | Con `pipeline.semantic_check` (activada): el LLM juzga la afirmación `unsupported`. Solo se ejecuta si el borrador ha pasado las comprobaciones en código; si falla, se reintenta la redacción como con cualquier otra comprobación |
 

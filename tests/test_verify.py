@@ -188,3 +188,30 @@ def test_claim_that_only_repeats_markers_fails() -> None:
     assert repeated["c4"].passed  # otra sección
     assert repeated["c5"].passed  # sin marcadores
     assert report.failed_claim_ids == ["c2"]
+
+
+def test_dates_coherent() -> None:
+    from datetime import date
+
+    def text(
+        eid: str, published: date | None, body: str = "La crisis bancaria fue grave."
+    ) -> Evidence:
+        cit = Citation(source_id="s", title="T", publisher="P", published=published)
+        return Evidence(evidence_id=eid, kind="text", subquestion_ids=["q1"], citation=cit,
+                        text=body, period=(1990, 2010))  # fmt: skip
+
+    old, new, undated = text("E1", date(1998, 5, 1)), text("E2", date(2010, 1, 1)), text("E3", None)
+    mentions = text("E4", date(1998, 1, 1), "Se esperaba la unión monetaria en 2002.")
+    evidence = EvidenceSet(evidences=[old, new, undated, mentions])
+
+    def ok(ids: list[str], sentence: str = "En 2008 la crisis bancaria fue grave.") -> bool:
+        c = claim(sentence, ids)
+        return next(r for r in check_claim(c, evidence) if r.check == C.CHECK_DATES_COHERENT).passed
+
+    assert not ok(["E1"])  # texto de 1998 para hablar de 2008
+    assert ok(["E2"]) and ok(["E1", "E2"])  # hay uno posterior
+    assert ok(["E3"]) and ok(["E1", "E3"])  # sin fecha no se comprueba
+    assert ok(["E4"], "En 2002 llegó la unión monetaria.")  # el año está en el texto
+    detail = next(r.detail for r in check_claim(claim("En 2008 hubo crisis.", ["E1"]), evidence)
+                  if r.check == C.CHECK_DATES_COHERENT)  # fmt: skip
+    assert detail == "habla de 2008 citando solo textos publicados hasta 1998"
