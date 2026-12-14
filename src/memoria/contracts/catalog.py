@@ -94,6 +94,10 @@ class TerritoryDef(Contract):
     source_codes: dict[str, str] = Field(
         default_factory=dict, description="source_id → código del agregado en esa fuente"
     )
+    coverage_countries: list[str] = Field(
+        default_factory=list,
+        description="Países del catálogo para explorar series por separado, sin agregarlas",
+    )
     components: list[str] = Field(
         default_factory=list,
         description=(

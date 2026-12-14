@@ -1,16 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M21 19 C13 18 8.5 12 9.5 5 C12.5 10.5 16.5 13 23 13.5"/>
-<path d="M43 19 C51 18 55.5 12 54.5 5 C51.5 10.5 47.5 13 41 13.5"/>
-<path d="M20.5 23 C15 22.5 10.5 24.5 8.5 28 C12.5 30 17 29.5 20.5 27.5"/>
-<path d="M43.5 23 C49 22.5 53.5 24.5 55.5 28 C51.5 30 47 29.5 43.5 27.5"/>
-<path d="M20.5 36 L20.5 22 C20.5 16 25.5 13 32 13 C38.5 13 43.5 16 43.5 22 L43.5 36"/>
-<path d="M27 15.5 C29 18 35 18 37 15.5" stroke-width="2"/>
-<ellipse cx="32" cy="43" rx="13" ry="8.5" fill="#fff"/>
-<ellipse cx="27" cy="43" rx="1.6" ry="2.2" fill="#000" stroke="none"/>
-<ellipse cx="37" cy="43" rx="1.6" ry="2.2" fill="#000" stroke="none"/>
-<path d="M29 51 C29 55 35 55 35 51" stroke-width="2"/>
-<circle cx="26" cy="29" r="1.9" fill="#000" stroke="none"/>
-<circle cx="38" cy="29" r="1.9" fill="#000" stroke="none"/>
-<path d="M21.5 50 L21.5 62"/>
-<path d="M42.5 50 L42.5 62"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124">
+  <title>Botín</title>
+  <style>
+    .mood { display:none }
+    .mood:target { display:inline }
+    .mood:target ~ .ready { display:none }
+    @media (prefers-reduced-motion: no-preference) {
+      #thinking:target .eyes { transform-origin: 80px 62px; animation: blink 7s infinite }
+      #thinking:target .pupils { animation: look 7s ease-in-out infinite }
+      #thinking:target .brows { transform-origin: 80px 50px; animation: concentrate 7s ease-in-out infinite }
+      #thinking:target .breath { animation: puff 7s ease-out infinite }
+    }
+    @keyframes look {
+      0%, 16%, 92%, 100% { transform: translate(0,0) }
+      24%, 46% { transform: translate(-6px,1px) }
+      54%, 84% { transform: translate(-3px,4px) }
+    }
+    @keyframes blink {
+      0%, 18%, 22%, 62%, 75%, 100% { transform: scaleY(1) }
+      20%, 65%, 71% { transform: scaleY(.1) }
+    }
+    @keyframes concentrate {
+      0%, 14%, 90%, 100% { transform: rotate(0) }
+      26%, 43% { transform: rotate(12deg) }
+      56%, 74% { transform: translateY(5px) }
+    }
+    @keyframes puff {
+      0%, 63% { opacity:0; transform:translate(0,0) scale(.25) }
+      68% { opacity:.9 }
+      83%, 100% { opacity:0; transform:translate(-36px,19px) scale(1.45) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bronze" x2=".28" y2="1">
+      <stop stop-color="#b87545"/><stop offset=".45" stop-color="#70402c"/><stop offset="1" stop-color="#321f1c"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffe2a1"/><stop offset="1" stop-color="#c88139"/>
+    </linearGradient>
+    <g id="side" stroke="#38231d" stroke-width="4" stroke-linejoin="round">
+      <path fill="url(#bronze)" d="M81 11Q46 3 35 33Q17 52 21 80L55 98H81"/>
+      <path fill="#37211b" d="M52 48Q24 42 8 56Q24 77 48 62"/>
+      <path fill="#c47a50" stroke="none" d="M40 54Q26 51 16 57Q31 57 34 62Z"/>
+      <path fill="url(#gold)" d="M54 31C26 35 13 19 3 5Q3 45 45 52Z"/>
+    </g>
+    <g id="cloud" fill="#aa9582">
+      <circle r="9"/><circle cx="-9" cy="3" r="7"/><circle cx="7" cy="5" r="6"/>
+    </g>
+  </defs>
+  <use href="#side"/><use href="#side" transform="translate(160) scale(-1 1)"/>
+  <path fill="url(#bronze)" stroke="#321e19" stroke-width="4" d="M80 17C39 17 26 41 43 75L56 98Q80 125 104 98L117 75C134 41 121 17 80 17Z"/>
+  <path fill="#e7a25b" opacity=".55" d="M45 42Q54 15 97 24Q62 24 45 42"/>
+  <path fill="#42241b" d="M39 42Q50 53 73 58L60 82Q38 72 39 42M121 42Q110 53 87 58L100 82Q122 72 121 42"/>
+  <rect x="49" y="71" width="62" height="35" rx="17" fill="#b97650" stroke="#321e19" stroke-width="4"/>
+  <path fill="none" stroke="#f4b77c" stroke-width="3" stroke-linecap="round" d="M59 78Q65 74 86 76"/>
+  <g fill="#301c17"><ellipse cx="65" cy="88" rx="6" ry="7"/><ellipse cx="95" cy="88" rx="6" ry="7"/></g>
+  <path d="M66 91a15 15 0 1 0 28 0" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+  <g class="mood" id="thinking" fill="white">
+    <g class="eyes">
+    <circle cx="56" cy="62" r="7"/><circle cx="104" cy="62" r="7"/>
+    <g class="pupils">
+    <circle cx="59" cy="59" r="4" fill="#261813"/><circle cx="107" cy="59" r="4" fill="#261813"/>
+    </g></g>
+    <path class="brows" d="M48 51l17 1m29 0 15-8" stroke="#261813" stroke-width="5" stroke-linecap="round"/>
+    <g opacity=".85">
+      <g transform="translate(63 89)"><use class="breath" opacity="0" href="#cloud"/></g>
+      <g transform="translate(97 89) scale(-1 1)"><use class="breath" opacity="0" href="#cloud"/></g>
+    </g>
+  </g>
+  <g class="mood" id="happy">
+    <path d="M49 65q7-13 14 0m34 0q7-13 14 0" fill="none" stroke="#ffedce" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g class="mood" id="unsure" fill="#ffedce">
+    <path d="M46 57l18-9m32 0 18 9" stroke="#281613" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="58" cy="65" r="4"/><circle cx="102" cy="65" r="4"/>
+  </g>
+  <g class="ready" fill="#ffedce">
+    <path d="M46 54l21 6Q52 74 46 54M114 54l-21 6Q108 74 114 54"/>
+    <circle cx="57" cy="59" r="4" fill="#211614"/><circle cx="103" cy="59" r="4" fill="#211614"/>
+  </g>
 </svg>

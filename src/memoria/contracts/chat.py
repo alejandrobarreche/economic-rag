@@ -46,6 +46,7 @@ class ChatMessage(Contract):
     )
     trace_id: str | None = Field(default=None, description="Traza del flujo RAG")
     status: AnswerStatus | None = Field(default=None, description="Estado de la respuesta")
+    suggestions: list[str] = Field(default_factory=list, description="Seguimientos con respaldo")
     error: str | None = Field(default=None, description="Error si el flujo falló")
 
 

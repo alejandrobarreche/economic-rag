@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from memoria.config import Settings, load_models
+from memoria.config import Settings, load_catalog, load_models
 from memoria.contracts import (
     Chat,
     ChatAsk,
@@ -22,6 +22,7 @@ from memoria.contracts import (
     ChatUpdate,
     ModelCatalog,
     ModelOption,
+    QuestionType,
     Trace,
 )
 from memoria.llm.base import LLMClient
@@ -41,14 +42,24 @@ def settings_for(settings: Settings, option: ModelOption) -> Settings:
 
 
 def _previous_trace(settings: Settings, chat: Chat) -> Trace | None:
+    from memoria.pipeline.follow import refers_to_previous
     from memoria.pipeline.run import TraceNotFoundError, load_trace
 
     for msg in reversed(chat.messages):
         if msg.role == ChatRole.assistant and msg.trace_id:
             try:
-                return load_trace(settings, msg.trace_id)
+                trace = load_trace(settings, msg.trace_id)
             except TraceNotFoundError:
                 return None
+            # Los chats antiguos pueden terminar en un seguimiento que perdió el tema.
+            if (
+                trace.follows
+                and trace.plan
+                and trace.plan.type == QuestionType.out_of_scope
+                and refers_to_previous(trace.question)
+            ):
+                continue
+            return trace
     return None
 
 
@@ -142,8 +153,8 @@ def create_app(
         return models()
 
     @app.get("/api/chats", response_model=list[ChatSummary])
-    def list_chats() -> list[ChatSummary]:
-        return store.list()
+    def list_chats(q: str = "") -> list[ChatSummary]:
+        return store.list(q)
 
     @app.post("/api/chats", response_model=Chat)
     def create_chat(body: ChatCreate) -> Chat:
@@ -151,9 +162,25 @@ def create_app(
         option(model_id)
         return store.create(model_id)
 
+    def with_suggestions(chat: Chat) -> Chat:
+        from memoria.pipeline.readings import readings, supporting_passages
+
+        if not chat.messages or chat.messages[-1].role != ChatRole.assistant:
+            return chat
+        last = chat.messages[-1]
+        if last.error or not last.trace_id:
+            return chat
+        trace = _previous_trace(settings, chat)
+        if trace and trace.validated_plan and trace.validated_plan.answerable:
+            questions = readings(trace.validated_plan.plan, settings, load_catalog(settings.root))
+            questions.update(supporting_passages(trace))
+            asked = {m.content for m in chat.messages if m.role == ChatRole.user}
+            last.suggestions = [q for q in questions if q not in asked][:2]
+        return chat
+
     @app.get("/api/chats/{chat_id}", response_model=Chat)
     def read_chat(chat_id: str) -> Chat:
-        return get_chat(chat_id)
+        return with_suggestions(get_chat(chat_id))
 
     @app.patch("/api/chats/{chat_id}", response_model=Chat)
     def update_chat(chat_id: str, body: ChatUpdate) -> Chat:
@@ -188,7 +215,7 @@ def create_app(
             reply = answer_in_chat(settings, chat, body.text, chosen, llm_factory)
         chat.messages.append(reply)
         chat.updated_at = reply.created_at
-        return store.save(chat)
+        return with_suggestions(store.save(chat))
 
     return app
 

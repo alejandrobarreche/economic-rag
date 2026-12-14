@@ -7,9 +7,9 @@ evidencia de datos se pueda reproducir.
 from __future__ import annotations
 
 import json
-from datetime import date
 from collections import defaultdict
 from dataclasses import dataclass, field
+from datetime import date
 
 import duckdb
 
@@ -345,3 +345,18 @@ def coverage(con: duckdb.DuckDBPyConnection, indicator: str | None = None) -> li
     return [
         CoverageRow(*row) for row in con.execute(COVERAGE_SQL, [indicator, indicator]).fetchall()
     ]
+
+
+def matching_passage(
+    con: duckdb.DuckDBPyConnection, path: str, source: str, title: str, anchors: list[str]
+) -> tuple[str, str] | None:
+    """Buscar todas las expresiones en el mismo fragmento, sin depender de su posición."""
+    passages = con.execute(
+        """
+        SELECT chunk_id, text FROM read_parquet(?)
+        WHERE source_id = ? AND doc_title = ?
+        ORDER BY position
+        """,
+        [path, source, title],
+    ).fetchall()
+    return next((row for row in passages if all(term in row[1] for term in anchors)), None)

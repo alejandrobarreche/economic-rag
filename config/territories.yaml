@@ -47,6 +47,7 @@ territories:
     members: []
     source_codes: {}
     components: [EMU, EMDE_EUROPE]
+    coverage_countries: [DEU, ESP, FRA, GBR, GRC, IRL, ITA, PRT]
     synonyms_es: [continente europeo, economias europeas]
     notes: >-
       Definición tomada de los agregados del FMI (WEO). Quedan fuera las economías
@@ -57,6 +58,7 @@ territories:
     members: []
     source_codes: {}
     components: [EMDE_ASIA]
+    coverage_countries: [CHN, IND, JPN]
     synonyms_es: [continente asiatico, economias asiaticas]
     notes: >-
       Definición tomada de los agregados del FMI (WEO), que no publica uno de toda Asia.

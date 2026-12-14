@@ -68,6 +68,14 @@
           "default": null,
           "description": "Estado de la respuesta"
         },
+        "suggestions": {
+          "description": "Seguimientos con respaldo",
+          "items": {
+            "type": "string"
+          },
+          "title": "Suggestions",
+          "type": "array"
+        },
         "error": {
           "anyOf": [
             {

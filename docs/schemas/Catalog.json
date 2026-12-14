@@ -346,6 +346,14 @@
           "title": "Source Codes",
           "type": "object"
         },
+        "coverage_countries": {
+          "description": "Países del catálogo para explorar series por separado, sin agregarlas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Coverage Countries",
+          "type": "array"
+        },
         "components": {
           "description": "Agregados con los que se representa cuando ninguna fuente lo publica; se muestran por separado, sin combinarlos",
           "items": {

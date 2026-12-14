@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 
 from memoria.config import Settings
 from memoria.contracts import Chat, ChatSummary
+from memoria.contracts.catalog import normalize_text
 
 CHAT_ID_RE = re.compile(r"^[0-9a-f]{12}$")
 TITLE_CHARS = 60
@@ -67,9 +68,10 @@ class ChatStore:
             raise ChatNotFoundError(f"No hay ninguna conversación con id {chat_id}")
         path.unlink()
 
-    def list(self) -> list[ChatSummary]:
+    def list(self, query: str = "") -> list[ChatSummary]:
         if not self.dir.is_dir():
             return []
+        term = normalize_text(query)
         chats = [
             Chat.model_validate_json(p.read_text(encoding="utf-8")) for p in self.dir.glob("*.json")
         ]
@@ -78,6 +80,9 @@ class ChatStore:
                 chat_id=c.chat_id, title=c.title, updated_at=c.updated_at, model_id=c.model_id
             )
             for c in sorted(chats, key=lambda c: c.updated_at, reverse=True)
+            if not term
+            or term in normalize_text(c.title)
+            or any(term in normalize_text(msg.content) for msg in c.messages)
         ]
 
 

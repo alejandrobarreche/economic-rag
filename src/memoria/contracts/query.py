@@ -87,3 +87,16 @@ class SuggestedQuestion(Contract):
     question: str = Field(description="Pregunta en español")
     type: QuestionType = Field(description="Tipo que le asigna el intérprete")
     reason: str = Field(description="Qué hay en el corpus para responderla")
+
+
+class ReadingQuestion(Contract):
+    """Pregunta editorial vinculada a un pasaje verificable del índice."""
+
+    person: str
+    surname: str
+    territory: str
+    period: tuple[int, int]
+    question: str
+    source: str
+    title: str
+    anchors: list[str] = Field(min_length=1)

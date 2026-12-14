@@ -93,3 +93,40 @@ def test_chat_keeps_model_per_answer(client, monkeypatch: pytest.MonkeyPatch) ->
 
 def test_unknown_model_is_rejected(client) -> None:
     assert client.post("/api/chats", json={"model_id": "no-existe"}).status_code == 400
+
+
+def test_search_chat_title_and_messages(client) -> None:
+    chat = client.post("/api/chats", json={"model_id": "evidence-only"}).json()
+    path = f"/api/chats/{chat['chat_id']}"
+    client.post(f"{path}/messages", json={"text": COVERED}).raise_for_status()
+    client.patch(path, json={"title": "Economía europea"}).raise_for_status()
+    client.post("/api/chats", json={}).raise_for_status()
+
+    def matches(term):
+        return [c["chat_id"] for c in client.get("/api/chats", params={"q": term}).json()]
+
+    assert matches("ECONOMIA") == [chat["chat_id"]]
+    assert matches("desempleo en espana") == [chat["chat_id"]]
+    assert matches("Fuentes") == [chat["chat_id"]]
+    assert matches("mercado asiático") == []
+    assert len(matches("  ")) == 2
+
+
+def test_recover_topic_after_rejected_follow_up(client, settings: Settings, monkeypatch) -> None:
+    from memoria.pipeline import run
+
+    chat = client.post("/api/chats", json={"model_id": "evidence-only"}).json()
+    path = f"/api/chats/{chat['chat_id']}/messages"
+    first = client.post(path, json={"text": "¿Quién impulsó la economía de Asia en 1930?"}).json()
+    original = first["messages"][-1]["trace_id"]
+    # Reproducir un turno de una versión que solo heredaba región y año.
+    with monkeypatch.context() as patch:
+        patch.setattr(run, "resolve_follow_up", lambda q, *_: f"{q} (en Asia, en 1930)")
+        client.post(
+            path, json={"text": "¿Qué datos hay disponibles sobre este tema?"}
+        ).raise_for_status()
+    reply = client.post(path, json={"text": "¿Qué periodo cubren las fuentes disponibles?"}).json()
+    trace = run.load_trace(settings, reply["messages"][-1]["trace_id"])
+    assert trace.follows == original
+    assert trace.validated_plan.answerable
+    assert "economía" in trace.resolved_question

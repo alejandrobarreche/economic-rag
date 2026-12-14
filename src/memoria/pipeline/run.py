@@ -24,6 +24,7 @@ from memoria.contracts import (
     Claim,
     Draft,
     EvidenceSet,
+    GateDecision,
     GateStatus,
     SemanticVerdictKind,
     Trace,
@@ -33,6 +34,7 @@ from memoria.contracts import (
 from memoria.llm.base import LLMClient, LLMError, LLMOutputError
 from memoria.llm.factory import get_llm
 from memoria.pipeline.assemble import abstention, evidence_only_answer, full_answer
+from memoria.pipeline.availability import asks_for_data, inventory
 from memoria.pipeline.draft import (
     build_draft_input,
     request_draft,
@@ -42,7 +44,8 @@ from memoria.pipeline.draft import (
 from memoria.pipeline.follow import resolve_follow_up
 from memoria.pipeline.gate import apply_gate
 from memoria.pipeline.interpret import HeuristicInterpreter, get_interpreter
-from memoria.pipeline.retrieve import retrieve
+from memoria.pipeline.readings import readings, supporting_passages
+from memoria.pipeline.retrieve import renumber, retrieve
 from memoria.pipeline.validate import validate_plan
 from memoria.pipeline.verify import (
     build_report,
@@ -293,11 +296,18 @@ def answer_question(
         index_hash=index_hash(settings),
     )
     interpreted = question
+    passage = None
+    quote = False
     if follow is not None:
         previous = follow.validated_plan.plan if follow.validated_plan else follow.plan
         trace.follows = follow.trace_id
         if previous is not None:
-            interpreted = resolve_follow_up(question, previous, catalog)
+            passage = supporting_passages(follow).get(question)
+            quote = passage is not None
+            if passage is None:
+                passage = readings(previous, settings, catalog, selected=question).get(question)
+            if passage is None:
+                interpreted = resolve_follow_up(question, previous, catalog)
             trace.resolved_question = interpreted
             if interpreted != question:
                 trace.notes.append(
@@ -318,11 +328,14 @@ def answer_question(
         return answer, trace
 
     with _timed(trace, "interpret"):
-        if evidence_only:
+        if evidence_only or passage is not None:
             interpreter = HeuristicInterpreter(settings)
         else:
             interpreter = get_interpreter(settings, llm)
         trace.plan = interpreter.interpret(interpreted, catalog)
+        if quote:
+            # La petición se refiere exactamente a una cita del turno anterior.
+            trace.plan = previous.model_copy(update={"question": question})
         trace.llm_calls += interpreter.calls
         trace.notes += interpreter.notes
 
@@ -332,17 +345,40 @@ def answer_question(
     if not vplan.answerable:
         return finish(abstention(question, _abstain_reason(vplan), trace.trace_id))
 
+    if (
+        follow is not None
+        and asks_for_data(question)
+        and len(vplan.plan.subquestions) == 1
+        and vplan.plan.subquestions[0].territories
+        and vplan.plan.subquestions[0].indicators
+    ):
+        with _timed(trace, "inventory"):
+            result = inventory(trace, vplan, settings, catalog)
+        return finish(result)
+
     with _timed(trace, "retrieve"):
-        evidence_set = retrieve(vplan, settings, catalog, trace.rerank_calls)
+        if passage is None:
+            evidence_set = retrieve(vplan, settings, catalog, trace.rerank_calls)
+        else:
+            evidence_set = renumber(EvidenceSet(evidences=[passage]))
+            trace.notes.append(f"Lectura del pasaje verificado {passage.chunk_id}.")
 
     with _timed(trace, "gate"):
-        decision, evidence_set = apply_gate(vplan, evidence_set, settings, catalog)
+        if passage is None:
+            decision, evidence_set = apply_gate(vplan, evidence_set, settings, catalog)
+        else:
+            # La lectura se identifica por coincidencia literal en el índice o
+            # por una cita aceptada. No es una búsqueda por similitud.
+            decision = GateDecision(
+                status=GateStatus.sufficient,
+                per_subquestion={key: GateStatus.sufficient for key in passage.subquestion_ids},
+            )
         trace.gate_decision = decision
         trace.evidence_set = evidence_set
     if decision.status == GateStatus.insufficient:
         return finish(abstention(question, _abstain_reason(vplan, evidence_set), trace.trace_id))
 
-    if evidence_only:
+    if evidence_only or quote:
         with _timed(trace, "assemble"):
             answer = evidence_only_answer(question, vplan, evidence_set, catalog, trace.trace_id)
         return finish(answer)
@@ -356,4 +392,6 @@ def answer_question(
         answer = full_answer(
             question, vplan, evidence_set, draft, template, catalog, trace.trace_id
         )
+        if passage is not None and not draft.claims:
+            answer = evidence_only_answer(question, vplan, evidence_set, catalog, trace.trace_id)
     return finish(answer)

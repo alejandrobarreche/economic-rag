@@ -1,0 +1,26 @@
+# Cada propuesta requiere que todos los fragmentos de texto indicados aparezcan
+# juntos en un mismo pasaje del documento activo en el índice local.
+- person: Takahashi Korekiyo
+  surname: Takahashi
+  territory: JPN
+  period: [1931, 1936]
+  question: ¿Qué medidas económicas tomó Takahashi Korekiyo en Japón durante la Gran Depresión?
+  source: wikipedia_en
+  title: Great Depression
+  anchors: ["Japan's Finance Minister Takahashi Korekiyo", "fiscal stimulus involving deficit spending", "devaluing the currency"]
+- person: Mahatma Gandhi
+  surname: Gandhi
+  territory: IND
+  period: [1930, 1939]
+  question: ¿Qué modelo de economía rural promovió Mahatma Gandhi en India en los años treinta?
+  source: wikipedia_en
+  title: Economic history of India
+  anchors: ["Mahatma Gandhi", "All India Village Industries Association", "in the 1930s", "self sufficient, indigenous, village economy"]
+- person: Chiang Kai-shek
+  surname: Chiang
+  territory: CHN
+  period: [1927, 1937]
+  question: ¿Qué cambios fiscales impulsó el gobierno de Chiang Kai-shek en China después de 1927?
+  source: wikipedia_en
+  title: Economic history of China (1912–1949)
+  anchors: ["After 1927, Chiang Kai-shek", "stabilize tax collection", "establish a national budget"]
