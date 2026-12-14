@@ -14,6 +14,7 @@ from memoria.config import Settings
 from memoria.contracts import (
     Catalog,
     Citation,
+    DataRow,
     Evidence,
     EvidenceKind,
     SourceRecord,
@@ -103,6 +104,22 @@ def collect_data_evidence(
                     ],
                     sql="\n\n".join(sql for qr in used for sql in qr.sql),
                     aggregation_note=" ".join(notes) or None,
+                    break_notes=break_notes(rows, catalog),
                 )
             )
     return result
+
+
+def break_notes(rows: list[DataRow], catalog: Catalog) -> list[str]:
+    """Avisos de las rupturas de serie (``territories.yaml``: ``breaks``) que cruza el
+    periodo de las filas: hay datos antes y a partir del año de la ruptura."""
+    years: dict[str, list[int]] = defaultdict(list)
+    for row in rows:
+        years[row.territory].append(int(row.period[:4]))
+    notes = []
+    for code, values in years.items():
+        territory = catalog.territory(code)
+        for brk in territory.breaks if territory else []:
+            if min(values) < brk.year <= max(values):
+                notes.append(f"{territory.name_es}: {brk.note_es}")
+    return notes

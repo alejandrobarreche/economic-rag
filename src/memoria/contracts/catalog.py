@@ -82,6 +82,13 @@ class TerritoryType(StrEnum):
     world = "world"
 
 
+class SeriesBreak(Contract):
+    """Ruptura de las series de un territorio (cambio de fronteras o de Estado)."""
+
+    year: int = Field(description="Primer año del territorio nuevo (Alemania reunificada: 1991)")
+    note_es: str = Field(description="Aviso para la respuesta si el periodo cruza la ruptura")
+
+
 class TerritoryDef(Contract):
     """Definición de un territorio del catálogo."""
 
@@ -106,6 +113,9 @@ class TerritoryDef(Contract):
         ),
     )
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
+    breaks: list[SeriesBreak] = Field(
+        default_factory=list, description="Rupturas de las series (reunificación, disolución…)"
+    )
     notes: str = Field(default="", description="Notas")
 
     @property

@@ -145,6 +145,9 @@ class Evidence(Contract):
     )
     rerank_score: float | None = Field(default=None, description="Puntuación del reranker")
     aggregation_note: str | None = Field(default=None, description="Miembros y método del agregado")
+    break_notes: list[str] = Field(
+        default_factory=list, description="Rupturas de serie que cruza el periodo (reunificación…)"
+    )
     concordant: list[ConcordantSource] = Field(
         default_factory=list,
         description="Fragmentos casi idénticos (o el mismo artículo en otro idioma) que "

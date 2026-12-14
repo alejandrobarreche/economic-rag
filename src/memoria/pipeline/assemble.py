@@ -110,6 +110,7 @@ def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
         notes.append(f"Serie original: {evidence.citation.series_code}.")
     if evidence.aggregation_note:
         notes.append(evidence.aggregation_note)
+    notes += evidence.break_notes
     notes += conflict_notes(evidence)
     ind_names = sorted(
         {

@@ -337,6 +337,14 @@
           "default": null,
           "description": "Miembros y método",
           "title": "Aggregation Note"
+        },
+        "break_notes": {
+          "description": "Rupturas de serie dentro del periodo: hay que avisar",
+          "items": {
+            "type": "string"
+          },
+          "title": "Break Notes",
+          "type": "array"
         }
       },
       "required": [

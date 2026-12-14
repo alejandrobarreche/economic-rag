@@ -124,6 +124,7 @@ def build_draft_input(
             markers=_markers_for_rows(ev, sent_rows[ev.evidence_id]),
             conflicts=ev.conflicts,
             aggregation_note=ev.aggregation_note,
+            break_notes=ev.break_notes,
         )
         for ev in evidence_set.evidences
     ]
@@ -188,6 +189,7 @@ def data_summary(ev: Evidence) -> str:
         parts.append(meta)
     if ev.aggregation_note:
         parts.append(f"Agregado: {ev.aggregation_note}")
+    parts += [f"Ruptura de la serie: {note}" for note in ev.break_notes]
     parts.append(
         "Valores: "
         + "; ".join(f"{r.territory} {r.period}: {format_value(r.value, r.unit)}" for r in ev.rows)

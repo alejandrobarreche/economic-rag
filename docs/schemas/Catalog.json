@@ -312,6 +312,28 @@
       "title": "PriceBasis",
       "type": "string"
     },
+    "SeriesBreak": {
+      "additionalProperties": false,
+      "description": "Ruptura de las series de un territorio (cambio de fronteras o de Estado).",
+      "properties": {
+        "year": {
+          "description": "Primer año del territorio nuevo (Alemania reunificada: 1991)",
+          "title": "Year",
+          "type": "integer"
+        },
+        "note_es": {
+          "description": "Aviso para la respuesta si el periodo cruza la ruptura",
+          "title": "Note Es",
+          "type": "string"
+        }
+      },
+      "required": [
+        "year",
+        "note_es"
+      ],
+      "title": "SeriesBreak",
+      "type": "object"
+    },
     "TerritoryDef": {
       "additionalProperties": false,
       "description": "Definición de un territorio del catálogo.",
@@ -368,6 +390,14 @@
             "type": "string"
           },
           "title": "Synonyms Es",
+          "type": "array"
+        },
+        "breaks": {
+          "description": "Rupturas de las series (reunificación, disolución…)",
+          "items": {
+            "$ref": "#/$defs/SeriesBreak"
+          },
+          "title": "Breaks",
           "type": "array"
         },
         "notes": {

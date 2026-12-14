@@ -3,7 +3,16 @@
 #   source_codes  source_id → código del agregado en esa fuente.
 territories:
   - {code: ESP, name_es: España, type: country, synonyms_es: [espana, espanol, espanola]}
-  - {code: DEU, name_es: Alemania, type: country, synonyms_es: [aleman, alemana]}
+  - code: DEU
+    name_es: Alemania
+    type: country
+    synonyms_es: [aleman, alemana]
+    breaks:
+      - year: 1991
+        note_es: >-
+          Alemania se reunificó en octubre de 1990. Según la fuente, los datos anteriores a
+          1991 se refieren solo a la RFA (Alemania Occidental) o son series reconstruidas para
+          el territorio actual: las variaciones que cruzan 1990-1991 hay que leerlas con cautela.
   - {code: FRA, name_es: Francia, type: country, synonyms_es: [frances, francesa]}
   - {code: ITA, name_es: Italia, type: country, synonyms_es: [italiano, italiana]}
   - {code: PRT, name_es: Portugal, type: country, synonyms_es: [portugues, portuguesa]}
@@ -21,7 +30,16 @@ territories:
   - {code: KOR, name_es: Corea del Sur, type: country, synonyms_es: [republica de corea, surcorea, surcoreano, surcoreana]}
   - {code: CAN, name_es: Canadá, type: country, synonyms_es: [canadiense]}
   - {code: AUS, name_es: Australia, type: country, synonyms_es: [australiano, australiana]}
-  - {code: RUS, name_es: Rusia, type: country, synonyms_es: [federacion de rusia, federacion rusa]}
+  - code: RUS
+    name_es: Rusia
+    type: country
+    synonyms_es: [federacion de rusia, federacion rusa]
+    breaks:
+      - year: 1992
+        note_es: >-
+          Rusia formó parte de la URSS hasta diciembre de 1991. Los datos anteriores a 1992
+          son estimaciones para el territorio de la actual Federación de Rusia, no de toda la
+          URSS: las variaciones que cruzan 1991-1992 hay que leerlas con cautela.
   - {code: TUR, name_es: Turquía, type: country, synonyms_es: [turco, turca]}
   - {code: IDN, name_es: Indonesia, type: country, synonyms_es: [indonesio]}
   - {code: ZAF, name_es: Sudáfrica, type: country, synonyms_es: [sudafricano, sudafricana]}

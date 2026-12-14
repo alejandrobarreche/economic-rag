@@ -19,11 +19,12 @@ Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_g
 6. Una cifra escrita literalmente en una evidencia de texto puede repetirse, citando esa evidencia.
 7. Los años que escribas deben estar dentro del periodo de las evidencias que cita la frase.
 8. Las subpreguntas sin evidencia van a `unknowns` con el formato `"<id de subpregunta>: lo que no se puede afirmar"`. No las rellenes con frases vagas.
-9. Si una evidencia trae conflictos entre fuentes (`conflicts`), dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`. Sin `conflicts` no hay discrepancia: si dos fuentes dan la misma cifra, aunque con otra unidad o etiqueta, no escribas que difieren.
-10. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
-11. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada. Con `not_applicable` (tasas como la inflación o el desempleo) no escribas esas palabras, ni siquiera para decir que no aplican.
-12. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
-13. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
+9. Si una evidencia de datos trae `break_notes` (una ruptura de la serie, como la reunificación alemana), dilo en una frase que la cite antes de dar variaciones que crucen ese año.
+10. Si una evidencia trae conflictos entre fuentes (`conflicts`), dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`. Sin `conflicts` no hay discrepancia: si dos fuentes dan la misma cifra, aunque con otra unidad o etiqueta, no escribas que difieren.
+11. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
+12. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada. Con `not_applicable` (tasas como la inflación o el desempleo) no escribas esas palabras, ni siquiera para decir que no aplican.
+13. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
+14. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
 
 ## Estilo (lo que evalúa el lector)
 

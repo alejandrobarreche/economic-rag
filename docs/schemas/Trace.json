@@ -834,6 +834,14 @@
           "description": "Miembros y método del agregado",
           "title": "Aggregation Note"
         },
+        "break_notes": {
+          "description": "Rupturas de serie que cruza el periodo (reunificación…)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Break Notes",
+          "type": "array"
+        },
         "concordant": {
           "description": "Fragmentos casi idénticos (o el mismo artículo en otro idioma) que dicen lo mismo; no se envían al LLM",
           "items": {

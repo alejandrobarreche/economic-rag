@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import duckdb
 import pytest
@@ -139,3 +140,24 @@ def test_collect_data_evidence(
     assert "agregado calculado" in main.aggregation_note
     assert main.citation.series_code == "GDPR"
     assert by_source["fx_gdp_alt"].conflicts
+
+
+def test_series_break_notes(project_root: Path) -> None:
+    """B2: un periodo que cruza la reunificación alemana lleva el aviso (X084)."""
+    from memoria.config import load_catalog
+    from memoria.contracts import DataRow
+    from memoria.pipeline.data_tool import break_notes
+
+    catalog = load_catalog(project_root)
+
+    def rows(territory: str, years: range) -> list[DataRow]:
+        return [
+            DataRow(indicator_id="gdp_real", territory=territory, period=str(y), value=1.0,
+                    unit="u", price_basis="real", base_year=2015, source_id="s")
+            for y in years
+        ]  # fmt: skip
+
+    [note] = break_notes(rows("DEU", range(1985, 1996)), catalog)
+    assert note.startswith("Alemania: Alemania se reunificó")
+    assert break_notes(rows("DEU", range(1991, 1996)), catalog) == []
+    assert break_notes(rows("ESP", range(1985, 1996)), catalog) == []

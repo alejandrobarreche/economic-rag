@@ -157,6 +157,9 @@ class EvidenceForLLM(Contract):
     )
     conflicts: list[Conflict] = Field(default_factory=list, description="Conflictos entre fuentes")
     aggregation_note: str | None = Field(default=None, description="Miembros y método")
+    break_notes: list[str] = Field(
+        default_factory=list, description="Rupturas de serie dentro del periodo: hay que avisar"
+    )
 
 
 class DraftInput(Contract):
