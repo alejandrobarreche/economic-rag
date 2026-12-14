@@ -74,3 +74,28 @@ def test_draft_input_transports_guidance(project_root: Path) -> None:
     assert draft_input.type_guidance == template.type_guidance
     assert [s.guidance for s in draft_input.sections] == [s.guidance for s in template.sections]
     assert '"guidance"' in draft_input.model_dump_json()
+
+
+def test_no_prompt_keeps_unfilled_slots(project_root: Path) -> None:
+    from memoria.config import load_prompt, load_system_prompt, unfilled_slots
+
+    assert unfilled_slots(load_prompt("system", project_root)) == ["corpus_inventory"]
+    names = [p.stem for p in (project_root / "config" / "prompts").glob("*.md")]
+    for name in names:
+        if name == "system":
+            continue
+        text = load_system_prompt(name, project_root)
+        assert unfilled_slots(text) == [], name
+    assert unfilled_slots('Marcador {{E1:ESP:2015}} y JSON {"a": 1}') == []
+
+
+def test_corpus_inventory_is_short_and_factual(project_root: Path) -> None:
+    from memoria.inventory import corpus_inventory
+
+    text = corpus_inventory(project_root)
+    lines = text.splitlines()
+    assert 4 <= len(lines) <= 15
+    assert "**Fuentes de texto**: 1, de otras (1)." in text
+    assert "**Bases estadísticas**: 3" in text
+    assert "Tasa de desempleo" in text
+    assert "documentos" in text.lower() and "Series" in text

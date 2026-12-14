@@ -261,6 +261,52 @@ def document_titles(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
     return dict(con.execute(DOCUMENT_TITLES_SQL).fetchall())
 
 
+CORPUS_DOCUMENTS_SQL = """
+SELECT language, count(*) FROM documents GROUP BY language ORDER BY count(*) DESC
+""".strip()
+CORPUS_DOCUMENT_EPISODES_SQL = """
+SELECT count(DISTINCT episode) FROM (SELECT unnest(episodes) AS episode FROM documents)
+""".strip()
+CORPUS_SERIES_SQL = """
+SELECT count(DISTINCT (indicator_id, territory, source_id)), min(year), max(year),
+       count(DISTINCT territory)
+FROM observations
+""".strip()
+CORPUS_TOP_TERRITORIES_SQL = """
+SELECT territory FROM observations GROUP BY territory
+ORDER BY count(DISTINCT (indicator_id, source_id)) DESC, territory LIMIT ?
+""".strip()
+
+
+@dataclass(frozen=True)
+class CorpusStats:
+    """Cifras del corpus ingerido para el inventario del contexto común."""
+
+    documents_by_language: dict[str, int]
+    episodes_with_documents: int
+    series: int
+    first_year: int | None
+    last_year: int | None
+    territories: int
+    top_territories: list[str]
+
+
+def corpus_stats(con: duckdb.DuckDBPyConnection, top_territories: int) -> CorpusStats:
+    """Documentos por idioma, episodios con textos, series y territorios con más series."""
+    series, first, last, territories = con.execute(CORPUS_SERIES_SQL).fetchone()
+    return CorpusStats(
+        documents_by_language=dict(con.execute(CORPUS_DOCUMENTS_SQL).fetchall()),
+        episodes_with_documents=con.execute(CORPUS_DOCUMENT_EPISODES_SQL).fetchone()[0],
+        series=series,
+        first_year=first,
+        last_year=last,
+        territories=territories,
+        top_territories=[
+            r[0] for r in con.execute(CORPUS_TOP_TERRITORIES_SQL, [top_territories]).fetchall()
+        ],
+    )
+
+
 COVERAGE_SQL = """
 SELECT indicator_id, territory, min(year) AS first_year, max(year) AS last_year,
        count(*) AS n, string_agg(DISTINCT source_id, ', ' ORDER BY source_id) AS sources

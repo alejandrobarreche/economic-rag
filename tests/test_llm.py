@@ -42,9 +42,9 @@ def test_parse_json_response() -> None:
 
 
 def test_system_prompt_precedes_every_task() -> None:
-    from memoria.config import load_prompt, load_system_prompt
+    from memoria.config import fill_prompt_slots, load_prompt, load_system_prompt
 
-    common = load_prompt("system", REPO_ROOT)
+    common = fill_prompt_slots(load_prompt("system", REPO_ROOT), REPO_ROOT)
     for task in ("interpret", "draft", "semantic_check"):
         prompt = load_system_prompt(task, REPO_ROOT)
         assert prompt.startswith(common.rstrip()) and prompt.endswith(load_prompt(task, REPO_ROOT))

@@ -10,6 +10,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -443,9 +445,34 @@ def load_export_config(root: Path | str | None = None) -> ExportConfig:
     return ExportConfig.model_validate(read_yaml(_config_path(root, "export.yaml")))
 
 
+PROMPT_SLOT_RE = re.compile(r"\{([a-z_]+)\}")
+
+
+def _prompt_slots() -> dict[str, Callable[[Path | str | None], str]]:
+    """Huecos ``{nombre}`` de los prompts y la función que da su texto."""
+    from memoria.inventory import corpus_inventory
+
+    return {"corpus_inventory": corpus_inventory}
+
+
+def fill_prompt_slots(text: str, root: Path | str | None = None) -> str:
+    """Sustituye los huecos conocidos (``{corpus_inventory}``) por su texto."""
+    for name, fill in _prompt_slots().items():
+        if f"{{{name}}}" in text:
+            text = text.replace(f"{{{name}}}", fill(root))
+    return text
+
+
+def unfilled_slots(text: str) -> list[str]:
+    """Huecos ``{nombre}`` que quedan en un prompt (los marcadores ``{{E1:…}}`` no lo son)."""
+    return PROMPT_SLOT_RE.findall(text)
+
+
 def load_system_prompt(name: str, root: Path | str | None = None) -> str:
-    """Contexto común (``system.md``) seguido de las instrucciones de la tarea ``name``."""
-    return f"{load_prompt('system', root).rstrip()}\n\n{load_prompt(name, root)}"
+    """Contexto común (``system.md``, con sus huecos rellenos) seguido de las instrucciones
+    de la tarea ``name``."""
+    text = f"{load_prompt('system', root).rstrip()}\n\n{load_prompt(name, root)}"
+    return fill_prompt_slots(text, root)
 
 
 def load_prompt(name: str, root: Path | str | None = None) -> str:
