@@ -21,6 +21,7 @@ from memoria.contracts import (
     AnswerTemplates,
     Catalog,
     EpisodeDef,
+    ExportConfig,
     IndicatorDef,
     Measure,
     PriceBasis,
@@ -386,6 +387,11 @@ def load_templates(root: Path | str | None = None) -> AnswerTemplates:
     return AnswerTemplates.model_validate(read_yaml(_config_path(root, "answer_templates.yaml")))
 
 
+def load_export_config(root: Path | str | None = None) -> ExportConfig:
+    """Carga ``config/export.yaml`` (columnas del Excel de ``memoria export``)."""
+    return ExportConfig.model_validate(read_yaml(_config_path(root, "export.yaml")))
+
+
 def load_system_prompt(name: str, root: Path | str | None = None) -> str:
     """Contexto común (``system.md``) seguido de las instrucciones de la tarea ``name``."""
     return f"{load_prompt('system', root).rstrip()}\n\n{load_prompt(name, root)}"
@@ -477,6 +483,11 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
         load_templates(project_root)
     except (ConfigError, ValidationError, yaml.YAMLError) as exc:
         problems.append(ConfigProblem("config/answer_templates.yaml", "(archivo)", str(exc)))
+
+    try:
+        load_export_config(project_root)
+    except (ConfigError, ValidationError, yaml.YAMLError) as exc:
+        problems.append(ConfigProblem("config/export.yaml", "(archivo)", str(exc)))
 
     for prompt in ("interpret", "draft", "text_repair"):
         if not (project_root / "config" / "prompts" / f"{prompt}.md").is_file():

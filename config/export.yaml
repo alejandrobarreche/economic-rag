@@ -1,0 +1,15 @@
+# Columnas del Excel que escribe `memoria export`. Cuando llegue la plantilla del
+# profesor, se cambian aquí las cabeceras, el orden y la hoja, sin tocar código.
+# Datos disponibles (field): number, question, status, answer, unknowns, references,
+# trace_id, created_at.
+sheet: Respuestas
+header_row: true
+list_separator: "\n"
+columns:
+  - {header: "Nº", field: number, width: 6}
+  - {header: Pregunta, field: question, width: 50}
+  - {header: Estado, field: status, width: 14}
+  - {header: Respuesta, field: answer, width: 100}
+  - {header: Lo que no se puede afirmar, field: unknowns, width: 60}
+  - {header: Referencias, field: references, width: 80}
+  - {header: Traza, field: trace_id, width: 12}

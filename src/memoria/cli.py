@@ -260,6 +260,29 @@ def ask(
         console.print(f"[dim]Traza: {trace_path(settings, trace)}[/]")
 
 
+@app.command()
+def export(
+    traces: list[Path] = typer.Option(
+        ..., "--traces", help="Archivos de traza o carpetas con trazas (data/traces/)"
+    ),
+    out: Path = typer.Option(..., "--out", help="Excel de salida (.xlsx)"),
+) -> None:
+    """Escribe un Excel con una fila por respuesta (columnas en config/export.yaml)."""
+    from memoria.config import load_export_config
+    from memoria.export import export_traces
+
+    settings = _settings()
+    try:
+        config = load_export_config(settings.root)
+        result = export_traces(traces, config, out)
+    except (ConfigError, FileNotFoundError) as exc:
+        _fail(str(exc))
+        return
+    console.print(f"[green]{result.rows} respuestas[/] en {result.path}")
+    for item in result.skipped:
+        console.print(f"[yellow]Saltada:[/] {item}")
+
+
 @app.command(name="eval")
 def eval_command(
     subset: str | None = typer.Option(None, "--subset", help="Solo preguntas con esta etiqueta"),

@@ -68,6 +68,7 @@ from memoria.contracts.evidence import (
     ScoreKind,
     SeriesStats,
 )
+from memoria.contracts.export import ExportColumn, ExportConfig, ExportField
 from memoria.contracts.observations import Frequency, Observation, parse_period
 from memoria.contracts.quality import (
     DocumentInfo,
@@ -132,6 +133,7 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     Trace,
     EvalQuestionSet,
     EvalRun,
+    ExportConfig,
 )
 
 __all__ = [
@@ -176,6 +178,9 @@ __all__ = [
     "EvidenceKind",
     "EvidenceSet",
     "ExpectedStatus",
+    "ExportColumn",
+    "ExportConfig",
+    "ExportField",
     "ExtractionMethod",
     "Frequency",
     "GateDecision",

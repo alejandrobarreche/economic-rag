@@ -1,0 +1,84 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "ExportColumn": {
+      "additionalProperties": false,
+      "description": "Una columna del Excel.",
+      "properties": {
+        "header": {
+          "description": "Texto de la cabecera",
+          "title": "Header",
+          "type": "string"
+        },
+        "field": {
+          "$ref": "#/$defs/ExportField",
+          "description": "Dato de la respuesta que va en la columna"
+        },
+        "width": {
+          "default": 20,
+          "description": "Ancho de la columna en caracteres",
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "header",
+        "field"
+      ],
+      "title": "ExportColumn",
+      "type": "object"
+    },
+    "ExportField": {
+      "description": "Dato de una respuesta que puede ir en una columna del Excel.",
+      "enum": [
+        "number",
+        "question",
+        "status",
+        "answer",
+        "unknowns",
+        "references",
+        "trace_id",
+        "created_at"
+      ],
+      "title": "ExportField",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``config/export.yaml``: cómo se escribe el Excel de respuestas.",
+  "properties": {
+    "sheet": {
+      "description": "Nombre de la hoja",
+      "title": "Sheet",
+      "type": "string"
+    },
+    "header_row": {
+      "default": true,
+      "description": "Escribir la fila de cabeceras",
+      "title": "Header Row",
+      "type": "boolean"
+    },
+    "list_separator": {
+      "default": "\n",
+      "description": "Separador entre elementos de una lista en una celda",
+      "title": "List Separator",
+      "type": "string"
+    },
+    "columns": {
+      "description": "Columnas en orden",
+      "items": {
+        "$ref": "#/$defs/ExportColumn"
+      },
+      "minItems": 1,
+      "title": "Columns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sheet",
+    "columns"
+  ],
+  "title": "ExportConfig",
+  "type": "object"
+}

@@ -47,6 +47,7 @@ memoria index                            # Fragmentos (structured), embeddings, 
 memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
+memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
 memoria quality                          # Informe de calidad por etapas en la terminal
 memoria panel                            # Panel de calidad en http://127.0.0.1:8765 (grupo web)
@@ -68,6 +69,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `config/sources.yaml` | Inventario de fuentes con URL, licencia, fecha y cobertura |
 | `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos |
 | `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
+| `config/export.yaml` | Columnas del Excel de `memoria export` |
 | `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
 | `src/memoria/ingest/adapters/` | Un adaptador por formato |
 | `src/memoria/indexing/` | Fragmentación, embeddings, Qdrant y BM25 |
