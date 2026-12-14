@@ -326,7 +326,7 @@ questions:
     question: ¿Cuánto aumentó el PIB de Brasil entre 1980 y 1990 comparando los datos en moneda local corriente
       con los dólares constantes?
     tags: [externa]
-    expected_status: partial
+    expected_status: complete
     expected_type: quantitative
     expected_indicators: [gdp_real, gdp_nominal]
     expected_territories: [BRA]
