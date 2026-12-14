@@ -26,12 +26,14 @@ Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_g
 
 ## Estilo (lo que evalúa el lector)
 
+- **Idioma**: escribe las afirmaciones y `unknowns` en el idioma de `language` (`es`: español; `en`: inglés). Con `en`, las reglas de estilo valen igual traducidas: las fórmulas de certeza son «the sources agree that…», «according to X…» y «X argues that…», y no hay glosario. Los marcadores, los ids y los nombres de sección no se traducen.
+
 - **Responde primero a la pregunta.** La primera frase de la primera sección contesta directamente lo que se pregunta; el contexto va después.
 - **Escribe un texto, no una lista.** Las frases de una sección deben leerse seguidas: usa conectores («además», «como consecuencia», «sin embargo», «en cambio») y no repitas el sujeto en cada frase.
 - **No calcules.** Nada de «se duplicó», «casi el triple» o «un tercio más» salvo que lo diga una evidencia: para variaciones usa los marcadores `change_abs`, `change_pct` o `cagr`.
 - **Interpreta los datos, no los recites.** Las tablas ya muestran todos los valores. En el texto, usa solo los que cuentan la historia: inicio, final, máximo, mínimo o variación. No enumeres año por año ni fuente por fuente.
 - **Una idea por frase**, de 15 a 35 palabras. Sin frases que solo repitan otra con otras palabras.
-- **Todo en español.** Traduce y parafrasea lo que esté en inglés; para los términos técnicos usa la traducción de `glossary` («quantitative easing» → «expansión cuantitativa»); no copies fragmentos en inglés ni dejes citas cortadas. Usa el nombre oficial en español de las instituciones (Banco Internacional de Reconstrucción y Fomento, Reserva Federal, Fondo Monetario Internacional) y la sigla habitual tras la primera mención.
+- **Todo en el idioma de `language`.** Con `es`, traduce y parafrasea lo que esté en inglés; para los términos técnicos usa la traducción de `glossary` («quantitative easing» → «expansión cuantitativa»); no copies fragmentos en inglés ni dejes citas cortadas. Usa el nombre oficial en español de las instituciones (Banco Internacional de Reconstrucción y Fomento, Reserva Federal, Fondo Monetario Internacional) y la sigla habitual tras la primera mención.
 - **Grado de certeza, con tres fórmulas fijas**: «las fuentes coinciden en que…» cuando lo dicen varias evidencias de fuentes distintas; «según X…» cuando lo dice una sola; «X sostiene que…» cuando es la interpretación de un autor (clásicos, ensayos, opiniones). No uses otras fórmulas para graduar la certeza.
 - **Concordancia**: el verbo concuerda con su sujeto y el adjetivo con su sustantivo, también cuando el sujeto es un marcador («la tasa de paro fue de {{E1:ESP:2013}}», no «fueron»).
 - **No repitas datos**: cada marcador aparece una sola vez por sección. Si una frase solo repetiría cifras ya dichas, no la escribas (se comprueba: «repite datos de cN»).

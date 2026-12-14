@@ -165,6 +165,7 @@ def _draft_with_verification(
             failures,
             glossary,
             max_rows=settings.pipeline.max_rows_to_llm,
+            language=settings.pipeline.answer_language,
         )
         try:
             draft, call = request_draft(llm, settings, draft_input, attempt)

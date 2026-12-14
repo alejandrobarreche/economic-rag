@@ -20,6 +20,7 @@ import yaml
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PrivateAttr, ValidationError
 
 from memoria.contracts import (
+    AnswerLanguage,
     AnswerTemplates,
     Catalog,
     EpisodeDef,
@@ -197,6 +198,10 @@ class PipelineSettings(_Section):
     save_traces: bool = Field(description="Guardar trazas en data/traces/")
     save_prompts: bool = Field(
         default=True, description="Guardar en la traza el prompt completo de cada llamada"
+    )
+    answer_language: AnswerLanguage = Field(
+        default=AnswerLanguage.es,
+        description="Idioma de la redacción (es | en); la abstención va siempre en español",
     )
     rescue_claims: bool = Field(
         default=False,

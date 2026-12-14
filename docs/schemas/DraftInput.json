@@ -1,6 +1,15 @@
 {
   "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
   "$defs": {
+    "AnswerLanguage": {
+      "description": "Idioma en que el LLM redacta las afirmaciones.",
+      "enum": [
+        "es",
+        "en"
+      ],
+      "title": "AnswerLanguage",
+      "type": "string"
+    },
     "Conflict": {
       "additionalProperties": false,
       "description": "Discrepancia entre fuentes para el mismo indicador, territorio y periodo.",
@@ -689,6 +698,11 @@
       "description": "Términos en inglés de las evidencias → cómo decirlos en español",
       "title": "Glossary",
       "type": "object"
+    },
+    "language": {
+      "$ref": "#/$defs/AnswerLanguage",
+      "default": "es",
+      "description": "Idioma de las afirmaciones: es | en"
     },
     "previous_failures": {
       "description": "Fallos del borrador anterior (solo en reintentos)",

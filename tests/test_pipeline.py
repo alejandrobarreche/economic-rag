@@ -272,3 +272,21 @@ def test_partial_verdict_is_kept_on_the_claim(settings: Settings, catalog: Catal
     _, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
     assert trace.final_draft.claims[0].support == SemanticVerdictKind.partial
     assert not trace.final_draft.claims[0].rescued
+
+
+def test_answer_language_reaches_llm_but_abstention_stays_spanish(
+    project_root: Path, catalog: Catalog
+) -> None:
+    from memoria.contracts import AnswerLanguage, DraftInput
+
+    english = get_settings(["pipeline.answer_language=en"], root=project_root)
+    assert english.pipeline.answer_language == AnswerLanguage.en
+    llm = FakeLLM(english, catalog=catalog)
+    _, trace = answer_question(COVERED, english, llm=llm, catalog=catalog)
+    sent = DraftInput.model_validate_json(trace.llm_calls[0].user_prompt)
+    assert sent.language == AnswerLanguage.en and sent.glossary == {}
+
+    trap, _ = answer_question(
+        "¿Cuál fue la inflación en España en 1850?", english, llm=llm, catalog=catalog
+    )
+    assert trap.markdown.startswith(ABSTENTION_MESSAGE)

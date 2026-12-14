@@ -53,6 +53,7 @@ retrieval:
 pipeline:
   interpreter: heuristic          # heuristic | llm
   max_draft_retries: 1
+  answer_language: es             # es | en: idioma de la redacción (la abstención, siempre en español)
   rescue_claims: true             # reescribe (1 llamada) lo que solo falla la comprobación semántica
   semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true

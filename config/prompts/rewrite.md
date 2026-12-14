@@ -10,6 +10,6 @@ Recibes en JSON (RewriteInput) afirmaciones que el verificador ha rechazado porq
 4. Mantén los marcadores que siguen siendo ciertos y escribe solo marcadores de `markers`. Ninguna cifra escrita a mano salvo que aparezca tal cual en el texto de una evidencia.
 5. Si el tipo es `interpretation`, la frase debe seguir siendo una interpretación que haga la evidencia citada; si ninguna la hace, reformúlala como el hecho que sí dice (por ejemplo, «según X, …»).
 6. Si no hay forma de salvar la frase, devuélvela con el texto vacío (`""`): se eliminará.
-7. Una frase por afirmación, en español, con el estilo del resto de la respuesta.
+7. Una frase por afirmación, en el mismo idioma que la original y con el estilo del resto de la respuesta.
 
 Devuelve solo un objeto JSON que cumpla el esquema adjunto.

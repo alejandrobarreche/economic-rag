@@ -2,6 +2,7 @@
 
 from memoria.contracts.answer import (
     Answer,
+    AnswerLanguage,
     AnswerSection,
     AnswerStatus,
     AnswerTable,
@@ -167,6 +168,7 @@ __all__ = [
     "REPAIR_CHARS",
     "Aggregation",
     "Answer",
+    "AnswerLanguage",
     "AnswerSection",
     "AnswerStatus",
     "AnswerTable",

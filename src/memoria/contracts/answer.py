@@ -26,6 +26,13 @@ class SemanticVerdictKind(StrEnum):
     unsupported = "unsupported"
 
 
+class AnswerLanguage(StrEnum):
+    """Idioma en que el LLM redacta las afirmaciones."""
+
+    es = "es"
+    en = "en"
+
+
 class ClaimKind(StrEnum):
     """Tipo de afirmación."""
 
@@ -169,6 +176,9 @@ class DraftInput(Contract):
     glossary: dict[str, str] = Field(
         default_factory=dict,
         description="Términos en inglés de las evidencias → cómo decirlos en español",
+    )
+    language: AnswerLanguage = Field(
+        default=AnswerLanguage.es, description="Idioma de las afirmaciones: es | en"
     )
     previous_failures: list[str] = Field(
         default_factory=list, description="Fallos del borrador anterior (solo en reintentos)"

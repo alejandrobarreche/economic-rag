@@ -7,6 +7,7 @@ import re
 from memoria.config import Settings, load_system_prompt
 from memoria.constants import MARKER_STATS
 from memoria.contracts import (
+    AnswerLanguage,
     AnswerTemplate,
     Citation,
     Claim,
@@ -91,6 +92,7 @@ def build_draft_input(
     previous_failures: list[str] | None = None,
     glossary: Glossary | None = None,
     max_rows: int | None = None,
+    language: AnswerLanguage = AnswerLanguage.es,
 ) -> DraftInput:
     """Pregunta, plan, plantilla, evidencias con sus marcadores y huecos.
 
@@ -136,7 +138,10 @@ def build_draft_input(
         glossary=select_glossary(
             glossary or Glossary(),
             [e.full_text for e in evidence_set.evidences if e.kind == EvidenceKind.text],
-        ),
+        )
+        if language == AnswerLanguage.es
+        else {},
+        language=language,
         previous_failures=previous_failures or [],
     )
 
