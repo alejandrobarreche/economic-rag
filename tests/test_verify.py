@@ -190,6 +190,30 @@ def test_claim_that_only_repeats_markers_fails() -> None:
     assert report.failed_claim_ids == ["c2"]
 
 
+def test_translated_decimals_and_series_years_are_allowed() -> None:
+    """X051: «8.4 %» de una fuente inglesa se escribe «8,4 %»; «dólares de 2015» y
+    «octubre de 2026» describen la serie, no el periodo."""
+    english = Evidence(
+        evidence_id="E1", kind="text", subquestion_ids=["q1"], citation=CIT, period=(2007, 2009),
+        text="Real GDP fell at an 8.4% annualized rate in the fourth quarter of 2008.",
+    )  # fmt: skip
+    weo = DATA.model_copy(
+        update={"citation": Citation(source_id="s", title="WEO, octubre de 2026", publisher="P")}
+    )
+    evidence = EvidenceSet(evidences=[english, weo])
+
+    def ok(sentence: str, ids: list[str], check: str) -> bool:
+        return next(
+            r for r in check_claim(claim(sentence, ids), evidence) if r.check == check
+        ).passed
+
+    assert ok("El PIB real cayó un 8,4 % en 2008.", ["E1"], C.CHECK_NO_LITERAL_NUMBERS)
+    assert not ok("El PIB real cayó un 8,5 % en 2008.", ["E1"], C.CHECK_NO_LITERAL_NUMBERS)
+    sentence = "El PIB real está en euros de 2015 según la edición de octubre de 2026."
+    assert ok(sentence, ["E2"], C.CHECK_YEARS_IN_EVIDENCE_RANGE)
+    assert not ok("En 2008 el PIB real cayó.", ["E2"], C.CHECK_YEARS_IN_EVIDENCE_RANGE)
+
+
 def test_attribution_must_match_the_cited_publisher() -> None:
     """anexo_01: «según la Reserva Federal» citando un artículo de Wikipedia falla."""
 

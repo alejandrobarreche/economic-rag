@@ -35,7 +35,22 @@ NOMINAL_RE = re.compile(
 
 
 def _literal_in(number: str, text: str) -> bool:
-    return re.search(rf"(?<![\d.,]){re.escape(number)}(?![\d]|[.,]\d)", text) is not None
+    """¿Aparece la cifra en el texto? Admite el separador decimal del otro idioma: una
+    fuente inglesa dice «8.4» y la frase en español, «8,4»."""
+    swapped = number.translate(str.maketrans(",.", ".,"))
+    return any(
+        re.search(rf"(?<![\d.,]){re.escape(n)}(?![\d]|[.,]\d)", text) is not None
+        for n in dict.fromkeys((number, swapped))
+    )
+
+
+def _metadata_years(cited: list[Evidence]) -> set[int]:
+    """Años que no hablan del periodo sino de la serie: año base de los datos citados
+    («dólares constantes de 2015») y años en el título de la fuente («octubre de 2026»)."""
+    years = {r.base_year for ev in cited for r in ev.rows if r.base_year}
+    for ev in cited:
+        years |= {int(y) for y in re.findall(r"\b(1[89]\d{2}|20\d{2})\b", ev.citation.title)}
+    return years
 
 
 def _plain_text(claim: Claim) -> str:
@@ -100,11 +115,14 @@ def check_claim(
     )
 
     periods = [ev.period for ev in cited if ev.period] + list(extra_periods)
+    metadata_years = _metadata_years(cited)
     years_bad = []
     for number in numbers:
         if not YEAR_RE.match(number):
             continue
         year = int(number)
+        if year in metadata_years:
+            continue
         in_range = any(start <= year <= end for start, end in periods)
         if not in_range and not any(_literal_in(number, t) for t in texts):
             years_bad.append(number)
