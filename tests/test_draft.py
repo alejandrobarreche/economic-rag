@@ -56,3 +56,21 @@ def test_evidence_card_without_metadata(project_root: Path) -> None:
         VPLAN, EvidenceSet(evidences=[ev]), _templates(project_root)["qualitative"]
     ).evidences
     assert card.category is None and card.published_year is None and card.pages == "p. 7"
+
+
+def test_templates_carry_guidance(project_root: Path) -> None:
+    templates = _templates(project_root)
+    assert set(templates) == {"qualitative", "quantitative", "comparative", "aggregate", "mixed"}
+    for name, template in templates.items():
+        assert template.type_guidance, name
+        assert all(section.guidance for section in template.sections), name
+    assert "paralela" in templates["comparative"].type_guidance
+    assert "Primero el dato" in templates["mixed"].type_guidance
+
+
+def test_draft_input_transports_guidance(project_root: Path) -> None:
+    template = _templates(project_root)["comparative"]
+    draft_input = build_draft_input(VPLAN, EvidenceSet(), template)
+    assert draft_input.type_guidance == template.type_guidance
+    assert [s.guidance for s in draft_input.sections] == [s.guidance for s in template.sections]
+    assert '"guidance"' in draft_input.model_dump_json()

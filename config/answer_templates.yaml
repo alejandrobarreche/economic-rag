@@ -1,32 +1,122 @@
 # Estructura de la respuesta por tipo de pregunta. El código añade siempre al final
 # «Fuentes» y, si hay huecos, «Lo que no puedo afirmar con la evidencia disponible».
+# guidance: qué va en la sección, qué no y qué hacer sin evidencia; el LLM la recibe en
+# DraftInput.sections. type_guidance: cómo se organiza la respuesta de ese tipo
+# (DraftInput.type_guidance).
 templates:
   qualitative:
+    type_guidance: >-
+      Cuenta el episodio en orden: qué pasó, por qué, qué se hizo y qué efectos tuvo. La
+      primera frase de «Contexto» responde a la pregunta.
     sections:
-      - {id: context, title: Contexto}
-      - {id: causes, title: Causas}
-      - {id: policy_responses, title: Respuestas de política económica}
-      - {id: consequences, title: Consecuencias}
+      - id: context
+        title: Contexto
+        guidance: >-
+          Qué ocurrió, dónde y cuándo, y la respuesta directa a la pregunta. No adelantes
+          causas ni consecuencias. Siempre lleva al menos una frase si hay evidencia.
+      - id: causes
+        title: Causas
+        guidance: >-
+          Factores que las evidencias señalan como origen, atribuidos a quien los propone.
+          Sin evidencia que explique causas, deja la sección vacía y dilo en unknowns.
+      - id: policy_responses
+        title: Respuestas de política económica
+        guidance: >-
+          Medidas monetarias, fiscales, regulatorias o internacionales, con quién las tomó y
+          cuándo. No valores si funcionaron: eso va en «Consecuencias». Sin evidencia, vacía.
+      - id: consequences
+        title: Consecuencias
+        guidance: >-
+          Efectos económicos y sociales que dicen las evidencias, con su horizonte temporal.
+          No especules sobre efectos que ninguna evidencia menciona. Sin evidencia, vacía.
   quantitative:
+    type_guidance: >-
+      Cuenta la tendencia del periodo, el punto de inflexión (máximo, mínimo o cambio de
+      signo) y de qué fuente sale cada serie. No recites año por año: la tabla ya lo hace.
     sections:
-      - {id: summary, title: Resumen}
-      - {id: data, title: Datos}
-      - {id: data_notes, title: Notas sobre los datos}
+      - id: summary
+        title: Resumen
+        guidance: >-
+          La respuesta en una o dos frases: valor inicial y final, o la variación, con sus
+          marcadores. Sin interpretaciones causales.
+      - id: data
+        title: Datos
+        guidance: >-
+          Evolución con los valores que cuentan la historia: máximo, mínimo, punto de
+          inflexión o comparación entre territorios. Solo marcadores, nunca cifras escritas.
+      - id: data_notes
+        title: Notas sobre los datos
+        guidance: >-
+          Fuente de cada serie, nominal o real y año base, discrepancias entre fuentes y
+          años sin dato. Sin notas que hacer, vacía.
   comparative:
+    type_guidance: >-
+      Estructura paralela: cada sección trata los mismos ejes para cada episodio o
+      territorio, en el mismo orden y con frases de la misma subpregunta seguidas. La
+      «Síntesis» cierra con semejanzas y diferencias explícitas, apoyadas en las
+      evidencias ya citadas.
     sections:
-      - {id: origin, title: Origen}
-      - {id: transmission, title: Transmisión}
-      - {id: monetary_policy, title: Política monetaria}
-      - {id: fiscal_policy, title: Política fiscal}
-      - {id: impact, title: Impacto}
-      - {id: summary, title: Síntesis}
+      - id: origin
+        title: Origen
+        guidance: >-
+          Desencadenante de cada episodio, uno tras otro y en el mismo orden en todas las
+          secciones.
+      - id: transmission
+        title: Transmisión
+        guidance: >-
+          Cómo se propagó cada crisis (bancos, comercio, tipos de cambio, confianza). Si un
+          episodio no tiene evidencia sobre esto, no lo rellenes: dilo en unknowns.
+      - id: monetary_policy
+        title: Política monetaria
+        guidance: >-
+          Qué hicieron los bancos centrales en cada episodio. Sin evidencia, vacía.
+      - id: fiscal_policy
+        title: Política fiscal
+        guidance: >-
+          Gasto, impuestos, rescates y déficit en cada episodio. Sin evidencia, vacía.
+      - id: impact
+        title: Impacto
+        guidance: >-
+          Efectos en producción, empleo o precios de cada episodio; con datos, usa los
+          marcadores.
+      - id: summary
+        title: Síntesis
+        guidance: >-
+          Dos o tres frases: en qué se parecen y en qué se diferencian los episodios. Cada
+          frase cita las evidencias de ambos lados.
   aggregate:
+    type_guidance: >-
+      Di primero qué territorios incluye el agregado y con qué método (publicado por la
+      fuente o calculado con aggregation_note); después, la evolución.
     sections:
-      - {id: summary, title: Resumen}
-      - {id: data, title: Datos}
-      - {id: aggregation_method, title: Método de agregación}
+      - id: summary
+        title: Resumen
+        guidance: >-
+          El agregado y su evolución en una o dos frases, con marcadores.
+      - id: data
+        title: Datos
+        guidance: >-
+          Valores que cuentan la historia del agregado y, si los hay, de sus componentes.
+      - id: aggregation_method
+        title: Método de agregación
+        guidance: >-
+          Qué miembros entran, si el dato lo publica la fuente o se calcula, con qué
+          ponderación y qué queda fuera. Sale de aggregation_note; no lo inventes.
   mixed:
+    type_guidance: >-
+      Primero el dato y después la explicación: la primera frase da la cifra con su
+      marcador y las siguientes explican, citando textos, por qué evolucionó así.
     sections:
-      - {id: explanation, title: Explicación}
-      - {id: data, title: Datos}
-      - {id: data_notes, title: Notas sobre los datos}
+      - id: explanation
+        title: Explicación
+        guidance: >-
+          Empieza con la cifra principal (marcador) y sigue con las causas, políticas o
+          relaciones que expliquen los textos citados.
+      - id: data
+        title: Datos
+        guidance: >-
+          Evolución de la serie con los valores clave. Solo marcadores.
+      - id: data_notes
+        title: Notas sobre los datos
+        guidance: >-
+          Fuente, nominal o real, año base, discrepancias y años sin dato. Sin notas, vacía.

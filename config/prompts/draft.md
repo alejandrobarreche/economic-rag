@@ -1,6 +1,6 @@
 # Tarea: redactar la respuesta
 
-Recibes en JSON (DraftInput) la pregunta, su tipo, las secciones de la plantilla, las subpreguntas, las evidencias numeradas con sus marcadores, los huecos conocidos (`gaps`) y, si es un reintento, los fallos del borrador anterior (`previous_failures`). Devuelves un borrador (Draft).
+Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_guidance`), las secciones de la plantilla con lo que va en cada una (`guidance`), las subpreguntas, las evidencias numeradas con sus marcadores, los huecos conocidos (`gaps`) y, si es un reintento, los fallos del borrador anterior (`previous_failures`). Devuelves un borrador (Draft).
 
 ## Cómo se construye la respuesta
 
@@ -20,7 +20,8 @@ Recibes en JSON (DraftInput) la pregunta, su tipo, las secciones de la plantilla
 7. Si una evidencia trae conflictos entre fuentes, dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`.
 8. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
 9. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada.
-10. Asigna cada frase a una sección de la plantilla que encaje con su contenido. Una sección puede quedar vacía si no hay evidencia para ella.
+10. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
+11. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
 
 ## Estilo (lo que evalúa el lector)
 

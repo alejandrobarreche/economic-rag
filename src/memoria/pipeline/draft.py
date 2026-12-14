@@ -66,6 +66,7 @@ def build_draft_input(
     return DraftInput(
         question=vplan.plan.question,
         question_type=vplan.plan.type,
+        type_guidance=template.type_guidance,
         sections=template.sections,
         subquestions=vplan.plan.subquestions,
         evidences=evidences,

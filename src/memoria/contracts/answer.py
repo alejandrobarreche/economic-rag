@@ -73,11 +73,17 @@ class TemplateSection(Contract):
 
     id: str = Field(description="Id estable de la sección")
     title: str = Field(description="Título en español")
+    guidance: str = Field(
+        default="", description="Qué contiene, qué no y qué hacer si no hay evidencia"
+    )
 
 
 class AnswerTemplate(Contract):
     """Estructura de la respuesta para un tipo de pregunta."""
 
+    type_guidance: str = Field(
+        default="", description="Cómo se organiza la respuesta de este tipo de pregunta"
+    )
     sections: list[TemplateSection] = Field(min_length=1, description="Secciones en orden")
 
 
@@ -128,7 +134,12 @@ class DraftInput(Contract):
 
     question: str = Field(description="Pregunta del usuario")
     question_type: QuestionType = Field(description="Tipo de pregunta")
-    sections: list[TemplateSection] = Field(description="Secciones de la plantilla")
+    type_guidance: str = Field(
+        default="", description="Cómo se organiza la respuesta de este tipo de pregunta"
+    )
+    sections: list[TemplateSection] = Field(
+        description="Secciones de la plantilla, con lo que va en cada una (guidance)"
+    )
     subquestions: list[SubQuestion] = Field(description="Subpreguntas del plan validado")
     evidences: list[EvidenceForLLM] = Field(description="Evidencias numeradas")
     gaps: dict[str, str] = Field(default_factory=dict, description="Subpreguntas sin evidencia")

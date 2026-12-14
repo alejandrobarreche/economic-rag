@@ -5,6 +5,12 @@
       "additionalProperties": false,
       "description": "Estructura de la respuesta para un tipo de pregunta.",
       "properties": {
+        "type_guidance": {
+          "default": "",
+          "description": "Cómo se organiza la respuesta de este tipo de pregunta",
+          "title": "Type Guidance",
+          "type": "string"
+        },
         "sections": {
           "description": "Secciones en orden",
           "items": {
@@ -33,6 +39,12 @@
         "title": {
           "description": "Título en español",
           "title": "Title",
+          "type": "string"
+        },
+        "guidance": {
+          "default": "",
+          "description": "Qué contiene, qué no y qué hacer si no hay evidencia",
+          "title": "Guidance",
           "type": "string"
         }
       },

@@ -53,7 +53,7 @@
 
 ### Etapa 5 · Redactar
 
-Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` en JSON con la pregunta, el tipo, las secciones de la plantilla, las subpreguntas, las evidencias (texto, o filas y estadísticas de datos), **la lista explícita de marcadores** de cada evidencia de datos, los huecos y, en un reintento, los fallos del borrador anterior. El LLM devuelve un `Draft`. `render.py` sustituye después cada marcador por el valor real.
+Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` en JSON con la pregunta, el tipo y cómo se organiza (`type_guidance`), las secciones de la plantilla con lo que va en cada una (`guidance`), las subpreguntas, las evidencias (texto, o filas y estadísticas de datos), **la lista explícita de marcadores** de cada evidencia de datos, los huecos y, en un reintento, los fallos del borrador anterior. El LLM devuelve un `Draft`. `render.py` sustituye después cada marcador por el valor real.
 
 ### Etapa 6 · Verificar
 

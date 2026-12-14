@@ -609,6 +609,12 @@
           "description": "Título en español",
           "title": "Title",
           "type": "string"
+        },
+        "guidance": {
+          "default": "",
+          "description": "Qué contiene, qué no y qué hacer si no hay evidencia",
+          "title": "Guidance",
+          "type": "string"
         }
       },
       "required": [
@@ -631,8 +637,14 @@
       "$ref": "#/$defs/QuestionType",
       "description": "Tipo de pregunta"
     },
+    "type_guidance": {
+      "default": "",
+      "description": "Cómo se organiza la respuesta de este tipo de pregunta",
+      "title": "Type Guidance",
+      "type": "string"
+    },
     "sections": {
-      "description": "Secciones de la plantilla",
+      "description": "Secciones de la plantilla, con lo que va en cada una (guidance)",
       "items": {
         "$ref": "#/$defs/TemplateSection"
       },
