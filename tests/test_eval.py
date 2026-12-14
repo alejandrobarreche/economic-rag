@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from memoria.config import get_settings
+from memoria.config import get_settings, load_sources
 from memoria.constants import ABSTENTION_MESSAGE
 from memoria.contracts import EvalRun
 from memoria.eval.metrics import status_matches
@@ -110,3 +110,20 @@ def test_second_bank_loads() -> None:
     assert len(questions) == 30
     assert len({q.id for q in questions}) == 30
     assert load_questions(settings, "trampa", bank="v2")
+
+
+@pytest.mark.parametrize("bank", [None, "v2"])
+def test_expected_sources_are_registered(bank: str | None) -> None:
+    settings = get_settings()
+    registered = {s.id for s in load_sources(settings.root)}
+    for q in load_questions(settings, bank=bank):
+        assert set(q.expected_sources) <= registered, q.id
+        if q.expected_status != "insufficient":
+            assert q.expected_sources, f"{q.id} sin expected_sources"
+
+
+def test_retrieval_hit_from_expected_sources(project_root: Path, tmp_path: Path) -> None:
+    root = _copy_project(project_root, tmp_path)
+    settings = get_settings(["pipeline.save_traces=false"], root=root)
+    run = run_eval(settings, subset="anexo")
+    assert run.metrics.retrieval_hit is not None

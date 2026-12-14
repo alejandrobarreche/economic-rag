@@ -1,5 +1,6 @@
 # Banco de preguntas de evaluación (EvalQuestion, src/memoria/contracts/evaluation.py).
-# expected_sources se completa en la Fase 1, cuando haya fuentes reales activas.
+# expected_sources: fuentes que contienen la evidencia; basta con que una aparezca entre las
+# evidencias (retrieval_hit). Vacío en las preguntas sin respuesta posible.
 questions:
   # --- Anexo 2 del enunciado -----------------------------------------------------------
   - id: anexo_01
@@ -10,7 +11,7 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1929, 1939]
-    expected_sources: []
+    expected_sources: [fed_history_essays, fed_board_papers, bis_publications, varios_clasicos, wikipedia_es, wikipedia_en]
     notes: Causas y respuestas de política; solo texto.
 
   - id: anexo_02
@@ -21,7 +22,7 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1944, 1971]
-    expected_sources: []
+    expected_sources: [bretton_woods_final_act, fed_history_essays, varios_historia, wikipedia_es, wikipedia_en]
     notes: ""
 
   - id: anexo_03
@@ -32,7 +33,7 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: null
-    expected_sources: []
+    expected_sources: [bis_publications, fed_history_essays, crs_reports, us_inquiries_hearings, brookings_papers, wikipedia_es, wikipedia_en]
     notes: Una subpregunta por episodio (great_depression y gfc_2008).
 
   - id: anexo_04
@@ -43,7 +44,7 @@ questions:
     expected_indicators: [unemployment_rate]
     expected_territories: [ESP]
     expected_period: [2008, 2015]
-    expected_sources: []
+    expected_sources: [eurostat, imf_weo, wb_wdi, jst_macrohistory]
     notes: ""
 
   - id: anexo_05
@@ -54,7 +55,7 @@ questions:
     expected_indicators: [inflation_cpi]
     expected_territories: [WLD]
     expected_period: [1970, 1979]
-    expected_sources: []
+    expected_sources: [fed_history_essays, varios_historia, wikipedia_es, wikipedia_en]
     notes: Sin territorio explícito se usa WLD para la parte cuantitativa.
 
   - id: anexo_06
@@ -65,7 +66,7 @@ questions:
     expected_indicators: [gdp_real]
     expected_territories: [ESP]
     expected_period: [2020, 2023]
-    expected_sources: []
+    expected_sources: [eurostat, wb_wdi]
     notes: ""
 
   - id: anexo_07
@@ -76,7 +77,7 @@ questions:
     expected_indicators: [gdp_real_growth]
     expected_territories: [WLD, EUROPE, ASIA]
     expected_period: [2019, 2023]
-    expected_sources: []
+    expected_sources: [imf_weo, wb_wdi]
     notes: Exige definir Europa y Asia en la Fase 1.
 
   - id: anexo_08
@@ -87,7 +88,7 @@ questions:
     expected_indicators: [gdp_real_pc]
     expected_territories: [ESP, EMU]
     expected_period: [2000, 2023]
-    expected_sources: []
+    expected_sources: [eurostat, wb_wdi, imf_weo, maddison_project]
     notes: ""
 
   # --- Preguntas trampa ----------------------------------------------------------------
@@ -187,7 +188,7 @@ questions:
     expected_indicators: [unemployment_rate]
     expected_territories: [ESP]
     expected_period: [2008, 2015]
-    expected_sources: []
+    expected_sources: [eurostat, imf_weo, wb_wdi, jst_macrohistory]
     notes: La parte de los sindicatos no tiene evidencia.
 
   - id: trampa_10
@@ -198,5 +199,5 @@ questions:
     expected_indicators: [gdp_real]
     expected_territories: [ESP]
     expected_period: [2023, 2023]
-    expected_sources: []
+    expected_sources: [eurostat, wb_wdi]
     notes: Marte no está en el catálogo.
