@@ -1,1 +1,4 @@
 run_id,timestamp,bank,git_commit,settings_hash,index_hash,overrides,interpreter,llm_provider,llm_model,n_questions,status_accuracy,type_accuracy,retrieval_hit,citation_validity,number_verification,mean_latency_s,llm_calls,input_tokens,output_tokens
+20261214-170637-4bbb81,2026-12-14T17:06:37+00:00,v2,f081517,d3b7197bfc34,2c28b85db1c4,llm.provider=none,heuristic,none,nvidia/nemotron-3.5-super-vl:free,30,0.8333,0.6667,,,,1.877,0,0,0
+20261214-171544-9e63cb,2026-12-14T17:15:44+00:00,,370302a,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,18,0.8333,1.0,,0.8846,0.9615,13.811,36,250132,20891
+20261214-172207-40eaa1,2026-12-14T17:22:07+00:00,v2,370302a,8b22a0b74bbc,2c28b85db1c4,,heuristic,openai_compatible,nvidia/nemotron-3.5-super-vl:free,30,0.7333,0.6667,,0.9545,0.9351,12.51,72,399770,34824
