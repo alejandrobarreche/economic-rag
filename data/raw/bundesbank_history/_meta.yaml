@@ -1,0 +1,8 @@
+source_id: bundesbank_history
+url: https://www.bundesbank.de/en/bundesbank/history/timeline-838282
+downloaded_at: '2026-12-14T19:24:46.990302Z'
+files:
+- name: bundesbank-timeline.html
+  url: https://www.bundesbank.de/en/bundesbank/history/timeline-838282
+  sha256: 32e4103ce7dbe2a607a1ee5c210d5e70505b9fbdb0e5d5fd16f3c212ae3862ac
+  bytes: 453263

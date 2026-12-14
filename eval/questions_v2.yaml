@@ -9,7 +9,8 @@ questions:
     expected_indicators: []
     expected_territories: [DEU]
     expected_period: [1914, 1923]
-    expected_sources: [keynes_consequences_peace, fed_regional_papers, wikipedia_es, wikipedia_en]
+    expected_sources: [state_economic_milestones, keynes_consequences_peace, fed_regional_papers,
+      wikipedia_es, wikipedia_en]
     notes: Explicar consecuencias (reparaciones, inflación) citando documentos.
   - id: X005
     question: ¿Qué fue el Plan Marshall y qué objetivos tenía?
@@ -19,7 +20,7 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1947, 1952]
-    expected_sources: [wikipedia_es, wikipedia_en]
+    expected_sources: [state_economic_milestones, wikipedia_es, wikipedia_en]
     notes: Descripción y objetivos citando documentos.
   - id: X008
     question: ¿Cómo combatió la Reserva Federal la estanflación a finales de los setenta?
@@ -70,7 +71,8 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1957, 2002]
-    expected_sources: [ec_one_market_one_money, ec_emu_at_10, ecb_publications, bde_documentos, varios_espana, wikipedia_es, wikipedia_en]
+    expected_sources: [ec_one_market_one_money, ec_emu_at_10, bis_history, eu_integration_history,
+      ecb_publications, bde_documentos, varios_espana, wikipedia_es, wikipedia_en]
     notes: Secuencia de hitos (CEE, Acta Única, Informe Delors, Maastricht, euro) citando documentos.
   - id: X028
     question: ¿Por qué fracasó la convertibilidad cambiaria argentina en 2001 desde el punto de vista fiscal
@@ -93,7 +95,7 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1947, 1952]
-    expected_sources: [wikipedia_es, wikipedia_en]
+    expected_sources: [bis_history, state_economic_milestones, wikipedia_es, wikipedia_en]
     notes: Debe analizar los mecanismos de alivio de la escasez de dólares, la liberalización del comercio
       intraeuropeo y la estabilidad monetaria apoyándose en fuentes documentales.
   - id: X033

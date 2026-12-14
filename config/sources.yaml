@@ -3729,6 +3729,95 @@ sources:
     status: active
     notes: "Hitos de la diplomacia estadounidense en el siglo XX."
 
+  - id: state_economic_milestones
+    title: Hitos de la reconstrucción económica europea
+    publisher: Office of the Historian, U.S. Department of State
+    category: government
+    kind: document
+    format: html
+    origin: download
+    url: https://history.state.gov/milestones
+    downloads:
+      - url: https://history.state.gov/milestones/1921-1936/dawes
+        filename: dawes.html
+        title: The Dawes Plan, the Young Plan, German Reparations, and Inter-allied War Debts
+        episodes: [gold_standard_ww1_interwar, weimar_hyperinflation]
+        period: [1919, 1933]
+      - url: https://history.state.gov/milestones/1945-1952/marshall-plan
+        filename: marshall-plan.html
+        title: Marshall Plan, 1948
+        episodes: [marshall_plan]
+        period: [1947, 1952]
+    license: Dominio público (obra del gobierno de EE. UU.)
+    downloaded_at: 2026-12-14
+    coverage:
+      period: [1919, 1952]
+      episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, marshall_plan]
+    status: active
+
+  - id: bis_history
+    title: Historia del Banco de Pagos Internacionales
+    publisher: Bank for International Settlements
+    category: international_org
+    kind: document
+    format: html
+    origin: download
+    url: https://www.bis.org/about/history/overview
+    downloads:
+      - url: https://www.bis.org/about/history/overview
+        filename: bis-history.html
+        title: BIS history – overview
+        episodes: [marshall_plan, globalization_euro]
+        period: [1930, 1999]
+    license: © Bank for International Settlements; uso privado con cita
+    downloaded_at: 2026-12-14
+    coverage:
+      period: [1930, 1999]
+      episodes: [marshall_plan, globalization_euro]
+    status: active
+
+  - id: eu_integration_history
+    title: Historia de la integración europea en los años ochenta
+    publisher: Unión Europea
+    category: international_org
+    kind: document
+    format: html
+    origin: download
+    url: https://european-union.europa.eu/principles-countries-history/history-eu/1980-89_en
+    downloads:
+      - url: https://european-union.europa.eu/principles-countries-history/history-eu/1980-89_en
+        filename: eu-1980-89.html
+        title: History of the European Union – 1980–89
+        episodes: [globalization_euro]
+        period: [1980, 1989]
+    license: © Unión Europea; uso privado con cita
+    downloaded_at: 2026-12-14
+    coverage:
+      period: [1980, 1989]
+      episodes: [globalization_euro]
+    status: active
+
+  - id: bundesbank_history
+    title: Cronología histórica del Deutsche Bundesbank
+    publisher: Deutsche Bundesbank
+    category: central_bank
+    kind: document
+    format: html
+    origin: download
+    url: https://www.bundesbank.de/en/bundesbank/history/timeline-838282
+    downloads:
+      - url: https://www.bundesbank.de/en/bundesbank/history/timeline-838282
+        filename: bundesbank-timeline.html
+        title: Deutsche Bundesbank – Timeline
+        episodes: [german_reunification, globalization_euro]
+        period: [1948, 2002]
+    license: © Deutsche Bundesbank; uso privado con cita
+    downloaded_at: 2026-12-14
+    coverage:
+      period: [1948, 2002]
+      episodes: [german_reunification, globalization_euro]
+    status: active
+
   - id: varios_ciencia_historia
     title: "Páginas sobre historia de la ciencia y la tecnología de distintos editores (varios)"
     publisher: "Varios"

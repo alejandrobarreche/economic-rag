@@ -1,0 +1,8 @@
+source_id: bis_history
+url: https://www.bis.org/about/history/overview
+downloaded_at: '2026-12-14T19:24:40.840770Z'
+files:
+- name: bis-history.html
+  url: https://www.bis.org/about/history/overview
+  sha256: 7bf0c66290e8d0cb212790273e0e30832baeb062286b9a5d91a397f7b3797546
+  bytes: 186269

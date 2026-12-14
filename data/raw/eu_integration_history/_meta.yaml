@@ -1,0 +1,8 @@
+source_id: eu_integration_history
+url: https://european-union.europa.eu/principles-countries-history/history-eu/1980-89_en
+downloaded_at: '2026-12-14T19:24:42.461764Z'
+files:
+- name: eu-1980-89.html
+  url: https://european-union.europa.eu/principles-countries-history/history-eu/1980-89_en
+  sha256: 5cd3d0d0e0f22090e0562574f5b29642bfca5deab3e4c35a062614982e9e7796
+  bytes: 97217

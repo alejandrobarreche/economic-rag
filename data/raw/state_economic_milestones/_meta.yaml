@@ -1,0 +1,12 @@
+source_id: state_economic_milestones
+url: https://history.state.gov/milestones
+downloaded_at: '2026-12-14T19:24:38.835231Z'
+files:
+- name: dawes.html
+  url: https://history.state.gov/milestones/1921-1936/dawes
+  sha256: c0e1d8583514b9652c3c54af6b9a2ce0648150eb740510ea20c07c8436fe7008
+  bytes: 33431
+- name: marshall-plan.html
+  url: https://history.state.gov/milestones/1945-1952/marshall-plan
+  sha256: ce7ba0e4360753d2c6a29adc02f331c76eecea7b43af88c8346be3d0277e4cfb
+  bytes: 27730
