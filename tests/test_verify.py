@@ -185,9 +185,32 @@ def test_claim_that_only_repeats_markers_fails() -> None:
     repeated = {r.claim_id: r for r in report.results if r.check == C.CHECK_NO_REPEATED_DATA}
     assert not repeated["c2"].passed and repeated["c2"].detail == "repite datos de c1"
     assert repeated["c1"].passed and repeated["c3"].passed  # c3 añade change_pct
-    assert repeated["c4"].passed  # otra sección
+    assert not repeated["c4"].passed  # también en otra sección (F2)
     assert repeated["c5"].passed  # sin marcadores
-    assert report.failed_claim_ids == ["c2"]
+    assert report.failed_claim_ids == ["c2", "c4"]
+
+
+def test_claim_listing_every_year_fails() -> None:
+    rows = [r.model_copy(update={"period": str(y)}) for y in range(2006, 2011) for r in ROWS[:1]]
+    data = DATA.model_copy(update={"rows": rows, "period": (2006, 2010)})
+    listing = "PIB: " + ", ".join(f"{{{{E2:ESP:{y}}}}} ({y})" for y in range(2006, 2011)) + "."
+    draft = Draft(
+        claims=[
+            Claim(claim_id="c1", section="data", subquestion_id="q2", text=listing,
+                  evidence_ids=["E2"], kind="figure"),
+            Claim(claim_id="c2", section="data", subquestion_id="q2", kind="figure",
+                  text="Pasó de {{E2:ESP:2006}} en 2006 a {{E2:ESP:2010}} en 2010.",
+                  evidence_ids=["E2"]),
+        ]
+    )  # fmt: skip
+    plan = ValidatedPlan(
+        plan=QueryPlan(question="?", type="quantitative", template="quantitative",
+                       subquestions=[SubQuestion(id="q2", text="?", type="quantitative")])
+    )  # fmt: skip
+    report = verify_draft(draft, plan, EvidenceSet(evidences=[data]))
+    repeated = {r.claim_id: r for r in report.results if r.check == C.CHECK_NO_REPEATED_DATA}
+    assert not repeated["c1"].passed and "año por año" in repeated["c1"].detail
+    assert repeated["c2"].passed
 
 
 def test_translated_decimals_and_series_years_are_allowed() -> None:

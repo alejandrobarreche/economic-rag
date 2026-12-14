@@ -6,6 +6,7 @@ import re
 from collections.abc import Sequence
 
 from memoria import constants as C
+from memoria.constants import MARKER_STATS
 from memoria.contracts import (
     CheckResult,
     Claim,
@@ -325,26 +326,45 @@ def _marker_keys(text: str) -> set[tuple[str, str, str]]:
     return {m.groups() for m in MARKER_RE.finditer(text)}
 
 
+# Más valores de años sueltos de una misma serie en una frase es enumerar año por año.
+MAX_PERIOD_MARKERS_PER_SERIES = 3
+
+
+def _listing(markers: set[tuple[str, str, str]]) -> bool:
+    per_series: dict[tuple[str, str], int] = {}
+    for eid, territory, key in markers:
+        if key not in MARKER_STATS:
+            per_series[(eid, territory)] = per_series.get((eid, territory), 0) + 1
+    return any(n > MAX_PERIOD_MARKERS_PER_SERIES for n in per_series.values())
+
+
 def repeated_data_results(draft: Draft) -> list[CheckResult]:
-    """Una afirmación cuyos marcadores ya han salido todos en frases anteriores de su
-    sección solo repite datos (por ejemplo, el inicio y el final dichos dos veces)."""
+    """Una afirmación cuyos marcadores ya han salido todos en frases anteriores de la
+    respuesta, en cualquier sección, solo repite datos (las «Notas» que repiten el
+    «Resumen»). Tampoco vale enumerar año por año una serie: eso ya lo muestra la tabla."""
     results = []
-    seen: dict[str, list[tuple[str, set]]] = {}
+    earlier: list[tuple[str, set]] = []
     for claim in draft.claims:
         markers = _marker_keys(claim.text)
-        earlier = seen.setdefault(claim.section, [])
         used = set().union(*(m for _, m in earlier)) if earlier else set()
         repeated = bool(markers) and markers <= used
         sources = [cid for cid, m in earlier if m & markers]
+        detail = f"repite datos de {', '.join(sources)}" if repeated else ""
+        if not repeated and _listing(markers):
+            detail = (
+                "enumera año por año una serie; usa inicio, final, máximo, mínimo o la "
+                "variación (la tabla ya muestra todos los años)"
+            )
         results.append(
             CheckResult(
                 check=C.CHECK_NO_REPEATED_DATA,
                 claim_id=claim.claim_id,
-                passed=not repeated,
-                detail=f"repite datos de {', '.join(sources)}" if repeated else "",
+                passed=not detail,
+                detail=detail,
             )
         )
-        earlier.append((claim.claim_id, markers))
+        if not detail:  # lo rechazado aquí no cuenta como ya dicho
+            earlier.append((claim.claim_id, markers))
     return results
 
 
