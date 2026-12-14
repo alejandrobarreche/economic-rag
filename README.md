@@ -42,6 +42,7 @@ memoria ask "…" --evidence-only                 # solo evidencias, sin LLM
 memoria ask "…" --json                          # Answer completo en JSON
 memoria eval                                    # banco de preguntas → eval/experiments.csv
 memoria coverage                                # indicador × territorio × periodo
+memoria coverage --text                         # fragmentos indexados por episodio
 memoria docs                                    # regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
 memoria diagram --set pipeline.semantic_check=false   # diagrama Mermaid de una variante
 pytest                                          # tests (sin red ni modelos)
