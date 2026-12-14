@@ -46,10 +46,11 @@ EE. UU.: Plan Dawes y Plan Marshall), `frus_european_recovery` (documentos diplo
 sobre la OECE y la Unión Europea de Pagos), `bis_history`, `eu_integration_history` y
 `bundesbank_history`. El corpus pasa a 559 documentos y 122 591 fragmentos.
 
-Con los valores actuales de recuperación (`top_k_dense` y `top_k_bm25` en 30), las tres
-preguntas siguen como estaban: X015 ya citaba al BCE y al Riksbank desde antes de B4,
-y X002 y X029 siguen citando la enciclopedia. El problema no es el corpus: en X002 se
-recupera `state_economic_milestones`, pero el reranker prefiere el artículo del patrón oro.
+Con los valores actuales de recuperación (`top_k_dense` y `top_k_bm25` en 20, 30 candidatos
+para el reranker), las tres preguntas siguen como estaban: X015 ya citaba al BCE y al
+Riksbank desde antes de B4, y X002 y X029 siguen citando la enciclopedia. El problema no es
+el corpus: en X002 se recupera `state_economic_milestones`, pero el reranker prefiere el
+artículo del patrón oro.
 
 Con el conjunto de candidatos ampliado a 45/45 y 55 para el reranker, X029 sí cita el
 Departamento de Estado (Economic Cooperation Act, más de 12 000 millones autorizados) y un
