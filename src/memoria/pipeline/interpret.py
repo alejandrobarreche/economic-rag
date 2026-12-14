@@ -91,6 +91,9 @@ EVOLUTION_TERMS = (
     "evoluciono", "evolucion", "afecto", "afectaron", "impacto", "efecto", "efectos",
     "consecuencias", "como cambio", "recuperacion", "durante",
 )  # fmt: skip
+# «crecimiento» a secas junto a un territorio: crecimiento del PIB real.
+GROWTH_RE = re.compile(r"\bcrecimiento\b")
+GROWTH_INDICATOR = "gdp_real_growth"
 DECADE_WORD_RE = re.compile(r"\b(?:anos|decada de(?: los)?) (" + "|".join(DECADES) + r")\b")
 DECADE_NUM_RE = re.compile(r"\b(?:anos|decada de(?: los)?) (?:19)?([2-9]0)\b")
 DECADE_FULL_RE = re.compile(r"\bdecada de (?:los )?(1[0-9]{2}0|20[0-9]0)\b")
@@ -191,7 +194,10 @@ def analyze(norm: str, catalog: Catalog) -> Features:
     events, text = match_terms(text, catalog.match_terms("events"))
     episodes, text = match_terms(text, catalog.match_terms("episodes"))
     indicators, text = match_terms(text, catalog.match_terms("indicators"))
-    territories, _ = match_terms(text, catalog.match_terms("territories"))
+    territories, rest = match_terms(text, catalog.match_terms("territories"))
+    if not indicators and territories and GROWTH_RE.search(rest):
+        # «el crecimiento de EE. UU.»: con un territorio, «crecimiento» pide la serie (X049).
+        indicators = [GROWTH_INDICATOR] if catalog.indicator(GROWTH_INDICATOR) else []
     for event_id in events:  # un hecho aporta su episodio, territorio y fechas
         episode, event = catalog.event(event_id)
         episodes += [episode.id] if episode.id not in episodes else []

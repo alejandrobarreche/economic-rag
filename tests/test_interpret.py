@@ -334,3 +334,31 @@ def test_country_inside_a_name_is_not_a_territory() -> None:
 def test_places_cannot_repeat_catalog_territories() -> None:
     with pytest.raises(ValueError, match="ya es un territorio"):
         Catalog.model_validate({**CATALOG.model_dump(), "places": ["España"]})
+
+
+@pytest.mark.parametrize(
+    ("question", "indicators", "territories"),
+    [
+        # E2: «crecimiento» junto a un territorio pide la serie de crecimiento.
+        (
+            "¿Qué impacto tuvo la crisis del petróleo de 1973 en el crecimiento de EE. UU.?",
+            ["gdp_real_growth"],
+            ["USA"],
+        ),
+        # E2: adjetivos de país.
+        ("¿Cómo evolucionó el desempleo español entre 2008 y 2015?", ["unemployment_rate"],
+         ["ESP"]),
+        ("¿Cuál fue la inflación alemana en 1975?", ["inflation_cpi"], ["DEU"]),
+    ],
+)  # fmt: skip
+def test_growth_and_adjectives(question: str, indicators: list, territories: list) -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    assert data and data[0].indicators == indicators and data[0].territories == territories
+
+
+def test_growth_without_territory_is_not_data() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Qué factores explican el crecimiento del milagro económico japonés?", CATALOG
+    )
+    assert plan.type in (Q.qualitative, Q.mixed)

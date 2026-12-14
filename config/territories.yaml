@@ -2,21 +2,21 @@
 #   members       Países con los que se calcula el agregado si la fuente no lo publica.
 #   source_codes  source_id → código del agregado en esa fuente.
 territories:
-  - {code: ESP, name_es: España, type: country, synonyms_es: [espana]}
-  - {code: DEU, name_es: Alemania, type: country, synonyms_es: []}
-  - {code: FRA, name_es: Francia, type: country, synonyms_es: []}
-  - {code: ITA, name_es: Italia, type: country, synonyms_es: []}
-  - {code: PRT, name_es: Portugal, type: country, synonyms_es: []}
-  - {code: GRC, name_es: Grecia, type: country, synonyms_es: []}
-  - {code: IRL, name_es: Irlanda, type: country, synonyms_es: []}
-  - {code: GBR, name_es: Reino Unido, type: country, synonyms_es: [gran bretana]}
-  - {code: USA, name_es: Estados Unidos, type: country, synonyms_es: [eeuu, ee. uu., ee.uu.]}
-  - {code: JPN, name_es: Japón, type: country, synonyms_es: []}
-  - {code: CHN, name_es: China, type: country, synonyms_es: []}
+  - {code: ESP, name_es: España, type: country, synonyms_es: [espana, espanol, espanola]}
+  - {code: DEU, name_es: Alemania, type: country, synonyms_es: [aleman, alemana]}
+  - {code: FRA, name_es: Francia, type: country, synonyms_es: [frances, francesa]}
+  - {code: ITA, name_es: Italia, type: country, synonyms_es: [italiano, italiana]}
+  - {code: PRT, name_es: Portugal, type: country, synonyms_es: [portugues, portuguesa]}
+  - {code: GRC, name_es: Grecia, type: country, synonyms_es: [griego, griega]}
+  - {code: IRL, name_es: Irlanda, type: country, synonyms_es: [irlandes, irlandesa]}
+  - {code: GBR, name_es: Reino Unido, type: country, synonyms_es: [gran bretana, britanico, britanica]}
+  - {code: USA, name_es: Estados Unidos, type: country, synonyms_es: [eeuu, ee. uu., ee.uu., estadounidense]}
+  - {code: JPN, name_es: Japón, type: country, synonyms_es: [japones, japonesa]}
+  - {code: CHN, name_es: China, type: country, synonyms_es: [chino]}
   - {code: IND, name_es: India, type: country, synonyms_es: []}
-  - {code: BRA, name_es: Brasil, type: country, synonyms_es: []}
-  - {code: ARG, name_es: Argentina, type: country, synonyms_es: []}
-  - {code: MEX, name_es: México, type: country, synonyms_es: [mejico]}
+  - {code: BRA, name_es: Brasil, type: country, synonyms_es: [brasileno, brasilena]}
+  - {code: ARG, name_es: Argentina, type: country, synonyms_es: [argentino]}
+  - {code: MEX, name_es: México, type: country, synonyms_es: [mejico, mexicano, mexicana]}
   # G20 y países de los bancos de evaluación (WEO, Maddison y, en parte, JST y WDI).
   - {code: KOR, name_es: Corea del Sur, type: country, synonyms_es: [republica de corea, surcorea, surcoreano, surcoreana]}
   - {code: CAN, name_es: Canadá, type: country, synonyms_es: [canadiense]}
