@@ -290,3 +290,26 @@ def test_answer_language_reaches_llm_but_abstention_stays_spanish(
         "¿Cuál fue la inflación en España en 1850?", english, llm=llm, catalog=catalog
     )
     assert trap.markdown.startswith(ABSTENTION_MESSAGE)
+
+
+def test_survivors_of_a_failed_draft_get_the_semantic_check(
+    settings: Settings, catalog: Catalog
+) -> None:
+    """Si el último borrador falla en código, lo que sobrevive pasa igualmente la
+    comprobación semántica (y lo que no la pasa se elimina o se rescata)."""
+    first = FakeLLM(settings, catalog=catalog)
+    _, ok_trace = answer_question(COVERED, settings, llm=first, catalog=catalog)
+    good = ok_trace.drafts[0].claims[0]
+    bad = Claim(claim_id="c9", section="summary", subquestion_id="q1", kind="figure",
+                text="El paro llegó al 30 %.", evidence_ids=["E1"])  # fmt: skip
+    draft = Draft(claims=[good, bad])
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.draft: [draft, draft]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert [(c.task, c.attempt) for c in trace.llm_calls] == [
+        (LLMTask.draft, 1),
+        (LLMTask.draft, 2),
+        (LLMTask.semantic_check, 2),
+    ]
+    [kept] = trace.final_draft.claims
+    assert kept.claim_id == good.claim_id and kept.support == SemanticVerdictKind.supported
+    assert answer.status == AnswerStatus.complete and "30 %" not in answer.markdown

@@ -199,6 +199,26 @@ def _draft_with_verification(
         failures = failure_messages(report)
 
     failed = set(report.failed_claim_ids)
+    survivors = [c for c in draft.claims if c.claim_id not in failed]
+    checked = any(r.check == C.CHECK_SEMANTIC_SUPPORT for r in report.results)
+    if settings.pipeline.semantic_check and survivors and not checked:
+        # El último borrador no llegó a la comprobación semántica porque falló en código:
+        # lo que sobrevive a las comprobaciones en código también debe pasarla.
+        try:
+            verdicts, sem_call = request_semantic_check(
+                llm, settings, survivors, evidence_set, attempts
+            )
+        except LLMOutputError as exc:
+            trace.notes.append(f"Comprobación semántica final no válida: {exc}")
+        else:
+            trace.llm_calls.append(sem_call)
+            for claim in survivors:
+                if claim.claim_id in verdicts:
+                    claim.support = verdicts[claim.claim_id].verdict
+            report = build_report(report.results + semantic_results(verdicts))
+            if trace.verifications:
+                trace.verifications[-1] = report
+            failed = set(report.failed_claim_ids)
     rescuable = _semantic_only_failures(report) & failed
     rescued: dict[str, Claim] = {}
     if settings.pipeline.rescue_claims and rescuable:
