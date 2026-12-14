@@ -45,7 +45,7 @@ memoria ingest [--source <id>]           # data/raw → data/interim + data/ware
 memoria repair [--source <id>]           # Repara los «�» del texto ya extraído sin repetir Docling
 memoria index                            # Fragmentos (structured), embeddings, Qdrant y BM25 en data/index/<hash>/
 memoria build                            # ingest + index
-memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
+memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa; --follow <traza>
 memoria warmup                           # Precarga índice, embedder y reranker local
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml

@@ -71,6 +71,12 @@ class Trace(Contract):
     trace_id: str = Field(description="Id de la traza")
     created_at: datetime = Field(description="Fecha y hora (UTC)")
     question: str = Field(description="Pregunta")
+    follows: str | None = Field(
+        default=None, description="Traza de la que es pregunta de seguimiento (--follow)"
+    )
+    resolved_question: str | None = Field(
+        default=None, description="Pregunta con el contexto heredado que se interpretó"
+    )
     settings_hash: str = Field(description="Hash de la configuración")
     index_hash: str = Field(description="Hash del índice")
     plan: QueryPlan | None = Field(default=None, description="Plan de la etapa 1")

@@ -1564,6 +1564,32 @@
       "title": "Question",
       "type": "string"
     },
+    "follows": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Traza de la que es pregunta de seguimiento (--follow)",
+      "title": "Follows"
+    },
+    "resolved_question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Pregunta con el contexto heredado que se interpretó",
+      "title": "Resolved Question"
+    },
     "settings_hash": {
       "description": "Hash de la configuración",
       "title": "Settings Hash",

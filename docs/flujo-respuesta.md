@@ -22,7 +22,8 @@
 - **`heuristic`** (sin LLM): busca en la pregunta, sin tildes y en minúsculas, los sinónimos de los catálogos (primero episodios, luego indicadores y territorios, siempre la coincidencia más larga), años, rangos («entre 2008 y 2015», «desde 2000 hasta 2010»), décadas («años setenta») y episodios («durante la pandemia» → `covid19`).
 - Divide la pregunta en cláusulas por «y + interrogativo» («… y qué opinaban…»). Una cláusula con indicadores es un bloque cuantitativo; sin ellos, cualitativo. Una cláusula elíptica («y cómo se comparó con el de Europa») hereda los indicadores de la anterior.
 - Reglas de tipo, en este orden: `out_of_scope` (años futuros, todo anterior a `year_min`, tema ajeno, peticiones de inventar datos o consejos de inversión) → `aggregate` (cifras de territorios agregados) → `comparative` («diferencias», «comparar», «frente a», «vs», o varios episodios) → `mixed` (cifras y causas/políticas/relación, o bloques de ambos tipos) → `quantitative` → `qualitative`.
-- Subpreguntas: una por episodio comparado y una por bloque cualitativo o cuantitativo. Una pregunta con cifras sin territorio usa `WLD`.
+- Subpreguntas: una por episodio comparado y una por bloque cualitativo o cuantitativo. Una pregunta con cifras sin territorio usa `WLD`; un nombre propio tras «de/en» (con o sin artículo) que no está en los catálogos es un territorio desconocido, no `WLD`.
+- **Seguimiento** (`memoria ask --follow <traza>`): antes de interpretar, lo que la pregunta no dice (indicador o episodio, territorio, periodo) se toma del plan de la traza anterior y se añade entre paréntesis (`pipeline/follow.py`, sin LLM). La traza guarda `follows` y `resolved_question`.
 - **`llm`**: envía `config/prompts/interpret.md`, el catálogo resumido (ids y nombres) y el JSON Schema de `QueryPlan`. Si el JSON no valida, reintenta una vez con el error; si vuelve a fallar, usa `heuristic` y lo anota en `Trace.notes`.
 
 ### Etapa 2 · Validar

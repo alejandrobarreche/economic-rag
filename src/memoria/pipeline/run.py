@@ -39,6 +39,7 @@ from memoria.pipeline.draft import (
     request_rewrite,
     request_semantic_check,
 )
+from memoria.pipeline.follow import resolve_follow_up
 from memoria.pipeline.gate import apply_gate
 from memoria.pipeline.interpret import HeuristicInterpreter, get_interpreter
 from memoria.pipeline.retrieve import retrieve
@@ -248,8 +249,13 @@ def answer_question(
     evidence_only: bool = False,
     llm: LLMClient | None = None,
     catalog: Catalog | None = None,
+    follow: Trace | None = None,
 ) -> tuple[Answer, Trace]:
-    """Responde una pregunta con las 7 etapas y devuelve la respuesta y su traza."""
+    """Responde una pregunta con las 7 etapas y devuelve la respuesta y su traza.
+
+    Con ``follow`` (traza anterior), lo que la pregunta no dice se hereda de su plan
+    (:func:`memoria.pipeline.follow.resolve_follow_up`).
+    """
     if llm is None and not evidence_only:
         llm = get_llm(settings)
         if llm is None:
@@ -265,6 +271,17 @@ def answer_question(
         settings_hash=settings_hash(settings),
         index_hash=index_hash(settings),
     )
+    interpreted = question
+    if follow is not None:
+        previous = follow.validated_plan.plan if follow.validated_plan else follow.plan
+        trace.follows = follow.trace_id
+        if previous is not None:
+            interpreted = resolve_follow_up(question, previous, catalog)
+            trace.resolved_question = interpreted
+            if interpreted != question:
+                trace.notes.append(
+                    f"Seguimiento de {follow.trace_id}: se interpreta «{interpreted}»."
+                )
 
     def finish(answer: Answer) -> tuple[Answer, Trace]:
         replayed = [c for c in [*trace.llm_calls, *trace.rerank_calls] if c.origin == "replay"]
@@ -284,7 +301,7 @@ def answer_question(
             interpreter = HeuristicInterpreter(settings)
         else:
             interpreter = get_interpreter(settings, llm)
-        trace.plan = interpreter.interpret(question, catalog)
+        trace.plan = interpreter.interpret(interpreted, catalog)
         trace.llm_calls += interpreter.calls
         trace.notes += interpreter.notes
 

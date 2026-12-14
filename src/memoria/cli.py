@@ -225,6 +225,9 @@ def ask(
     question: str = typer.Argument(..., help="Pregunta en español"),
     evidence_only: bool = typer.Option(False, "--evidence-only", help="Solo evidencias, sin LLM"),
     as_json: bool = typer.Option(False, "--json", help="Imprime el Answer completo en JSON"),
+    follow: str | None = typer.Option(
+        None, "--follow", help="Id de una traza anterior: hereda lo que la pregunta no dice"
+    ),
     overrides: list[str] | None = SetOption,
 ) -> None:
     """Responde una pregunta mostrando las evidencias."""
@@ -233,11 +236,18 @@ def ask(
     from memoria.indexing.run import IndexNotFoundError
     from memoria.llm.base import LLMError
     from memoria.pipeline.rerank import RerankerError
-    from memoria.pipeline.run import answer_question, trace_path
+    from memoria.pipeline.run import TraceNotFoundError, answer_question, load_trace, trace_path
 
     settings = _settings(overrides)
     try:
-        answer, trace = answer_question(question, settings, evidence_only=evidence_only)
+        previous = load_trace(settings, follow) if follow else None
+    except TraceNotFoundError as exc:
+        _fail(str(exc))
+        return
+    try:
+        answer, trace = answer_question(
+            question, settings, evidence_only=evidence_only, follow=previous
+        )
     except (
         LLMError,
         RerankerError,
@@ -250,6 +260,8 @@ def ask(
     if as_json:
         typer.echo(answer.model_dump_json(indent=2))
         return
+    if trace.resolved_question and trace.resolved_question != question:
+        console.print(f"[dim]Seguimiento de {trace.follows}: «{trace.resolved_question}»[/]")
     style = STATUS_STYLE.get(answer.status.value, "white")
     console.print(f"[bold {style}]Estado: {answer.status.value}[/]")
     if answer.replayed:
