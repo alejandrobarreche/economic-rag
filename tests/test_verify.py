@@ -142,3 +142,10 @@ def test_semantic_results() -> None:
         ("c1", True, C.CHECK_SEMANTIC_SUPPORT),
         ("c2", False, C.CHECK_SEMANTIC_SUPPORT),
     ]
+
+
+def test_years_in_subquestion_period_are_allowed() -> None:
+    c = claim("La serie no tiene datos de 2008.", ["E2"])
+    checks = {r.check: r.passed for r in check_claim(c, EVIDENCE, [(2007, 2020)])}
+    assert checks[C.CHECK_YEARS_IN_EVIDENCE_RANGE]
+    assert not result(c, C.CHECK_YEARS_IN_EVIDENCE_RANGE)

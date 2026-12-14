@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 
 from memoria import constants as C
 from memoria.contracts import (
@@ -39,8 +40,14 @@ def _plain_text(claim: Claim) -> str:
     return CITATION_IN_TEXT_RE.sub(" ", MARKER_RE.sub(" ", claim.text))
 
 
-def check_claim(claim: Claim, evidence_set: EvidenceSet) -> list[CheckResult]:
-    """Comprobaciones de una afirmación."""
+def check_claim(
+    claim: Claim, evidence_set: EvidenceSet, extra_periods: Sequence[tuple[int, int]] = ()
+) -> list[CheckResult]:
+    """Comprobaciones de una afirmación.
+
+    ``extra_periods``: periodos admitidos además de los de las evidencias citadas (el de la
+    subpregunta), para poder decir, por ejemplo, qué años no cubre una fuente.
+    """
     results: list[CheckResult] = []
 
     def add(check: str, passed: bool, detail: str = "") -> None:
@@ -90,7 +97,7 @@ def check_claim(claim: Claim, evidence_set: EvidenceSet) -> list[CheckResult]:
         f"cifras sin marcador ni texto citado: {', '.join(literal_bad)}" if literal_bad else "",
     )
 
-    periods = [ev.period for ev in cited if ev.period]
+    periods = [ev.period for ev in cited if ev.period] + list(extra_periods)
     years_bad = []
     for number in numbers:
         if not YEAR_RE.match(number):
@@ -125,7 +132,9 @@ def verify_draft(
     results: list[CheckResult] = []
     disclosed = set(draft.conflicts_disclosed)
     for claim in draft.claims:
-        results += check_claim(claim, evidence_set)
+        sq = next((s for s in vplan.plan.subquestions if s.id == claim.subquestion_id), None)
+        periods = [sq.period] if sq is not None and sq.period else []
+        results += check_claim(claim, evidence_set, periods)
         undisclosed = [
             eid
             for eid in claim.evidence_ids
