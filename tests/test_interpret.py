@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from memoria.config import get_settings, load_catalog
-from memoria.contracts import LLMTask, PlanIssueKind, QuestionType
+from memoria.contracts import Catalog, LLMTask, PlanIssueKind, QuestionType
 from memoria.llm.base import LLMOutputError
 from memoria.llm.fake import FakeLLM
 from memoria.pipeline.interpret import HeuristicInterpreter, LLMInterpreter, extract_periods
@@ -215,3 +215,50 @@ def test_unknown_proper_noun_territory_is_not_the_world() -> None:
         "¿Cuál fue la inflación de los Estados Unidos en 1980?", CATALOG
     )
     assert usa.subquestions[0].territories == ["USA"]
+
+
+@pytest.mark.parametrize(
+    ("question", "place"),
+    [
+        # Nombrados dentro de sinónimos de episodios («desarrollo de corea del sur»).
+        (
+            "¿En qué porcentaje varió el PIB real de Corea del Sur entre 1997 y 1998 durante "
+            "la crisis financiera asiática?",
+            "Corea del Sur",
+        ),
+        # Sin «de/en» delante del nombre.
+        (
+            "¿Qué volumen de exportaciones de mercancías registró Chile en 1975 frente a 1985?",
+            "Chile",
+        ),
+        (
+            "¿Cuánto cayeron las exportaciones y el PIB per cápita de Nigeria entre 1985 y 1987?",
+            "Nigeria",
+        ),
+        (
+            "¿Cuál fue la tasa de desempleo de la República Democrática del Congo en 1962?",
+            "República Democrática del Congo",
+        ),
+    ],
+)
+def test_country_outside_catalog_is_not_the_world(question: str, place: str) -> None:
+    """Un país del nomenclátor sin datos nunca se sustituye por «Mundo» (X042, X044, X062)."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    assert data and all(sq.territories == [place] for sq in data)
+    validated = validate_plan(plan, CATALOG, SETTINGS)
+    assert not validated.answerable
+    assert validated.issues[0].detail == f"{place} no está entre los territorios disponibles."
+
+
+def test_country_inside_a_name_is_not_a_territory() -> None:
+    """«guerra de Corea» nombra un episodio, no pide datos de Corea."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cómo evolucionó el PIB de Estados Unidos durante la guerra de Corea?", CATALOG
+    )
+    assert plan.subquestions[-1].territories == ["USA"]
+
+
+def test_places_cannot_repeat_catalog_territories() -> None:
+    with pytest.raises(ValueError, match="ya es un territorio"):
+        Catalog.model_validate({**CATALOG.model_dump(), "places": ["España"]})

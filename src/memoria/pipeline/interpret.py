@@ -58,6 +58,10 @@ ECONOMIC_STEMS = (
 )  # fmt: skip
 # Frases que contienen sinónimos de territorios pero no son territorios.
 PHRASE_STOPLIST = ("guerra mundial", "mundial de futbol", "copa del mundo", "banco mundial")
+# Palabras tras las que un nombre de país es parte de otro nombre, no el territorio pedido.
+PLACE_CONTEXT_RE = (
+    r"\b(?:guerras?|ronda|acuerdos?|tratado|conferencia|cumbre)\s+(?:de\s+(?:la\s+)?|del\s+)?"
+)
 SUBNATIONAL_RE = re.compile(
     r"\b(provincia|municipio|ciudad|comunidad autonoma|localidad|pueblo|condado) de\b"
 )
@@ -194,7 +198,37 @@ def unknown_places(question: str, catalog: Catalog) -> list[str]:
             continue
         if name not in names:
             names.append(name)
-    return names
+    for place in gazetteer_places(question, catalog):
+        if place not in names:
+            names.append(place)
+    return _drop_fragments(names)
+
+
+def gazetteer_places(question: str, catalog: Catalog) -> list[str]:
+    """Países de ``config/places.yaml`` nombrados en la pregunta.
+
+    Antes se borran los nombres de hechos, episodios, indicadores y territorios del
+    catálogo: «guerra de Corea» como episodio no cuenta como el país Corea.
+    """
+    text = _strip_phrases(normalize_text(question))
+    for kind in ("events", "episodes", "indicators", "territories"):
+        _, text = match_terms(text, catalog.match_terms(kind))
+    terms = catalog.place_terms()
+    if terms:  # «guerra de Corea», «Ronda Uruguay»: el nombre no es el territorio pedido
+        names = "|".join(re.escape(t) for t in sorted(terms, key=len, reverse=True))
+        text = re.sub(rf"{PLACE_CONTEXT_RE}(?:{names})(?!\w)", lambda m: " " * len(m[0]), text)
+    found, _ = match_terms(text, terms)
+    return found
+
+
+def _drop_fragments(names: list[str]) -> list[str]:
+    """Quita los nombres contenidos en otro más largo («Corea» si está «Corea del Sur»)."""
+    norms = [re.sub(r"^(?:el|la|los|las)\s+", "", normalize_text(n)) for n in names]
+    return [
+        name
+        for name, norm in zip(names, norms, strict=True)
+        if not any(norm != other and _word_in(norm, other) for other in norms)
+    ]
 
 
 class Interpreter(ABC):

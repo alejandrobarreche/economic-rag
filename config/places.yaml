@@ -1,0 +1,151 @@
+# Nomenclátor de países y Estados históricos SIN datos en el catálogo de territorios.
+# El intérprete los detecta por nombre en las preguntas de datos: si la pregunta nombra
+# uno, ese territorio no está disponible y nunca se sustituye por el agregado «Mundo».
+# No repitas aquí nombres ni sinónimos de config/territories.yaml (lo comprueba Catalog).
+# Si un país pasa a tener datos, quítalo de aquí y añádelo a territories.yaml.
+places:
+  # Europa
+  - Austria
+  - Bélgica
+  - Bulgaria
+  - Chequia
+  - República Checa
+  - Chipre
+  - Croacia
+  - Dinamarca
+  - Eslovaquia
+  - Eslovenia
+  - Estonia
+  - Finlandia
+  - Holanda
+  - Países Bajos
+  - Hungría
+  - Islandia
+  - Letonia
+  - Lituania
+  - Luxemburgo
+  - Malta
+  - Noruega
+  - Polonia
+  - Rumanía
+  - Rusia
+  - Serbia
+  - Suecia
+  - Suiza
+  - Turquía
+  - Ucrania
+  - Albania
+  - Bielorrusia
+  - Bosnia
+  - Moldavia
+  # Estados históricos
+  - Unión Soviética
+  - URSS
+  - Yugoslavia
+  - Checoslovaquia
+  - Imperio otomano
+  - Imperio austrohúngaro
+  - Austria-Hungría
+  - Prusia
+  - Zaire
+  - Ceilán
+  - Persia
+  - Siam
+  # América
+  - Canadá
+  - Chile
+  - Perú
+  - Colombia
+  - Venezuela
+  - Ecuador
+  - Bolivia
+  - Paraguay
+  - Uruguay
+  - Cuba
+  - Haití
+  - República Dominicana
+  - Puerto Rico
+  - Jamaica
+  - Guatemala
+  - Honduras
+  - El Salvador
+  - Nicaragua
+  - Costa Rica
+  - Panamá
+  # Asia y Oriente Próximo
+  - Corea del Sur
+  - Corea del Norte
+  - Corea
+  - Taiwán
+  - Hong Kong
+  - Singapur
+  - Indonesia
+  - Malasia
+  - Tailandia
+  - Filipinas
+  - Vietnam
+  - Pakistán
+  - Bangladés
+  - Bangladesh
+  - Sri Lanka
+  - Birmania
+  - Myanmar
+  - Camboya
+  - Laos
+  - Nepal
+  - Mongolia
+  - Kazajistán
+  - Uzbekistán
+  - Afganistán
+  - Arabia Saudí
+  - Arabia Saudita
+  - Kuwait
+  - Catar
+  - Qatar
+  - Emiratos Árabes Unidos
+  - Irán
+  - Irak
+  - Israel
+  - Siria
+  - Líbano
+  - Jordania
+  - Yemen
+  - Omán
+  # África
+  - Sudáfrica
+  - Nigeria
+  - Egipto
+  - Marruecos
+  - Argelia
+  - Túnez
+  - Libia
+  - Etiopía
+  - Kenia
+  - Ghana
+  - Zimbabue
+  - Zimbabwe
+  - Zambia
+  - Botsuana
+  - Angola
+  - Mozambique
+  - Tanzania
+  - Uganda
+  - Senegal
+  - Costa de Marfil
+  - Camerún
+  - República Democrática del Congo
+  - República del Congo
+  - Congo
+  - Ruanda
+  - Sudán
+  - Somalia
+  - Madagascar
+  - Namibia
+  - Malí
+  - Níger
+  - Chad
+  - Burkina Faso
+  - Guinea
+  # Oceanía
+  - Australia
+  - Nueva Zelanda

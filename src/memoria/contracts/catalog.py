@@ -160,6 +160,23 @@ class Catalog(Contract):
     indicators: list[IndicatorDef] = Field(description="Indicadores")
     territories: list[TerritoryDef] = Field(description="Territorios")
     episodes: list[EpisodeDef] = Field(description="Episodios")
+    places: list[str] = Field(
+        default_factory=list,
+        description="Países y Estados históricos sin datos (config/places.yaml): si una "
+        "pregunta de datos nombra uno, el territorio no está disponible",
+    )
+
+    @model_validator(mode="after")
+    def _check_places(self) -> Catalog:
+        territory_terms = self.synonym_index("territories")
+        for place in self.places:
+            if normalize_text(place) in territory_terms:
+                raise ValueError(f"places: «{place}» ya es un territorio del catálogo")
+        return self
+
+    def place_terms(self) -> dict[str, str]:
+        """Nombre normalizado → nombre tal como se muestra, de ``places``."""
+        return {normalize_text(p): p for p in self.places}
 
     @model_validator(mode="after")
     def _check_unique(self) -> Catalog:

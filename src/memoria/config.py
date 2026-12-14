@@ -438,7 +438,9 @@ CATALOG_FILES = {
     "indicators": "indicators.yaml",
     "territories": "territories.yaml",
     "episodes": "episodes.yaml",
+    "places": "places.yaml",
 }
+OPTIONAL_CATALOGS = {"places"}
 
 
 def _config_path(root: Path | str | None, filename: str) -> Path:
@@ -449,7 +451,10 @@ def load_catalog(root: Path | str | None = None) -> Catalog:
     """Carga los catálogos de indicadores, territorios y episodios."""
     data: dict[str, Any] = {}
     for key, filename in CATALOG_FILES.items():
-        content = read_yaml(_config_path(root, filename)) or {}
+        path = _config_path(root, filename)
+        if key in OPTIONAL_CATALOGS and not path.is_file():
+            continue
+        content = read_yaml(path) or {}
         data[key] = content.get(key, [])
     return Catalog.model_validate(data)
 
@@ -569,10 +574,23 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
     parts: dict[str, list[Any]] = {}
     for key, filename in CATALOG_FILES.items():
         file = f"config/{filename}"
+        path = project_root / "config" / filename
+        if key in OPTIONAL_CATALOGS and not path.is_file():
+            parts[key] = []
+            continue
         try:
-            content = read_yaml(project_root / "config" / filename) or {}
+            content = read_yaml(path) or {}
         except (ConfigError, yaml.YAMLError) as exc:
             problems.append(ConfigProblem(file, "(archivo)", str(exc)))
+            continue
+        if key == "places":
+            items = content.get(key) or []
+            parts[key] = [p for p in items if isinstance(p, str)]
+            problems += [
+                ConfigProblem(file, f"places[{i}]", "debe ser un nombre (texto)")
+                for i, p in enumerate(items)
+                if not isinstance(p, str)
+            ]
             continue
         model = {"indicators": IndicatorDef, "territories": TerritoryDef, "episodes": EpisodeDef}
         valid = []

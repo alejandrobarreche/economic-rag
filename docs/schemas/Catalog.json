@@ -423,6 +423,14 @@
       },
       "title": "Episodes",
       "type": "array"
+    },
+    "places": {
+      "description": "Países y Estados históricos sin datos (config/places.yaml): si una pregunta de datos nombra uno, el territorio no está disponible",
+      "items": {
+        "type": "string"
+      },
+      "title": "Places",
+      "type": "array"
     }
   },
   "required": [
