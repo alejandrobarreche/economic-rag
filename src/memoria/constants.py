@@ -15,6 +15,7 @@ CHECK_PRICE_BASIS_CONSISTENT = "price_basis_consistent"
 CHECK_SUBQUESTIONS_COVERED = "subquestions_covered"
 CHECK_CONFLICTS_DISCLOSED = "conflicts_disclosed"
 CHECK_SEMANTIC_SUPPORT = "semantic_support"
+CHECK_NO_REPEATED_DATA = "no_repeated_data"
 
 ALL_CHECKS = (
     CHECK_CITATIONS_EXIST,
@@ -25,6 +26,7 @@ ALL_CHECKS = (
     CHECK_PRICE_BASIS_CONSISTENT,
     CHECK_SUBQUESTIONS_COVERED,
     CHECK_CONFLICTS_DISCLOSED,
+    CHECK_NO_REPEATED_DATA,
 )
 
 # Estadísticas admitidas en los marcadores {{E<n>:<territorio>:<estadística>}}.

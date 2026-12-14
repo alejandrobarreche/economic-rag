@@ -157,3 +157,30 @@ def test_neighbor_context_counts_as_cited_text() -> None:
     c = claim("El oro quedó a 35 dólares la onza.", ["E1"])
     assert all(r.passed for r in check_claim(c, evidence))
     assert not result(c, C.CHECK_NO_LITERAL_NUMBERS)  # sin el contexto, la cifra no está
+
+
+def test_claim_that_only_repeats_markers_fails() -> None:
+    def c(cid: str, text: str, section: str = "summary") -> Claim:
+        return Claim(claim_id=cid, section=section, subquestion_id="q2", text=text,
+                     evidence_ids=["E2"], kind="figure")  # fmt: skip
+
+    draft = Draft(
+        claims=[
+            c("c1", "El PIB pasó de {{E2:ESP:start}} a {{E2:ESP:end}}."),
+            c("c2", "Bajó hasta {{E2:ESP:end}}, desde {{E2:ESP:start}}."),
+            c("c3", "Cayó {{E2:ESP:change_pct}} desde {{E2:ESP:start}}."),
+            c("c4", "El final fue {{E2:ESP:end}}.", section="data"),
+            c("c5", "Fue un año difícil."),
+        ]
+    )
+    plan = ValidatedPlan(
+        plan=QueryPlan(question="?", type="quantitative", template="quantitative",
+                       subquestions=[SubQuestion(id="q2", text="?", type="quantitative")])
+    )  # fmt: skip
+    report = verify_draft(draft, plan, EVIDENCE)
+    repeated = {r.claim_id: r for r in report.results if r.check == C.CHECK_NO_REPEATED_DATA}
+    assert not repeated["c2"].passed and repeated["c2"].detail == "repite datos de c1"
+    assert repeated["c1"].passed and repeated["c3"].passed  # c3 añade change_pct
+    assert repeated["c4"].passed  # otra sección
+    assert repeated["c5"].passed  # sin marcadores
+    assert report.failed_claim_ids == ["c2"]

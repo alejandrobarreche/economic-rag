@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from memoria.config import Settings
-from memoria.constants import ABSTENTION_MESSAGE
+from memoria.constants import ABSTENTION_MESSAGE, ALL_CHECKS
 
 LLM_INTERPRETER_ATTEMPTS = 2  # LLMInterpreter reintenta una vez antes de volver a las reglas
 
@@ -99,7 +99,7 @@ def flow_mermaid(settings: Settings) -> str:
         "",
         '    subgraph E56["5 y 6 · Redactar y verificar"]',
         '        D["5 · LLM · draft<br/>afirmaciones con marcadores y citas"]',
-        '        VC["6a · Verificar en código<br/>8 comprobaciones"]',
+        f'        VC["6a · Verificar en código<br/>{len(ALL_CHECKS)} comprobaciones"]',
         '        VS["6b · LLM · semantic_check<br/>¿la evidencia respalda cada afirmación?'
         + off(semantic, "pipeline.semantic_check", "false")
         + '"]',

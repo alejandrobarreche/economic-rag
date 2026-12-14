@@ -150,6 +150,7 @@ def verify_draft(
                 else "",
             )
         )
+    results += repeated_data_results(draft)
     for sq in vplan.plan.subquestions:
         has_claim = any(c.subquestion_id == sq.id for c in draft.claims)
         has_unknown = any(u.split(":", 1)[0].strip() == sq.id for u in draft.unknowns)
@@ -161,6 +162,33 @@ def verify_draft(
             )
         )
     return build_report(results)
+
+
+def _marker_keys(text: str) -> set[tuple[str, str, str]]:
+    return {m.groups() for m in MARKER_RE.finditer(text)}
+
+
+def repeated_data_results(draft: Draft) -> list[CheckResult]:
+    """Una afirmación cuyos marcadores ya han salido todos en frases anteriores de su
+    sección solo repite datos (por ejemplo, el inicio y el final dichos dos veces)."""
+    results = []
+    seen: dict[str, list[tuple[str, set]]] = {}
+    for claim in draft.claims:
+        markers = _marker_keys(claim.text)
+        earlier = seen.setdefault(claim.section, [])
+        used = set().union(*(m for _, m in earlier)) if earlier else set()
+        repeated = bool(markers) and markers <= used
+        sources = [cid for cid, m in earlier if m & markers]
+        results.append(
+            CheckResult(
+                check=C.CHECK_NO_REPEATED_DATA,
+                claim_id=claim.claim_id,
+                passed=not repeated,
+                detail=f"repite datos de {', '.join(sources)}" if repeated else "",
+            )
+        )
+        earlier.append((claim.claim_id, markers))
+    return results
 
 
 def build_report(results: list[CheckResult]) -> VerificationReport:
