@@ -362,3 +362,40 @@ def test_growth_without_territory_is_not_data() -> None:
         "¿Qué factores explican el crecimiento del milagro económico japonés?", CATALOG
     )
     assert plan.type in (Q.qualitative, Q.mixed)
+
+
+@pytest.mark.parametrize(
+    ("question", "qtype"),
+    [
+        # Comparar dos años o dos países con datos es cuantitativa (X044, X043).
+        ("¿Qué volumen de exportaciones registró Chile en 1975 frente a 1985?", Q.quantitative),
+        ("Compara la relación deuda pública sobre PIB de Grecia y de Irlanda en el año 2012.",
+         Q.quantitative),
+        # El mundo no es un agregado que haya que definir (X036).
+        ("¿Cómo cambió el peso del comercio exterior en la economía mundial entre 1970 y 2019?",
+         Q.quantitative),
+        # «deflación» pide la serie de inflación (X069).
+        ("¿Por qué la pandemia de COVID-19 provocó deflación en la zona euro en 2022?", Q.mixed),
+        # Un episodio con el indicador en su nombre no se traga la petición de datos (V3_16).
+        ("¿Cuál fue la deuda pública de Italia en 2015?", Q.quantitative),
+        # El indicador objeto de una política, sin territorio ni fechas, no pide datos (V3_18).
+        ("¿Qué hizo Paul Volcker al frente de la Reserva Federal para frenar la inflación?",
+         Q.qualitative),
+        # Anacronismos y acuerdos que no deben salir como ajenos a la economía (V3_01, V3_09).
+        ("¿Qué opinaba Adam Smith sobre la Reserva Federal?", Q.qualitative),
+        ("¿Qué fue el Acuerdo Plaza de 1985 y qué efecto tuvo sobre el yen?", Q.qualitative),
+        # Dos episodios siguen siendo comparativa.
+        ("¿Qué diferencias existen entre las crisis de 1929 y 2008?", Q.comparative),
+    ],
+)  # fmt: skip
+def test_question_types_e3(question: str, qtype: Q) -> None:
+    assert HeuristicInterpreter(SETTINGS).interpret(question, CATALOG).type == qtype
+
+
+def test_x043_asks_only_for_debt() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "Compara la relación deuda pública sobre PIB de Grecia y de Irlanda en el año 2012.",
+        CATALOG,
+    )
+    [sq] = plan.subquestions
+    assert sq.indicators == ["public_debt_gdp"] and sq.territories == ["GRC", "IRL"]

@@ -63,7 +63,7 @@ indicators:
     base_year: null
     aggregation: source_only
     weight_indicator: null
-    synonyms_es: [inflacion, tasa de inflacion, ipc, indice de precios al consumo, subida de precios]
+    synonyms_es: [inflacion, tasa de inflacion, ipc, indice de precios al consumo, subida de precios, deflacion]
     synonyms_en: [inflation, consumer price inflation, cpi inflation, inflation rate]
 
   - id: cpi_index
@@ -102,7 +102,7 @@ indicators:
     base_year: null
     aggregation: weighted_mean
     weight_indicator: gdp_nominal
-    synonyms_es: [deuda publica, deuda publica sobre el pib, deuda publica en porcentaje del pib, endeudamiento publico, deuda del estado]
+    synonyms_es: [deuda publica, deuda publica sobre el pib, deuda publica sobre pib, relacion deuda publica sobre pib, deuda publica en porcentaje del pib, deuda sobre el pib, deuda sobre pib, ratio de deuda, endeudamiento publico, deuda del estado]
     synonyms_en: [public debt, government debt, debt-to-gdp ratio, sovereign debt]
 
   - id: exports_gs

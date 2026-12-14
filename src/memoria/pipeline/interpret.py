@@ -23,6 +23,7 @@ from memoria.contracts import (
     QueryPlan,
     QuestionType,
     SubQuestion,
+    TerritoryType,
     normalize_text,
 )
 from memoria.llm.base import LLMClient, LLMOutputError, schema_text, with_prompts
@@ -56,6 +57,9 @@ ECONOMIC_STEMS = (
     "oro", "petrole", "recesion", "depresion", "crecimiento", "industria", "capital",
     "impuesto", "arancel", "divisa", "interes", "keynes", "reforma", "sindicat", "austeridad",
     "rescate", "pib", "renta", "produccion", "exporta", "importa", "globaliz", "euro",
+    "reserva federal", "bolsa", "bursatil", "crac", "bitcoin", "cripto", "yen", "libra",
+    "peseta", "marco aleman", "yuan", "tipo de cambio", "economista", "friedman", "hayek",
+    "adam smith", "volcker", "bernanke", "draghi",
 )  # fmt: skip
 # Frases que contienen sinónimos de territorios pero no son territorios.
 PHRASE_STOPLIST = ("guerra mundial", "mundial de futbol", "copa del mundo", "banco mundial")
@@ -91,6 +95,20 @@ EVOLUTION_TERMS = (
     "evoluciono", "evolucion", "afecto", "afectaron", "impacto", "efecto", "efectos",
     "consecuencias", "como cambio", "recuperacion", "durante",
 )  # fmt: skip
+# «frenar la inflación», «combatir el desempleo»: el indicador es el objeto de una política,
+# no una petición de datos (V3_18). Se borra antes de buscar indicadores.
+POLICY_OBJECT_RE = re.compile(
+    r"\b(?:frenar|combatir|combatio|combatieron|controlar|contener|reducir|bajar|atajar|domar|"
+    r"luchar contra|lucho contra)\s+(?:la|el|los|las)\s+\w+"
+)
+# «en 1975 frente a 1985»: comparar dos años de una serie no es una pregunta comparativa.
+YEAR_COMPARISON_RE = re.compile(
+    rf"\b{YEAR}\s+(?:frente a(?:l)?|vs|versus|comparado con)\s+(?:el\s+)?(?:ano\s+)?{YEAR}\b"
+)
+# «¿Cuál fue la deuda pública de Italia…?»: pide un dato aunque un episodio lo nombre.
+DATA_REQUEST_RE = re.compile(
+    r"\b(?:cual(?:es)? (?:fue|fueron|era|eran|es)|cuant[oa]s?|que (?:valor|nivel|porcentaje))\b"
+)
 # «crecimiento» a secas junto a un territorio: crecimiento del PIB real.
 GROWTH_RE = re.compile(r"\bcrecimiento\b")
 GROWTH_INDICATOR = "gdp_real_growth"
@@ -192,8 +210,12 @@ def analyze(norm: str, catalog: Catalog) -> Features:
     text = _strip_phrases(norm)
     ranges, years = extract_periods(text)
     events, text = match_terms(text, catalog.match_terms("events"))
+    before_episodes = text
     episodes, text = match_terms(text, catalog.match_terms("episodes"))
     indicators, text = match_terms(text, catalog.match_terms("indicators"))
+    if not indicators and DATA_REQUEST_RE.search(norm):
+        # El nombre del episodio («deuda pública de Italia») contenía el indicador (V3_16).
+        indicators, text = match_terms(before_episodes, catalog.match_terms("indicators"))
     territories, rest = match_terms(text, catalog.match_terms("territories"))
     if not indicators and territories and GROWTH_RE.search(rest):
         # «el crecimiento de EE. UU.»: con un territorio, «crecimiento» pide la serie (X049).
@@ -204,6 +226,15 @@ def analyze(norm: str, catalog: Catalog) -> Features:
         territories += [t for t in event.territories if t not in territories]
         if not ranges and not years:
             ranges.append(event.period)
+    if indicators and not territories and not ranges and not years:
+        # «¿Qué hizo Volcker para frenar la inflación?»: sin territorio ni fechas, el
+        # indicador que es objeto de una política no pide la serie (V3_18).
+        objects = " ".join(m[0] for m in POLICY_OBJECT_RE.finditer(norm))
+        indicators = [
+            i
+            for i in indicators
+            if i not in match_terms(objects, catalog.match_terms("indicators"))[0]
+        ]
     return Features(episodes, indicators, territories, ranges, years)
 
 
@@ -289,7 +320,9 @@ class HeuristicInterpreter(Interpreter):
         detect_unknown = bool(feats.indicators) or bool(SUBNATIONAL_RE.search(norm))
         reason = self._out_of_scope_reason(norm, feats)
 
-        comparative = _contains(norm, COMPARATIVE_TERMS)
+        comparative = _contains(norm, COMPARATIVE_TERMS) and not (
+            YEAR_COMPARISON_RE.search(norm) and len(feats.territories) <= 1
+        )
         compared_episodes = self._compared_episodes(feats, catalog) if comparative else []
         blocks = self._blocks(question, catalog, detect_unknown)
         subquestions = self._subquestions(question, norm, feats, blocks, compared_episodes, catalog)
@@ -413,7 +446,8 @@ class HeuristicInterpreter(Interpreter):
         compared_episodes: list[str],
         catalog: Catalog,
     ) -> list[SubQuestion]:
-        causal = _contains(norm, CAUSAL_TERMS)
+        # Sin los nombres de indicadores: «relación deuda pública sobre PIB» no es causal.
+        causal = _contains(match_terms(norm, catalog.match_terms("indicators"))[1], CAUSAL_TERMS)
         specs: list[tuple[str, str, _Block]] = []  # (kind, text, block)
         if len(blocks) == 1:
             block = blocks[0]
@@ -450,8 +484,11 @@ class HeuristicInterpreter(Interpreter):
                 default = [] if known or block.unknown else ["WLD"]
                 territories = known + block.unknown + default
                 indicators = block.indicators
+                # El mundo lo publican las fuentes tal cual: no hay que definir el agregado.
                 aggregate = any(
-                    (t := catalog.territory(code)) is not None and t.is_aggregate
+                    (t := catalog.territory(code)) is not None
+                    and t.is_aggregate
+                    and t.type != TerritoryType.world
                     for code in bf.territories or feats.territories
                 )
                 qtype = QuestionType.aggregate if aggregate else QuestionType.quantitative
@@ -481,9 +518,13 @@ class HeuristicInterpreter(Interpreter):
     ) -> QuestionType:
         data = [sq for sq in subquestions if sq.indicators]
         text = [sq for sq in subquestions if not sq.indicators]
+        if data and text and not comparative:
+            return QuestionType.mixed  # explicación y datos, aunque sean de un agregado (X069)
         if any(sq.type == QuestionType.aggregate for sq in data):
             return QuestionType.aggregate
-        if comparative or (len(text) >= 2 and len(blocks) == 1 and not data):
+        if (comparative and text) or (len(text) >= 2 and len(blocks) == 1 and not data):
+            # Comparar solo series (dos países, dos años) es cuantitativa: la plantilla
+            # comparativa es de episodios (origen, transmisión, políticas) (X043, X044).
             return QuestionType.comparative
         if data and text:
             return QuestionType.mixed
