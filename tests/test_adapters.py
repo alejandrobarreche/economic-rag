@@ -62,7 +62,8 @@ def test_html_to_markdown_prefers_main() -> None:
 def test_text_adapter_latin1(tmp_path: Path, catalog: Catalog) -> None:
     (tmp_path / "a.txt").write_bytes("Política económica\r\n\r\n\r\n\r\nfin".encode("latin-1"))
     source = SourceRecord(
-        id="t", title="T", publisher="P", kind="document", format="txt", origin="manual",
+        id="t", title="T", publisher="P",
+        category="other", kind="document", format="txt", origin="manual",
         status="candidate",
     )  # fmt: skip
     doc = TextAdapter(catalog).run(source, tmp_path).documents[0]
@@ -118,7 +119,8 @@ def test_pdf_adapter_with_docling(tmp_path: Path, catalog: Catalog) -> None:
     from memoria.ingest.adapters.pdf import PdfAdapter
 
     source = SourceRecord(
-        id="p", title="P", publisher="P", kind="document", format="pdf", origin="manual",
+        id="p", title="P", publisher="P",
+        category="other", kind="document", format="pdf", origin="manual",
         status="candidate",
     )  # fmt: skip
     with pytest.raises(AdapterError, match="no hay archivos"):
@@ -151,6 +153,7 @@ def _download_project(fresh_project: Path, url: str = "https://example.org/data/
   - id: fx_download
     title: Descarga sintética
     publisher: Tests
+    category: other
     kind: document
     format: txt
     origin: download
@@ -210,6 +213,7 @@ def test_fetch_several_downloads(fresh_project: Path, monkeypatch) -> None:
   - id: fx_multi
     title: Varias descargas
     publisher: Tests
+    category: other
     kind: document
     format: html
     origin: download
@@ -284,7 +288,8 @@ def test_fetch_retries_on_rate_limit(fresh_project: Path, monkeypatch) -> None:
 
 def test_download_contract_rules() -> None:
     base = dict(
-        id="s", title="S", publisher="P", kind="document", format="html", origin="download",
+        id="s", title="S", publisher="P",
+        category="other", kind="document", format="html", origin="download",
         status="candidate",
     )  # fmt: skip
     with pytest.raises(ValueError, match="url o downloads"):
@@ -298,7 +303,8 @@ def test_download_contract_rules() -> None:
 
 def _tabular_source(fmt: str, mapping: dict) -> SourceRecord:
     return SourceRecord(
-        id="t", title="T", publisher="P", kind="dataset", format=fmt, origin="manual",
+        id="t", title="T", publisher="P",
+        category="other", kind="dataset", format=fmt, origin="manual",
         status="active", downloaded_at=date(2026, 11, 29), tabular_mapping=mapping,
     )  # fmt: skip
 
@@ -416,7 +422,8 @@ def test_downloaded_html_takes_metadata_from_sources(tmp_path: Path, catalog: Ca
     (tmp_path / "a.html").write_text("<h1>Oil Shock</h1><p>Texto.</p>", encoding="utf-8")
     (tmp_path / "b.html").write_text("<h1>Otro</h1><p>Texto.</p>", encoding="utf-8")
     source = SourceRecord(
-        id="essays", title="Ensayos", publisher="P", kind="document", format="html",
+        id="essays", title="Ensayos", publisher="P",
+        category="other", kind="document", format="html",
         origin="download", url="https://e.org/", status="candidate",
         coverage={"period": [1900, 2020], "episodes": ["great_depression"]},
         downloads=[

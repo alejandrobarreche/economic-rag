@@ -7,6 +7,7 @@ evidencia de datos se pueda reproducir.
 from __future__ import annotations
 
 import json
+from datetime import date
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -247,6 +248,12 @@ def detect_conflicts(rows: list[DataRow], rel_tolerance: float) -> list[Conflict
 
 
 DOCUMENT_TITLES_SQL = "SELECT doc_id, title FROM documents"
+DOCUMENT_PUBLISHED_SQL = "SELECT doc_id, published FROM documents WHERE published IS NOT NULL"
+
+
+def document_published(con: duckdb.DuckDBPyConnection) -> dict[str, date]:
+    """Fecha de publicación de cada documento que la tiene."""
+    return dict(con.execute(DOCUMENT_PUBLISHED_SQL).fetchall())
 
 
 def document_titles(con: duckdb.DuckDBPyConnection) -> dict[str, str]:

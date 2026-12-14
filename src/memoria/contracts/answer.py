@@ -15,6 +15,7 @@ from memoria.contracts.evidence import (
     SeriesStats,
 )
 from memoria.contracts.query import QuestionType, SubQuestion
+from memoria.contracts.sources import SourceCategory
 
 
 class ClaimKind(StrEnum):
@@ -93,6 +94,15 @@ class EvidenceForLLM(Contract):
     kind: EvidenceKind = Field(description="text | data")
     subquestion_ids: list[str] = Field(description="Subpreguntas a las que responde")
     source: str = Field(description="Título y editor de la fuente")
+    category: SourceCategory | None = Field(
+        default=None,
+        description="Tipo de editor: encyclopedia, central_bank, international_org, government, "
+        "academic, statistics, classic, press u other",
+    )
+    published_year: int | None = Field(default=None, description="Año de publicación")
+    language: str | None = Field(default=None, description="Idioma original del texto (es, en…)")
+    section_path: list[str] = Field(default_factory=list, description="Sección del documento")
+    pages: str | None = Field(default=None, description="Páginas citadas («p. 3», «pp. 3–5»)")
     period: tuple[int, int] | None = Field(default=None, description="Periodo que cubre")
     text: str | None = Field(default=None, description="Texto del fragmento (evidencias de texto)")
     context_before: str | None = Field(

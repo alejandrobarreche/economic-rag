@@ -37,6 +37,7 @@ def citation_for(source: SourceRecord | None, source_id: str, series_codes: list
         source_id=source_id,
         title=source.title if source else source_id,
         publisher=source.publisher if source else "",
+        category=source.category if source else None,
         url=source.url if source else None,
         downloaded_at=source.downloaded_at if source else None,
         series_code=", ".join(sorted(set(series_codes))) or None,

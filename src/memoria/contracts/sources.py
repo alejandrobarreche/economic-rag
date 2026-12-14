@@ -27,6 +27,20 @@ class SourceFormat(StrEnum):
     json = "json"
 
 
+class SourceCategory(StrEnum):
+    """Tipo de editor, para que el LLM atribuya y matice («según un informe del BPI…»)."""
+
+    encyclopedia = "encyclopedia"
+    central_bank = "central_bank"
+    international_org = "international_org"
+    government = "government"
+    academic = "academic"
+    statistics = "statistics"
+    classic = "classic"
+    press = "press"
+    other = "other"
+
+
 class SourceKind(StrEnum):
     """Tipo de fuente: texto (``document``) o datos (``dataset``)."""
 
@@ -173,6 +187,10 @@ class SourceRecord(Contract):
     id: str = Field(description="Identificador (slug en minúsculas con guiones bajos)")
     title: str = Field(description="Título de la fuente")
     publisher: str = Field(description="Organismo o autor que la publica")
+    category: SourceCategory = Field(
+        description="encyclopedia | central_bank | international_org | government | academic "
+        "| statistics | classic | press | other"
+    )
     kind: SourceKind = Field(description="document | dataset")
     format: SourceFormat = Field(description="Formato del original")
     origin: SourceOrigin = Field(description="download | manual")

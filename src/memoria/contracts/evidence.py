@@ -9,6 +9,7 @@ from pydantic import Field
 
 from memoria.contracts.base import Contract
 from memoria.contracts.catalog import PriceBasis
+from memoria.contracts.sources import SourceCategory
 
 
 class Citation(Contract):
@@ -17,6 +18,9 @@ class Citation(Contract):
     source_id: str = Field(description="Fuente registrada")
     title: str = Field(description="Título de la fuente o del documento")
     publisher: str = Field(description="Editor de la fuente")
+    category: SourceCategory | None = Field(default=None, description="Tipo de editor")
+    published: date | None = Field(default=None, description="Fecha de publicación del documento")
+    language: str | None = Field(default=None, description="Idioma original del texto")
     url: str | None = Field(default=None, description="URL de origen")
     downloaded_at: date | None = Field(default=None, description="Fecha de descarga")
     page_start: int | None = Field(default=None, description="Primera página")

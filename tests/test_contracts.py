@@ -21,6 +21,7 @@ BASE_SOURCE = {
     "id": "fuente_x",
     "title": "Fuente X",
     "publisher": "Editor",
+    "category": "other",
     "kind": "document",
     "format": "txt",
     "origin": "manual",
@@ -191,7 +192,8 @@ def test_drop_patterns_must_be_valid_regex() -> None:
 
     from memoria.contracts import SourceRecord
 
-    base = {"id": "x", "title": "T", "publisher": "P", "kind": "document", "format": "pdf",
+    base = {"id": "x", "title": "T", "publisher": "P", "category": "other",
+            "kind": "document", "format": "pdf",
             "origin": "manual", "url": "https://e.org", "coverage": {"period": [2000, 2001],
             "territories": [], "episodes": []}, "status": "candidate"}  # fmt: skip
     assert SourceRecord.model_validate(base | {"drop_patterns": [r"Fundaci[oó]n"]})

@@ -37,6 +37,7 @@ sources:
   - id: maddison_project
     title: Maddison Project Database 2023
     publisher: Groningen Growth and Development Centre (Bolt y van Zanden, 2024)
+    category: statistics
     kind: dataset
     format: xlsx
     origin: download
@@ -67,6 +68,7 @@ sources:
   - id: jst_macrohistory
     title: Jordà-Schularick-Taylor Macrohistory Database, release 6
     publisher: Òscar Jordà, Moritz Schularick y Alan M. Taylor
+    category: statistics
     kind: dataset
     format: xlsx
     origin: download
@@ -98,6 +100,7 @@ sources:
   - id: wb_wdi
     title: World Development Indicators
     publisher: Banco Mundial
+    category: statistics
     kind: dataset
     format: json
     origin: download
@@ -167,6 +170,7 @@ sources:
   - id: eurostat
     title: Eurostat (cuentas nacionales, IAPC, desempleo y deuda)
     publisher: Oficina Estadística de la Unión Europea
+    category: statistics
     kind: dataset
     format: csv
     origin: download
@@ -215,6 +219,7 @@ sources:
   - id: imf_weo
     title: World Economic Outlook database, octubre de 2026
     publisher: Fondo Monetario Internacional
+    category: statistics
     kind: dataset
     format: csv
     origin: manual
@@ -257,6 +262,7 @@ sources:
   - id: fred
     title: FRED (precio del petróleo WTI e IPC de EE. UU.)
     publisher: Banco de la Reserva Federal de St. Louis
+    category: statistics
     kind: dataset
     format: csv
     origin: manual
@@ -288,6 +294,7 @@ sources:
   - id: fed_history_essays
     title: Federal Reserve History, ensayos
     publisher: Sistema de la Reserva Federal
+    category: central_bank
     kind: document
     format: html
     origin: download
@@ -380,6 +387,7 @@ sources:
   - id: keynes_consequences_peace
     title: The Economic Consequences of the Peace
     publisher: John Maynard Keynes (1919), edición de Project Gutenberg
+    category: classic
     kind: document
     format: txt
     origin: download
@@ -396,6 +404,7 @@ sources:
   - id: bretton_woods_final_act
     title: Final Act and Related Documents, United Nations Monetary and Financial Conference
     publisher: Departamento de Estado de EE. UU. (1944), digitalizado por FRASER
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -414,6 +423,7 @@ sources:
   - id: fdic_ldc_debt_crisis
     title: "History of the Eighties: Lessons for the Future, cap. 5: The LDC Debt Crisis"
     publisher: Federal Deposit Insurance Corporation (1997)
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -430,6 +440,7 @@ sources:
   - id: ec_one_market_one_money
     title: "One market, one money (European Economy n.º 44)"
     publisher: Comisión Europea (1990)
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -446,6 +457,7 @@ sources:
   - id: ec_emu_at_10
     title: "EMU@10: Successes and challenges after ten years of Economic and Monetary Union"
     publisher: Comisión Europea (2008)
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -462,6 +474,7 @@ sources:
   - id: wto_wtr_2008_globalization
     title: "World Trade Report 2008, sección B: Globalization and trade"
     publisher: Organización Mundial del Comercio (2008)
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -478,6 +491,7 @@ sources:
   - id: ec_greece_programme_2010
     title: "The Economic Adjustment Programme for Greece (Occasional Papers n.º 61)"
     publisher: Comisión Europea (2010)
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -494,6 +508,7 @@ sources:
   - id: ec_spring_forecast_2020
     title: "European Economic Forecast, Spring 2020 (Institutional Paper n.º 125)"
     publisher: Comisión Europea (2020)
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -510,6 +525,7 @@ sources:
   - id: central_bank_speeches
     title: Discursos y comunicados de bancos centrales
     publisher: Reserva Federal y Banco Central Europeo
+    category: central_bank
     kind: document
     format: html
     origin: download
@@ -547,6 +563,7 @@ sources:
   - id: bde_crisis_2008_2014
     title: Informe sobre la crisis financiera y bancaria en España, 2008-2014
     publisher: Banco de España (2017)
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -563,6 +580,7 @@ sources:
   - id: bde_informe_anual_2020
     title: Informe Anual 2020
     publisher: Banco de España (2021)
+    category: central_bank
     kind: document
     format: pdf
     origin: manual
@@ -579,6 +597,7 @@ sources:
   - id: pactos_moncloa
     title: Los Pactos de la Moncloa (texto completo)
     publisher: Presidencia del Gobierno (1977)
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -601,6 +620,7 @@ sources:
   - id: wikipedia_es
     title: "Wikipedia en español, artículos de historia económica"
     publisher: "Wikimedia Foundation"
+    category: encyclopedia
     kind: document
     format: html
     origin: download
@@ -1137,6 +1157,7 @@ sources:
   - id: wikipedia_en
     title: "Wikipedia in English, economic history articles"
     publisher: "Wikimedia Foundation"
+    category: encyclopedia
     kind: document
     format: html
     origin: download
@@ -2098,6 +2119,7 @@ sources:
   - id: crs_reports
     title: "Informes del Congressional Research Service sobre crisis financieras"
     publisher: "Congressional Research Service (EE. UU.)"
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -2216,6 +2238,7 @@ sources:
   - id: gao_reports
     title: "Informes de la Government Accountability Office sobre crisis financieras"
     publisher: "Government Accountability Office (EE. UU.)"
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -2244,6 +2267,7 @@ sources:
   - id: fed_history_crisis
     title: "Federal Reserve History, ensayos sobre crisis y política monetaria"
     publisher: "Sistema de la Reserva Federal"
+    category: central_bank
     kind: document
     format: html
     origin: download
@@ -2282,6 +2306,7 @@ sources:
   - id: us_inquiries_hearings
     title: "Investigaciones y audiencias del Congreso de EE. UU."
     publisher: "Congreso de EE. UU. y comisiones de investigación"
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -2329,6 +2354,7 @@ sources:
   - id: fed_board_papers
     title: "Junta de la Reserva Federal: informes y documentos de trabajo"
     publisher: "Junta de Gobernadores de la Reserva Federal"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -2384,6 +2410,7 @@ sources:
   - id: bis_publications
     title: "Publicaciones del Banco de Pagos Internacionales (BIS)"
     publisher: "Bank for International Settlements"
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -2418,6 +2445,7 @@ sources:
   - id: bis_annual_reports_historical
     title: "Informes anuales históricos del BIS (1934–1992)"
     publisher: "Bank for International Settlements"
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -2496,6 +2524,7 @@ sources:
   - id: world_bank_reports
     title: "Informes y documentos de trabajo del Banco Mundial"
     publisher: "Banco Mundial"
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -2637,6 +2666,7 @@ sources:
   - id: varios_historia
     title: "Estudios de historia económica (varios)"
     publisher: "Varios"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -2672,6 +2702,7 @@ sources:
   - id: varios_clasicos
     title: "Clásicos de la economía en dominio público (varios)"
     publisher: "Varios"
+    category: classic
     kind: document
     format: html
     origin: download
@@ -2694,6 +2725,7 @@ sources:
   - id: bde_documentos
     title: "Documentos del Banco de España sobre la economía española"
     publisher: "Banco de España"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -2759,6 +2791,7 @@ sources:
   - id: ec_ecfin_papers
     title: "Documentos de la DG ECFIN de la Comisión Europea sobre España"
     publisher: "Comisión Europea, DG ECFIN"
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -2803,6 +2836,7 @@ sources:
   - id: ecb_publications
     title: "Publicaciones del Banco Central Europeo"
     publisher: "Banco Central Europeo"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -2873,6 +2907,7 @@ sources:
   - id: varios_espana
     title: "Estudios sobre la economía española (varios)"
     publisher: "Varios"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -2908,6 +2943,7 @@ sources:
   - id: brookings_papers
     title: "Brookings: papers sobre crisis financieras e inflación"
     publisher: "Brookings Institution"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -2985,6 +3021,7 @@ sources:
   - id: piie_papers
     title: "Peterson Institute for International Economics, documentos de trabajo"
     publisher: "Peterson Institute for International Economics"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -3020,6 +3057,7 @@ sources:
   - id: fed_regional_papers
     title: "Documentos de los bancos de la Reserva Federal (Richmond, San Francisco, Nueva York, Dallas)"
     publisher: "Bancos de la Reserva Federal"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -3168,6 +3206,7 @@ sources:
   - id: varios_asia
     title: "Documentos sobre Asia de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: pdf
     origin: download
@@ -3190,6 +3229,7 @@ sources:
   - id: boj_imes_papers
     title: "Documentos del IMES del Banco de Japón"
     publisher: "Bank of Japan, IMES"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -3220,6 +3260,7 @@ sources:
   - id: adb_papers
     title: "Documentos del Banco Asiático de Desarrollo"
     publisher: "Asian Development Bank"
+    category: international_org
     kind: document
     format: pdf
     origin: download
@@ -3248,6 +3289,7 @@ sources:
   - id: varios_africa
     title: "Documentos sobre África de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: pdf
     origin: download
@@ -3290,6 +3332,7 @@ sources:
   - id: iisec_bolivia
     title: "Documentos del IISEC sobre la economía de Bolivia"
     publisher: "IISEC, Universidad Católica Boliviana"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -3320,6 +3363,7 @@ sources:
   - id: ipea_brasil
     title: "Textos del IPEA sobre Brasil y Perú"
     publisher: "IPEA"
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -3347,6 +3391,7 @@ sources:
   - id: varios_latam_html
     title: "Documentos web sobre América Latina de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: html
     origin: download
@@ -3368,6 +3413,7 @@ sources:
   - id: varios_latam
     title: "Documentos sobre América Latina de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: pdf
     origin: download
@@ -3447,6 +3493,7 @@ sources:
   - id: redalyc_papers
     title: "Artículos de Redalyc sobre América Latina"
     publisher: "Redalyc"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -3475,6 +3522,7 @@ sources:
   - id: problemas_desarrollo_unam
     title: "Artículos de Problemas del Desarrollo (UNAM)"
     publisher: "Problemas del Desarrollo, UNAM"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -3503,6 +3551,7 @@ sources:
   - id: varios_europa_mundo
     title: "Documentos sobre Europa, Oriente Medio y Oceanía de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: pdf
     origin: download
@@ -3581,6 +3630,7 @@ sources:
   - id: riksbank_papers
     title: "Documentos del Sveriges Riksbank"
     publisher: "Sveriges Riksbank"
+    category: central_bank
     kind: document
     format: pdf
     origin: download
@@ -3611,6 +3661,7 @@ sources:
   - id: us_office_historian
     title: "Milestones del Office of the Historian"
     publisher: "Office of the Historian"
+    category: government
     kind: document
     format: html
     origin: download
@@ -3681,6 +3732,7 @@ sources:
   - id: varios_ciencia_historia
     title: "Páginas sobre historia de la ciencia y la tecnología de distintos editores (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: html
     origin: download
@@ -3720,6 +3772,7 @@ sources:
   - id: gutenberg_classics
     title: "Clásicos del pensamiento en Project Gutenberg"
     publisher: "Project Gutenberg"
+    category: classic
     kind: document
     format: txt
     origin: download
@@ -3836,6 +3889,7 @@ sources:
   - id: nasa_history
     title: "Historias oficiales de la NASA"
     publisher: "NASA History"
+    category: government
     kind: document
     format: pdf
     origin: download
@@ -3882,6 +3936,7 @@ sources:
   - id: marxists_archive
     title: "Textos del Marxists Internet Archive"
     publisher: "Marxists Internet Archive"
+    category: classic
     kind: document
     format: html
     origin: download
@@ -3925,6 +3980,7 @@ sources:
   - id: clasicos_pensamiento_pdf
     title: "Textos clásicos del pensamiento económico y social en PDF (varios)"
     publisher: "Varios"
+    category: classic
     kind: document
     format: pdf
     origin: download
@@ -3944,6 +4000,7 @@ sources:
   - id: vatican_documents
     title: "Encíclicas y documentos de la Santa Sede"
     publisher: "Santa Sede (vatican.va)"
+    category: other
     kind: document
     format: html
     origin: download
@@ -3970,6 +4027,7 @@ sources:
   - id: mises_institute
     title: "Textos del Mises Institute"
     publisher: "Mises Institute"
+    category: other
     kind: document
     format: pdf
     origin: download
@@ -4008,6 +4066,7 @@ sources:
   - id: clasicos_pensamiento
     title: "Textos clásicos del pensamiento económico y social (varios)"
     publisher: "Varios"
+    category: classic
     kind: document
     format: html
     origin: download
@@ -4028,6 +4087,7 @@ sources:
   - id: openstax_textbooks
     title: "Manuales de economía de OpenStax"
     publisher: "OpenStax"
+    category: academic
     kind: document
     format: pdf
     origin: download
@@ -4052,6 +4112,7 @@ sources:
   - id: ecb_conceptos
     title: "Explicaciones del BCE sobre conceptos económicos"
     publisher: "Banco Central Europeo"
+    category: central_bank
     kind: document
     format: html
     origin: download
@@ -4090,6 +4151,7 @@ sources:
   - id: conceptos_basicos
     title: "Conceptos económicos básicos de organismos oficiales (varios)"
     publisher: "Varios"
+    category: other
     kind: document
     format: html
     origin: download

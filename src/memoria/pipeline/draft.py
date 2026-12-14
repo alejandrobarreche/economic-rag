@@ -5,6 +5,7 @@ from __future__ import annotations
 from memoria.config import Settings, load_system_prompt
 from memoria.contracts import (
     AnswerTemplate,
+    Citation,
     Claim,
     Draft,
     DraftInput,
@@ -23,6 +24,15 @@ from memoria.llm.base import LLMClient, schema_text, with_prompts
 from memoria.pipeline.render import marker_previews, render_claim
 
 
+def page_text(citation: Citation) -> str | None:
+    """«p. 3» o «pp. 3–5»; ``None`` sin páginas."""
+    if citation.page_start is None:
+        return None
+    if citation.page_end in (None, citation.page_start):
+        return f"p. {citation.page_start}"
+    return f"pp. {citation.page_start}–{citation.page_end}"
+
+
 def build_draft_input(
     vplan: ValidatedPlan,
     evidence_set: EvidenceSet,
@@ -36,6 +46,11 @@ def build_draft_input(
             kind=ev.kind,
             subquestion_ids=ev.subquestion_ids,
             source=f"{ev.citation.title} — {ev.citation.publisher}".strip(" —"),
+            category=ev.citation.category,
+            published_year=ev.citation.published.year if ev.citation.published else None,
+            language=ev.citation.language,
+            section_path=ev.citation.section_path,
+            pages=page_text(ev.citation),
             period=ev.period,
             text=ev.text if ev.kind == EvidenceKind.text else None,
             context_before=ev.context_before,

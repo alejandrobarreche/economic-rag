@@ -156,6 +156,65 @@
           "title": "Source",
           "type": "string"
         },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceCategory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tipo de editor: encyclopedia, central_bank, international_org, government, academic, statistics, classic, press u other"
+        },
+        "published_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Año de publicación",
+          "title": "Published Year"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Idioma original del texto (es, en…)",
+          "title": "Language"
+        },
+        "section_path": {
+          "description": "Sección del documento",
+          "items": {
+            "type": "string"
+          },
+          "title": "Section Path",
+          "type": "array"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Páginas citadas («p. 3», «pp. 3–5»)",
+          "title": "Pages"
+        },
         "period": {
           "anyOf": [
             {
@@ -433,6 +492,22 @@
       ],
       "title": "SeriesStats",
       "type": "object"
+    },
+    "SourceCategory": {
+      "description": "Tipo de editor, para que el LLM atribuya y matice («según un informe del BPI…»).",
+      "enum": [
+        "encyclopedia",
+        "central_bank",
+        "international_org",
+        "government",
+        "academic",
+        "statistics",
+        "classic",
+        "press",
+        "other"
+      ],
+      "title": "SourceCategory",
+      "type": "string"
     },
     "SubQuestion": {
       "additionalProperties": false,

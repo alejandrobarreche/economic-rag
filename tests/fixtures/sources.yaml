@@ -3,6 +3,7 @@ sources:
   - id: fx_texts
     title: Textos sintéticos de prueba
     publisher: Tests de Memoria económica
+    category: other
     kind: document
     format: txt
     origin: manual
@@ -19,6 +20,7 @@ sources:
   - id: fx_unemployment
     title: Desempleo sintético (CSV ancho)
     publisher: Tests de Memoria económica
+    category: statistics
     kind: dataset
     format: csv
     origin: manual
@@ -40,6 +42,7 @@ sources:
   - id: fx_gdp
     title: PIB real sintético (CSV largo)
     publisher: Tests de Memoria económica
+    category: statistics
     kind: dataset
     format: csv
     origin: manual
@@ -62,6 +65,7 @@ sources:
   - id: fx_gdp_alt
     title: PIB real sintético alternativo (CSV largo)
     publisher: Tests de Memoria económica (alternativa)
+    category: statistics
     kind: dataset
     format: csv
     origin: manual

@@ -105,6 +105,45 @@
           "title": "Publisher",
           "type": "string"
         },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceCategory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tipo de editor"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fecha de publicación del documento",
+          "title": "Published"
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Idioma original del texto",
+          "title": "Language"
+        },
         "url": {
           "anyOf": [
             {
@@ -187,6 +226,22 @@
       ],
       "title": "Citation",
       "type": "object"
+    },
+    "SourceCategory": {
+      "description": "Tipo de editor, para que el LLM atribuya y matice («según un informe del BPI…»).",
+      "enum": [
+        "encyclopedia",
+        "central_bank",
+        "international_org",
+        "government",
+        "academic",
+        "statistics",
+        "classic",
+        "press",
+        "other"
+      ],
+      "title": "SourceCategory",
+      "type": "string"
     },
     "SourceRef": {
       "additionalProperties": false,

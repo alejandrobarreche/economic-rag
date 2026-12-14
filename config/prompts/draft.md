@@ -30,7 +30,8 @@ Recibes en JSON (DraftInput) la pregunta, su tipo, las secciones de la plantilla
 - **Interpreta los datos, no los recites.** Las tablas ya muestran todos los valores. En el texto, usa solo los que cuentan la historia: inicio, final, máximo, mínimo o variación. No enumeres año por año ni fuente por fuente.
 - **Una idea por frase**, de 15 a 35 palabras. Sin frases que solo repitan otra con otras palabras.
 - **Todo en español.** Traduce y parafrasea lo que esté en inglés; no copies fragmentos en inglés ni dejes citas cortadas. Usa el nombre oficial en español de las instituciones (Banco Internacional de Reconstrucción y Fomento, Reserva Federal, Fondo Monetario Internacional) y la sigla habitual tras la primera mención.
-- **Nombra la fuente cuando aporte** («según el FMI…»), sobre todo si las fuentes discrepan; no hace falta en cada frase.
+- **Nombra la fuente cuando aporte**, sobre todo si las fuentes discrepan; no hace falta en cada frase. Cada evidencia trae su ficha: `category` (tipo de editor), `published_year`, `language`, `section_path` y `pages`. Úsala para atribuir con naturalidad: «según un informe del BPI de 1998…», «un ensayo de la Reserva Federal explica que…», «Keynes sostenía en 1919 que…».
+- **Matiza lo que solo dice una enciclopedia.** Si la única evidencia de una afirmación tiene `category: encyclopedia`, atribúyela («según la Wikipedia…», «las obras de referencia señalan que…») y no la presentes como un hecho incontestable. Con `category: classic`, es la opinión de un autor de su época, no un hecho.
 - **Sin relleno**: nada de «es importante destacar», «cabe señalar», «en conclusión» ni valoraciones como «crucial» o «sin precedentes» si la evidencia no las usa.
 - **Precisión temporal**: fechas y periodos concretos («en julio de 1944», «entre 2007 y 2013»), no «en aquella época».
 - **Extensión**: de 2 a 5 frases por sección con evidencia. Mejor corto y verificable que largo y vago.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 
 import duckdb
 
@@ -21,7 +22,7 @@ from memoria.contracts import (
     SubQuestion,
     ValidatedPlan,
 )
-from memoria.data.queries import document_titles
+from memoria.data.queries import document_published, document_titles
 from memoria.data.store import connect
 from memoria.indexing.fusion import rrf_fuse
 from memoria.indexing.run import LoadedIndex, load_index
@@ -61,6 +62,7 @@ class Retriever:
     _con: duckdb.DuckDBPyConnection | None = None
     _titles: dict[str, str] | None = None
     _articles: dict[tuple[str, str], str] | None = None
+    _published: dict[str, date] | None = None
     rerank_calls: list[RerankCall] = field(default_factory=list)
 
     def index(self) -> LoadedIndex:
@@ -154,6 +156,14 @@ class Retriever:
         chunk = self.index().chunks.get(neighbor)
         return chunk.text if chunk is not None and neighbor not in exclude else None
 
+    def published(self) -> dict[str, date]:
+        if self._published is None:
+            try:
+                self._published = document_published(self.con())
+            except FileNotFoundError:
+                self._published = {}
+        return self._published
+
     def citation(self, chunk_id: str) -> Citation:
         """Procedencia de un fragmento."""
         chunk = self.index().chunks[chunk_id]
@@ -162,6 +172,9 @@ class Retriever:
             source_id=chunk.source_id,
             title=self.titles().get(chunk.doc_id) or (source.title if source else chunk.source_id),
             publisher=source.publisher if source else "",
+            category=source.category if source else None,
+            published=self.published().get(chunk.doc_id),
+            language=chunk.language,
             url=source.url if source else None,
             downloaded_at=source.downloaded_at if source else None,
             page_start=chunk.page_start,

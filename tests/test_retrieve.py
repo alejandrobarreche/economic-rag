@@ -89,13 +89,15 @@ def _retriever(project_root: Path, chunks: dict[str, tuple[str, str, list[float]
     )  # fmt: skip
     wiki = {
         "es": SourceRecord(
-            id="wiki_es", title="W es", publisher="Wikimedia", kind="document", format="html",
+            id="wiki_es", title="W es", publisher="Wikimedia",
+            category="encyclopedia", kind="document", format="html",
             origin="download", status="candidate",
             downloads=[Download(url="https://x/es", filename="es-bw.html", title="Acuerdos",
                                 same_article="wiki_en:en-bw.html")],
         ),
         "en": SourceRecord(
-            id="wiki_en", title="W en", publisher="Wikimedia", kind="document", format="html",
+            id="wiki_en", title="W en", publisher="Wikimedia",
+            category="encyclopedia", kind="document", format="html",
             origin="download", status="candidate",
             downloads=[Download(url="https://x/en", filename="en-bw.html", title="BW system")],
         ),
