@@ -118,7 +118,7 @@ sources:
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
     license: CC BY 4.0
-    downloaded_at: 2026-11-29
+    downloaded_at: 2026-12-14
     coverage:
       period: [1960, 2025]
       territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU]
