@@ -1638,6 +1638,22 @@
       "default": null,
       "description": "Plan validado"
     },
+    "retrieved_source_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Fuentes recuperadas antes de filtrar por suficiencia",
+      "title": "Retrieved Source Ids"
+    },
     "evidence_set": {
       "anyOf": [
         {

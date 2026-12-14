@@ -134,6 +134,23 @@ def test_retrieval_hit_from_expected_sources(project_root: Path, tmp_path: Path)
     assert run.metrics.retrieval_hit is not None
 
 
+def test_retrieval_hit_counts_sources_rejected_by_gate() -> None:
+    from datetime import UTC, datetime
+
+    from memoria.contracts import EvalQuestion, EvidenceSet, Trace
+    from memoria.eval.metrics import question_result
+
+    question = EvalQuestion(
+        id="X008", question="¿Cómo actuó la Reserva Federal?", expected_type="qualitative",
+        expected_status="complete", expected_sources=["fed_history_essays"],
+    )  # fmt: skip
+    trace = Trace(
+        trace_id="a", question=question.question, created_at=datetime.now(UTC), settings_hash="h",
+        index_hash="i", retrieved_source_ids=["fed_history_essays"], evidence_set=EvidenceSet(),
+    )  # fmt: skip
+    assert question_result(question, trace, latency_s=0).retrieval_hit is True
+
+
 def test_third_bank_loads() -> None:
     settings = get_settings()
     questions = load_questions(settings, bank="v3")

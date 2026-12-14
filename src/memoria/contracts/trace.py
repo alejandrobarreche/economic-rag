@@ -81,6 +81,9 @@ class Trace(Contract):
     index_hash: str = Field(description="Hash del índice")
     plan: QueryPlan | None = Field(default=None, description="Plan de la etapa 1")
     validated_plan: ValidatedPlan | None = Field(default=None, description="Plan validado")
+    retrieved_source_ids: list[str] | None = Field(
+        default=None, description="Fuentes recuperadas antes de filtrar por suficiencia"
+    )
     evidence_set: EvidenceSet | None = Field(default=None, description="Evidencias tras la puerta")
     gate_decision: GateDecision | None = Field(default=None, description="Decisión de la puerta")
     drafts: list[Draft] = Field(default_factory=list, description="Borradores del LLM")

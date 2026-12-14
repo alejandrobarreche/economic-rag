@@ -65,10 +65,9 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
     plan_type = trace.plan.type.value if trace.plan else None
     hit = None
     if question.expected_sources:
-        sources = {
-            e.citation.source_id
-            for e in (trace.evidence_set.evidences if trace.evidence_set else [])
-        }
+        sources = set(trace.retrieved_source_ids or [])
+        if trace.retrieved_source_ids is None and trace.evidence_set:
+            sources = {ev.citation.source_id for ev in trace.evidence_set.evidences}
         hit = bool(sources & set(question.expected_sources))
     citation_valid = numbers_valid = claims = 0
     if trace.verifications:
