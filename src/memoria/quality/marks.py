@@ -23,6 +23,7 @@ from memoria.contracts import (
     TraceView,
 )
 from memoria.pipeline.render import MarkerError, render_claim
+from memoria.pipeline.run import TraceNotFoundError, load_trace
 
 MARKS_FILE = "marks.jsonl"
 
@@ -36,11 +37,11 @@ def marks_path(settings: Settings) -> Path:
 
 
 def find_trace(settings: Settings, trace_id: str) -> Trace:
-    """Traza por id (``data/traces/*-<id>.json``)."""
-    matches = sorted(settings.paths.traces.glob(f"*-{trace_id}.json"))
-    if not matches:
-        raise MarkError(f"No hay ninguna traza con id {trace_id}")
-    return Trace.model_validate_json(matches[-1].read_text(encoding="utf-8"))
+    """Traza por id; :class:`MarkError` si no existe."""
+    try:
+        return load_trace(settings, trace_id)
+    except TraceNotFoundError as exc:
+        raise MarkError(str(exc)) from exc
 
 
 def final_claims(trace: Trace):

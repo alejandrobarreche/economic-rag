@@ -4,7 +4,8 @@ import pytest
 
 from memoria.config import Settings
 from memoria.contracts import QuestionType
-from memoria.suggest import contract, phrase, suggest_questions
+from memoria.spanish import contract, phrase
+from memoria.suggest import suggest_questions
 
 
 @pytest.mark.parametrize(

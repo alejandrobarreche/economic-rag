@@ -229,6 +229,18 @@ def _draft_with_verification(
     )
 
 
+class TraceNotFoundError(LookupError):
+    """No hay ninguna traza con ese id."""
+
+
+def load_trace(settings: Settings, trace_id: str) -> Trace:
+    """Traza por id (``data/traces/*-<id>.json``)."""
+    matches = sorted(settings.paths.traces.glob(f"*-{trace_id}.json"))
+    if not matches:
+        raise TraceNotFoundError(f"No hay ninguna traza con id {trace_id}")
+    return Trace.model_validate_json(matches[-1].read_text(encoding="utf-8"))
+
+
 def answer_question(
     question: str,
     settings: Settings,
