@@ -65,6 +65,58 @@
           "description": "Afirmaciones con cifras verificadas",
           "title": "Number Verification"
         },
+        "final_citation_validity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmaciones de la respuesta final con citas válidas",
+          "title": "Final Citation Validity"
+        },
+        "final_number_verification": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmaciones de la respuesta final con cifras verificadas",
+          "title": "Final Number Verification"
+        },
+        "final_semantic_support": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmaciones finales juzgadas «supported» (no «partial»)",
+          "title": "Final Semantic Support"
+        },
+        "claim_retention": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Afirmaciones finales / afirmaciones del primer borrador",
+          "title": "Claim Retention"
+        },
         "mean_latency_s": {
           "anyOf": [
             {
@@ -198,6 +250,30 @@
           "default": 0,
           "description": "Afirmaciones con cifras verificadas",
           "title": "Numbers Valid",
+          "type": "integer"
+        },
+        "final_claims": {
+          "default": 0,
+          "description": "Afirmaciones de la respuesta final",
+          "title": "Final Claims",
+          "type": "integer"
+        },
+        "final_citation_valid": {
+          "default": 0,
+          "description": "Afirmaciones finales con citas válidas",
+          "title": "Final Citation Valid",
+          "type": "integer"
+        },
+        "final_numbers_valid": {
+          "default": 0,
+          "description": "Afirmaciones finales con cifras verificadas",
+          "title": "Final Numbers Valid",
+          "type": "integer"
+        },
+        "final_supported": {
+          "default": 0,
+          "description": "Afirmaciones finales que la comprobación semántica juzga apoyadas",
+          "title": "Final Supported",
           "type": "integer"
         },
         "latency_s": {

@@ -768,6 +768,7 @@ def eval_stage(settings: Settings) -> Stage:
             ("retrieval_hit", "Fuente esperada encontrada"),
             ("status_accuracy", "Estado correcto"),
             ("citation_validity", "Citas válidas"),
+            ("final_citation_validity", "Citas válidas en la respuesta final"),
         ):
             if last.get(key):
                 metrics.append(Metric(label=label, value=f"{float(last[key]):.0%}"))

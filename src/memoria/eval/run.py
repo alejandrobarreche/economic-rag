@@ -28,6 +28,8 @@ CSV_COLUMNS = [
     "interpreter", "llm_provider", "llm_model", "n_questions", "status_accuracy",
     "type_accuracy", "retrieval_hit", "citation_validity", "number_verification",
     "mean_latency_s", "llm_calls", "input_tokens", "output_tokens",
+    "final_citation_validity", "final_number_verification", "final_semantic_support",
+    "claim_retention",
 ]  # fmt: skip
 
 
@@ -135,6 +137,7 @@ def save_run(settings: Settings, run: EvalRun) -> Path:
     detail.write_text(run.model_dump_json(indent=2), encoding="utf-8")
 
     csv_path = settings.paths.eval / "experiments.csv"
+    _upgrade_header(csv_path)
     new_file = not csv_path.exists() or csv_path.stat().st_size == 0
     row = {
         **run.model_dump(include=set(CSV_COLUMNS)),
@@ -148,3 +151,19 @@ def save_run(settings: Settings, run: EvalRun) -> Path:
             writer.writeheader()
         writer.writerow({k: "" if row.get(k) is None else row[k] for k in CSV_COLUMNS})
     return detail
+
+
+def _upgrade_header(csv_path: Path) -> None:
+    """Si ``experiments.csv`` tiene columnas antiguas, lo reescribe con las de ahora; las
+    filas anteriores dejan vacías las columnas nuevas."""
+    if not csv_path.exists() or csv_path.stat().st_size == 0:
+        return
+    with csv_path.open(encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames == CSV_COLUMNS:
+            return
+        rows = list(reader)
+    with csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=CSV_COLUMNS, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows({k: row.get(k) or "" for k in CSV_COLUMNS} for row in rows)

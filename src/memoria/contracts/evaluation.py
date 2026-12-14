@@ -57,6 +57,16 @@ class EvalQuestionResult(Contract):
     claims: int = Field(default=0, description="Afirmaciones del primer borrador")
     citation_valid: int = Field(default=0, description="Afirmaciones con citas válidas")
     numbers_valid: int = Field(default=0, description="Afirmaciones con cifras verificadas")
+    final_claims: int = Field(default=0, description="Afirmaciones de la respuesta final")
+    final_citation_valid: int = Field(
+        default=0, description="Afirmaciones finales con citas válidas"
+    )
+    final_numbers_valid: int = Field(
+        default=0, description="Afirmaciones finales con cifras verificadas"
+    )
+    final_supported: int = Field(
+        default=0, description="Afirmaciones finales que la comprobación semántica juzga apoyadas"
+    )
     latency_s: float = Field(default=0.0, description="Tiempo de respuesta")
     llm_calls: int = Field(default=0, description="Llamadas al LLM")
     input_tokens: int = Field(default=0, description="Tokens de entrada")
@@ -74,6 +84,18 @@ class EvalMetrics(Contract):
     retrieval_hit: float | None = Field(description="Fuente esperada entre las evidencias")
     citation_validity: float | None = Field(description="Afirmaciones con citas válidas")
     number_verification: float | None = Field(description="Afirmaciones con cifras verificadas")
+    final_citation_validity: float | None = Field(
+        default=None, description="Afirmaciones de la respuesta final con citas válidas"
+    )
+    final_number_verification: float | None = Field(
+        default=None, description="Afirmaciones de la respuesta final con cifras verificadas"
+    )
+    final_semantic_support: float | None = Field(
+        default=None, description="Afirmaciones finales juzgadas «supported» (no «partial»)"
+    )
+    claim_retention: float | None = Field(
+        default=None, description="Afirmaciones finales / afirmaciones del primer borrador"
+    )
     mean_latency_s: float | None = Field(description="Latencia media")
     llm_calls: int = Field(description="Llamadas al LLM")
     input_tokens: int = Field(description="Tokens de entrada")

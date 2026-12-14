@@ -34,6 +34,11 @@ def test_eval_appends_row(project_root: Path, tmp_path: Path) -> None:
     assert traps["trampa_09"].status == "partial"
     assert traps["trampa_10"].status == "partial"
     assert run.metrics.citation_validity == 1.0 and run.metrics.number_verification == 1.0
+    assert run.metrics.final_citation_validity == 1.0
+    assert run.metrics.final_number_verification == 1.0
+    assert run.metrics.claim_retention is not None and 0 < run.metrics.claim_retention <= 1
+    answered = [r for r in run.results if r.status in ("complete", "partial")]
+    assert all(r.final_claims for r in answered)
 
     rows = list(csv.DictReader((root / "eval" / "experiments.csv").open(encoding="utf-8")))
     assert len(rows) == 1
@@ -134,3 +139,61 @@ def test_third_bank_loads() -> None:
     questions = load_questions(settings, bank="v3")
     assert len({q.id for q in questions}) == len(questions) == 22
     assert len(load_questions(settings, "trampa_cualitativa", bank="v3")) == 5
+
+
+def test_csv_header_upgrade_keeps_old_rows(project_root: Path, tmp_path: Path) -> None:
+    root = _copy_project(project_root, tmp_path)
+    old = root / "eval" / "experiments.csv"
+    old.write_text("run_id,timestamp,status_accuracy\nviejo,2026-01-01,0.5\n", encoding="utf-8")
+    settings = get_settings(["pipeline.save_traces=false"], root=root)
+    run = run_eval(settings, subset="trampa")
+    rows = list(csv.DictReader(old.open(encoding="utf-8")))
+    assert [r["run_id"] for r in rows] == ["viejo", run.run_id]
+    assert rows[0]["status_accuracy"] == "0.5" and rows[0]["claim_retention"] == ""
+    assert "final_citation_validity" in rows[1]
+
+
+def test_final_metrics_recheck_rescued_claims() -> None:
+    from memoria.contracts import Claim, Draft
+    from memoria.eval.metrics import final_counts
+
+    trace = _trace_with_final(
+        Draft(
+            claims=[
+                Claim(claim_id="c1", section="s", subquestion_id="sq1", text="Sin cita.",
+                      evidence_ids=[], kind="fact", support="supported"),
+                Claim(claim_id="c2", section="s", subquestion_id="sq1", text="Con cita.",
+                      evidence_ids=["E1"], kind="fact", support="partial"),
+            ]
+        )
+    )  # fmt: skip
+    total, citations, numbers, supported = final_counts(trace)
+    assert (total, citations, numbers, supported) == (2, 1, 2, 1)
+
+
+def _trace_with_final(draft: object) -> object:
+    from datetime import UTC, datetime
+
+    from memoria.contracts import (
+        Citation,
+        Evidence,
+        EvidenceSet,
+        QueryPlan,
+        SubQuestion,
+        Trace,
+        ValidatedPlan,
+    )
+
+    text = Evidence(
+        evidence_id="E1", kind="text", subquestion_ids=["sq1"], period=(1944, 1971),
+        citation=Citation(source_id="s", title="T", publisher="P"), text="Hubo acuerdo.",
+    )  # fmt: skip
+    plan = QueryPlan(
+        question="?", type="qualitative", template="qualitative",
+        subquestions=[SubQuestion(id="sq1", text="?", type="qualitative")],
+    )  # fmt: skip
+    return Trace(
+        trace_id="t", created_at=datetime.now(UTC), question="?", settings_hash="h",
+        index_hash="h", validated_plan=ValidatedPlan(plan=plan),
+        evidence_set=EvidenceSet(evidences=[text]), final_draft=draft,
+    )  # fmt: skip

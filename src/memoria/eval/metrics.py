@@ -9,9 +9,14 @@ from memoria.contracts import (
     EvalQuestion,
     EvalQuestionResult,
     ExpectedStatus,
+    SemanticVerdictKind,
     Trace,
     VerificationReport,
 )
+from memoria.pipeline.verify import verify_draft
+
+CITATION_CHECKS = (C.CHECK_CITATIONS_EXIST, C.CHECK_CLAIM_HAS_CITATION)
+NUMBER_CHECKS = (C.CHECK_PLACEHOLDERS_RESOLVE, C.CHECK_NO_LITERAL_NUMBERS)
 
 NO_INDEX = "no_index"
 ERROR = "error"
@@ -37,6 +42,23 @@ def claims_passing(report: VerificationReport, checks: tuple[str, ...]) -> tuple
     return sum(by_claim.values()), len(by_claim)
 
 
+def final_counts(trace: Trace) -> tuple[int, int, int, int]:
+    """(afirmaciones, con citas válidas, con cifras verificadas, juzgadas «supported») de la
+    respuesta que ve el usuario: el borrador final, tras reintentos, rescates y eliminaciones.
+
+    Se vuelven a pasar las comprobaciones en código porque las afirmaciones rescatadas
+    cambian de texto después del último informe de verificación."""
+    draft = trace.final_draft
+    vplan = trace.validated_plan
+    if draft is None or vplan is None or trace.evidence_set is None or not draft.claims:
+        return 0, 0, 0, 0
+    report = verify_draft(draft, vplan, trace.evidence_set)
+    citation_valid, total = claims_passing(report, CITATION_CHECKS)
+    numbers_valid, _ = claims_passing(report, NUMBER_CHECKS)
+    supported = sum(c.support == SemanticVerdictKind.supported for c in draft.claims)
+    return total, citation_valid, numbers_valid, supported
+
+
 def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> EvalQuestionResult:
     """Resultado de una pregunta a partir de su traza."""
     status = trace.answer.status.value if trace.answer else ERROR
@@ -51,12 +73,9 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
     citation_valid = numbers_valid = claims = 0
     if trace.verifications:
         first = trace.verifications[0]
-        citation_valid, claims = claims_passing(
-            first, (C.CHECK_CITATIONS_EXIST, C.CHECK_CLAIM_HAS_CITATION)
-        )
-        numbers_valid, _ = claims_passing(
-            first, (C.CHECK_PLACEHOLDERS_RESOLVE, C.CHECK_NO_LITERAL_NUMBERS)
-        )
+        citation_valid, claims = claims_passing(first, CITATION_CHECKS)
+        numbers_valid, _ = claims_passing(first, NUMBER_CHECKS)
+    final = final_counts(trace)
     return EvalQuestionResult(
         id=question.id,
         question=question.question,
@@ -69,6 +88,10 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
         claims=claims,
         citation_valid=citation_valid,
         numbers_valid=numbers_valid,
+        final_claims=final[0],
+        final_citation_valid=final[1],
+        final_numbers_valid=final[2],
+        final_supported=final[3],
         latency_s=round(latency_s, 3),
         llm_calls=len(trace.llm_calls),
         input_tokens=sum(c.input_tokens for c in trace.llm_calls),
@@ -82,9 +105,14 @@ def _ratio(values: list[bool]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 
 
+def _share(part: int, total: int) -> float | None:
+    return round(part / total, 4) if total else None
+
+
 def aggregate_metrics(results: list[EvalQuestionResult]) -> EvalMetrics:
     """Métricas agregadas. Las preguntas sin índice no cuentan para el estado."""
     claims = sum(r.claims for r in results)
+    final = sum(r.final_claims for r in results)
     latencies = [r.latency_s for r in results if r.status not in (NO_INDEX, ERROR)]
     return EvalMetrics(
         status_accuracy=_ratio([r.status_ok for r in results if r.status_ok is not None]),
@@ -96,6 +124,10 @@ def aggregate_metrics(results: list[EvalQuestionResult]) -> EvalMetrics:
         number_verification=round(sum(r.numbers_valid for r in results) / claims, 4)
         if claims
         else None,
+        final_citation_validity=_share(sum(r.final_citation_valid for r in results), final),
+        final_number_verification=_share(sum(r.final_numbers_valid for r in results), final),
+        final_semantic_support=_share(sum(r.final_supported for r in results), final),
+        claim_retention=_share(final, claims),
         mean_latency_s=round(sum(latencies) / len(latencies), 3) if latencies else None,
         llm_calls=sum(r.llm_calls for r in results),
         input_tokens=sum(r.input_tokens for r in results),
