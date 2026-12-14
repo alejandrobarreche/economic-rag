@@ -20,27 +20,11 @@ from memoria.contracts import (
 )
 from memoria.data.queries import document_titles
 from memoria.data.store import connect
-from memoria.indexing.embeddings import EmbedderError
 from memoria.indexing.fusion import rrf_fuse
 from memoria.indexing.run import LoadedIndex, load_index
 from memoria.indexing.vector_store import SearchFilters
 from memoria.pipeline.data_tool import collect_data_evidence
-
-_RERANKERS: dict[str, object] = {}
-
-
-def rerank_scores(model_name: str, query: str, texts: list[str]) -> list[float]:
-    """Puntuaciones de un cross-encoder de sentence-transformers."""
-    if model_name not in _RERANKERS:
-        try:
-            from sentence_transformers import CrossEncoder
-        except ImportError as exc:
-            raise EmbedderError(
-                'El reranker necesita sentence-transformers: pip install -e ".[embeddings]"'
-            ) from exc
-        _RERANKERS[model_name] = CrossEncoder(model_name)
-    model = _RERANKERS[model_name]
-    return [float(s) for s in model.predict([(query, t) for t in texts])]
+from memoria.pipeline.rerank import get_reranker
 
 
 def text_query(sq: SubQuestion, catalog: Catalog) -> str:
@@ -98,17 +82,17 @@ class Retriever:
             if filters.matches(idx.chunks[hit.chunk_id])
         ][: cfg.top_k_bm25]
         fused = rrf_fuse([[h.chunk_id for h in dense], [h.chunk_id for h in lexical]], cfg.rrf_k)
+        rerank: dict[str, float] = {}
+        if cfg.reranker.enabled and fused:
+            fused = fused[: cfg.reranker.candidates]
+            texts = [idx.chunks[cid].text for cid, _ in fused]
+            scores = get_reranker(self.settings).score(query, texts)
+            rerank = {cid: s for (cid, _), s in zip(fused, scores, strict=True)}
+            fused = sorted(fused, key=lambda item: -rerank[item[0]])
         fused = fused[: cfg.top_k_final]
         similarity = {h.chunk_id: h.score for h in dense}
         missing = [cid for cid, _ in fused if cid not in similarity]
         similarity |= idx.vector_store.similarities(vector, missing)
-
-        rerank: dict[str, float] = {}
-        if cfg.reranker.enabled and fused:
-            texts = [idx.chunks[cid].text for cid, _ in fused]
-            scores = rerank_scores(cfg.reranker.model, query, texts)
-            rerank = {cid: s for (cid, _), s in zip(fused, scores, strict=True)}
-            fused = sorted(fused, key=lambda item: -rerank[item[0]])
 
         evidences = []
         for chunk_id, rrf_score in fused:

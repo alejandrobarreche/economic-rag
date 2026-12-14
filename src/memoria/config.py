@@ -103,7 +103,17 @@ class RerankerSettings(_Section):
     """Reordenación con un cross-encoder."""
 
     enabled: bool = Field(description="Activar el reranker")
-    model: str = Field(description="Modelo cross-encoder de sentence-transformers")
+    provider: str = Field(
+        default="cross_encoder", description="Reranker registrado: cross_encoder | api"
+    )
+    model: str = Field(description="Modelo del reranker")
+    candidates: int = Field(
+        default=30, gt=0, description="Candidatos de la fusión que se reordenan"
+    )
+    api_key_env: str = Field(default="LLM_API_KEY", description="Variable con la clave (api)")
+    base_url_env: str = Field(default="LLM_BASE_URL", description="Variable con la URL (api)")
+    timeout_s: int = Field(default=30, gt=0, description="Tiempo máximo por llamada (api)")
+    max_retries: int = Field(default=3, ge=0, description="Reintentos ante 429 y 5xx (api)")
 
 
 class GateSettings(_Section):
@@ -151,9 +161,20 @@ class LLMSettings(_Section):
     max_output_tokens: int = Field(default=2000, gt=0, description="Tokens máximos de salida")
     timeout_s: int = Field(default=60, gt=0, description="Tiempo máximo por llamada")
     api_key_env: str = Field(default="LLM_API_KEY", description="Variable con la clave de API")
-    base_url: str | None = Field(
-        default=None, description="URL del servidor, para proveedores locales como ollama"
+    base_url_env: str = Field(
+        default="LLM_BASE_URL", description="Variable con la URL base (openai_compatible)"
     )
+    base_url: str | None = Field(
+        default=None, description="URL del servidor si no hay variable (ollama, por ejemplo)"
+    )
+    response_format: str = Field(
+        default="json_schema", description="Salida estructurada: json_schema | json_object | none"
+    )
+    reasoning_effort: str | None = Field(
+        default=None, description="Razonamiento: disabled | low | medium | high | null"
+    )
+    max_retries: int = Field(default=3, ge=0, description="Reintentos ante 429 y 5xx")
+    retry_backoff_s: float = Field(default=2.0, ge=0, description="Espera inicial entre reintentos")
 
 
 class TextRepairSettings(_Section):

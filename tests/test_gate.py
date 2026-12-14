@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from memoria.config import Settings
+from pathlib import Path
+
+from memoria import registry
+from memoria.config import Settings, get_settings
 from memoria.contracts import (
     Catalog,
     Citation,
@@ -11,6 +14,7 @@ from memoria.contracts import (
     EvidenceSet,
     GateStatus,
     QueryPlan,
+    ScoreKind,
     SubQuestion,
     ValidatedPlan,
 )
@@ -128,3 +132,45 @@ def test_region_is_covered_by_its_components(settings: Settings, catalog: Catalo
     )
     decision, _ = apply_gate(_plan(sq), only_emu, settings, catalog)
     assert decision.status == GateStatus.partial
+
+
+@registry.rerankers.register("test_length")
+class _LengthReranker:
+    """Reranker de test: puntúa por longitud del texto (los más largos, primero)."""
+
+    def __init__(self, settings: Settings) -> None:
+        pass
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        return [len(t) / 10_000 for t in texts]
+
+
+def test_reranker_reorders_candidates_and_drives_gate(project_root: Path, catalog: Catalog) -> None:
+    settings = get_settings(
+        [
+            "retrieval.reranker.enabled=true",
+            "retrieval.reranker.provider=test_length",
+            "retrieval.reranker.model=test",
+            "retrieval.reranker.candidates=6",
+            "retrieval.top_k_final=2",
+            "retrieval.gate.min_rerank_score=0",
+        ],
+        root=project_root,
+    )
+    plan = _plan(
+        SubQuestion(
+            id="q1", text="¿Cómo cambió el sistema monetario internacional tras Bretton Woods?",
+            type="qualitative", episodes=["bretton_woods_postwar"], period=(1944, 1971),
+        ),
+    )  # fmt: skip
+    evidence = retrieve(plan, settings, catalog)
+    scores = [e.rerank_score for e in evidence.evidences]
+    assert len(scores) == 2 and None not in scores
+    assert scores == sorted(scores, reverse=True)
+    assert all(e.score_kind == ScoreKind.rerank for e in evidence.evidences)
+    decision, _ = apply_gate(plan, evidence, settings, catalog)
+    assert decision.per_subquestion["q1"] == GateStatus.sufficient
+    strict = settings.model_copy(deep=True)
+    strict.retrieval.gate.min_rerank_score = 1.0
+    decision, _ = apply_gate(plan, evidence, strict, catalog)
+    assert decision.per_subquestion["q1"] == GateStatus.insufficient

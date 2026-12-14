@@ -232,12 +232,19 @@ def ask(
     from memoria.indexing.embeddings import EmbedderError
     from memoria.indexing.run import IndexNotFoundError
     from memoria.llm.base import LLMError
+    from memoria.pipeline.rerank import RerankerError
     from memoria.pipeline.run import answer_question, trace_path
 
     settings = _settings(overrides)
     try:
         answer, trace = answer_question(question, settings, evidence_only=evidence_only)
-    except (LLMError, IndexNotFoundError, WarehouseNotFoundError, EmbedderError) as exc:
+    except (
+        LLMError,
+        RerankerError,
+        IndexNotFoundError,
+        WarehouseNotFoundError,
+        EmbedderError,
+    ) as exc:
         _fail(str(exc))
         return
     if as_json:

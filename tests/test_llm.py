@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_factory() -> None:
-    assert get_llm(get_settings(root=REPO_ROOT)) is None
+    assert get_llm(get_settings(["llm.provider=none"], root=REPO_ROOT)) is None
     assert isinstance(get_llm(get_settings(["llm.provider=fake"], root=REPO_ROOT)), FakeLLM)
     with pytest.raises(LLMError, match="Registrados: none, fake"):
         get_llm(get_settings(["llm.provider=otro"], root=REPO_ROOT))

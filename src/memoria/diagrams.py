@@ -48,6 +48,7 @@ def flow_mermaid(settings: Settings) -> str:
     """Diagrama ``flowchart`` del flujo con el estado actual de cada interruptor."""
     interp_llm = settings.pipeline.interpreter == "llm"
     rerank = settings.retrieval.reranker.enabled
+    rr = settings.retrieval.reranker
     semantic = settings.pipeline.semantic_check
     retries = settings.pipeline.max_draft_retries
     r = settings.retrieval
@@ -78,7 +79,7 @@ def flow_mermaid(settings: Settings) -> str:
         '    subgraph E3["3 · Recuperar"]',
         f'        RT["Texto: densa en Qdrant (top {r.top_k_dense})<br/>+ BM25 (top {r.top_k_bm25})'
         f'<br/>fusión RRF k = {r.rrf_k}"]',
-        '        RR["Reranker cross-encoder'
+        f'        RR["Reranker {rr.provider}<br/>{rr.candidates} candidatos'
         + off(rerank, "retrieval.reranker.enabled", "false")
         + '"]',
         '        RD["Datos: plantillas SQL en DuckDB<br/>estadísticas y conflictos"]',

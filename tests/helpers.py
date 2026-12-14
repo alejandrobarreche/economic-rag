@@ -16,6 +16,7 @@ TEST_SETTINGS_OVERRIDES = {
     ("indexing", "embeddings", "provider"): "fake",
     ("indexing", "embeddings", "model"): "fake-bow-256",
     ("retrieval", "gate", "min_dense_similarity"): 0.15,
+    ("retrieval", "reranker", "enabled"): False,
     ("llm", "provider"): "fake",
     ("llm", "model"): "fake",
     ("ingest", "text_repair", "provider"): "fake",
