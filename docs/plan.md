@@ -20,6 +20,11 @@
 | 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 16-12 a 17-12 | [ ] |
 | 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | 18-12 a 20-12 | [ ] |
 
+## Estado a 14-12
+
+- **Hecho**: evaluación con LLM de los dos bancos (18 + 30 preguntas), revisión externa de las respuestas y ocho arreglos medidos (ver «Plan de mejora tras la evaluación del 14-12»).
+- **Siguiente**: Fase A de ese plan (A1, A2 y A3).
+
 ## Estado a 09-12
 
 - **Hecho**: 19 fuentes activas (9 de texto y 10 de datos) que cubren los 9 episodios; ingesta completa en DuckDB e índice `structured` con Qwen3-Embedding-0.6B; las dos preguntas de la Fase 2 en `docs/experimentos/fase2-preguntas.md`; experimento de PDF; método de extracción por página; reparación de «�»; `memoria quality` y `memoria panel`; comparativas de proveedores de LLM, rerankers y embeddings por API.
@@ -44,7 +49,7 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Abstención | La decide el código antes y después del LLM; frase exacta: «No dispongo de evidencia suficiente para responder» |
 | Cambios de configuración | Un solo `config/settings.yaml`; cada índice se guarda con el hash de su configuración |
 | Experimentos | Con `--set clave=valor`, sin ramas; las ramas `exp/…` solo cuando cambia el código |
-| Verificación | 10 comprobaciones en código y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
+| Verificación | 11 comprobaciones en código (la última, `attribution`, del 14-12) y, después, comprobación semántica con el LLM (activada; se apaga con `pipeline.semantic_check: false`) |
 | Licencias | Uso privado y no comercial: vale cualquier dato obtenido; la licencia se anota solo como procedencia |
 | Interfaz | HTML propio con un backend Python (propuesta: FastAPI + SSE); sin Streamlit, Gradio ni Chainlit. Detalle en `docs/stack.md` §12 |
 | Europa y Asia | Agregados del FMI (WEO), mostrados por separado: Europa = zona euro + Europa emergente y en desarrollo; Asia = Asia emergente y en desarrollo. La respuesta dice qué queda fuera |
@@ -100,6 +105,77 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 | Datos al LLM en YAML | Enviar las filas de datos de `DraftInput` en YAML en vez de JSON | 5 | Baja | Menos tokens de entrada sin peor resultado en el banco | [ ] |
 | Recortar fragmentos | Enviar al LLM solo el pasaje relevante de cada fragmento | 6 | Baja | Solo si se adoptan fragmentos grandes | [ ] |
 | Preguntas de seguimiento y en cadena | Resolver «¿y en Francia?» con la pregunta anterior; búsquedas que dependen de una anterior | — | Baja | Documentadas como limitación si no se hacen | [ ] |
+
+## Plan de mejora tras la evaluación del 14-12
+
+**Origen**: revisión de las 48 respuestas de los dos bancos con LLM (`eval/runs/revision-claude-20261214.md`, local) y comparación con el repositorio `RAG_historia_economia` de un compañero. Validado el 14-12.
+
+**Ya hecho el 14-12** (commits `96fd8c5` a `715da8e`): nomenclátor `config/places.yaml` (un país sin datos nunca cae en «Mundo»); periodos abiertos («tras/desde 1978») y episodios con margen en preguntas de evolución; discrepancias solo si se ven al redondear; búsqueda en documentos antes de abstenerse si no hay datos; «cómo afectó» y «qué impacto» como `mixed`; comprobación `attribution`; decimales traducidos y años de la serie admitidos en la verificación; `min_rerank_score` de 0,08 a 0,07. Resultado: estado correcto 0,83 → 0,89 (principal) y 0,73 → 0,80 (v2); tipo correcto en el v2, 0,67 → 0,77.
+
+**Reranker**: se mantiene el reranker por API (decisión del equipo). Se desactiva con `retrieval.reranker.enabled: false` en `config/settings.yaml`; entonces la puerta decide solo con `min_dense_similarity`, así que antes conviene pasar `memoria eval --set retrieval.reranker.enabled=false`.
+
+**Reglas**: un commit por paso con su test; cada paso se mide con `memoria eval` en los dos bancos frente a la fila anterior de `eval/experiments.csv`. Una evaluación de los dos bancos gasta unas 110–150 llamadas al LLM (la cuota es de 1000 al día).
+
+### Fase A · Medir bien (primero: hace fiable todo lo demás)
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| A1 | `expected_sources` en `eval/questions.yaml` y `eval/questions_v2.yaml` | `retrieval_hit` sale «—»: no se distingue un fallo de búsqueda de uno de redacción (X008 era de la puerta, no de la búsqueda) | `retrieval_hit` con valor en los dos bancos | [ ] |
+| A2 | Ampliar el banco con unas 20 preguntas: trampas cualitativas (como «Keynes y las criptomonedas»), preguntas con fuentes solo en inglés y una o dos por patrón de error de la revisión | El umbral 0,07 se calibró con 3 preguntas: relevante 0,077 frente a trampa 0,068 | Banco `v3` (o etiquetas en `v2`) con su primera fila en `experiments.csv` | [ ] |
+| A3 | Métricas de citas y cifras también sobre la respuesta final, no solo sobre el primer borrador | Hoy miden al LLM, no lo que ve el usuario | Columnas nuevas en `experiments.csv` y test | [ ] |
+| A4 | *(Opcional)* Banco común con el compañero: las 5 preguntas del Excel y las del anexo | Única forma de comparar los dos sistemas | Ejecución en ambos repositorios | [ ] |
+
+### Fase B · Datos y corpus
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| B1 | Ampliar `territories.yaml`: G20 y los países de los bancos (Corea del Sur, Canadá, Australia, Rusia, Turquía, Indonesia, Sudáfrica, Arabia Saudí, Chile, Nigeria, Suecia, Países Bajos), con sinónimos y adjetivos; quitarlos de `places.yaml` y `memoria ingest` | Los datos de WDI, WEO y Maddison ya están en `data/raw/`: la ingesta los descarta (`ingest/adapters/tabular.py:227`) | X042, X044 y X062 con datos; `memoria coverage` | [ ] |
+| B2 | Rupturas de serie en el catálogo (`breaks`, p. ej. Alemania 1991 y URSS/Rusia) que la respuesta avise si el periodo las cruza | X084 no advirtió de la reunificación alemana | Test y X084 | [ ] |
+| B3 | Informe de texto por episodio (fragmentos por episodio de `episodes.yaml`), como `memoria coverage` para los datos | Encontrar los huecos del corpus con método | Lista de episodios con poco texto | [ ] |
+| B4 | Fuentes para los huecos: Unión Europea de Pagos y OECE, estabilización alemana de 1923–24 (Rentenmark, Plan Dawes), Plan Werner, SME y Acta Única, reunificación alemana; preferir fuentes institucionales y académicas a Wikipedia | X029, X002 y X015 quedaron cortas; muchas respuestas solo citan Wikipedia | Mejor completitud en X002, X015 y X029 | [ ] |
+
+### Fase C · Robustez en la demo
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| C1 | Respaldo sin LLM: si el proveedor falla con una pregunta nueva (sin repetición en caché), responder con `evidence_only_answer` (cifras calculadas y pasajes citados) y un aviso | Hoy el usuario ve un error; idea del `sin_llm` del compañero | Test con `FakeLLM` que lanza `LLMError` | [ ] |
+| C2 | Mensajes de abstención e incógnitas más claros | X085 da un párrafo sobre agregados del FMI; X078 corta el nombre («la República Democrática»). El profesor comprobará el comportamiento ante consultas sin respaldo | Revisión de las trampas en el informe | [ ] |
+
+### Fase D · Recuperación
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| D1 | Reordenar los fragmentos en inglés con la consulta en inglés (`text_query(english=True)`) | Español contra inglés da puntuaciones bajas y apretadas (0,06–0,084 en X008): el umbral es frágil | Mayor separación entre relevantes y trampas en el banco de A2 | [ ] |
+| D2 | Recalibrar `min_rerank_score` y `min_dense_similarity` con el banco ampliado | Calibración actual con pocos puntos | `status_accuracy` sube sin perder ninguna trampa | [ ] |
+| D3 | Aplicar también el margen del episodio a la subpregunta de texto (hoy solo a la de datos) | En X051 el texto buscaba solo 2008 | Test y X051 | [ ] |
+
+### Fase E · Interpretación
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| E1 | Probar `pipeline.interpreter: llm` con `--set` | El heurístico falla con paráfrasis | Fila en `experiments.csv`: `type_accuracy` y llamadas por pregunta | [ ] |
+| E2 | Sinónimos que faltan: «crecimiento» en contexto de datos → `gdp_real_growth`; adjetivos de países | X049 se quedó sin serie | X049 con datos | [ ] |
+| E3 | Tipos mal asignados: «frente a» con dos años vuelve comparativa una pregunta (X044); X036 sale `aggregate`; X043 añade `gdp_real` a la deuda | 7 de 30 tipos siguen fallando en el v2 | `type_accuracy` del v2 | [ ] |
+
+### Fase F · Redacción y verificación
+
+| # | Qué | Por qué | Hecha cuando | Hecho |
+|---|---|---|---|---|
+| F1 | Diagnosticar por qué la verificación elimina las frases de comparación o variación | Faltó la conclusión en anexo_07, anexo_08, X043 y X086 (p. ej., «+16,9 %») | Esas preguntas con conclusión en el informe | [ ] |
+| F2 | `no_repeated_data` en toda la respuesta, no solo por sección, y sin listados año por año en «Datos» | «Notas» repite el «Resumen» (X033, X080, X051) | Revisión del informe | [ ] |
+| F3 | Medir si la regla de atribución reduce «según la enciclopedia» en cada frase | Patrón de estilo frecuente en la revisión | Recuento en los informes | [ ] |
+
+### Orden
+
+1. A1, A2 y A3 (sin LLM, salvo una evaluación final).
+2. B1 y C1.
+3. D1 y D2 (dos o tres evaluaciones con `--set`).
+4. F1, D3, E2 y E3 (diagnóstico sobre las trazas guardadas y una evaluación).
+5. B2, C2 y F2.
+6. B3 y B4 (lo más largo: buscar y descargar fuentes nuevas).
+7. E1 y A4, opcionales.
+
+**Para la revisión externa**: `memoria eval` escribe `eval/runs/<run_id>.md` con la respuesta, los pasajes citados con su contexto y una rúbrica en blanco; `memoria eval --review <run_id>` lo rehace desde las trazas sin gastar llamadas.
 
 ## Fase 0 · Cimientos
 
