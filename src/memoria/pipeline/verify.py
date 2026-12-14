@@ -44,6 +44,59 @@ def _literal_in(number: str, text: str) -> bool:
     )
 
 
+# Cantidad: cifra (con grupos de miles separados por espacio, «21 000», o por punto o
+# coma) y, si la lleva, su escala en español o en inglés («21 000 millones», «$21 billion»).
+_NUM = r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)*"
+QUANTITY_RE = re.compile(
+    rf"(?<![\w.,])({_NUM})(?!\w)(?:[ \u00a0\u202f]?(mil millones|millones|millon|billones|"
+    r"billon|mil|trillion|billion|million|thousand|bn)\b)?"
+)
+SCALES = {
+    "mil": 1e3, "thousand": 1e3, "millon": 1e6, "millones": 1e6, "million": 1e6,
+    "mil millones": 1e9, "billion": 1e9, "bn": 1e9, "billon": 1e12, "billones": 1e12,
+    "trillion": 1e12,
+}  # fmt: skip
+
+
+def _readings(number: str) -> set[float]:
+    """Valores posibles de una cifra escrita en español o en inglés: «3.600» es 3600 o
+    3,6; «35,974.9», 35974,9; «21 000», 21000."""
+    digits = re.sub(r"[ \u00a0\u202f]", "", number)
+    values = set()
+    for thousands, decimal in ((".", ","), (",", ".")):
+        integer, _, fraction = digits.partition(decimal)
+        groups = integer.split(thousands)
+        if thousands in fraction or decimal in fraction:
+            continue
+        if any(len(g) != 3 for g in groups[1:]) or not groups[0]:
+            continue
+        values.add(float("".join(groups) + (f".{fraction}" if fraction else "")))
+    return values
+
+
+def _key(value: float) -> str:
+    return f"{value:.9g}"
+
+
+def quantities(text: str) -> list[tuple[str, set[str]]]:
+    """(cifra tal como aparece, claves de sus valores posibles con y sin la escala)."""
+    found = []
+    for match in QUANTITY_RE.finditer(normalize_text(text)):
+        number, scale = match.group(1), match.group(2)
+        values = _readings(number)
+        keys = {_key(v) for v in values}
+        if scale:
+            keys |= {_key(v * SCALES[scale]) for v in values}
+        found.append((number, keys))
+    return found
+
+
+def _quantity_in(keys: set[str], texts: list[str]) -> bool:
+    """¿Dice algún texto citado la misma cantidad, aunque con otra escala o separadores?
+    «21 000 millones» = «$21 billion»; «250 000 dólares» = «$250,000»."""
+    return any(keys & k for t in texts for _, k in quantities(t))
+
+
 def _metadata_years(cited: list[Evidence]) -> set[int]:
     """Años que no hablan del periodo sino de la serie: año base de los datos citados
     («dólares constantes de 2015») y años en el título de la fuente («octubre de 2026»)."""
@@ -105,8 +158,17 @@ def check_claim(
 
     plain = _plain_text(claim)
     numbers = NUMBER_RE.findall(plain)
+    # Los textos citados y, de los datos citados, su unidad y su fuente («15-74 años»).
+    sources = texts + [
+        f"{ev.citation.title} {r.unit}" for ev in cited if ev.kind == EvidenceKind.data
+        for r in ev.rows[:1]
+    ]  # fmt: skip
     literal_bad = [
-        n for n in numbers if not YEAR_RE.match(n) and not any(_literal_in(n, t) for t in texts)
+        number
+        for number, keys in quantities(plain)
+        if not YEAR_RE.match(number)
+        and not any(_literal_in(number, t) for t in sources)
+        and not _quantity_in(keys, sources)
     ]
     add(
         C.CHECK_NO_LITERAL_NUMBERS,

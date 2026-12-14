@@ -263,3 +263,31 @@ def test_dates_coherent() -> None:
     detail = next(r.detail for r in check_claim(claim("En 2008 hubo crisis.", ["E1"]), evidence)
                   if r.check == C.CHECK_DATES_COHERENT)  # fmt: skip
     assert detail == "habla de 2008 citando solo textos publicados hasta 1998"
+
+
+@pytest.mark.parametrize(
+    ("source", "sentence", "ok"),
+    [
+        ("SVB sold $21 billion in securities.", "Vendió 21 000 millones de dólares.", True),
+        ("A $3.6 billion recapitalization.", "Una recapitalización de 3.600 millones.", True),
+        ("Monthly inflation was 35,974.9%.", "La inflación mensual fue del 35 974,9 %.", True),
+        ("Deposits above $250,000.", "Depósitos de más de 250 000 dólares.", True),
+        ("SVB sold $21 billion in securities.", "Vendió 22 000 millones de dólares.", False),
+        ("Prices rose 84 percent.", "Los precios subieron un 8,4 %.", False),
+    ],
+)
+def test_figures_from_english_texts(source: str, sentence: str, ok: bool) -> None:
+    text = TEXT.model_copy(update={"text": source, "period": None})
+    evidence = EvidenceSet(evidences=[text])
+    results = check_claim(claim(sentence, ["E1"]), evidence)
+    assert next(r.passed for r in results if r.check == C.CHECK_NO_LITERAL_NUMBERS) is ok
+
+
+def test_figures_in_the_unit_of_cited_data() -> None:
+    rows = [r.model_copy(update={"unit": "% de la población activa (15-74 años)"}) for r in ROWS]
+    data = DATA.model_copy(update={"rows": rows})
+    results = check_claim(
+        claim("Eurostat mide el paro de 15 a 74 años.", ["E2"], sq="q2"),
+        EvidenceSet(evidences=[data]),
+    )
+    assert next(r.passed for r in results if r.check == C.CHECK_NO_LITERAL_NUMBERS)
