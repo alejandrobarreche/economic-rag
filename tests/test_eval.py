@@ -197,3 +197,20 @@ def _trace_with_final(draft: object) -> object:
         index_hash="h", validated_plan=ValidatedPlan(plan=plan),
         evidence_set=EvidenceSet(evidences=[text]), final_draft=draft,
     )  # fmt: skip
+
+
+def test_eval_counts_llm_fallback_as_error(
+    project_root: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from memoria.llm.fake import FakeLLM
+
+    root = _copy_project(project_root, tmp_path)
+    settings = get_settings(["pipeline.save_traces=false"], root=root)
+
+    def broken(self: FakeLLM, *args: object, **kwargs: object) -> None:
+        raise LLMError("429: cuota agotada")
+
+    monkeypatch.setattr(FakeLLM, "generate_json", broken)
+    run = run_eval(settings, subset="anexo")
+    answered = [r for r in run.results if r.id == "anexo_04"]
+    assert answered[0].status == "error" and "cuota" in (answered[0].error or "")

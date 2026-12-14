@@ -346,3 +346,21 @@ def test_survivors_of_a_failed_draft_get_the_semantic_check(
     [kept] = trace.final_draft.claims
     assert kept.claim_id == good.claim_id and kept.support == SemanticVerdictKind.supported
     assert answer.status == AnswerStatus.complete and "30 %" not in answer.markdown
+
+
+def test_llm_failure_falls_back_to_evidence(settings: Settings, catalog: Catalog) -> None:
+    from memoria.constants import LLM_FALLBACK_NOTICE
+
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.draft: [LLMError("429")]})
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    assert answer.fallback and answer.status == AnswerStatus.evidence_only
+    assert answer.markdown.startswith(LLM_FALLBACK_NOTICE)
+    assert answer.tables and "12,0" in answer.markdown
+    assert any("El LLM falló" in n for n in trace.notes)
+
+
+def test_llm_failure_raises_without_fallback(project_root: Path, catalog: Catalog) -> None:
+    settings = get_settings(["pipeline.llm_fallback=false"], root=project_root)
+    llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.semantic_check: [LLMError("x")]})
+    with pytest.raises(LLMError):
+        answer_question(COVERED, settings, llm=llm, catalog=catalog)

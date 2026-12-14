@@ -104,6 +104,20 @@ def run_eval(
                 )
             )
             continue
+        if trace.answer is not None and trace.answer.fallback:
+            # El respaldo sin LLM no mide el sistema: cuenta como error, igual que sin él.
+            note = next((n for n in trace.notes if n.startswith("El LLM falló")), "")
+            results.append(
+                EvalQuestionResult(
+                    id=question.id,
+                    question=question.question,
+                    status=ERROR,
+                    expected_status=question.expected_status,
+                    latency_s=round(time.perf_counter() - start, 3),
+                    error=f"LLMError: {note}",
+                )
+            )
+            continue
         results.append(question_result(question, trace, time.perf_counter() - start))
         traces[question.id] = trace
 

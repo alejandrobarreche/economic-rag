@@ -1,6 +1,11 @@
 """Constantes estables del proyecto."""
 
 ABSTENTION_MESSAGE = "No dispongo de evidencia suficiente para responder"
+# Respaldo sin LLM (pipeline.llm_fallback): encabeza la respuesta que solo muestra evidencias.
+LLM_FALLBACK_NOTICE = (
+    "**Aviso:** el modelo de lenguaje no está disponible ahora mismo. Se muestran las "
+    "evidencias recuperadas (pasajes citados y cifras calculadas) sin redactar."
+)
 
 UNKNOWNS_SECTION_TITLE = "Lo que no puedo afirmar con la evidencia disponible"
 SOURCES_SECTION_TITLE = "Fuentes"

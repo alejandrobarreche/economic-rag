@@ -220,6 +220,11 @@ class PipelineSettings(_Section):
         description="Si el LLM o el reranker fallan (429, red, timeout), usar la respuesta "
         "guardada en data/cache/ para la misma entrada",
     )
+    llm_fallback: bool = Field(
+        default=True,
+        description="Si el LLM falla y no hay respuesta guardada, responder solo con las "
+        "evidencias (cifras calculadas y pasajes citados) y un aviso, en vez de un error",
+    )
 
 
 class LLMSettings(_Section):

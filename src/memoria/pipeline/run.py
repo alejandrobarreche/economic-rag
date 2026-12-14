@@ -33,7 +33,12 @@ from memoria.contracts import (
 )
 from memoria.llm.base import LLMClient, LLMError, LLMOutputError
 from memoria.llm.factory import get_llm
-from memoria.pipeline.assemble import abstention, evidence_only_answer, full_answer
+from memoria.pipeline.assemble import (
+    abstention,
+    evidence_only_answer,
+    full_answer,
+    llm_fallback_answer,
+)
 from memoria.pipeline.availability import asks_for_data, inventory
 from memoria.pipeline.draft import (
     build_draft_input,
@@ -396,7 +401,16 @@ def answer_question(
         return finish(answer)
 
     with _timed(trace, "draft_verify"):
-        draft = _draft_with_verification(llm, settings, vplan, evidence_set, trace)
+        try:
+            draft = _draft_with_verification(llm, settings, vplan, evidence_set, trace)
+        except LLMError as exc:
+            if not settings.pipeline.llm_fallback:
+                raise
+            trace.notes.append(f"El LLM falló ({exc}): respuesta solo con evidencias.")
+            fallback_answer = llm_fallback_answer(
+                question, vplan, evidence_set, catalog, trace.trace_id
+            )
+            return finish(fallback_answer)
         trace.final_draft = draft
 
     with _timed(trace, "assemble"):

@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from memoria.constants import ABSTENTION_MESSAGE, SOURCES_SECTION_TITLE, UNKNOWNS_SECTION_TITLE
+from memoria.constants import (
+    ABSTENTION_MESSAGE,
+    LLM_FALLBACK_NOTICE,
+    SOURCES_SECTION_TITLE,
+    UNKNOWNS_SECTION_TITLE,
+)
 from memoria.contracts import (
     Answer,
     AnswerSection,
@@ -216,6 +221,20 @@ def evidence_only_answer(
         trace_id=trace_id,
     )
     answer.markdown = render_markdown(answer)
+    return answer
+
+
+def llm_fallback_answer(
+    question: str,
+    vplan: ValidatedPlan,
+    evidence_set: EvidenceSet,
+    catalog: Catalog,
+    trace_id: str,
+) -> Answer:
+    """Respaldo cuando el LLM falla: las evidencias sin redactar, con un aviso delante."""
+    answer = evidence_only_answer(question, vplan, evidence_set, catalog, trace_id)
+    answer.fallback = True
+    answer.markdown = f"{LLM_FALLBACK_NOTICE}\n\n{answer.markdown}"
     return answer
 
 

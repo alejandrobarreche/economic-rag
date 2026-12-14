@@ -299,3 +299,7 @@ class Answer(Contract):
         default=False,
         description="Alguna llamada al LLM o al reranker falló y se usó la respuesta guardada",
     )
+    fallback: bool = Field(
+        default=False,
+        description="El LLM falló sin respuesta guardada: solo evidencias, sin redacción",
+    )

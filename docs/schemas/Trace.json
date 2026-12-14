@@ -61,6 +61,12 @@
           "description": "Alguna llamada al LLM o al reranker falló y se usó la respuesta guardada",
           "title": "Replayed",
           "type": "boolean"
+        },
+        "fallback": {
+          "default": false,
+          "description": "El LLM falló sin respuesta guardada: solo evidencias, sin redacción",
+          "title": "Fallback",
+          "type": "boolean"
         }
       },
       "required": [

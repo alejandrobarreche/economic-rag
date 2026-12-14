@@ -138,7 +138,7 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 
 | # | Qué | Por qué | Hecha cuando | Hecho |
 |---|---|---|---|---|
-| C1 | Respaldo sin LLM: si el proveedor falla con una pregunta nueva (sin repetición en caché), responder con `evidence_only_answer` (cifras calculadas y pasajes citados) y un aviso | Hoy el usuario ve un error; idea del `sin_llm` del compañero | Test con `FakeLLM` que lanza `LLMError` | [ ] |
+| C1 | Respaldo sin LLM: si el proveedor falla con una pregunta nueva (sin repetición en caché), responder con `evidence_only_answer` (cifras calculadas y pasajes citados) y un aviso | Hoy el usuario ve un error; idea del `sin_llm` del compañero | Test con `FakeLLM` que lanza `LLMError` | [x] |
 | C2 | Mensajes de abstención e incógnitas más claros | X085 da un párrafo sobre agregados del FMI; X078 corta el nombre («la República Democrática»). El profesor comprobará el comportamiento ante consultas sin respaldo | Revisión de las trampas en el informe | [ ] |
 
 ### Fase D · Recuperación
