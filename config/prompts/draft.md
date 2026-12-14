@@ -20,7 +20,7 @@ Recibes en JSON (DraftInput) la pregunta, su tipo con cómo se organiza (`type_g
 7. Las subpreguntas sin evidencia van a `unknowns` con el formato `"<id de subpregunta>: lo que no se puede afirmar"`. No las rellenes con frases vagas.
 8. Si una evidencia trae conflictos entre fuentes, dilo en una frase que cite las evidencias implicadas y añade sus ids a `conflicts_disclosed`.
 9. `kind`: `figure` si la frase lleva marcadores; `interpretation` si explica causas, efectos o importancia, y entonces debe citar una evidencia de texto que haga esa interpretación; `fact` en el resto.
-10. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada.
+10. Usa «real», «nominal», «a precios constantes» o «corrientes» solo si coincide con el `price_basis` de la evidencia citada. Con `not_applicable` (tasas como la inflación o el desempleo) no escribas esas palabras, ni siquiera para decir que no aplican.
 11. Asigna cada frase a la sección cuyo `guidance` encaje con su contenido y sigue lo que ese `guidance` dice que no va en ella. Una sección puede quedar vacía si no hay evidencia para ella.
 12. Organiza la respuesta como indica `type_guidance` (por ejemplo, estructura paralela en las comparativas o primero el dato en las mixtas).
 
