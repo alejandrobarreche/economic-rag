@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -54,7 +55,8 @@ ANNEX = [
     (
         "¿Cómo evolucionó el PIB real de España durante la pandemia y la recuperación posterior?",
         Q.quantitative,
-        [(("gdp_real",), ("ESP",), ("covid19",), (2020, 2023))],
+        # Un año de margen a cada lado: se ve la caída de 2020 frente a 2019.
+        [(("gdp_real",), ("ESP",), ("covid19",), (2019, 2024))],
     ),
     (
         "¿Cómo evolucionó el crecimiento del PIB real mundial entre 2019 y 2023 y cómo se "
@@ -154,6 +156,36 @@ def test_extract_periods() -> None:
     assert extract_periods("en los anos setenta") == ([(1970, 1979)], [])
     assert extract_periods("la decada de 1980") == ([(1980, 1989)], [])
     assert extract_periods("en 1929 y en 2008") == ([], [1929, 2008])
+    this_year = date.today().year
+    assert extract_periods("tras las reformas de 1978") == ([(1978, this_year)], [])
+    assert extract_periods("a partir de 1991") == ([(1991, this_year)], [])
+    assert extract_periods("tras 1929 hasta 1933") == ([(1929, 1933)], [])
+
+
+def test_open_start_keeps_the_whole_series() -> None:
+    """X050: «tras las reformas de 1978… desde entonces» no se queda en 1978."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cómo cambió la economía china tras las reformas de 1978 y cómo evolucionó su PIB "
+        "por habitante desde entonces?",
+        CATALOG,
+    )
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    assert data and data[0].period == (1978, date.today().year)
+
+
+def test_episode_year_widens_to_the_episode() -> None:
+    """X051: «la crisis de 2008» toma el episodio con margen, no solo 2008."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cómo afectó la crisis de 2008 al PIB real y al desempleo de Estados Unidos?", CATALOG
+    )
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    start, end = CATALOG.episode("gfc_2008").period
+    assert data[0].period == (start - 1, end + 1)
+    # Una pregunta por un año concreto sigue siendo ese año.
+    point = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cuál fue la inflación de España en 2008?", CATALOG
+    )
+    assert point.subquestions[0].period == (2008, 2008)
 
 
 def test_llm_interpreter_uses_fake_llm() -> None:

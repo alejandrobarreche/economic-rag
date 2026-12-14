@@ -75,7 +75,21 @@ RANGE_PATTERNS = (
     re.compile(rf"\bdesde (?:el |el ano )?{YEAR} (?:a|hasta|y)(?: el)? {YEAR}\b"),
     re.compile(rf"\bde(?:l)? (?:ano )?{YEAR} (?:a|al|hasta) (?:el )?{YEAR}\b"),
     re.compile(rf"\b{YEAR} ?[-–] ?{YEAR}\b"),
+    re.compile(
+        rf"\b(?:tras|despues de|a partir de) (?:el )?{YEAR} (?:a|al|hasta) (?:el )?{YEAR}\b"
+    ),
 )
+# «desde 1978», «tras las reformas de 1978», «a partir de 1991»: periodo abierto.
+OPEN_START_RE = re.compile(
+    rf"\b(?:tras|desde|a partir de|despues de)\b(?:(?!\b(?:y|antes|hasta)\b)[^\d?.;]){{0,40}}"
+    rf"\b{YEAR}\b"
+)
+# Preguntas por la evolución o el efecto: el periodo de un episodio se amplía un año a cada
+# lado para ver el punto de partida y la salida.
+EVOLUTION_TERMS = (
+    "evoluciono", "evolucion", "afecto", "afectaron", "impacto", "efecto", "efectos",
+    "consecuencias", "como cambio", "recuperacion", "durante",
+)  # fmt: skip
 DECADE_WORD_RE = re.compile(r"\b(?:anos|decada de(?: los)?) (" + "|".join(DECADES) + r")\b")
 DECADE_NUM_RE = re.compile(r"\b(?:anos|decada de(?: los)?) (?:19)?([2-9]0)\b")
 DECADE_FULL_RE = re.compile(r"\bdecada de (?:los )?(1[0-9]{2}0|20[0-9]0)\b")
@@ -139,6 +153,10 @@ def extract_periods(text: str) -> tuple[list[tuple[int, int]], list[int]]:
     for match in DECADE_NUM_RE.finditer(text):
         start = 1900 + int(match.group(1))
         ranges.append((start, start + 9))
+    for match in OPEN_START_RE.finditer(text):  # «tras las reformas de 1978»: hasta hoy
+        year = int(match.group(1))
+        ranges.append((year, max(year, date.today().year)))
+        text = text[: match.start(1)] + " " * 4 + text[match.end(1) :]
     singles = [int(y) for y in SINGLE_YEAR_RE.findall(text)]
     return ranges, singles
 
@@ -363,6 +381,22 @@ class HeuristicInterpreter(Interpreter):
             return (min(p[0] for p in periods), max(p[1] for p in periods))
         return None
 
+    @staticmethod
+    def _evolution_period(
+        feats: Features, global_feats: Features, catalog: Catalog
+    ) -> tuple[int, int] | None:
+        """Periodo de un episodio con un año de margen a cada lado, si la pregunta no da un
+        rango y sus años sueltos caen dentro del episodio («la crisis de 2008»)."""
+        episodes = feats.episodes or global_feats.episodes
+        if not episodes or feats.ranges or global_feats.ranges:
+            return None
+        periods = [catalog.episode(e).period for e in episodes]
+        start, end = min(p[0] for p in periods), max(p[1] for p in periods)
+        years = feats.years or global_feats.years
+        if any(not start <= y <= end for y in years):
+            return None
+        return (start - 1, min(end + 1, date.today().year))
+
     def _subquestions(
         self,
         question: str,
@@ -394,10 +428,14 @@ class HeuristicInterpreter(Interpreter):
         else:
             specs = [(b.kind, " y ".join(b.texts), b) for b in blocks]
 
+        evolution = _contains(norm, EVOLUTION_TERMS)
         subquestions = []
         for n, (kind, text, block) in enumerate(specs, start=1):
             bf = block.features
             episodes = bf.episodes or feats.episodes
+            period = self._default_period(bf, feats, catalog)
+            if kind == "data" and evolution:
+                period = self._evolution_period(bf, feats, catalog) or period
             if kind == "data":
                 known = bf.territories or feats.territories
                 default = [] if known or block.unknown else ["WLD"]
@@ -418,7 +456,7 @@ class HeuristicInterpreter(Interpreter):
                     text=text,
                     type=qtype,
                     episodes=list(episodes),
-                    period=self._default_period(bf, feats, catalog),
+                    period=period,
                     territories=list(dict.fromkeys(territories)),
                     indicators=list(indicators),
                 )
