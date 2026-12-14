@@ -54,3 +54,96 @@ def test_spanish_question_finds_english_text(fresh_project: Path) -> None:
 
     found = Retriever(settings, catalog).text_evidence(_sq())
     assert any(ev.chunk_id in english_chunks for ev in found)
+
+
+# --- Variedad y duplicados (select) con un índice simulado ---------------------------
+
+
+class _Store:
+    def __init__(self, vectors: dict[str, list[float]]) -> None:
+        self._vectors = vectors
+
+    def vectors(self, chunk_ids: list[str]) -> dict[str, list[float]]:
+        return {c: self._vectors[c] for c in chunk_ids if c in self._vectors}
+
+
+def _retriever(project_root: Path, chunks: dict[str, tuple[str, str, list[float]]], **cfg):
+    """``chunks``: chunk_id → (source_id, título del documento, vector)."""
+    from memoria.contracts import Chunk, Download, SourceRecord
+    from memoria.indexing.run import LoadedIndex
+
+    overrides = [f"retrieval.{k}={'null' if v is None else v}" for k, v in cfg.items()]
+    settings = get_settings(overrides, root=project_root)
+    index = LoadedIndex(
+        path=project_root,
+        chunks={
+            cid: Chunk(
+                chunk_id=cid, doc_id=cid.rsplit(":", 1)[0], source_id=src, text=cid,
+                position=0, strategy="test", char_count=3,
+            )
+            for cid, (src, _, _) in chunks.items()
+        },
+        embedder=None,
+        vector_store=_Store({cid: v for cid, (_, _, v) in chunks.items()}),
+        bm25=None,
+    )  # fmt: skip
+    wiki = {
+        "es": SourceRecord(
+            id="wiki_es", title="W es", publisher="Wikimedia", kind="document", format="html",
+            origin="download", status="candidate",
+            downloads=[Download(url="https://x/es", filename="es-bw.html", title="Acuerdos",
+                                same_article="wiki_en:en-bw.html")],
+        ),
+        "en": SourceRecord(
+            id="wiki_en", title="W en", publisher="Wikimedia", kind="document", format="html",
+            origin="download", status="candidate",
+            downloads=[Download(url="https://x/en", filename="en-bw.html", title="BW system")],
+        ),
+    }  # fmt: skip
+    retriever = Retriever(settings, load_catalog(project_root), {s.id: s for s in wiki.values()})
+    retriever._index = index
+    retriever._titles = {cid.rsplit(":", 1)[0]: title for cid, (_, title, _) in chunks.items()}
+    return retriever
+
+
+def _ranked(*ids: str) -> list[tuple[str, float]]:
+    return [(cid, 1.0 / (n + 1)) for n, cid in enumerate(ids)]
+
+
+def test_max_per_document(project_root: Path) -> None:
+    chunks = {
+        "a:1": ("s", "A", [1, 0, 0]), "a:2": ("s", "A", [0, 1, 0]),
+        "a:3": ("s", "A", [0, 0, 1]), "b:1": ("s", "B", [1, 1, 0]),
+    }  # fmt: skip
+    r = _retriever(project_root, chunks, max_per_document=2, dedup_similarity=None)
+    selected, concordant = r.select(_ranked("a:1", "a:2", "a:3", "b:1"))
+    assert selected == ["a:1", "a:2", "b:1"]
+    assert concordant == {}
+
+
+def test_near_duplicates_become_concordant(project_root: Path) -> None:
+    chunks = {
+        "a:1": ("s", "A", [1.0, 0.0]), "b:1": ("s", "B", [0.99, 0.05]),
+        "c:1": ("s", "C", [0.0, 1.0]),
+    }  # fmt: skip
+    r = _retriever(project_root, chunks, max_per_document=None, dedup_similarity=0.92)
+    selected, concordant = r.select(_ranked("a:1", "b:1", "c:1"))
+    assert selected == ["a:1", "c:1"]
+    [copy] = concordant["a:1"]
+    assert copy.chunk_id == "b:1" and copy.reason == "similar" and copy.similarity > 0.99
+
+
+def test_same_article_in_other_language_shares_quota(project_root: Path) -> None:
+    chunks = {
+        "wiki_es:x:1": ("wiki_es", "Acuerdos", [1, 0, 0, 0]),
+        "wiki_es:x:2": ("wiki_es", "Acuerdos", [0, 1, 0, 0]),
+        "wiki_en:y:1": ("wiki_en", "BW system", [0, 0, 1, 0]),
+        "other:z:1": ("s", "Otro", [0, 0, 0, 1]),
+    }
+    r = _retriever(project_root, chunks, max_per_document=2, dedup_similarity=0.92)
+    selected, concordant = r.select(
+        _ranked("wiki_es:x:1", "wiki_es:x:2", "wiki_en:y:1", "other:z:1")
+    )
+    assert selected == ["wiki_es:x:1", "wiki_es:x:2", "other:z:1"]
+    [copy] = concordant["wiki_es:x:1"]
+    assert copy.chunk_id == "wiki_en:y:1" and copy.reason == "same_article"

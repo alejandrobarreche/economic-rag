@@ -93,6 +93,25 @@ class ScoreKind(StrEnum):
     none = "none"
 
 
+class ConcordanceReason(StrEnum):
+    """Por qué un fragmento se trata como copia de otra evidencia."""
+
+    similar = "similar"
+    same_article = "same_article"
+
+
+class ConcordantSource(Contract):
+    """Fragmento casi idéntico a una evidencia: se cita como fuente que coincide, sin
+    enviar su texto al LLM."""
+
+    chunk_id: str = Field(description="Fragmento descartado por repetido")
+    citation: Citation = Field(description="Procedencia del fragmento")
+    reason: ConcordanceReason = Field(description="similar | same_article")
+    similarity: float | None = Field(
+        default=None, description="Similitud coseno con la evidencia que se queda"
+    )
+
+
 class Evidence(Contract):
     """Una evidencia numerada que el LLM puede citar."""
 
@@ -116,6 +135,11 @@ class Evidence(Contract):
     )
     rerank_score: float | None = Field(default=None, description="Puntuación del reranker")
     aggregation_note: str | None = Field(default=None, description="Miembros y método del agregado")
+    concordant: list[ConcordantSource] = Field(
+        default_factory=list,
+        description="Fragmentos casi idénticos (o el mismo artículo en otro idioma) que "
+        "dicen lo mismo; no se envían al LLM",
+    )
 
     @property
     def price_bases(self) -> set[PriceBasis]:

@@ -27,6 +27,8 @@ retrieval:
   top_k_bm25: 20
   rrf_k: 60
   top_k_final: 8
+  max_per_document: 2             # fragmentos de un mismo documento como máximo en top_k_final
+  dedup_similarity: 0.92          # coseno entre fragmentos a partir del cual se tratan como copia
   reranker:
     enabled: true
     provider: api                 # api (OpenRouter /rerank) | cross_encoder (local)

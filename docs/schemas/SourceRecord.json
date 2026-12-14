@@ -132,6 +132,19 @@
           "default": null,
           "description": "Periodo que trata",
           "title": "Period"
+        },
+        "same_article": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "«<source_id>:<filename>» del mismo artículo en otro idioma (Wikipedia): al recuperar, se queda el mejor fragmento y el otro se anota como concordante",
+          "title": "Same Article"
         }
       },
       "required": [

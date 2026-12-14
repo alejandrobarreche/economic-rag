@@ -73,6 +73,17 @@ class VectorStore(ABC):
     def similarities(self, vector: list[float], chunk_ids: list[str]) -> dict[str, float]:
         """Similitud coseno entre ``vector`` y los fragmentos indicados."""
 
+    @abstractmethod
+    def vectors(self, chunk_ids: list[str]) -> dict[str, list[float]]:
+        """Vector guardado de cada fragmento indicado."""
+
+
+def cosine(a: list[float], b: list[float]) -> float:
+    """Similitud coseno entre dos vectores."""
+    na = math.sqrt(sum(v * v for v in a)) or 1.0
+    nb = math.sqrt(sum(v * v for v in b)) or 1.0
+    return sum(x * y for x, y in zip(a, b, strict=True)) / (na * nb)
+
 
 def _client(path: Path) -> QdrantClient:
     """Un cliente por carpeta: Qdrant local no admite dos clientes sobre la misma ruta."""
@@ -179,7 +190,7 @@ class QdrantLocalStore(VectorStore):
         )
         return [VectorHit(p.payload["chunk_id"], float(p.score)) for p in response.points]
 
-    def similarities(self, vector: list[float], chunk_ids: list[str]) -> dict[str, float]:
+    def vectors(self, chunk_ids: list[str]) -> dict[str, list[float]]:
         if not chunk_ids:
             return {}
         records = self.client.retrieve(
@@ -188,14 +199,10 @@ class QdrantLocalStore(VectorStore):
             with_payload=["chunk_id"],
             with_vectors=True,
         )
-        qnorm = math.sqrt(sum(v * v for v in vector)) or 1.0
-        result = {}
-        for record in records:
-            other = record.vector
-            onorm = math.sqrt(sum(v * v for v in other)) or 1.0
-            dot = sum(a * b for a, b in zip(vector, other, strict=True))
-            result[record.payload["chunk_id"]] = dot / (qnorm * onorm)
-        return result
+        return {r.payload["chunk_id"]: list(r.vector) for r in records}
+
+    def similarities(self, vector: list[float], chunk_ids: list[str]) -> dict[str, float]:
+        return {cid: cosine(vector, other) for cid, other in self.vectors(chunk_ids).items()}
 
 
 def get_vector_store(

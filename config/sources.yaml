@@ -608,6 +608,7 @@ sources:
     downloads:
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Patr%C3%B3n_oro/171395378
         filename: es-patron-oro.html
+        same_article: wikipedia_en:en-gold-standard.html
         title: "Patrón oro"
         episodes: [gold_standard_ww1_interwar]
         period: [1900, 1939]
@@ -618,11 +619,13 @@ sources:
         period: [1921, 1924]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Gran_Depresi%C3%B3n/176024185
         filename: es-gran-depresion.html
+        same_article: wikipedia_en:en-great-depression.html
         title: "Gran Depresión"
         episodes: [great_depression]
         period: [1929, 1939]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/New_Deal/173554368
         filename: es-new-deal.html
+        same_article: wikipedia_en:en-new-deal.html
         title: "New Deal"
         episodes: [great_depression]
         period: [1929, 1939]
@@ -633,6 +636,7 @@ sources:
         period: [1929, 1939]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Acuerdos_de_Bretton_Woods/176204104
         filename: es-acuerdos-de-bretton-woods.html
+        same_article: wikipedia_en:en-bretton-woods-system.html
         title: "Acuerdos de Bretton Woods"
         episodes: [bretton_woods_postwar]
         period: [1944, 1971]
@@ -648,11 +652,13 @@ sources:
         period: [1944, 1971]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Plan_Marshall/176242158
         filename: es-plan-marshall.html
+        same_article: wikipedia_en:en-marshall-plan.html
         title: "Plan Marshall"
         episodes: [marshall_plan]
         period: [1947, 1952]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_del_petr%C3%B3leo_de_1973/175405345
         filename: es-crisis-del-petroleo-de-1973.html
+        same_article: wikipedia_en:en-1973-oil-crisis.html
         title: "Crisis del petróleo de 1973"
         episodes: [oil_crises_stagflation]
         period: [1973, 1982]
@@ -663,6 +669,7 @@ sources:
         period: [1973, 1982]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Consenso_de_Washington/176560487
         filename: es-consenso-de-washington.html
+        same_article: wikipedia_en:en-washington-consensus.html
         title: "Consenso de Washington"
         episodes: [latam_debt_crisis]
         period: [1982, 1990]
@@ -698,6 +705,7 @@ sources:
         period: [1997, 1998]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Burbuja_puntocom/175413670
         filename: es-burbuja-puntocom.html
+        same_article: wikipedia_en:en-dot-com-bubble.html
         title: "Burbuja puntocom"
         episodes: [dotcom_enron]
         period: [1995, 2004]
@@ -718,6 +726,7 @@ sources:
         period: [1998, 2002]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_financiera_de_2007-2008/175566666
         filename: es-crisis-financiera-de-2007-2008.html
+        same_article: wikipedia_en:en-2008-financial-crisis.html
         title: "Crisis financiera de 2007-2008"
         episodes: [gfc_2008]
         period: [2007, 2010]
@@ -728,6 +737,7 @@ sources:
         period: [2007, 2010]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_del_euro/176692643
         filename: es-crisis-del-euro.html
+        same_article: wikipedia_en:en-eurozone-crisis.html
         title: "Crisis del euro"
         episodes: [euro_debt_crisis]
         period: [2009, 2015]
@@ -748,16 +758,19 @@ sources:
         period: [1959, 1975]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Burbuja_inmobiliaria_en_Espa%C3%B1a/174987791
         filename: es-burbuja-inmobiliaria-en-espana.html
+        same_article: wikipedia_en:en-spanish-property-bubble.html
         title: "Burbuja inmobiliaria en España"
         episodes: [spain_housing_bubble]
         period: [1997, 2014]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Impacto_socioecon%C3%B3mico_de_la_pandemia_de_COVID-19/171883421
         filename: es-impacto-socioeconomico-de-la-pandemia-de-covid-19.html
+        same_article: wikipedia_en:en-economic-impact-of-the-covid-19-pandemic.html
         title: "Impacto socioeconómico de la pandemia de COVID-19"
         episodes: [covid19]
         period: [2020, 2022]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Recesi%C3%B3n_por_la_pandemia_de_COVID-19/165316565
         filename: es-recesion-por-la-pandemia-de-covid-19.html
+        same_article: wikipedia_en:en-covid-19-recession.html
         title: "Recesión por la pandemia de COVID-19"
         episodes: [covid19]
         period: [2020, 2022]
@@ -773,6 +786,7 @@ sources:
         period: [1990, 2008]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Gran_Salto_Adelante/176613767
         filename: wiki-es-gran-salto-adelante.html
+        same_article: wikipedia_en:wiki-en-great-leap-forward.html
         title: "Gran Salto Adelante"
         episodes: [china_mao_era]
         period: [1958, 1962]
@@ -783,46 +797,55 @@ sources:
         period: [1868, 1912]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Estado_Libre_del_Congo/176248210
         filename: wp_es_congo_free_state_176248210.html
+        same_article: wikipedia_en:wp_en_congo_free_state_1386730953.html
         title: "Estado Libre del Congo"
         episodes: [scramble_for_africa]
         period: [1885, 1908]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Reparto_de_%C3%81frica/175825316
         filename: wp_es_scramble_for_africa_175825316.html
+        same_article: wikipedia_en:wp_en_scramble_for_africa_1390731190.html
         title: "Reparto de África"
         episodes: [scramble_for_africa]
         period: [1881, 1914]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Apartheid/176504974
         filename: wp_es_apartheid_176504974.html
+        same_article: wikipedia_en:wp_en_apartheid_1390041698.html
         title: "Apartheid"
         episodes: [south_africa_apartheid]
         period: [1948, 1994]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Descolonizaci%C3%B3n_de_%C3%81frica/176096599
         filename: wp_es_decolonization_176096599.html
+        same_article: wikipedia_en:wp_en_decolonization_1385520708.html
         title: "Descolonización de África"
         episodes: [decolonization_africa]
         period: [1945, 1975]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Franco_CFA/176441988
         filename: wp_es_cfa_franc_devaluation_176441988.html
+        same_article: wikipedia_en:wp_en_cfa_franc_devaluation_1389993594.html
         title: "Franco CFA"
         episodes: [cfa_franc_devaluation]
         period: [1945, 2024]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Hiperinflaci%C3%B3n_en_Zimbabue/173057375
         filename: wp_es_zimbabwe_hyperinflation_173057375.html
+        same_article: wikipedia_en:wp_en_zimbabwe_hyperinflation_1390066880.html
         title: "Hiperinflación en Zimbabue"
         episodes: [zimbabwe_crisis]
         period: [2000, 2009]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_civil_de_Nigeria/176090358
         filename: wp_es_biafra_war_176090358.html
+        same_article: wikipedia_en:wp_en_biafra_war_1389073136.html
         title: "Guerra civil de Nigeria"
         episodes: [biafra_war]
         period: [1967, 1970]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_del_Sina%C3%AD/175563363
         filename: wp_es_suez_crisis_175563363.html
+        same_article: wikipedia_en:wp_en_suez_crisis_1389904282.html
         title: "Guerra del Sinaí"
         episodes: [suez_crisis]
         period: [1956, 1957]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Maldici%C3%B3n_de_los_recursos/170507627
         filename: wp_es_resource_curse_170507627.html
+        same_article: wikipedia_en:wp_en_resource_curse_1390403012.html
         title: "Maldición de los recursos"
         episodes: [resource_curse_africa]
         period: [1990, 2020]
@@ -928,36 +951,43 @@ sources:
         period: [1904, 2016]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Golpe_de_Estado_en_Ir%C3%A1n_de_1953/176587237
         filename: es-golpe-de-estado-en-irn-de-1953.html
+        same_article: wikipedia_en:en-1953-iranian-coup-d-tat.html
         title: "Golpe de Estado en Irán de 1953"
         episodes: [mossadegh_nationalization]
         period: [1951, 1953]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Organizaci%C3%B3n_de_Pa%C3%ADses_Exportadores_de_Petr%C3%B3leo/175166064
         filename: es-organizacin-de-pases-exportadores-de-petrleo.html
+        same_article: wikipedia_en:en-opec.html
         title: "Organización de Países Exportadores de Petróleo"
         episodes: [opec_founding]
         period: [1960, 1980]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Colectivizaci%C3%B3n_en_la_Uni%C3%B3n_Sovi%C3%A9tica/175092345
         filename: es-colectivizacin-en-la-unin-sovitica.html
+        same_article: wikipedia_en:en-collectivization-in-the-soviet-union.html
         title: "Colectivización en la Unión Soviética"
         episodes: [soviet_collectivization]
         period: [1928, 1940]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Holodomor/176501289
         filename: es-holodomor.html
+        same_article: wikipedia_en:en-holodomor.html
         title: "Holodomor"
         episodes: [soviet_collectivization]
         period: [1932, 1933]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Reunificaci%C3%B3n_alemana/175648704
         filename: es-reunificacin-alemana.html
+        same_article: wikipedia_en:en-german-reunification.html
         title: "Reunificación alemana"
         episodes: [german_reunification]
         period: [1989, 1995]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Crisis_financiera_en_Islandia_de_2008-2011/176479765
         filename: es-crisis-financiera-en-islandia-de-2008-2011.html
+        same_article: wikipedia_en:en-20082011-icelandic-financial-crisis.html
         title: "Crisis financiera en Islandia de 2008-2011"
         episodes: [iceland_crisis_2008]
         period: [2008, 2011]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Proyecto_Manhattan/175925350
         filename: wikipedia_es_Proyecto_Manhattan.html
+        same_article: wikipedia_en:wikipedia_en_Manhattan_Project.html
         title: "Proyecto Manhattan"
         episodes: [manhattan_project]
         period: [1939, 1946]
@@ -973,20 +1003,24 @@ sources:
         period: [1900, 1930]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Teor%C3%ADa_de_la_relatividad/175288750
         filename: wikipedia_es_TeorC3ADa_de_la_relatividad.html
+        same_article: wikipedia_en:wikipedia_en_Theory_of_relativity.html
         title: "Teoría de la relatividad"
         episodes: [physics_20th_century]
         period: [1905, 1916]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Guerra_Fr%C3%ADa/176641169
         filename: wikipedia_es_Guerra_FrC3ADa.html
+        same_article: wikipedia_en:wikipedia_en_Cold_War.html
         title: "Guerra Fría"
         episodes: [cold_war_arms_race]
         period: [1947, 1991]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Marxismo/176014341
         filename: es-marxismo.html
+        same_article: wikipedia_en:en-marxism.html
         title: "Marxismo"
         period: [1840, 2026]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Estado_del_bienestar/176249830
         filename: es-estado-del-bienestar.html
+        same_article: wikipedia_en:en-welfare-state.html
         title: "Estado del bienestar"
         period: [1880, 2026]
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Arancel/176357532
@@ -1012,6 +1046,7 @@ sources:
         title: "Bono (finanzas)"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Ciclo_econ%C3%B3mico/174951142
         filename: wp_es_ciclo_económico_174951142.html
+        same_article: wikipedia_en:wp_en_business_cycle_1390345696.html
         title: "Ciclo económico"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Comercio_internacional/175440982
         filename: wp_es_comercio_internacional_175440982.html
@@ -1048,12 +1083,14 @@ sources:
         title: "Inflación"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Keynesianismo/172020452
         filename: wp_es_keynesianismo_172020452.html
+        same_article: wikipedia_en:en-keynesian-economics.html
         title: "Keynesianismo"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Macroeconom%C3%ADa/174632288
         filename: wp_es_macroeconomía_174632288.html
         title: "Macroeconomía"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Monetarismo/174632422
         filename: wp_es_monetarismo_174632422.html
+        same_article: wikipedia_en:en-monetarism.html
         title: "Monetarismo"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Organizaci%C3%B3n_Mundial_del_Comercio/176079640
         filename: wp_es_organización_mundial_del_comercio_176079640.html
@@ -1078,6 +1115,7 @@ sources:
         title: "Proteccionismo"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/P%C3%A1nico_bancario/176206705
         filename: wp_es_pánico_bancario_176206705.html
+        same_article: wikipedia_en:wp_en_bank_run_1390810654.html
         title: "Pánico bancario"
       - url: https://es.wikipedia.org/api/rest_v1/page/html/Riesgo_moral/170398644
         filename: wp_es_riesgo_moral_170398644.html

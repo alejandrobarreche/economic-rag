@@ -103,6 +103,54 @@
       "title": "Citation",
       "type": "object"
     },
+    "ConcordanceReason": {
+      "description": "Por qué un fragmento se trata como copia de otra evidencia.",
+      "enum": [
+        "similar",
+        "same_article"
+      ],
+      "title": "ConcordanceReason",
+      "type": "string"
+    },
+    "ConcordantSource": {
+      "additionalProperties": false,
+      "description": "Fragmento casi idéntico a una evidencia: se cita como fuente que coincide, sin\nenviar su texto al LLM.",
+      "properties": {
+        "chunk_id": {
+          "description": "Fragmento descartado por repetido",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "citation": {
+          "$ref": "#/$defs/Citation",
+          "description": "Procedencia del fragmento"
+        },
+        "reason": {
+          "$ref": "#/$defs/ConcordanceReason",
+          "description": "similar | same_article"
+        },
+        "similarity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Similitud coseno con la evidencia que se queda",
+          "title": "Similarity"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "citation",
+        "reason"
+      ],
+      "title": "ConcordantSource",
+      "type": "object"
+    },
     "Conflict": {
       "additionalProperties": false,
       "description": "Discrepancia entre fuentes para el mismo indicador, territorio y periodo.",
@@ -399,6 +447,14 @@
           "default": null,
           "description": "Miembros y método del agregado",
           "title": "Aggregation Note"
+        },
+        "concordant": {
+          "description": "Fragmentos casi idénticos (o el mismo artículo en otro idioma) que dicen lo mismo; no se envían al LLM",
+          "items": {
+            "$ref": "#/$defs/ConcordantSource"
+          },
+          "title": "Concordant",
+          "type": "array"
         }
       },
       "required": [

@@ -189,6 +189,9 @@ class SourceRef(Contract):
 
     evidence_id: str = Field(description="E1, E2…")
     citation: Citation = Field(description="Procedencia")
+    concordant: list[Citation] = Field(
+        default_factory=list, description="Otras fuentes que dicen lo mismo (copias, traducciones)"
+    )
 
 
 class Answer(Contract):

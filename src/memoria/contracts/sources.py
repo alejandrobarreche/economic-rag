@@ -78,6 +78,18 @@ class Download(Contract):
     author: str | None = Field(default=None, description="Autor")
     episodes: list[str] = Field(default_factory=list, description="Ids de episodio que trata")
     period: tuple[int, int] | None = Field(default=None, description="Periodo que trata")
+    same_article: str | None = Field(
+        default=None,
+        description="«<source_id>:<filename>» del mismo artículo en otro idioma (Wikipedia): "
+        "al recuperar, se queda el mejor fragmento y el otro se anota como concordante",
+    )
+
+    @field_validator("same_article")
+    @classmethod
+    def _check_same_article(cls, value: str | None) -> str | None:
+        if value is not None and not re.match(r"^[a-z0-9_]+:[^:]+$", value):
+            raise ValueError(f"same_article «{value}» debe ser «<source_id>:<filename>»")
+        return value
 
     @field_validator("filename")
     @classmethod

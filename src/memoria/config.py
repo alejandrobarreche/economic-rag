@@ -154,6 +154,16 @@ class RetrievalSettings(_Section):
     top_k_bm25: int = Field(gt=0, description="Candidatos de BM25")
     rrf_k: int = Field(gt=0, description="Constante k de Reciprocal Rank Fusion")
     top_k_final: int = Field(gt=0, description="Fragmentos tras la fusión")
+    max_per_document: int | None = Field(
+        default=None, gt=0, description="Máximo de fragmentos de un mismo documento en top_k_final"
+    )
+    dedup_similarity: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="Similitud coseno entre fragmentos a partir de la cual se tratan como "
+        "copia; el peor se anota como fuente concordante. None = sin quitar duplicados",
+    )
     reranker: RerankerSettings
     gate: GateSettings
     conflicts: ConflictSettings
@@ -594,7 +604,17 @@ def _cross_reference_problems(catalog: Catalog, sources: list[SourceRecord]) -> 
                         f"fuente «{sid}» no existe",
                     )
                 )
+    downloads = {(s.id, d.filename) for s in sources for d in s.downloads}
     for src in sources:
+        for d in src.downloads:
+            if d.same_article and tuple(d.same_article.split(":", 1)) not in downloads:
+                problems.append(
+                    ConfigProblem(
+                        file,
+                        f"{src.id}.downloads.{d.filename}.same_article",
+                        f"«{d.same_article}» no es ninguna descarga de sources.yaml",
+                    )
+                )
         for code in src.coverage.territories:
             if code not in territory_codes:
                 problems.append(

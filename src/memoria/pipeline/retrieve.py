@@ -10,6 +10,8 @@ from memoria.config import Settings, load_sources
 from memoria.contracts import (
     Catalog,
     Citation,
+    ConcordanceReason,
+    ConcordantSource,
     Evidence,
     EvidenceKind,
     EvidenceSet,
@@ -23,7 +25,7 @@ from memoria.data.queries import document_titles
 from memoria.data.store import connect
 from memoria.indexing.fusion import rrf_fuse
 from memoria.indexing.run import LoadedIndex, load_index
-from memoria.indexing.vector_store import SearchFilters
+from memoria.indexing.vector_store import SearchFilters, cosine
 from memoria.pipeline.data_tool import collect_data_evidence
 from memoria.pipeline.rerank import get_reranker
 
@@ -58,6 +60,7 @@ class Retriever:
     _index: LoadedIndex | None = None
     _con: duckdb.DuckDBPyConnection | None = None
     _titles: dict[str, str] | None = None
+    _articles: dict[tuple[str, str], str] | None = None
     rerank_calls: list[RerankCall] = field(default_factory=list)
 
     def index(self) -> LoadedIndex:
@@ -107,41 +110,127 @@ class Retriever:
             self.rerank_calls.append(call)
             rerank = {cid: s for (cid, _), s in zip(fused, scores, strict=True)}
             fused = sorted(fused, key=lambda item: -rerank[item[0]])
-        fused = fused[: cfg.top_k_final]
+        selected, concordant = self.select(fused)
         similarity = {h.chunk_id: h.score for h in dense}
-        missing = [cid for cid, _ in fused if cid not in similarity]
+        missing = [cid for cid in selected if cid not in similarity]
         similarity |= idx.vector_store.similarities(vector, missing)
+        rrf = dict(fused)
 
         evidences = []
-        for chunk_id, rrf_score in fused:
+        for chunk_id in selected:
             chunk = idx.chunks[chunk_id]
-            source = self.sources.get(chunk.source_id)
             evidences.append(
                 Evidence(
                     evidence_id="E?",
                     kind=EvidenceKind.text,
                     subquestion_ids=[sq.id],
-                    citation=Citation(
-                        source_id=chunk.source_id,
-                        title=self.titles().get(chunk.doc_id)
-                        or (source.title if source else chunk.source_id),
-                        publisher=source.publisher if source else "",
-                        url=source.url if source else None,
-                        downloaded_at=source.downloaded_at if source else None,
-                        page_start=chunk.page_start,
-                        page_end=chunk.page_end,
-                        section_path=chunk.section_path,
-                    ),
+                    citation=self.citation(chunk_id),
                     text=chunk.text,
                     chunk_id=chunk_id,
                     period=chunk.period,
-                    score=rerank.get(chunk_id, rrf_score),
+                    score=rerank.get(chunk_id, rrf[chunk_id]),
                     score_kind=ScoreKind.rerank if rerank else ScoreKind.rrf,
                     dense_similarity=similarity.get(chunk_id),
                     rerank_score=rerank.get(chunk_id),
+                    concordant=concordant.get(chunk_id, []),
                 )
             )
         return evidences
+
+    def citation(self, chunk_id: str) -> Citation:
+        """Procedencia de un fragmento."""
+        chunk = self.index().chunks[chunk_id]
+        source = self.sources.get(chunk.source_id)
+        return Citation(
+            source_id=chunk.source_id,
+            title=self.titles().get(chunk.doc_id) or (source.title if source else chunk.source_id),
+            publisher=source.publisher if source else "",
+            url=source.url if source else None,
+            downloaded_at=source.downloaded_at if source else None,
+            page_start=chunk.page_start,
+            page_end=chunk.page_end,
+            section_path=chunk.section_path,
+        )
+
+    def articles(self) -> dict[tuple[str, str], str]:
+        """(fuente, título) → clave común de los documentos que son el mismo artículo en
+        otro idioma (``same_article`` en ``config/sources.yaml``)."""
+        if self._articles is None:
+            titles = {
+                (s.id, d.filename): d.title or d.filename
+                for s in self.sources.values()
+                for d in s.downloads
+            }
+            self._articles = {}
+            for s in self.sources.values():
+                for d in s.downloads:
+                    if not d.same_article:
+                        continue
+                    key = f"{s.id}:{d.filename}"
+                    target = tuple(d.same_article.split(":", 1))
+                    self._articles[(s.id, d.title or d.filename)] = key
+                    if target in titles:
+                        self._articles[(target[0], titles[target])] = key
+        return self._articles
+
+    def document_key(self, chunk_id: str) -> str:
+        """Documento al que cuenta el fragmento; el mismo artículo en dos idiomas cuenta
+        como uno."""
+        chunk = self.index().chunks[chunk_id]
+        title = self.titles().get(chunk.doc_id, "")
+        return self.articles().get((chunk.source_id, title), chunk.doc_id)
+
+    def select(
+        self, ranked: list[tuple[str, float]]
+    ) -> tuple[list[str], dict[str, list[ConcordantSource]]]:
+        """Los ``top_k_final`` mejores candidatos con variedad y sin copias.
+
+        - Un candidato cuya similitud coseno con uno ya elegido llega a
+          ``retrieval.dedup_similarity`` es una copia: se anota como fuente concordante
+          del elegido.
+        - Cada documento aporta como mucho ``retrieval.max_per_document`` fragmentos. Los
+          que sobran de la traducción de un artículo ya elegido se anotan como
+          concordantes (``same_article``); los del mismo documento se descartan.
+        """
+        cfg = self.settings.retrieval
+        idx = self.index()
+        ids = [cid for cid, _ in ranked]
+        vectors = idx.vector_store.vectors(ids) if cfg.dedup_similarity is not None else {}
+        selected: list[str] = []
+        concordant: dict[str, list[ConcordantSource]] = {}
+        per_document: dict[str, list[str]] = {}
+        for cid in ids:
+            if len(selected) >= cfg.top_k_final:
+                break
+            copy = None
+            if cid in vectors:
+                for kept in selected:
+                    if kept not in vectors:
+                        continue
+                    sim = cosine(vectors[cid], vectors[kept])
+                    if sim >= cfg.dedup_similarity:
+                        copy = (kept, ConcordanceReason.similar, sim)
+                        break
+            doc = self.document_key(cid)
+            kept_here = per_document.setdefault(doc, [])
+            if copy is None and cfg.max_per_document and len(kept_here) >= cfg.max_per_document:
+                other_language = [
+                    k for k in kept_here if idx.chunks[k].doc_id != idx.chunks[cid].doc_id
+                ]
+                if not other_language:
+                    continue
+                copy = (other_language[0], ConcordanceReason.same_article, None)
+            if copy is not None:
+                kept, reason, sim = copy
+                concordant.setdefault(kept, []).append(
+                    ConcordantSource(
+                        chunk_id=cid, citation=self.citation(cid), reason=reason, similarity=sim
+                    )
+                )
+                continue
+            selected.append(cid)
+            kept_here.append(cid)
+        return selected, concordant
 
     def retrieve(self, vplan: ValidatedPlan) -> EvidenceSet:
         """Evidencias numeradas ``E1…En`` por orden de subpregunta."""

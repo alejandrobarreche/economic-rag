@@ -57,6 +57,8 @@ from memoria.contracts.evaluation import (
 )
 from memoria.contracts.evidence import (
     Citation,
+    ConcordanceReason,
+    ConcordantSource,
     Conflict,
     ConflictValue,
     DataRow,
@@ -157,6 +159,8 @@ __all__ = [
     "Citation",
     "Claim",
     "ClaimKind",
+    "ConcordanceReason",
+    "ConcordantSource",
     "Conflict",
     "ConflictValue",
     "Contract",

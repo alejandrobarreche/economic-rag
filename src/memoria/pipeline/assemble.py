@@ -121,7 +121,22 @@ def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
 
 
 def _sources(evidences: list[Evidence]) -> list[SourceRef]:
-    return [SourceRef(evidence_id=e.evidence_id, citation=e.citation) for e in evidences]
+    return [
+        SourceRef(
+            evidence_id=e.evidence_id,
+            citation=e.citation,
+            concordant=list({c.citation.title: c.citation for c in e.concordant}.values()),
+        )
+        for e in evidences
+    ]
+
+
+def _source_line(ref: SourceRef) -> str:
+    line = f"- [{ref.evidence_id}] {_citation_text(ref.citation)}"
+    if ref.concordant:
+        others = "; ".join(f"{c.title} — {c.publisher}".strip(" —") for c in ref.concordant)
+        line += f" Coincide con: {others}."
+    return line
 
 
 def _table_markdown(table: AnswerTable) -> str:
@@ -148,7 +163,7 @@ def render_markdown(answer: Answer) -> str:
             f"## {UNKNOWNS_SECTION_TITLE}\n\n" + "\n".join(f"- {u}" for u in answer.unknowns)
         )
     if answer.sources:
-        lines = [f"- [{s.evidence_id}] {_citation_text(s.citation)}" for s in answer.sources]
+        lines = [_source_line(s) for s in answer.sources]
         parts.append(f"## {SOURCES_SECTION_TITLE}\n\n" + "\n".join(lines))
     return "\n\n".join(parts)
 

@@ -200,6 +200,14 @@
         "citation": {
           "$ref": "#/$defs/Citation",
           "description": "Procedencia"
+        },
+        "concordant": {
+          "description": "Otras fuentes que dicen lo mismo (copias, traducciones)",
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Concordant",
+          "type": "array"
         }
       },
       "required": [
