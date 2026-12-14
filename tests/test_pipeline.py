@@ -364,3 +364,36 @@ def test_llm_failure_raises_without_fallback(project_root: Path, catalog: Catalo
     llm = FakeLLM(settings, catalog=catalog, responses={LLMTask.semantic_check: [LLMError("x")]})
     with pytest.raises(LLMError):
         answer_question(COVERED, settings, llm=llm, catalog=catalog)
+
+
+@pytest.mark.parametrize(
+    ("detail", "expected"),
+    [
+        (
+            "no hay datos de tasa de desempleo para Europa Occidental en 1970–1979 en las "
+            "fuentes incorporadas; no se puede afirmar la evolución. Europa: ninguna fuente "
+            "publica este agregado.",
+            "No hay datos de tasa de desempleo para Europa Occidental en 1970–1979 en las "
+            "fuentes incorporadas.",
+        ),
+        (
+            "República Democrática del Congo no está entre los territorios disponibles.",
+            "República Democrática del Congo no está entre los territorios disponibles.",
+        ),
+        ("Los datos de EE. UU. no cubren 1850", "Los datos de EE. UU. no cubren 1850."),
+    ],
+)
+def test_abstention_reason_is_brief(detail: str, expected: str) -> None:
+    from memoria.pipeline.run import brief
+
+    assert brief(detail) == expected
+
+
+def test_abstention_keeps_full_details_in_unknowns(settings: Settings, catalog: Catalog) -> None:
+    answer, _ = answer_question(
+        "¿Cuál fue la tasa de desempleo de Andorra en 1935?", settings, catalog=catalog,
+        llm=FakeLLM(settings, catalog=catalog),
+    )  # fmt: skip
+    assert answer.markdown.startswith(ABSTENTION_MESSAGE)
+    assert "Andorra" in answer.markdown.splitlines()[1]
+    assert answer.unknowns

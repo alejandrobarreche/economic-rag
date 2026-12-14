@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 import uuid
 from collections.abc import Iterator
@@ -83,11 +84,40 @@ def save_trace(settings: Settings, trace: Trace) -> Path:
     return path
 
 
-def _abstain_reason(vplan: ValidatedPlan, evidence_set: EvidenceSet | None = None) -> str:
+# Fin de la primera frase: punto tras minúscula, cifra o paréntesis y antes de mayúscula
+# («EE. UU. tenía» no corta: tras «EE.» va un espacio y otra mayúscula con punto).
+_SENTENCE_END_RE = re.compile(r"(?<=[a-záéíóúñ0-9)»])\.\s+(?=[A-ZÁÉÍÓÚÑ¿])")
+
+
+_GENERIC_GAPS = {
+    "No hay datos en las fuentes incorporadas",
+    "No se encontraron fragmentos de texto en las fuentes incorporadas",
+}
+
+
+def brief(detail: str) -> str:
+    """Primera frase y primera cláusula de un motivo, con mayúscula y punto final: la
+    abstención dice qué falta; el detalle (definiciones de agregados…) va en ``unknowns``."""
+    sentences = _SENTENCE_END_RE.split(" ".join(detail.split()))
+    specific = [t for t in sentences if t.rstrip(" .") not in _GENERIC_GAPS] or sentences
+    text = specific[0].split("; ", 1)[0].rstrip(" .")
+    return f"{text[:1].upper()}{text[1:]}." if text else ""
+
+
+def _abstain_details(vplan: ValidatedPlan, evidence_set: EvidenceSet | None = None) -> list[str]:
     details = [i.detail for i in vplan.issues]
     if evidence_set is not None:
         details += list(evidence_set.gaps.values())
-    return " ".join(dict.fromkeys(details))
+    return list(dict.fromkeys(d for d in details if d))
+
+
+def _abstention(
+    question: str, vplan: ValidatedPlan, trace_id: str, evidence_set: EvidenceSet | None = None
+) -> Answer:
+    """Abstención con un motivo breve y, en ``unknowns``, el detalle completo."""
+    details = _abstain_details(vplan, evidence_set)
+    reason = " ".join(dict.fromkeys(brief(d) for d in details))
+    return abstention(question, reason, trace_id, details or None)
 
 
 def _semantic_only_failures(report: VerificationReport) -> set[str]:
@@ -348,7 +378,7 @@ def answer_question(
         vplan = validate_plan(trace.plan, catalog, settings)
         trace.validated_plan = vplan
     if not vplan.answerable:
-        return finish(abstention(question, _abstain_reason(vplan), trace.trace_id))
+        return finish(_abstention(question, vplan, trace.trace_id))
 
     if (
         follow is not None
@@ -393,7 +423,7 @@ def answer_question(
             trace.gate_decision = decision
             trace.evidence_set = evidence_set
     if decision.status == GateStatus.insufficient:
-        return finish(abstention(question, _abstain_reason(vplan, evidence_set), trace.trace_id))
+        return finish(_abstention(question, vplan, trace.trace_id, evidence_set))
 
     if evidence_only or quote:
         with _timed(trace, "assemble"):
