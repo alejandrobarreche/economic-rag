@@ -38,6 +38,8 @@ class Reranker(Protocol):
 class CrossEncoderReranker:
     """Cross-encoder local de sentence-transformers."""
 
+    local = True  # warm_up carga el modelo al arrancar
+
     def __init__(self, settings: Settings) -> None:
         try:
             from sentence_transformers import CrossEncoder
@@ -54,6 +56,8 @@ class CrossEncoderReranker:
 @registry.rerankers.register("api")
 class APIReranker:
     """Reranker por API compatible con ``/rerank`` (OpenRouter, Cohere, Jina)."""
+
+    local = False  # nada que precargar; una llamada de prueba gastaría cuota
 
     def __init__(self, settings: Settings, *, client: httpx.Client | None = None) -> None:
         cfg = settings.retrieval.reranker

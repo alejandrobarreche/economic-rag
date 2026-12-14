@@ -292,6 +292,22 @@ def export(
         console.print(f"[yellow]Saltada:[/] {item}")
 
 
+@app.command()
+def warmup(overrides: list[str] | None = SetOption) -> None:
+    """Precarga el índice, el embedder y el reranker local, y muestra cuánto tarda cada uno."""
+    from memoria.indexing.embeddings import EmbedderError
+    from memoria.indexing.run import IndexNotFoundError
+    from memoria.pipeline.warmup import warm_up
+
+    try:
+        report = warm_up(_settings(overrides))
+    except (IndexNotFoundError, EmbedderError) as exc:
+        _fail(str(exc))
+        return
+    for name, ms in report.timings_ms.items():
+        console.print(f"{name}: {ms / 1000:.1f} s")
+
+
 @app.command(name="eval")
 def eval_command(
     subset: str | None = typer.Option(None, "--subset", help="Solo preguntas con esta etiqueta"),

@@ -46,6 +46,7 @@ memoria repair [--source <id>]           # Repara los «�» del texto ya extra
 memoria index                            # Fragmentos (structured), embeddings, Qdrant y BM25 en data/index/<hash>/
 memoria build                            # ingest + index
 memoria ask "pregunta"                   # --evidence-only sin LLM; --json para la salida completa
+memoria warmup                           # Precarga índice, embedder y reranker local
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo

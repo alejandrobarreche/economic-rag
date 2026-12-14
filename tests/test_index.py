@@ -84,3 +84,20 @@ def test_index_hash_changes_folder(project_root: Path) -> None:
     other = get_settings(["indexing.chunking.chunk_size=300"], root=project_root)
     base = get_settings(root=project_root)
     assert index_dir(other) != index_dir(base)
+
+
+def test_warm_up_loads_index_once(settings) -> None:
+    from memoria.indexing.run import load_index
+    from memoria.pipeline.warmup import warm_up
+
+    report = warm_up(settings)
+    assert set(report.timings_ms) == {"index", "embedder"}  # reranker desactivado en tests
+    assert load_index(settings) is load_index(settings)
+
+
+def test_warm_up_skips_api_reranker(project_root) -> None:
+    from memoria.config import get_settings
+    from memoria.pipeline.warmup import warm_up
+
+    settings = get_settings(["retrieval.reranker.enabled=true"], root=project_root)
+    assert "reranker" not in warm_up(settings).timings_ms

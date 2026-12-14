@@ -78,7 +78,9 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 | De datos a texto | Una subpregunta cuantitativa sin observaciones busca la cifra en los textos (la verificación ya admite cifras literales citadas) | 5 | Media | Una pregunta con cifras fuera de las series se responde con cita de texto | [ ] |
 | Fragmentos más grandes | Experimento con unos 2.400 caracteres (unas 400 palabras, lo que recomienda Cohere) | 6 | Media | `memoria eval --set indexing.chunking.chunk_size=2400` comparado con la línea base | [ ] |
 | Frase de apoyo por afirmación | Cada afirmación guarda la frase de la evidencia que la respalda, para resaltarla en la interfaz | 7 | Media | La interfaz resalta la frase al pulsar una cita | [ ] |
-| Latencia de la demo | Precargar los modelos al arrancar y revisar el tiempo de cada etapa en las trazas | 7 | Media | La primera pregunta tarda lo mismo que las siguientes | [ ] |
+| Latencia de la demo | `warm_up(settings)` y `memoria warmup` precargan índice, embedder y reranker local; la interfaz lo llamará al arrancar | 7 | Media | La primera pregunta tarda lo mismo que las siguientes: `retrieve` pasa de 14,0 s a 1,7 s tras `warm_up` (14-12) | [x] |
+| Excel de entrega | `memoria export --traces … --out …`: una fila por respuesta; columnas en `config/export.yaml` para adaptarlas a la plantilla del profesor | 7 | Alta | Test con trazas sintéticas, abstención incluida | [x] |
+| Caché y modo repetición | Respuestas válidas del LLM y del reranker en `data/cache/`; si la API falla, se repite la guardada y `Answer.replayed` lo dice | 7 | Alta | `memoria ask` repetido no gasta peticiones (comprobado: 3 → 0) | [x] |
 | Embeddings por API | Probar `Qwen3-Embedding-8B` (DeepInfra) o `voyage-4-large` | 6 | Baja | Fila en `experiments.csv`; se adopta solo si mejora claramente | [ ] |
 | Datos al LLM en YAML | Enviar las filas de datos de `DraftInput` en YAML en vez de JSON | 5 | Baja | Menos tokens de entrada sin peor resultado en el banco | [ ] |
 | Recortar fragmentos | Enviar al LLM solo el pasaje relevante de cada fragmento | 6 | Baja | Solo si se adoptan fragmentos grandes | [ ] |
