@@ -112,7 +112,7 @@ def test_second_bank_loads() -> None:
     assert load_questions(settings, "trampa", bank="v2")
 
 
-@pytest.mark.parametrize("bank", [None, "v2"])
+@pytest.mark.parametrize("bank", [None, "v2", "v3"])
 def test_expected_sources_are_registered(bank: str | None) -> None:
     settings = get_settings()
     registered = {s.id for s in load_sources(settings.root)}
@@ -127,3 +127,10 @@ def test_retrieval_hit_from_expected_sources(project_root: Path, tmp_path: Path)
     settings = get_settings(["pipeline.save_traces=false"], root=root)
     run = run_eval(settings, subset="anexo")
     assert run.metrics.retrieval_hit is not None
+
+
+def test_third_bank_loads() -> None:
+    settings = get_settings()
+    questions = load_questions(settings, bank="v3")
+    assert len({q.id for q in questions}) == len(questions) == 22
+    assert len(load_questions(settings, "trampa_cualitativa", bank="v3")) == 5

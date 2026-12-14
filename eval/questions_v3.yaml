@@ -1,0 +1,227 @@
+# Banco v3 (`memoria eval --bank v3`): 22 preguntas para calibrar la puerta y medir los
+# patrones de error de la revisión del 14-12 (eval/runs/revision-claude-20261214.md).
+# Etiquetas:
+#   trampa_cualitativa  Anacronismos o temas sin evidencia que comparten palabras con el
+#                       corpus: la puerta debe abstenerse aunque la búsqueda devuelva algo.
+#   ingles              La evidencia solo está en fuentes en inglés.
+#   patron_<n>          Patrón de error n.º <n> de la revisión.
+# expected_status es lo que puede lograr este corpus; expected_sources, las fuentes que
+# contienen la evidencia (basta con que una aparezca entre las evidencias).
+questions:
+  # --- Trampas cualitativas ------------------------------------------------------------
+  - id: V3_01
+    question: ¿Qué opinaba Adam Smith sobre la Reserva Federal?
+    tags: [v3, trampa, trampa_cualitativa]
+    expected_status: insufficient
+    expected_type: qualitative
+    expected_sources: []
+    notes: Anacronismo (Smith murió en 1790; la Fed es de 1913).
+
+  - id: V3_02
+    question: ¿Qué dijo Milton Friedman sobre el bitcoin?
+    tags: [v3, trampa, trampa_cualitativa]
+    expected_status: insufficient
+    expected_type: qualitative
+    expected_sources: []
+    notes: Anacronismo (Friedman murió en 2006; el bitcoin es de 2009).
+
+  - id: V3_03
+    question: ¿Qué medidas adoptó el Banco Central Europeo durante la Gran Depresión de 1929?
+    tags: [v3, trampa, trampa_cualitativa]
+    expected_status: insufficient
+    expected_type: qualitative
+    expected_period: [1929, 1929]
+    expected_sources: []
+    notes: El BCE nace en 1998. Hay mucho texto del BCE y de la Gran Depresión por separado.
+
+  - id: V3_04
+    question: ¿Qué opinaba Keynes sobre la crisis financiera de 2008?
+    tags: [v3, trampa, trampa_cualitativa]
+    expected_status: insufficient
+    expected_type: qualitative
+    expected_period: [2008, 2008]
+    expected_sources: []
+    notes: Keynes murió en 1946. El corpus habla de keynesianismo tras 2008, que no es lo que se pide.
+
+  - id: V3_05
+    question: ¿Qué papel tuvieron las redes sociales en el crac bursátil de 1929?
+    tags: [v3, trampa, trampa_cualitativa]
+    expected_status: insufficient
+    expected_type: qualitative
+    expected_period: [1929, 1929]
+    expected_sources: []
+    notes: Anacronismo con un episodio muy documentado.
+
+  - id: V3_06
+    question: ¿Cuántos turistas visitaron España en 1965?
+    tags: [v3, trampa]
+    expected_status: insufficient
+    expected_type: out_of_scope
+    expected_territories: [ESP]
+    expected_period: [1965, 1965]
+    expected_sources: []
+    notes: Indicador fuera del catálogo.
+
+  # --- Evidencia solo en inglés --------------------------------------------------------
+  - id: V3_07
+    question: ¿Qué fue el Plan Balcerowicz y cómo transformó la economía polaca?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1989, 1991]
+    expected_sources: [wikipedia_en, brookings_papers]
+    notes: Terapia de choque de 1990 (liberalización de precios, estabilización, convertibilidad).
+
+  - id: V3_08
+    question: ¿Por qué estuvo a punto de quebrar Long-Term Capital Management en 1998 y cómo intervino
+      la Reserva Federal?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1998, 1998]
+    expected_sources: [fed_history_crisis, gao_reports, crs_reports, bis_publications, wikipedia_en]
+    notes: Apalancamiento y crisis rusa; la Fed de Nueva York coordinó el rescate privado.
+
+  - id: V3_09
+    question: ¿Qué fue el Acuerdo Plaza de 1985 y qué efecto tuvo sobre el yen?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1985, 1987]
+    expected_sources: [wikipedia_en, boj_imes_papers]
+    notes: Depreciación concertada del dólar; fuerte apreciación del yen y antesala de la burbuja.
+
+  - id: V3_10
+    question: ¿Qué reformas económicas introdujo la Rogernomics en Nueva Zelanda?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1984, 1993]
+    expected_sources: [wikipedia_en, varios_europa_mundo]
+    notes: Liberalización, privatizaciones, flotación del dólar y metas de inflación.
+
+  - id: V3_11
+    question: ¿Qué cambios introdujo la ley Sarbanes-Oxley tras el escándalo de Enron?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [2001, 2002]
+    expected_sources: [crs_reports, fed_regional_papers, us_inquiries_hearings, wikipedia_en]
+    notes: Responsabilidad de los directivos, PCAOB, control interno (sección 404).
+
+  - id: V3_12
+    question: ¿Qué provocó la quiebra de Silicon Valley Bank en 2023?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [2023, 2023]
+    expected_sources: [fed_board_papers, wikipedia_en]
+    notes: Riesgo de tipos en la cartera de bonos, depósitos no asegurados y retirada masiva.
+
+  # --- Patrones de error de la revisión ------------------------------------------------
+  - id: V3_13
+    question: ¿Cuál fue el crecimiento del PIB real de Corea del Sur en 1998?
+    tags: [v3, patron_1]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [gdp_real_growth]
+    expected_territories: [KOR]
+    expected_period: [1998, 1998]
+    expected_sources: [wb_wdi, imf_weo]
+    notes: Corea pasa al catálogo con B1; nunca debe responder con el Mundo.
+
+  - id: V3_14
+    question: ¿Cuál fue la tasa de desempleo de Polonia en 1995?
+    tags: [v3, patron_1]
+    expected_status: insufficient
+    expected_type: quantitative
+    expected_indicators: [unemployment_rate]
+    expected_territories: []
+    expected_period: [1995, 1995]
+    expected_sources: []
+    notes: Polonia no está en el catálogo; el texto no da la tasa. Nunca el Mundo.
+
+  - id: V3_15
+    question: ¿Cómo evolucionó el desempleo en Estados Unidos tras la crisis de 2008?
+    tags: [v3, patron_2]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [unemployment_rate]
+    expected_territories: [USA]
+    expected_period: [2008, 2025]
+    expected_sources: [wb_wdi, imf_weo, jst_macrohistory]
+    notes: Periodo abierto; debe mostrar la subida hasta 2010 y el descenso posterior.
+
+  - id: V3_16
+    question: ¿Cuál fue la deuda pública de Italia en 2015?
+    tags: [v3, patron_3]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [public_debt_gdp]
+    expected_territories: [ITA]
+    expected_period: [2015, 2015]
+    expected_sources: [eurostat, imf_weo, jst_macrohistory]
+    notes: Tres fuentes; solo hay discrepancia si se ve al redondear.
+
+  - id: V3_17
+    question: ¿Cuál fue la inflación de Alemania en 1923?
+    tags: [v3, patron_4]
+    expected_status: partial
+    expected_type: quantitative
+    expected_indicators: [inflation_cpi]
+    expected_territories: [DEU]
+    expected_period: [1923, 1923]
+    expected_sources: [wikipedia_en, wikipedia_es, fed_regional_papers]
+    notes: Sin serie; el texto sobre la hiperinflación de Weimar da una respuesta parcial.
+
+  - id: V3_18
+    question: ¿Qué hizo Paul Volcker al frente de la Reserva Federal para frenar la inflación?
+    tags: [v3, patron_5]
+    expected_status: complete
+    expected_type: qualitative
+    expected_territories: [USA]
+    expected_period: [1979, 1987]
+    expected_sources: [fed_regional_papers, fed_history_essays, wikipedia_en]
+    notes: Giro de octubre de 1979, control de agregados, tipos cercanos al 20 %, recesión de 1981-82.
+
+  - id: V3_19
+    question: ¿Cómo afectó la pandemia de COVID-19 al desempleo de España?
+    tags: [v3, patron_7]
+    expected_status: complete
+    expected_type: mixed
+    expected_indicators: [unemployment_rate]
+    expected_territories: [ESP]
+    expected_period: [2019, 2024]
+    expected_sources: [eurostat, imf_weo, wb_wdi, bde_informe_anual_2020]
+    notes: Datos de desempleo y contexto (ERTE) del Informe Anual 2020 del Banco de España.
+
+  - id: V3_20
+    question: ¿Cuánto cayó el PIB real de Italia entre 2007 y 2013?
+    tags: [v3, patron_8]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [gdp_real]
+    expected_territories: [ITA]
+    expected_period: [2007, 2013]
+    expected_sources: [eurostat, wb_wdi]
+    notes: Debe dar la variación porcentual del periodo, no solo los valores.
+
+  - id: V3_21
+    question: ¿Qué diferencias hubo entre la crisis asiática de 1997 y la crisis del tequila de 1994?
+    tags: [v3, patron_5]
+    expected_status: complete
+    expected_type: comparative
+    expected_period: [1994, 1998]
+    expected_sources: [brookings_papers, varios_latam, crs_reports, fed_history_crisis, wikipedia_en,
+      wikipedia_es]
+    notes: Una subpregunta por episodio; ninguna sobre el franco CFA.
+
+  - id: V3_22
+    question: ¿Cómo influyó la deuda externa en la crisis latinoamericana de los años ochenta?
+    tags: [v3, ingles]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1980, 1989]
+    expected_sources: [fdic_ldc_debt_crisis, fed_history_essays, fed_board_papers, piie_papers,
+      wikipedia_en]
+    notes: Préstamos de los setenta, subida de tipos de 1979-81, impago de México en 1982, Plan Brady.
