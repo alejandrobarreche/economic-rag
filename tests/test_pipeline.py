@@ -357,6 +357,8 @@ def test_llm_failure_falls_back_to_evidence(settings: Settings, catalog: Catalog
     assert answer.markdown.startswith(LLM_FALLBACK_NOTICE)
     assert answer.tables and "12,0" in answer.markdown
     assert any("El LLM falló" in n for n in trace.notes)
+    saved = Trace.model_validate_json(trace_path(settings, trace).read_text(encoding="utf-8"))
+    assert {"draft_verify", "assemble"} <= saved.timings_ms.keys()
 
 
 def test_llm_failure_raises_without_fallback(project_root: Path, catalog: Catalog) -> None:

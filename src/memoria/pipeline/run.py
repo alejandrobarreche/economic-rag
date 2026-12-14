@@ -457,11 +457,12 @@ def answer_question(
             draft = _draft_with_verification(llm, settings, vplan, evidence_set, trace)
         except LLMError as exc:
             record_llm_failure(exc)
-            fallback_answer = llm_fallback_answer(
-                question, vplan, evidence_set, catalog, trace.trace_id
-            )
-            return finish(fallback_answer)
-        trace.final_draft = draft
+            draft = None
+    if draft is None:
+        with _timed(trace, "assemble"):
+            answer = llm_fallback_answer(question, vplan, evidence_set, catalog, trace.trace_id)
+        return finish(answer)
+    trace.final_draft = draft
 
     with _timed(trace, "assemble"):
         template = load_templates(settings.root).templates[vplan.plan.template]
