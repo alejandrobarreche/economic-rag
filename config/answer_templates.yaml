@@ -43,7 +43,9 @@ templates:
         title: Datos
         guidance: >-
           Evolución con los valores que cuentan la historia: máximo, mínimo, punto de
-          inflexión o comparación entre territorios. Solo marcadores, nunca cifras escritas.
+          inflexión o comparación entre territorios. Si el mínimo y el máximo coinciden
+          con los extremos ya descritos en el resumen y no hay otro dato relevante,
+          deja esta sección vacía. Solo marcadores, nunca cifras escritas.
       - id: data_notes
         title: Notas sobre los datos
         guidance: >-

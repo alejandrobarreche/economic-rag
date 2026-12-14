@@ -20,9 +20,18 @@ def _period_text(period: tuple[int, int]) -> str:
     return str(period[0]) if period[0] == period[1] else f"{period[0]}–{period[1]}"
 
 
-def _topic(sq: SubQuestion, catalog: Catalog) -> str:
+def _missing_text(sq: SubQuestion, catalog: Catalog, *, multiple: bool) -> str:
+    """Describir el alcance sin exponer la consulta interna ni repetir la pregunta."""
     names = [e.name_es for e in (catalog.episode(i) for i in sq.episodes) if e]
-    return ", ".join(names) if names else sq.text.strip("¿?")
+    if multiple and not names and "(Tema anterior:" not in sq.text:
+        return f"No encontré respaldo suficiente para esta parte de tu pregunta: «{sq.text}»."
+    places = [t.name_es for t in (catalog.territory(i) for i in sq.territories) if t]
+    scope = " sobre " + ", ".join(names) if names else ""
+    if places:
+        scope += " en " + ", ".join(places)
+    if sq.period:
+        scope += f" ({_period_text(sq.period)})"
+    return f"Las fuentes consultadas{scope} no permiten responder con suficiente certeza."
 
 
 def text_passes(ev: Evidence, siblings: list[Evidence], settings: Settings) -> bool:
@@ -66,9 +75,8 @@ def apply_gate(
                 keep_ids |= {e.evidence_id for e in passing}
             else:
                 per_sq[sq.id] = GateStatus.insufficient
-                reasons[sq.id] = (
-                    f"No hay fragmentos de texto suficientemente relevantes sobre "
-                    f"«{_topic(sq, catalog)}» en las fuentes incorporadas."
+                reasons[sq.id] = _missing_text(
+                    sq, catalog, multiple=len(vplan.plan.subquestions) > 1
                 )
                 gaps.pop(sq.id, None)
             continue
