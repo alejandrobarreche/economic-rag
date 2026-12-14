@@ -79,7 +79,7 @@ def validate_plan(plan: QueryPlan, catalog: Catalog, settings: Settings) -> Vali
                 PlanIssue(
                     subquestion_id=sq.id,
                     kind=PlanIssueKind.unknown_territory,
-                    detail=f"No reconozco el territorio «{unknown}» en los catálogos.",
+                    detail=f"{unknown} no está entre los territorios disponibles.",
                 )
             )
         episodes = [e for e in sq.episodes if catalog.episode(e)]

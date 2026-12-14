@@ -84,7 +84,7 @@ CLAUSE_SPLIT_RE = re.compile(rf",?\s+y\s+(?={INTERROGATIVES}\b)", re.IGNORECASE)
 ELLIPSIS_RE = re.compile(r"\b(el|la|los|las) de\b")
 UNKNOWN_PLACE_RE = re.compile(
     r"\b(?:de|del|en)\s+(?:la\s+(?:provincia|ciudad|region|comunidad)\s+de\s+)?"
-    r"([A-ZÁÉÍÓÚÑ][\wáéíóúñü]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñü]+)*)"
+    r"((?:(?:el|la|los|las)\s+)?[A-ZÁÉÍÓÚÑ][\wáéíóúñü]+(?:\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñü]+)*)"
 )
 
 
@@ -179,7 +179,8 @@ def analyze(norm: str, catalog: Catalog) -> Features:
 
 
 def unknown_places(question: str, catalog: Catalog) -> list[str]:
-    """Nombres propios tras «de/en» que no están en ningún catálogo (p. ej. «Andorra»)."""
+    """Nombres propios tras «de/en», con su artículo si lo llevan, que no están en ningún
+    catálogo (p. ej. «Andorra», «la Atlántida»)."""
     known_terms = [
         term
         for kind in ("territories", "episodes", "events", "indicators")
@@ -188,7 +189,7 @@ def unknown_places(question: str, catalog: Catalog) -> list[str]:
     names = []
     for match in UNKNOWN_PLACE_RE.finditer(question):
         name = match.group(1).strip()
-        norm = normalize_text(name)
+        norm = re.sub(r"^(?:el|la|los|las)\s+", "", normalize_text(name))
         if any(_word_in(norm, term) or _word_in(term, norm) for term in known_terms):
             continue
         if name not in names:

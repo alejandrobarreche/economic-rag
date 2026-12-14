@@ -196,3 +196,22 @@ def test_explicit_years_win_over_event_period() -> None:
         CATALOG,
     )
     assert plan.subquestions[-1].period == (1977, 1982)
+
+
+def test_unknown_proper_noun_territory_is_not_the_world() -> None:
+    """«la Atlántida» no puede convertirse en «Mundo»: es un territorio desconocido."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cuál fue el PIB de la Atlántida en 1950?", CATALOG
+    )
+    assert "WLD" not in plan.subquestions[0].territories
+    assert plan.subquestions[0].territories == ["la Atlántida"]
+    validated = validate_plan(plan, CATALOG, SETTINGS)
+    assert not validated.answerable
+    [issue] = validated.issues
+    assert issue.kind == PlanIssueKind.unknown_territory
+    assert issue.detail == "la Atlántida no está entre los territorios disponibles."
+    # Con artículo, un territorio del catálogo sigue reconociéndose.
+    usa = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Cuál fue la inflación de los Estados Unidos en 1980?", CATALOG
+    )
+    assert usa.subquestions[0].territories == ["USA"]
