@@ -1,0 +1,12 @@
+source_id: frus_european_recovery
+url: https://history.state.gov/historicaldocuments/frus1950v03
+downloaded_at: '2026-12-14T19:38:50.337245Z'
+files:
+- name: frus1949-oeec.html
+  url: https://history.state.gov/historicaldocuments/frus1949v04/d241
+  sha256: 519c8a1cc45e20d3648c6126fe9d8c3082aadfecb33475f8ee9ba7f8fce9c25b
+  bytes: 50875
+- name: frus1950-epu.html
+  url: https://history.state.gov/historicaldocuments/frus1950v03/d335
+  sha256: 2ffff9ad804de3368fa64aa2fbcadc3f69aae69bb9300e7819c6a7bd1d2ff3cf
+  bytes: 54366

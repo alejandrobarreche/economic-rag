@@ -3758,6 +3758,32 @@ sources:
       episodes: [gold_standard_ww1_interwar, weimar_hyperinflation, marshall_plan]
     status: active
 
+  - id: frus_european_recovery
+    title: Documentos diplomáticos sobre la cooperación económica europea
+    publisher: Office of the Historian, U.S. Department of State
+    category: government
+    kind: document
+    format: html
+    origin: download
+    url: https://history.state.gov/historicaldocuments/frus1950v03
+    downloads:
+      - url: https://history.state.gov/historicaldocuments/frus1949v04/d241
+        filename: frus1949-oeec.html
+        title: Foreign Relations of the United States, 1949, Western Europe, documento 241
+        episodes: [marshall_plan]
+        period: [1949, 1949]
+      - url: https://history.state.gov/historicaldocuments/frus1950v03/d335
+        filename: frus1950-epu.html
+        title: The Chargé in the United Kingdom (Holmes) to the Secretary of State
+        episodes: [marshall_plan]
+        period: [1950, 1950]
+    license: Dominio público (obra del gobierno de EE. UU.)
+    downloaded_at: 2026-12-14
+    coverage:
+      period: [1949, 1950]
+      episodes: [marshall_plan]
+    status: active
+
   - id: bis_history
     title: Historia del Banco de Pagos Internacionales
     publisher: Bank for International Settlements
