@@ -46,7 +46,7 @@ sources:
     downloaded_at: 2026-11-29
     coverage:
       period: [1900, 2022]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD]
       episodes: []
     status: active
     tabular_mapping:
@@ -77,7 +77,7 @@ sources:
     downloaded_at: 2026-11-29
     coverage:
       period: [1870, 2020]
-      territories: [ESP, DEU, FRA, ITA, PRT, IRL, GBR, USA, JPN]
+      territories: [ESP, DEU, FRA, ITA, PRT, IRL, GBR, USA, JPN, CAN, AUS, SWE, NLD]
       episodes: []
     status: active
     tabular_mapping:
@@ -106,22 +106,22 @@ sources:
     origin: download
     url: https://datatopics.worldbank.org/world-development-indicators/
     downloads:
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd_zg.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.PCAP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_pcap_kd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5000&date=1960:2025", filename: fp_cpi_totl_zg.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=5000&date=1960:2025", filename: sl_uem_totl_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.PCAP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_pcap_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5000&date=1960:2025", filename: fp_cpi_totl_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=5000&date=1960:2025", filename: sl_uem_totl_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
     license: CC BY 4.0
     downloaded_at: 2026-11-29
     coverage:
       period: [1960, 2025]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, WLD, EMU, EUU]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU]
       episodes: []
     status: active
     tabular_mapping:
@@ -228,7 +228,7 @@ sources:
     downloaded_at: 2026-11-29
     coverage:
       period: [1980, 2025]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, WLD, EMU, EUU]
+      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU]
       episodes: []
     status: active
     tabular_mapping:

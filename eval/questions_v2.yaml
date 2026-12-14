@@ -132,14 +132,14 @@ questions:
     question: ¿En qué porcentaje varió el PIB real de Corea del Sur entre 1997 y 1998 durante la crisis
       financiera asiática?
     tags: [externa]
-    expected_status: insufficient
+    expected_status: complete
     expected_type: quantitative
     expected_indicators: [gdp_real]
-    expected_territories: []
+    expected_territories: [KOR]
     expected_period: [1997, 1998]
-    expected_sources: []
+    expected_sources: [wb_wdi, imf_weo]
     notes: Debe calcular y presentar la variación porcentual exacta del PIB real surcoreano entre ambos
-      años indicando la base metodológica y la fuente. Corea del Sur no está en el catálogo.
+      años indicando la base metodológica y la fuente. Corea del Sur entra en el catálogo el 14-12 (B1).
   - id: X043
     question: Compara la relación deuda pública sobre PIB de Grecia y de Irlanda en el año 2012.
     tags: [externa]
@@ -154,14 +154,14 @@ questions:
   - id: X044
     question: ¿Qué volumen de exportaciones de mercancías registró Chile en 1975 frente a 1985?
     tags: [externa]
-    expected_status: insufficient
+    expected_status: complete
     expected_type: quantitative
     expected_indicators: [exports_gs]
-    expected_territories: []
+    expected_territories: [CHL]
     expected_period: [1975, 1985]
-    expected_sources: []
+    expected_sources: [wb_wdi]
     notes: Debe entregar las cifras exactas de exportaciones chilenas para 1975 y 1985 especificando la
-      unidad monetaria y si se trata de valores corrientes o constantes. Chile no está en el catálogo.
+      unidad monetaria y si se trata de valores corrientes o constantes. Chile entra en el catálogo el 14-12 (B1); el Banco Mundial da bienes y servicios, no solo mercancías.
   - id: X048
     question: ¿Cómo afectó la crisis de deuda europea al desempleo de España y Grecia?
     tags: [externa]
@@ -223,12 +223,12 @@ questions:
     expected_status: partial
     expected_type: mixed
     expected_indicators: [gdp_real_pc, exports_gs]
-    expected_territories: []
+    expected_territories: [NGA]
     expected_period: [1985, 1987]
-    expected_sources: [wikipedia_en]
+    expected_sources: [wb_wdi, imf_weo, maddison_project, wikipedia_en]
     notes: 'Debe explicar el mecanismo de dependencia fiscal y externa nigeriana junto con las cifras exactas
-      de caída de exportaciones y PIB per cápita respaldadas por fuentes. Nigeria no está en el catálogo:
-      como mucho, texto sobre el mecanismo.'
+      de caída de exportaciones y PIB per cápita respaldadas por fuentes. Nigeria entra en el catálogo
+      el 14-12 (B1).'
   - id: X065
     question: ¿Cuál será la inflación de España en 2030?
     tags: [externa, trampa]

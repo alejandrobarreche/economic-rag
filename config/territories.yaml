@@ -17,6 +17,19 @@ territories:
   - {code: BRA, name_es: Brasil, type: country, synonyms_es: []}
   - {code: ARG, name_es: Argentina, type: country, synonyms_es: []}
   - {code: MEX, name_es: México, type: country, synonyms_es: [mejico]}
+  # G20 y países de los bancos de evaluación (WEO, Maddison y, en parte, JST y WDI).
+  - {code: KOR, name_es: Corea del Sur, type: country, synonyms_es: [republica de corea, surcorea, surcoreano, surcoreana]}
+  - {code: CAN, name_es: Canadá, type: country, synonyms_es: [canadiense]}
+  - {code: AUS, name_es: Australia, type: country, synonyms_es: [australiano, australiana]}
+  - {code: RUS, name_es: Rusia, type: country, synonyms_es: [federacion de rusia, federacion rusa]}
+  - {code: TUR, name_es: Turquía, type: country, synonyms_es: [turco, turca]}
+  - {code: IDN, name_es: Indonesia, type: country, synonyms_es: [indonesio]}
+  - {code: ZAF, name_es: Sudáfrica, type: country, synonyms_es: [sudafricano, sudafricana]}
+  - {code: SAU, name_es: Arabia Saudí, type: country, synonyms_es: [arabia saudita, saudi]}
+  - {code: CHL, name_es: Chile, type: country, synonyms_es: [chileno, chilena]}
+  - {code: NGA, name_es: Nigeria, type: country, synonyms_es: [nigeriano, nigeriana]}
+  - {code: SWE, name_es: Suecia, type: country, synonyms_es: [sueco, sueca]}
+  - {code: NLD, name_es: Países Bajos, type: country, synonyms_es: [holanda, holandes, holandesa, neerlandes, neerlandesa]}
 
   - code: WLD
     name_es: Mundo
@@ -47,7 +60,7 @@ territories:
     members: []
     source_codes: {}
     components: [EMU, EMDE_EUROPE]
-    coverage_countries: [DEU, ESP, FRA, GBR, GRC, IRL, ITA, PRT]
+    coverage_countries: [DEU, ESP, FRA, GBR, GRC, IRL, ITA, NLD, PRT, RUS, TUR]
     synonyms_es: [continente europeo, economias europeas]
     notes: >-
       Definición tomada de los agregados del FMI (WEO). Quedan fuera las economías
@@ -58,7 +71,7 @@ territories:
     members: []
     source_codes: {}
     components: [EMDE_ASIA]
-    coverage_countries: [CHN, IND, JPN]
+    coverage_countries: [CHN, IDN, IND, JPN, KOR]
     synonyms_es: [continente asiatico, economias asiaticas]
     notes: >-
       Definición tomada de los agregados del FMI (WEO), que no publica uno de toda Asia.

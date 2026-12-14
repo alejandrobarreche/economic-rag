@@ -17,8 +17,6 @@ places:
   - Eslovenia
   - Estonia
   - Finlandia
-  - Holanda
-  - Países Bajos
   - Hungría
   - Islandia
   - Letonia
@@ -28,11 +26,8 @@ places:
   - Noruega
   - Polonia
   - Rumanía
-  - Rusia
   - Serbia
-  - Suecia
   - Suiza
-  - Turquía
   - Ucrania
   - Albania
   - Bielorrusia
@@ -52,8 +47,6 @@ places:
   - Persia
   - Siam
   # América
-  - Canadá
-  - Chile
   - Perú
   - Colombia
   - Venezuela
@@ -73,13 +66,11 @@ places:
   - Costa Rica
   - Panamá
   # Asia y Oriente Próximo
-  - Corea del Sur
   - Corea del Norte
   - Corea
   - Taiwán
   - Hong Kong
   - Singapur
-  - Indonesia
   - Malasia
   - Tailandia
   - Filipinas
@@ -97,8 +88,6 @@ places:
   - Kazajistán
   - Uzbekistán
   - Afganistán
-  - Arabia Saudí
-  - Arabia Saudita
   - Kuwait
   - Catar
   - Qatar
@@ -112,8 +101,6 @@ places:
   - Yemen
   - Omán
   # África
-  - Sudáfrica
-  - Nigeria
   - Egipto
   - Marruecos
   - Argelia
@@ -147,5 +134,4 @@ places:
   - Burkina Faso
   - Guinea
   # Oceanía
-  - Australia
   - Nueva Zelanda

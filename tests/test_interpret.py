@@ -267,20 +267,20 @@ def test_unknown_proper_noun_territory_is_not_the_world() -> None:
 @pytest.mark.parametrize(
     ("question", "place"),
     [
-        # Nombrados dentro de sinónimos de episodios («desarrollo de corea del sur»).
+        # Nombrados dentro de sinónimos de episodios.
         (
-            "¿En qué porcentaje varió el PIB real de Corea del Sur entre 1997 y 1998 durante "
+            "¿En qué porcentaje varió el PIB real de Tailandia entre 1997 y 1998 durante "
             "la crisis financiera asiática?",
-            "Corea del Sur",
+            "Tailandia",
         ),
         # Sin «de/en» delante del nombre.
         (
-            "¿Qué volumen de exportaciones de mercancías registró Chile en 1975 frente a 1985?",
-            "Chile",
+            "¿Qué volumen de exportaciones de mercancías registró Perú en 1975 frente a 1985?",
+            "Perú",
         ),
         (
-            "¿Cuánto cayeron las exportaciones y el PIB per cápita de Nigeria entre 1985 y 1987?",
-            "Nigeria",
+            "¿Cuánto cayeron las exportaciones y el PIB per cápita de Ghana entre 1985 y 1987?",
+            "Ghana",
         ),
         (
             "¿Cuál fue la tasa de desempleo de la República Democrática del Congo en 1962?",
@@ -296,6 +296,28 @@ def test_country_outside_catalog_is_not_the_world(question: str, place: str) -> 
     validated = validate_plan(plan, CATALOG, SETTINGS)
     assert not validated.answerable
     assert validated.issues[0].detail == f"{place} no está entre los territorios disponibles."
+
+
+@pytest.mark.parametrize(
+    ("question", "code"),
+    [
+        (
+            "¿En qué porcentaje varió el PIB real de Corea del Sur entre 1997 y 1998 durante "
+            "la crisis financiera asiática?",
+            "KOR",
+        ),
+        ("¿Qué volumen de exportaciones registró Chile en 1975 frente a 1985?", "CHL"),
+        ("¿Cuánto cayó el PIB per cápita de Nigeria entre 1985 y 1987?", "NGA"),
+        ("¿Cuál fue el PIB de Holanda en 2010?", "NLD"),
+        ("¿Cómo evolucionó el desempleo sueco entre 1990 y 1994?", "SWE"),
+    ],
+)
+def test_g20_countries_are_territories(question: str, code: str) -> None:
+    """Países del G20 y de los bancos con datos en WDI, WEO o Maddison (B1)."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    assert data and all(sq.territories == [code] for sq in data)
+    assert validate_plan(plan, CATALOG, SETTINGS).answerable
 
 
 def test_country_inside_a_name_is_not_a_territory() -> None:
