@@ -4173,3 +4173,47 @@ sources:
     downloaded_at: 2026-12-11
     status: active
     notes: "Documentos sueltos de distintos editores."
+
+  - id: imes_takahashi
+    title: "Policy Debates on Public Finance between the Ministry of Finance and the Bank of Japan from 1930 to 1936"
+    publisher: "Bank of Japan, IMES"
+    category: central_bank
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.imes.boj.or.jp/research/papers/english/me21-4-4.pdf
+    coverage:
+      period: [1930, 1936]
+      territories: [JPN]
+      episodes: [great_depression]
+    status: candidate
+    notes: "Debates sobre la financiación del déficit y el papel de Takahashi. Revisar derechos de uso antes de incorporar."
+
+  - id: gandhi_village_industries
+    title: "Mahatma, Volume 4 (1934–1938)"
+    publisher: "M. K. Gandhi website"
+    category: other
+    kind: document
+    format: pdf
+    origin: download
+    url: https://www.mkgandhi.org/ebks/Mahatma_Vol4.pdf
+    coverage:
+      period: [1934, 1938]
+      territories: [IND]
+    status: candidate
+    notes: "El capítulo inicial trata la industria rural y el programa de Gandhi. Revisar edición y derechos de uso antes de incorporar."
+
+  - id: fairbank_china_tariffs
+    title: "No Great Wall: Trade, Tariffs, and Nationalism in Republican China, 1927–1945"
+    publisher: "Fairbank Center for Chinese Studies, Harvard University"
+    category: academic
+    kind: document
+    format: html
+    origin: download
+    url: https://fairbank.fas.harvard.edu/research/publications/no-great-wall-trade-tariffs-and-nationalism-in-republican-china-1927-1945/
+    coverage:
+      period: [1927, 1945]
+      territories: [CHN]
+      episodes: [china_republic_era]
+    status: candidate
+    notes: "Ficha y resumen de la obra de Felix Boecking sobre aranceles e ingresos públicos. El enlace no da acceso al libro completo."

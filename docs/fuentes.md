@@ -68,6 +68,9 @@ Fuente de verdad: `config/sources.yaml`. Solo se ingieren las fuentes `active`.
 | `openstax_textbooks` | Manuales de economía de OpenStax | OpenStax | pdf | download | https://openstax.org | CC BY 4.0 | 2026-12-11 | — | active |
 | `ecb_conceptos` | Explicaciones del BCE sobre conceptos económicos | Banco Central Europeo | html | download | https://www.ecb.europa.eu | Reutilización BCE con atribución (https://www.ecb.europa.eu/services/disclaimer/html/index.en.html) | 2026-12-11 | — | active |
 | `conceptos_basicos` | Conceptos económicos básicos de organismos oficiales (varios) | Varios | html | download | — | Acceso abierto (verificar licencia de cada documento) | 2026-12-11 | — | active |
+| `imes_takahashi` | Policy Debates on Public Finance between the Ministry of Finance and the Bank of Japan from 1930 to 1936 | Bank of Japan, IMES | pdf | download | https://www.imes.boj.or.jp/research/papers/english/me21-4-4.pdf | — | — | 1930–1936; JPN; great_depression | candidate |
+| `gandhi_village_industries` | Mahatma, Volume 4 (1934–1938) | M. K. Gandhi website | pdf | download | https://www.mkgandhi.org/ebks/Mahatma_Vol4.pdf | — | — | 1934–1938; IND | candidate |
+| `fairbank_china_tariffs` | No Great Wall: Trade, Tariffs, and Nationalism in Republican China, 1927–1945 | Fairbank Center for Chinese Studies, Harvard University | html | download | https://fairbank.fas.harvard.edu/research/publications/no-great-wall-trade-tariffs-and-nationalism-in-republican-china-1927-1945/ | — | — | 1927–1945; CHN; china_republic_era | candidate |
 
 ## Notas
 
@@ -133,3 +136,6 @@ Fuente de verdad: `config/sources.yaml`. Solo se ingieren las fuentes `active`.
 - `openstax_textbooks`: Manuales universitarios de acceso abierto.
 - `ecb_conceptos`: Páginas divulgativas del BCE (BCE Explainers).
 - `conceptos_basicos`: Documentos sueltos de distintos editores.
+- `imes_takahashi`: Debates sobre la financiación del déficit y el papel de Takahashi. Revisar derechos de uso antes de incorporar.
+- `gandhi_village_industries`: El capítulo inicial trata la industria rural y el programa de Gandhi. Revisar edición y derechos de uso antes de incorporar.
+- `fairbank_china_tariffs`: Ficha y resumen de la obra de Felix Boecking sobre aranceles e ingresos públicos. El enlace no da acceso al libro completo.
