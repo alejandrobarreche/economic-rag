@@ -128,6 +128,11 @@ class RerankerSettings(_Section):
     candidates: int = Field(
         default=30, gt=0, description="Candidatos de la fusión que se reordenan"
     )
+    english_query: bool = Field(
+        default=False,
+        description="Reordenar los fragmentos en inglés con la consulta en inglés "
+        "(text_query(english=True)): una llamada más por subpregunta",
+    )
     api_key_env: str = Field(default="LLM_API_KEY", description="Variable con la clave (api)")
     base_url_env: str = Field(default="LLM_BASE_URL", description="Variable con la URL (api)")
     timeout_s: int = Field(default=30, gt=0, description="Tiempo máximo por llamada (api)")

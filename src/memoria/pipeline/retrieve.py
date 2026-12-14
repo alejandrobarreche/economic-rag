@@ -107,10 +107,7 @@ class Retriever:
         rerank: dict[str, float] = {}
         if cfg.reranker.enabled and fused:
             fused = fused[: cfg.reranker.candidates]
-            texts = [idx.chunks[cid].text for cid, _ in fused]
-            scores, call = get_reranker(self.settings).score_logged(query, texts)
-            self.rerank_calls.append(call)
-            rerank = {cid: s for (cid, _), s in zip(fused, scores, strict=True)}
+            rerank = self.rerank(sq, query, [cid for cid, _ in fused])
             fused = sorted(fused, key=lambda item: -rerank[item[0]])
         selected, concordant = self.select(fused)
         similarity = {h.chunk_id: h.score for h in dense}
@@ -145,6 +142,29 @@ class Retriever:
                 )
             )
         return evidences
+
+    def rerank(self, sq: SubQuestion, query: str, chunk_ids: list[str]) -> dict[str, float]:
+        """Puntuación del reranker por fragmento. Con ``reranker.english_query``, los
+        fragmentos en inglés se puntúan con la consulta en inglés y el resto con la original."""
+        idx = self.index()
+        groups = {query: chunk_ids}
+        if self.settings.retrieval.reranker.english_query:
+            english = [cid for cid in chunk_ids if idx.chunks[cid].language == "en"]
+            query_en = text_query(sq, self.catalog, english=True)
+            if english and query_en != query:
+                groups = {
+                    query: [cid for cid in chunk_ids if cid not in set(english)],
+                    query_en: english,
+                }
+        reranker = get_reranker(self.settings)
+        scores: dict[str, float] = {}
+        for group_query, ids in groups.items():
+            if not ids:
+                continue
+            values, call = reranker.score_logged(group_query, [idx.chunks[c].text for c in ids])
+            self.rerank_calls.append(call)
+            scores |= dict(zip(ids, values, strict=True))
+        return scores
 
     def neighbor_text(self, chunk_id: str, step: int, exclude: set[str]) -> str | None:
         """Texto del fragmento ``step`` posiciones más allá en el mismo documento

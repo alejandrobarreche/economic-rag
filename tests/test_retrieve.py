@@ -195,3 +195,33 @@ def test_best_text_evidences_carry_neighbors(project_root: Path) -> None:
     )
     assert draft_input.evidences[0].context_after == first.context_after
     assert draft_input.evidences[0].context_before == first.context_before
+
+
+class _RecordingReranker:
+    def __init__(self) -> None:
+        self.queries: list[tuple[str, list[str]]] = []
+
+    def score_logged(self, query: str, texts: list[str]) -> tuple[list[float], object]:
+        self.queries.append((query, texts))
+        return [0.5 if "great depression" in query.lower() else 0.1 for _ in texts], object()
+
+
+def test_english_chunks_reranked_with_english_query(project_root: Path, monkeypatch) -> None:
+    chunks = {"es:1": ("s", "A", [1, 0]), "en:1": ("s", "B", [0, 1])}
+    fake = _RecordingReranker()
+    monkeypatch.setattr("memoria.pipeline.retrieve.get_reranker", lambda settings: fake)
+
+    plain = _retriever(project_root, chunks)
+    plain.index().chunks["en:1"].language = "en"
+    query = text_query(_sq(), plain.catalog)
+    assert set(plain.rerank(_sq(), query, ["es:1", "en:1"])) == {"es:1", "en:1"}
+    assert fake.queries == [(query, ["es:1", "en:1"])]
+
+    fake.queries.clear()
+    split = _retriever(project_root, chunks, **{"reranker.english_query": "true"})
+    split.index().chunks["en:1"].language = "en"
+    scores = split.rerank(_sq(), query, ["es:1", "en:1"])
+    english = text_query(_sq(), split.catalog, english=True)
+    assert fake.queries == [(query, ["es:1"]), (english, ["en:1"])]
+    assert scores == {"es:1": 0.1, "en:1": 0.5}
+    assert len(split.rerank_calls) == 2

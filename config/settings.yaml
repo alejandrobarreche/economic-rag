@@ -35,6 +35,7 @@ retrieval:
     provider: api                 # api (OpenRouter /rerank) | cross_encoder (local)
     model: nvidia/nemotron-3.5-rerank-8b:free   # local: BAAI/bge-reranker-v2-m3
     candidates: 30                # candidatos de la fusión RRF que se reordenan antes de top_k_final
+    english_query: false          # fragmentos en inglés con la consulta en inglés (una llamada más)
     api_key_env: LLM_API_KEY      # la misma clave de OpenRouter que el LLM
     base_url_env: LLM_BASE_URL
     timeout_s: 30
