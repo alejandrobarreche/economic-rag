@@ -167,3 +167,27 @@ def test_long_series_are_trimmed_but_all_markers_verify(project_root: Path) -> N
                   text="En 2010 el paro era de {{E1:ESP:2010}}.", evidence_ids=["E1"])  # fmt: skip
     report = verify_draft(Draft(claims=[claim]), vplan, evidence_set)
     assert report.passed, report.results
+
+
+def test_data_summary_for_semantic_check() -> None:
+    from memoria.contracts import Claim, DataRow
+    from memoria.data.stats import compute_series_stats
+    from memoria.pipeline.draft import evidence_summary
+
+    rows = [
+        DataRow(indicator_id="unemployment_rate", territory="USA", period=str(y), value=v,
+                unit="% de la población activa", price_basis="not_applicable", source_id="s")
+        for y, v in [(2008, 5.785), (2025, 4.279)]
+    ]  # fmt: skip
+    ev = Evidence(
+        evidence_id="E1", kind="data", subquestion_ids=["q1"], rows=rows,
+        citation=Citation(source_id="s", title="World Economic Outlook", publisher="FMI"),
+        stats=[compute_series_stats(rows, (2008, 2025))], aggregation_note="Agregado del FMI.",
+    )  # fmt: skip
+    claim = Claim(claim_id="c1", section="s", subquestion_id="q1", text="x",
+                  evidence_ids=["E1"], kind="figure")  # fmt: skip
+    [summary] = evidence_summary(claim, EvidenceSet(evidences=[ev]))
+    assert "World Economic Outlook — FMI" in summary
+    assert "Agregado del FMI." in summary
+    assert "USA 2025: 4,3 % de la población activa" in summary  # redondeado como en la frase
+    assert "USA change_pct: -26,0 %" in summary

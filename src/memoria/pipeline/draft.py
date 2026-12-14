@@ -31,7 +31,7 @@ from memoria.contracts import (
     ValidatedPlan,
 )
 from memoria.llm.base import LLMClient, schema_text, with_prompts
-from memoria.pipeline.render import MARKER_RE, marker_previews, render_claim
+from memoria.pipeline.render import MARKER_RE, format_value, marker_previews, render_claim
 
 
 def page_text(citation: Citation) -> str | None:
@@ -171,10 +171,44 @@ def semantic_system_prompt(settings: Settings) -> str:
     )
 
 
+PRICE_BASIS_TEXT = {"real": "precios constantes", "nominal": "precios corrientes"}
+
+
+def data_summary(ev: Evidence) -> str:
+    """Evidencia de datos tal como la ve el lector: fuente, unidad, base de precios y año
+    base, nota de agregación, valores redondeados como en la respuesta y estadísticas."""
+    parts = [f"Fuente: {ev.citation.title} — {ev.citation.publisher}".strip(" —")]
+    first = ev.rows[0] if ev.rows else None
+    if first is not None:
+        meta = f"Indicador {first.indicator_id}, en {first.unit}"
+        if basis := PRICE_BASIS_TEXT.get(first.price_basis.value):
+            meta += f", a {basis}"
+        if first.base_year:
+            meta += f" (año base {first.base_year})"
+        parts.append(meta)
+    if ev.aggregation_note:
+        parts.append(f"Agregado: {ev.aggregation_note}")
+    parts.append(
+        "Valores: "
+        + "; ".join(f"{r.territory} {r.period}: {format_value(r.value, r.unit)}" for r in ev.rows)
+    )
+    previews = marker_previews(ev)
+    stats = [
+        f"{territory} {key}: {text}"
+        for marker, text in previews.items()
+        if (groups := MARKER_RE.fullmatch(marker).groups())[2] in MARKER_STATS
+        for territory, key in [(groups[1], groups[2])]
+    ]
+    if stats:
+        parts.append("Estadísticas calculadas del periodo: " + "; ".join(stats))
+    return ". ".join(parts)
+
+
 def evidence_summary(claim: Claim, evidence_set: EvidenceSet) -> list[str]:
-    """Texto (con su contexto) o filas de cada evidencia citada por la afirmación."""
+    """Texto (con su contexto) o resumen de datos (:func:`data_summary`) de cada evidencia
+    citada por la afirmación."""
     return [
-        ev.full_text or "; ".join(f"{r.territory} {r.period}: {r.value} {r.unit}" for r in ev.rows)
+        ev.full_text or data_summary(ev)
         for eid in claim.evidence_ids
         if (ev := evidence_set.get(eid)) is not None
     ]
