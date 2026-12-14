@@ -209,12 +209,12 @@
           "type": "array"
         },
         "markers": {
-          "description": "Marcadores que el LLM puede usar en lugar de cifras",
-          "items": {
+          "additionalProperties": {
             "type": "string"
           },
+          "description": "Marcador que el LLM escribe en lugar de la cifra → texto que lo sustituirá",
           "title": "Markers",
-          "type": "array"
+          "type": "object"
         },
         "conflicts": {
           "description": "Conflictos entre fuentes",

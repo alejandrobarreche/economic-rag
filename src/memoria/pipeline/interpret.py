@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from memoria import registry
-from memoria.config import Settings, load_prompt
+from memoria.config import Settings, load_system_prompt
 from memoria.contracts import (
     Catalog,
     LLMCall,
@@ -25,7 +25,7 @@ from memoria.contracts import (
     SubQuestion,
     normalize_text,
 )
-from memoria.llm.base import LLMClient, LLMOutputError, schema_text
+from memoria.llm.base import LLMClient, LLMOutputError, schema_text, with_prompts
 from memoria.textutils import detect_language
 
 CAUSAL_TERMS = (
@@ -431,7 +431,7 @@ class LLMInterpreter(Interpreter):
                 "pipeline.interpreter: llm necesita un llm.provider distinto de none"
             )
         system = (
-            f"{load_prompt('interpret', self.settings.root)}\n\n## Catálogo\n"
+            f"{load_system_prompt('interpret', self.settings.root)}\n\n## Catálogo\n"
             f"{catalog_summary(catalog)}\n\n## Esquema JSON de QueryPlan\n{schema_text(QueryPlan)}"
         )
         error: str | None = None
@@ -451,7 +451,7 @@ class LLMInterpreter(Interpreter):
             except LLMOutputError as exc:
                 error = str(exc)
                 continue
-            self.calls.append(call)
+            self.calls.append(with_prompts(call, system, user, self.settings.pipeline.save_prompts))
             return plan
         self.notes.append(f"El intérprete LLM falló dos veces ({error}); se usó el heurístico.")
         return HeuristicInterpreter(self.settings).interpret(question, catalog)

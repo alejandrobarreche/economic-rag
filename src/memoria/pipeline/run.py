@@ -88,7 +88,7 @@ def _draft_with_verification(
         if report.passed and settings.pipeline.semantic_check and draft.claims:
             try:
                 verdicts, sem_call = request_semantic_check(
-                    llm, draft.claims, evidence_set, attempt
+                    llm, settings, draft.claims, evidence_set, attempt
                 )
             except LLMOutputError as exc:
                 trace.notes.append(f"Comprobación semántica {attempt} no válida: {exc}")

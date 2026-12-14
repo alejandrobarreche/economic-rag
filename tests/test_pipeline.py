@@ -41,6 +41,10 @@ def test_complete_answer(settings: Settings, catalog: Catalog) -> None:
     assert answer.tables and answer.tables[0].columns[-1] == "Fuente"
     assert [c.task for c in trace.llm_calls] == [LLMTask.draft, LLMTask.semantic_check]
     assert trace.verifications[0].passed
+    draft_call = trace.llm_calls[0]
+    assert draft_call.system_prompt and draft_call.system_prompt.startswith("Eres el modelo")
+    assert '"markers"' in (draft_call.user_prompt or "")
+    assert all(len(s.paragraphs) == 1 for s in answer.sections)
     assert set(trace.timings_ms) >= {"interpret", "validate", "retrieve", "gate", "assemble"}
     saved = trace_path(settings, trace)
     assert saved.exists()

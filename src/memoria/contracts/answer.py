@@ -97,8 +97,9 @@ class EvidenceForLLM(Contract):
     text: str | None = Field(default=None, description="Texto del fragmento (evidencias de texto)")
     rows: list[DataRow] = Field(default_factory=list, description="Filas (evidencias de datos)")
     stats: list[SeriesStats] = Field(default_factory=list, description="Estadísticas por serie")
-    markers: list[str] = Field(
-        default_factory=list, description="Marcadores que el LLM puede usar en lugar de cifras"
+    markers: dict[str, str] = Field(
+        default_factory=dict,
+        description="Marcador que el LLM escribe en lugar de la cifra → texto que lo sustituirá",
     )
     conflicts: list[Conflict] = Field(default_factory=list, description="Conflictos entre fuentes")
     aggregation_note: str | None = Field(default=None, description="Miembros y método")

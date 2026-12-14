@@ -150,6 +150,9 @@ class PipelineSettings(_Section):
     max_draft_retries: int = Field(ge=0, description="Reintentos de redacción")
     semantic_check: bool = Field(description="Comprobación semántica con el LLM")
     save_traces: bool = Field(description="Guardar trazas en data/traces/")
+    save_prompts: bool = Field(
+        default=True, description="Guardar en la traza el prompt completo de cada llamada"
+    )
 
 
 class LLMSettings(_Section):
@@ -381,6 +384,11 @@ def get_source(source_id: str, root: Path | str | None = None) -> SourceRecord:
 def load_templates(root: Path | str | None = None) -> AnswerTemplates:
     """Carga ``config/answer_templates.yaml``."""
     return AnswerTemplates.model_validate(read_yaml(_config_path(root, "answer_templates.yaml")))
+
+
+def load_system_prompt(name: str, root: Path | str | None = None) -> str:
+    """Contexto común (``system.md``) seguido de las instrucciones de la tarea ``name``."""
+    return f"{load_prompt('system', root).rstrip()}\n\n{load_prompt(name, root)}"
 
 
 def load_prompt(name: str, root: Path | str | None = None) -> str:

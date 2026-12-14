@@ -825,6 +825,32 @@
           "minimum": 1,
           "title": "Attempt",
           "type": "integer"
+        },
+        "system_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Instrucciones enviadas (si pipeline.save_prompts)",
+          "title": "System Prompt"
+        },
+        "user_prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Entrada enviada (si pipeline.save_prompts)",
+          "title": "User Prompt"
         }
       },
       "required": [

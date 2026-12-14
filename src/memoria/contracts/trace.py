@@ -32,6 +32,12 @@ class LLMCall(Contract):
     output_tokens: int = Field(ge=0, description="Tokens de salida")
     latency_ms: int = Field(ge=0, description="Latencia")
     attempt: int = Field(ge=1, description="Intento (1 = primero)")
+    system_prompt: str | None = Field(
+        default=None, description="Instrucciones enviadas (si pipeline.save_prompts)"
+    )
+    user_prompt: str | None = Field(
+        default=None, description="Entrada enviada (si pipeline.save_prompts)"
+    )
 
 
 class Trace(Contract):

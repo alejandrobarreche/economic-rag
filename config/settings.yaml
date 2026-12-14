@@ -49,6 +49,7 @@ pipeline:
   max_draft_retries: 1
   semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true
+  save_prompts: true              # la traza guarda el prompt completo enviado al LLM
 
 ingest:
   text_repair:                    # caracteres «�» que la extracción no reconoció

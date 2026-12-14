@@ -41,6 +41,13 @@ class LLMClient(Protocol):
         ...
 
 
+def with_prompts(call: LLMCall, system: str, user: str, save: bool) -> LLMCall:
+    """Añade al registro de la llamada el prompt completo, si se guardan los prompts."""
+    if not save:
+        return call
+    return call.model_copy(update={"system_prompt": system, "user_prompt": user})
+
+
 def prompt_sha256(system: str, user: str) -> str:
     """Huella del prompt completo enviado."""
     return hashlib.sha256(f"{system}\n\n{user}".encode()).hexdigest()

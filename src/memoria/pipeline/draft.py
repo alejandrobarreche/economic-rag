@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from memoria.config import Settings, load_prompt
+from memoria.config import Settings, load_system_prompt
 from memoria.contracts import (
     AnswerTemplate,
     Claim,
@@ -19,8 +19,8 @@ from memoria.contracts import (
     SemanticVerdictKind,
     ValidatedPlan,
 )
-from memoria.llm.base import LLMClient, schema_text
-from memoria.pipeline.render import markers_for, render_claim
+from memoria.llm.base import LLMClient, schema_text, with_prompts
+from memoria.pipeline.render import marker_previews, render_claim
 
 
 def build_draft_input(
@@ -40,7 +40,7 @@ def build_draft_input(
             text=ev.text if ev.kind == EvidenceKind.text else None,
             rows=ev.rows,
             stats=ev.stats,
-            markers=markers_for(ev),
+            markers=marker_previews(ev),
             conflicts=ev.conflicts,
             aggregation_note=ev.aggregation_note,
         )
@@ -60,7 +60,8 @@ def build_draft_input(
 def draft_system_prompt(settings: Settings) -> str:
     """Instrucciones de redacción y esquema de ``Draft``."""
     return (
-        f"{load_prompt('draft', settings.root)}\n\n## Esquema JSON de Draft\n{schema_text(Draft)}"
+        f"{load_system_prompt('draft', settings.root)}\n\n"
+        f"## Esquema JSON de Draft\n{schema_text(Draft)}"
     )
 
 
@@ -68,24 +69,25 @@ def request_draft(
     llm: LLMClient, settings: Settings, draft_input: DraftInput, attempt: int
 ) -> tuple[Draft, LLMCall]:
     """Llama al LLM con la tarea ``draft``."""
-    return llm.generate_json(
-        LLMTask.draft,
-        draft_system_prompt(settings),
-        draft_input.model_dump_json(),
-        Draft,
-        attempt=attempt,
+    system, user = draft_system_prompt(settings), draft_input.model_dump_json()
+    draft, call = llm.generate_json(LLMTask.draft, system, user, Draft, attempt=attempt)
+    return draft, with_prompts(call, system, user, settings.pipeline.save_prompts)
+
+
+def semantic_system_prompt(settings: Settings) -> str:
+    """Instrucciones de la comprobación semántica y esquema de ``SemanticCheckResult``."""
+    return (
+        f"{load_system_prompt('semantic_check', settings.root)}\n\n"
+        f"## Esquema JSON de SemanticCheckResult\n{schema_text(SemanticCheckResult)}"
     )
 
 
-SEMANTIC_SYSTEM = (
-    "Eres un verificador. Para cada afirmación, decide si su evidencia la respalda: "
-    "supported (totalmente), partial (en parte) o unsupported (no). No uses conocimiento "
-    "propio. Devuelve solo JSON con el esquema adjunto."
-)
-
-
 def request_semantic_check(
-    llm: LLMClient, claims: list[Claim], evidence_set: EvidenceSet, attempt: int = 1
+    llm: LLMClient,
+    settings: Settings,
+    claims: list[Claim],
+    evidence_set: EvidenceSet,
+    attempt: int = 1,
 ) -> tuple[dict[str, SemanticVerdictKind], LLMCall]:
     """Tercera llamada (``pipeline.semantic_check``); ``attempt`` es el borrador que revisa."""
     payload = SemanticCheckInput(
@@ -103,11 +105,9 @@ def request_semantic_check(
             for c in claims
         ]
     )
+    system, user = semantic_system_prompt(settings), payload.model_dump_json()
     result, call = llm.generate_json(
-        LLMTask.semantic_check,
-        f"{SEMANTIC_SYSTEM}\n\n{schema_text(SemanticCheckResult)}",
-        payload.model_dump_json(),
-        SemanticCheckResult,
-        attempt=attempt,
+        LLMTask.semantic_check, system, user, SemanticCheckResult, attempt=attempt
     )
+    call = with_prompts(call, system, user, settings.pipeline.save_prompts)
     return {v.claim_id: v.verdict for v in result.verdicts}, call
