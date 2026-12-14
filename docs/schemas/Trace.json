@@ -55,6 +55,12 @@
           "description": "Id de la traza",
           "title": "Trace Id",
           "type": "string"
+        },
+        "replayed": {
+          "default": false,
+          "description": "Alguna llamada al LLM o al reranker falló y se usó la respuesta guardada",
+          "title": "Replayed",
+          "type": "boolean"
         }
       },
       "required": [
@@ -150,6 +156,16 @@
       ],
       "title": "AnswerTable",
       "type": "object"
+    },
+    "CallOrigin": {
+      "description": "De dónde sale la respuesta de una llamada al LLM o al reranker.",
+      "enum": [
+        "live",
+        "cache_hit",
+        "replay"
+      ],
+      "title": "CallOrigin",
+      "type": "string"
     },
     "CheckResult": {
       "additionalProperties": false,
@@ -826,6 +842,11 @@
           "title": "Attempt",
           "type": "integer"
         },
+        "origin": {
+          "$ref": "#/$defs/CallOrigin",
+          "default": "live",
+          "description": "live (API), cache_hit (caché) o replay (caché tras un fallo de la API)"
+        },
         "system_prompt": {
           "anyOf": [
             {
@@ -1004,6 +1025,47 @@
       ],
       "title": "QuestionType",
       "type": "string"
+    },
+    "RerankCall": {
+      "additionalProperties": false,
+      "description": "Registro de una llamada al reranker.",
+      "properties": {
+        "model": {
+          "description": "Modelo del reranker",
+          "title": "Model",
+          "type": "string"
+        },
+        "query": {
+          "description": "Consulta reordenada",
+          "title": "Query",
+          "type": "string"
+        },
+        "n_texts": {
+          "description": "Candidatos puntuados",
+          "minimum": 0,
+          "title": "N Texts",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "description": "Latencia",
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "origin": {
+          "$ref": "#/$defs/CallOrigin",
+          "default": "live",
+          "description": "live, cache_hit o replay (como en LLMCall)"
+        }
+      },
+      "required": [
+        "model",
+        "query",
+        "n_texts",
+        "latency_ms"
+      ],
+      "title": "RerankCall",
+      "type": "object"
     },
     "ScoreKind": {
       "description": "Origen de la puntuación de la evidencia.",
@@ -1407,6 +1469,14 @@
         "$ref": "#/$defs/LLMCall"
       },
       "title": "Llm Calls",
+      "type": "array"
+    },
+    "rerank_calls": {
+      "description": "Llamadas al reranker",
+      "items": {
+        "$ref": "#/$defs/RerankCall"
+      },
+      "title": "Rerank Calls",
       "type": "array"
     },
     "timings_ms": {

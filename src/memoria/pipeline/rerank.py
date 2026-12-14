@@ -16,6 +16,7 @@ from typing import Protocol
 import httpx
 
 from memoria import registry
+from memoria.cache import CachedReranker
 from memoria.config import Settings
 from memoria.indexing.embeddings import EmbedderError
 from memoria.net import APIError, env_value, post_json
@@ -92,16 +93,20 @@ class APIReranker:
         return scores
 
 
-_CACHE: dict[tuple[str, str], Reranker] = {}
+_MODELS: dict[tuple[str, str], Reranker] = {}
 
 
-def get_reranker(settings: Settings) -> Reranker:
-    """Reranker configurado; se crea una vez por proveedor y modelo (precarga)."""
+def get_reranker(settings: Settings) -> CachedReranker:
+    """Reranker configurado con la caché de ``retrieval.reranker.cache`` y la repetición.
+
+    El modelo se crea una vez por proveedor y modelo (precarga); la envoltura de la caché
+    se crea en cada llamada porque depende de la configuración y de la carpeta de datos.
+    """
     from dotenv import load_dotenv
 
     cfg = settings.retrieval.reranker
     key = (cfg.provider, cfg.model)
-    if key not in _CACHE:
+    if key not in _MODELS:
         load_dotenv(settings.root / ".env", override=False)
-        _CACHE[key] = registry.rerankers.get(cfg.provider)(settings)
-    return _CACHE[key]
+        _MODELS[key] = registry.rerankers.get(cfg.provider)(settings)
+    return CachedReranker(_MODELS[key], settings, RerankerError)

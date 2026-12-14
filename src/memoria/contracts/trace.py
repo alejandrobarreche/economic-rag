@@ -22,6 +22,14 @@ class LLMTask(StrEnum):
     text_repair = "text_repair"
 
 
+class CallOrigin(StrEnum):
+    """De dónde sale la respuesta de una llamada al LLM o al reranker."""
+
+    live = "live"
+    cache_hit = "cache_hit"
+    replay = "replay"
+
+
 class LLMCall(Contract):
     """Registro de una llamada al LLM (sin claves ni contenido sensible)."""
 
@@ -32,11 +40,27 @@ class LLMCall(Contract):
     output_tokens: int = Field(ge=0, description="Tokens de salida")
     latency_ms: int = Field(ge=0, description="Latencia")
     attempt: int = Field(ge=1, description="Intento (1 = primero)")
+    origin: CallOrigin = Field(
+        default=CallOrigin.live,
+        description="live (API), cache_hit (caché) o replay (caché tras un fallo de la API)",
+    )
     system_prompt: str | None = Field(
         default=None, description="Instrucciones enviadas (si pipeline.save_prompts)"
     )
     user_prompt: str | None = Field(
         default=None, description="Entrada enviada (si pipeline.save_prompts)"
+    )
+
+
+class RerankCall(Contract):
+    """Registro de una llamada al reranker."""
+
+    model: str = Field(description="Modelo del reranker")
+    query: str = Field(description="Consulta reordenada")
+    n_texts: int = Field(ge=0, description="Candidatos puntuados")
+    latency_ms: int = Field(ge=0, description="Latencia")
+    origin: CallOrigin = Field(
+        default=CallOrigin.live, description="live, cache_hit o replay (como en LLMCall)"
     )
 
 
@@ -58,5 +82,6 @@ class Trace(Contract):
     )
     answer: Answer | None = Field(default=None, description="Respuesta final")
     llm_calls: list[LLMCall] = Field(default_factory=list, description="Llamadas al LLM")
+    rerank_calls: list[RerankCall] = Field(default_factory=list, description="Llamadas al reranker")
     timings_ms: dict[str, int] = Field(default_factory=dict, description="Tiempo por etapa")
     notes: list[str] = Field(default_factory=list, description="Incidencias del flujo")

@@ -252,10 +252,19 @@ def ask(
         return
     style = STATUS_STYLE.get(answer.status.value, "white")
     console.print(f"[bold {style}]Estado: {answer.status.value}[/]")
+    if answer.replayed:
+        console.print(
+            "[bold yellow]Repetición:[/] el LLM o el reranker fallaron y se ha usado la "
+            "respuesta guardada para la misma entrada (data/cache/)."
+        )
     if answer.status.value == "insufficient":
         console.print(answer.markdown, markup=False, highlight=False)
     else:
         console.print(Markdown(answer.markdown))
+    calls = [*trace.llm_calls, *trace.rerank_calls]
+    live = sum(1 for c in calls if c.origin == "live")
+    cached = len(calls) - live
+    console.print(f"[dim]Llamadas a la API: {live} · desde la caché: {cached}[/]")
     if settings.pipeline.save_traces:
         console.print(f"[dim]Traza: {trace_path(settings, trace)}[/]")
 

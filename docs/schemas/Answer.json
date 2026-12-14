@@ -263,6 +263,12 @@
       "description": "Id de la traza",
       "title": "Trace Id",
       "type": "string"
+    },
+    "replayed": {
+      "default": false,
+      "description": "Alguna llamada al LLM o al reranker falló y se usó la respuesta guardada",
+      "title": "Replayed",
+      "type": "boolean"
     }
   },
   "required": [

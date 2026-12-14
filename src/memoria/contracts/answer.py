@@ -202,3 +202,7 @@ class Answer(Contract):
     sources: list[SourceRef] = Field(default_factory=list, description="Fuentes citadas")
     markdown: str = Field(description="Respuesta completa en Markdown")
     trace_id: str = Field(description="Id de la traza")
+    replayed: bool = Field(
+        default=False,
+        description="Alguna llamada al LLM o al reranker falló y se usó la respuesta guardada",
+    )

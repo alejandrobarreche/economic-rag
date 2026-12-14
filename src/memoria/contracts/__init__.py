@@ -109,7 +109,7 @@ from memoria.contracts.sources import (
     TabularLayout,
     TabularMapping,
 )
-from memoria.contracts.trace import LLMCall, LLMTask, Trace
+from memoria.contracts.trace import CallOrigin, LLMCall, LLMTask, RerankCall, Trace
 
 # Contratos públicos de los que se genera un JSON Schema en docs/schemas/.
 PUBLIC_MODELS: tuple[type[Contract], ...] = (
@@ -146,6 +146,7 @@ __all__ = [
     "AnswerTable",
     "AnswerTemplate",
     "AnswerTemplates",
+    "CallOrigin",
     "Catalog",
     "CharRepair",
     "CharRepairAnswer",
@@ -205,6 +206,7 @@ __all__ = [
     "RawFile",
     "RawFileMeta",
     "RepairMethod",
+    "RerankCall",
     "ReviewInput",
     "ReviewSummary",
     "ReviewVerdict",

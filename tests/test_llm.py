@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from memoria.cache import CachedLLM
 from memoria.config import get_settings
 from memoria.contracts import Draft, LLMTask, QueryPlan
 from memoria.llm.base import LLMError, LLMOutputError, parse_json_response
@@ -17,7 +18,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def test_factory() -> None:
     assert get_llm(get_settings(["llm.provider=none"], root=REPO_ROOT)) is None
-    assert isinstance(get_llm(get_settings(["llm.provider=fake"], root=REPO_ROOT)), FakeLLM)
+    cached = get_llm(get_settings(["llm.provider=fake", "llm.cache=read_write"], root=REPO_ROOT))
+    assert isinstance(cached, CachedLLM) and isinstance(cached.inner, FakeLLM)
+    plain = ["llm.provider=fake", "llm.cache=off", "pipeline.replay_on_failure=false"]
+    assert isinstance(get_llm(get_settings(plain, root=REPO_ROOT)), FakeLLM)
     with pytest.raises(LLMError, match="Registrados: none, fake"):
         get_llm(get_settings(["llm.provider=otro"], root=REPO_ROOT))
 

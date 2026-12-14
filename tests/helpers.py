@@ -19,6 +19,9 @@ TEST_SETTINGS_OVERRIDES = {
     ("retrieval", "reranker", "enabled"): False,
     ("llm", "provider"): "fake",
     ("llm", "model"): "fake",
+    ("llm", "cache"): "off",
+    ("retrieval", "reranker", "cache"): "off",
+    ("pipeline", "replay_on_failure"): False,
     ("ingest", "text_repair", "provider"): "fake",
 }
 

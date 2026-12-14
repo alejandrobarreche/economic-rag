@@ -13,6 +13,7 @@ def get_llm(settings: Settings) -> LLMClient | None:
     """``none`` → ``None``; cualquier otro nombre → proveedor registrado.
 
     Antes carga ``.env`` de la raíz del proyecto para que el proveedor encuentre su clave.
+    Lo devuelve envuelto en la caché (``llm.cache``) y el modo repetición.
     """
     provider = settings.llm.provider
     if provider == "none":
@@ -23,4 +24,6 @@ def get_llm(settings: Settings) -> LLMClient | None:
         raise LLMError(
             f"Proveedor de LLM desconocido «{provider}». Registrados: none, {', '.join(names)}"
         )
-    return registry.llm_providers.get(provider)(settings)
+    from memoria.cache import wrap_llm
+
+    return wrap_llm(registry.llm_providers.get(provider)(settings), settings)

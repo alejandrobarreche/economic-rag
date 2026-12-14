@@ -13,6 +13,7 @@ from memoria.contracts import (
     Evidence,
     EvidenceKind,
     EvidenceSet,
+    RerankCall,
     ScoreKind,
     SourceRecord,
     SubQuestion,
@@ -44,6 +45,7 @@ class Retriever:
     _index: LoadedIndex | None = None
     _con: duckdb.DuckDBPyConnection | None = None
     _titles: dict[str, str] | None = None
+    rerank_calls: list[RerankCall] = field(default_factory=list)
 
     def index(self) -> LoadedIndex:
         if self._index is None:
@@ -86,7 +88,8 @@ class Retriever:
         if cfg.reranker.enabled and fused:
             fused = fused[: cfg.reranker.candidates]
             texts = [idx.chunks[cid].text for cid, _ in fused]
-            scores = get_reranker(self.settings).score(query, texts)
+            scores, call = get_reranker(self.settings).score_logged(query, texts)
+            self.rerank_calls.append(call)
             rerank = {cid: s for (cid, _), s in zip(fused, scores, strict=True)}
             fused = sorted(fused, key=lambda item: -rerank[item[0]])
         fused = fused[: cfg.top_k_final]
@@ -174,11 +177,18 @@ def renumber(evidence_set: EvidenceSet) -> EvidenceSet:
     return EvidenceSet(evidences=evidences, coverage=coverage, gaps=dict(evidence_set.gaps))
 
 
-def retrieve(vplan: ValidatedPlan, settings: Settings, catalog: Catalog) -> EvidenceSet:
-    """Etapa 3 completa."""
+def retrieve(
+    vplan: ValidatedPlan,
+    settings: Settings,
+    catalog: Catalog,
+    rerank_calls: list[RerankCall] | None = None,
+) -> EvidenceSet:
+    """Etapa 3 completa. Las llamadas al reranker se añaden a ``rerank_calls``."""
     sources = {s.id: s for s in load_sources(settings.root)}
     retriever = Retriever(settings, catalog, sources)
     try:
         return retriever.retrieve(vplan)
     finally:
         retriever.close()
+        if rerank_calls is not None:
+            rerank_calls += retriever.rerank_calls

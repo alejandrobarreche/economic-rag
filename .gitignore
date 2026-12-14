@@ -9,6 +9,7 @@ __pycache__/
 data/interim/
 data/index/
 data/traces/
+data/cache/
 data/warehouse.duckdb*
 eval/runs/
 bandeja/

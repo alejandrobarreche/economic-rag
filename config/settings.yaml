@@ -36,6 +36,7 @@ retrieval:
     base_url_env: LLM_BASE_URL
     timeout_s: 30
     max_retries: 3
+    cache: read_write             # read_write | write | off; puntuaciones en data/cache/rerank/
   gate:
     min_dense_similarity: 0.58    # Qwen3-0.6B: con respuesta 0,65–0,79, sin ella 0,33–0,52 (experiments/embeddings/similarity.py); se afina en la Fase 6
     min_rerank_score: 0.08        # Nemotron Rerank 8B: relevantes 0,09–0,23, dudosos 0,05–0,07 (3 preguntas, 14-12)
@@ -50,6 +51,7 @@ pipeline:
   semantic_check: true            # tercera llamada al LLM: ¿respalda la evidencia cada afirmación?
   save_traces: true
   save_prompts: true              # la traza guarda el prompt completo enviado al LLM
+  replay_on_failure: true         # si el LLM o el reranker fallan, usa la respuesta guardada
 
 ingest:
   text_repair:                    # caracteres «�» que la extracción no reconoció
@@ -72,3 +74,4 @@ llm:
   reasoning_effort: disabled      # disabled | low | medium | high | null; con razonamiento, 3 min por pregunta
   max_retries: 3                  # ante 429 y 5xx; el gratis de OpenRouter los da a menudo
   retry_backoff_s: 2
+  cache: read_write               # read_write | write | off; respuestas válidas en data/cache/llm/

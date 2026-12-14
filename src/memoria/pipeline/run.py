@@ -149,6 +149,13 @@ def answer_question(
     )
 
     def finish(answer: Answer) -> tuple[Answer, Trace]:
+        replayed = [c for c in [*trace.llm_calls, *trace.rerank_calls] if c.origin == "replay"]
+        if replayed:
+            answer.replayed = True
+            trace.notes.append(
+                f"{len(replayed)} llamada(s) fallaron y se usó la respuesta guardada en "
+                "data/cache/ (modo repetición)."
+            )
         trace.answer = answer
         if settings.pipeline.save_traces:
             save_trace(settings, trace)
@@ -170,7 +177,7 @@ def answer_question(
         return finish(abstention(question, _abstain_reason(vplan), trace.trace_id))
 
     with _timed(trace, "retrieve"):
-        evidence_set = retrieve(vplan, settings, catalog)
+        evidence_set = retrieve(vplan, settings, catalog, trace.rerank_calls)
 
     with _timed(trace, "gate"):
         decision, evidence_set = apply_gate(vplan, evidence_set, settings, catalog)

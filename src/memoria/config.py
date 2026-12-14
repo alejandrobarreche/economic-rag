@@ -12,10 +12,10 @@ import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PrivateAttr, ValidationError
 
 from memoria.contracts import (
     AnswerTemplates,
@@ -100,6 +100,18 @@ class IndexingSettings(_Section):
     vector_store: VectorStoreSettings
 
 
+def _yaml_off(value: Any) -> Any:
+    """YAML lee «off» sin comillas como ``False``."""
+    return "off" if value is False else value
+
+
+CacheMode = Annotated[Literal["read_write", "write", "off"], BeforeValidator(_yaml_off)]
+CACHE_HELP = (
+    "read_write (usa lo guardado sin llamar a la API y guarda lo nuevo) | "
+    "write (llama siempre y guarda; lo guardado solo se usa si la API falla) | off"
+)
+
+
 class RerankerSettings(_Section):
     """Reordenación con un cross-encoder."""
 
@@ -115,6 +127,9 @@ class RerankerSettings(_Section):
     base_url_env: str = Field(default="LLM_BASE_URL", description="Variable con la URL (api)")
     timeout_s: int = Field(default=30, gt=0, description="Tiempo máximo por llamada (api)")
     max_retries: int = Field(default=3, ge=0, description="Reintentos ante 429 y 5xx (api)")
+    cache: CacheMode = Field(
+        default="off", description="Caché de puntuaciones en data/cache/rerank/: " + CACHE_HELP
+    )
 
 
 class GateSettings(_Section):
@@ -154,6 +169,11 @@ class PipelineSettings(_Section):
     save_prompts: bool = Field(
         default=True, description="Guardar en la traza el prompt completo de cada llamada"
     )
+    replay_on_failure: bool = Field(
+        default=False,
+        description="Si el LLM o el reranker fallan (429, red, timeout), usar la respuesta "
+        "guardada en data/cache/ para la misma entrada",
+    )
 
 
 class LLMSettings(_Section):
@@ -179,6 +199,9 @@ class LLMSettings(_Section):
     )
     max_retries: int = Field(default=3, ge=0, description="Reintentos ante 429 y 5xx")
     retry_backoff_s: float = Field(default=2.0, ge=0, description="Espera inicial entre reintentos")
+    cache: CacheMode = Field(
+        default="off", description="Caché de respuestas en data/cache/llm/: " + CACHE_HELP
+    )
 
 
 class TextRepairSettings(_Section):
@@ -233,6 +256,7 @@ class ProjectPaths:
     interim: Path
     index_root: Path
     traces: Path
+    cache: Path
     warehouse: Path
     eval: Path
     docs: Path
@@ -251,6 +275,7 @@ class ProjectPaths:
             interim=data / "interim",
             index_root=data / "index",
             traces=data / "traces",
+            cache=data / "cache",
             warehouse=data / "warehouse.duckdb",
             eval=root / "eval",
             docs=root / "docs",
