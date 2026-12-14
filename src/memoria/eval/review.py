@@ -61,8 +61,9 @@ Métricas automáticas: {metrics}
 - Solo puede usar su propio corpus (documentos y series de datos descargados); no
   consulta la web al responder. Que algo sea cierto pero no esté en el corpus no es motivo
   para que lo afirme.
-- Cada afirmación cita evidencias: `[E<n>]`. Las cifras no las escribe el LLM: salen de
-  consultas a la base de datos y se insertan después.
+- Cada afirmación cita evidencias: `[E<n>]`. De cada pasaje el LLM recibe el fragmento y
+  su contexto anterior y posterior; todo ello cuenta como respaldo. Las cifras no las
+  escribe el LLM: salen de consultas a la base de datos y se insertan después.
 - Si no hay evidencia suficiente, debe abstenerse con «No dispongo de evidencia
   suficiente para responder». Una abstención justificada es una buena respuesta.
 - «Esperado» es lo que el corpus permite lograr, no la respuesta ideal en abstracto.
@@ -121,7 +122,11 @@ def _cited_passages(trace: Trace, cited: list[str]) -> list[str]:
             continue
         lines.append(f"**[{eid}]** {_location(evidence)}")
         if evidence.kind == EvidenceKind.text and evidence.text:
+            if evidence.context_before:
+                lines += ["_Contexto anterior:_", _quote(evidence.context_before), ""]
             lines.append(_quote(evidence.text))
+            if evidence.context_after:
+                lines += ["", "_Contexto posterior:_", _quote(evidence.context_after)]
         else:
             lines.append("_Datos: las filas están en la tabla de la respuesta._")
         lines.append("")
@@ -262,3 +267,23 @@ def save_review(
     path = runs_dir / f"{run.run_id}.md"
     path.write_text(render_review(run, questions, traces), encoding="utf-8")
     return path
+
+
+def rebuild_review(settings: Settings, run_id: str) -> Path:
+    """Rehace ``eval/runs/<run_id>.md`` desde su JSON y las trazas guardadas, sin el LLM."""
+    from memoria.eval.run import load_questions
+    from memoria.pipeline.run import TraceNotFoundError, load_trace
+
+    detail = settings.paths.eval / "runs" / f"{run_id}.json"
+    if not detail.exists():
+        raise FileNotFoundError(f"No existe {detail}")
+    run = EvalRun.model_validate_json(detail.read_text(encoding="utf-8"))
+    traces: dict[str, Trace] = {}
+    for result in run.results:
+        if result.trace_id is None:
+            continue
+        try:
+            traces[result.id] = load_trace(settings, result.trace_id)
+        except TraceNotFoundError:
+            continue
+    return save_review(settings, run, load_questions(settings, bank=run.bank or None), traces)

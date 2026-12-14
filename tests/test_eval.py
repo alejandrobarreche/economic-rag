@@ -12,6 +12,7 @@ from memoria.config import get_settings
 from memoria.constants import ABSTENTION_MESSAGE
 from memoria.contracts import EvalRun
 from memoria.eval.metrics import status_matches
+from memoria.eval.review import rebuild_review
 from memoria.eval.run import load_questions, run_eval
 from memoria.llm.base import LLMError
 
@@ -64,6 +65,19 @@ def test_eval_without_index(fresh_project: Path) -> None:
     assert by_id["anexo_04"].status == "no_index"
     assert by_id["anexo_04"].type_ok
     assert run.evidence_only
+
+
+def test_review_rebuilds_from_traces(project_root: Path, tmp_path: Path) -> None:
+    root = _copy_project(project_root, tmp_path)
+    settings = get_settings(["pipeline.save_traces=true"], root=root)
+    run = run_eval(settings, subset="trampa")
+    path = root / "eval" / "runs" / f"{run.run_id}.md"
+    original = path.read_text(encoding="utf-8")
+    path.unlink()
+    assert rebuild_review(settings, run.run_id) == path
+    assert path.read_text(encoding="utf-8") == original
+    with pytest.raises(FileNotFoundError):
+        rebuild_review(settings, "no-existe")
 
 
 def test_eval_keeps_going_on_llm_error(

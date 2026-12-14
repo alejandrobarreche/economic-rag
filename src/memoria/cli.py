@@ -324,12 +324,24 @@ def warmup(overrides: list[str] | None = SetOption) -> None:
 def eval_command(
     subset: str | None = typer.Option(None, "--subset", help="Solo preguntas con esta etiqueta"),
     bank: str | None = typer.Option(None, "--bank", help="Banco eval/questions_<bank>.yaml"),
+    review: str | None = typer.Option(
+        None, "--review", help="Solo rehace eval/runs/<run_id>.md desde las trazas (sin LLM)"
+    ),
     overrides: list[str] | None = SetOption,
 ) -> None:
     """Banco de preguntas; añade una fila a eval/experiments.csv."""
+    from memoria.eval.review import rebuild_review
     from memoria.eval.run import run_eval
 
     settings = _settings(overrides)
+    if review:
+        try:
+            path = rebuild_review(settings, review)
+        except FileNotFoundError as exc:
+            _fail(str(exc))
+            return
+        console.print(f"Informe para revisar: {path}")
+        return
     run = run_eval(settings, subset=subset, bank=bank, overrides=overrides)
     metrics = Table(title=f"Evaluación {run.run_id} ({run.n_questions} preguntas)")
     metrics.add_column("Métrica")
