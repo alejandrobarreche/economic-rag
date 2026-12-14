@@ -409,3 +409,22 @@ def test_x044_asks_for_merchandise_exports() -> None:
     [sq] = plan.subquestions
     assert sq.indicators == ["exports_merchandise"]
     assert sq.territories == ["CHL"] and sq.period == (1975, 1985)
+
+
+@pytest.mark.parametrize(
+    ("question", "episode", "period"),
+    [
+        (
+            "¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Alemania?",
+            "gold_standard_ww1_interwar", (1900, 1928),
+        ),
+        (
+            "¿Qué pasos llevaron de la Comunidad Económica Europea a la unión monetaria?",
+            "globalization_euro", (1957, 2002),
+        ),
+    ],
+)  # fmt: skip
+def test_retrieval_scope_for_european_history(question: str, episode: str, period: tuple) -> None:
+    [sq] = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG).subquestions
+    assert sq.episodes == [episode] and sq.period == period
+    assert "WLD" not in sq.territories

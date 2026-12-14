@@ -95,7 +95,8 @@ questions:
     expected_indicators: []
     expected_territories: []
     expected_period: [1947, 1952]
-    expected_sources: [bis_history, state_economic_milestones, wikipedia_es, wikipedia_en]
+    expected_sources: [frus_european_recovery, bis_history, state_economic_milestones,
+      wikipedia_es, wikipedia_en]
     notes: Debe analizar los mecanismos de alivio de la escasez de dólares, la liberalización del comercio
       intraeuropeo y la estabilidad monetaria apoyándose en fuentes documentales.
   - id: X033

@@ -207,7 +207,7 @@ class Features:
 
 def analyze(norm: str, catalog: Catalog) -> Features:
     """Episodios, indicadores, territorios y periodos de un texto ya normalizado."""
-    text = _strip_phrases(norm)
+    text = norm
     ranges, years = extract_periods(text)
     events, text = match_terms(text, catalog.match_terms("events"))
     before_episodes = text
@@ -216,7 +216,7 @@ def analyze(norm: str, catalog: Catalog) -> Features:
     if not indicators and DATA_REQUEST_RE.search(norm):
         # El nombre del episodio («deuda pública de Italia») contenía el indicador (V3_16).
         indicators, text = match_terms(before_episodes, catalog.match_terms("indicators"))
-    territories, rest = match_terms(text, catalog.match_terms("territories"))
+    territories, rest = match_terms(_strip_phrases(text), catalog.match_terms("territories"))
     if not indicators and territories and GROWTH_RE.search(rest):
         # «el crecimiento de EE. UU.»: con un territorio, «crecimiento» pide la serie (X049).
         indicators = [GROWTH_INDICATOR] if catalog.indicator(GROWTH_INDICATOR) else []

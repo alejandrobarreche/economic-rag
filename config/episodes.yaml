@@ -6,7 +6,8 @@ episodes:
     period: [1900, 1928]
     description_es: Funcionamiento y crisis del patrón oro, economía de guerra y reconstrucción de los años veinte.
     synonyms_es: [patron oro, primera guerra mundial, gran guerra, entreguerras, periodo de entreguerras, felices anos veinte]
-    synonyms_en: [gold standard, first world war, great war, interwar period, roaring twenties]
+    synonyms_en: [gold standard, first world war, great war, interwar period, roaring twenties,
+      war reparations, Dawes Plan, Rentenmark]
 
   - id: great_depression
     name_es: Gran Depresión
@@ -49,7 +50,14 @@ episodes:
     period: [1990, 2006]
     description_es: Apertura comercial y financiera, Tratado de Maastricht y creación del euro.
     synonyms_es: [globalizacion, integracion europea, creacion del euro, nacimiento del euro, tratado de maastricht, gran moderacion]
-    synonyms_en: [globalization, european integration, maastricht treaty, introduction of the euro, great moderation]
+    synonyms_en: [globalization, european integration, maastricht treaty, introduction of the euro,
+      great moderation, European Economic Community, Werner Report, European Monetary System,
+      Single European Act]
+    events:
+      - id: eec_to_emu
+        name_es: De la Comunidad Económica Europea a la unión monetaria
+        synonyms_es: [comunidad economica europea]
+        period: [1957, 2002]
 
   - id: gfc_2008
     name_es: Crisis financiera de 2008
@@ -93,7 +101,7 @@ episodes:
     period: [1947, 1952]
     description_es: Programa estadounidense de ayuda a la reconstrucción de Europa occidental tras la Segunda Guerra Mundial.
     synonyms_es: [programa de recuperacion europea, european recovery program, marshall plan, ayuda marshall]
-    synonyms_en: [marshall plan, european recovery program]
+    synonyms_en: [marshall plan, european recovery program, European Payments Union, OEEC]
 
   - id: spain_stabilization_1959
     name_es: Plan de Estabilización de 1959 y desarrollismo en España
