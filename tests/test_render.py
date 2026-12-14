@@ -10,6 +10,7 @@ from memoria.pipeline.render import (
     MarkerError,
     format_number,
     format_value,
+    marker_previews,
     markers_for,
     render_claim,
     render_text,
@@ -49,7 +50,7 @@ def test_value_markers() -> None:
 
 def test_stat_markers() -> None:
     assert render_text("{{E3:ESP:start}} → {{E3:ESP:end}}", EVIDENCE_SET) == (
-        "12,0 % de la población activa → 21,5 % de la población activa"
+        "12,0 % de la población activa → 21,5 %"
     )
     assert render_text("{{E3:ESP:change_abs}}", EVIDENCE_SET) == "9,5 p. p."
     assert render_text("{{E3:ESP:change_pct}}", EVIDENCE_SET) == "79,2 %"
@@ -68,7 +69,7 @@ def test_render_claim_adds_citations() -> None:
     )  # fmt: skip
     assert (
         render_claim(claim, EVIDENCE_SET)
-        == "El paro llegó a 21,5 % de la población activa. [E3][E1]"
+        == "El paro llegó a 21,5 % de la población activa [E3][E1]."
     )
 
 
@@ -76,3 +77,15 @@ def test_markers_list() -> None:
     markers = markers_for(EVIDENCE_SET.evidences[0])
     assert "{{E3:ESP:2008}}" in markers and "{{E3:ESP:cagr}}" in markers
     assert "{{E3:DEU:2015}}" in markers and "{{E3:DEU:start}}" not in markers
+
+
+def test_marker_previews_show_value_and_unit() -> None:
+    previews = marker_previews(_evidence())
+    assert previews["{{E3:ESP:2015}}"] == "21,5 % de la población activa"
+    assert previews["{{E3:ESP:change_abs}}"] == "9,5 p. p."
+    assert set(previews) == set(markers_for(_evidence()))
+
+
+def test_long_percent_unit_only_once_per_sentence() -> None:
+    text = render_text("Pasó de {{E3:ESP:2008}} a {{E3:ESP:2015}}.", EVIDENCE_SET)
+    assert text == "Pasó de 12,0 % de la población activa a 21,5 %."

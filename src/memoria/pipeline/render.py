@@ -83,18 +83,46 @@ def markers_for(evidence: Evidence) -> list[str]:
     return markers
 
 
+def marker_previews(evidence: Evidence) -> dict[str, str]:
+    """Cada marcador válido con el texto que lo sustituirá (valor y unidad)."""
+    previews = {}
+    for marker in markers_for(evidence):
+        _, territory, key = MARKER_RE.fullmatch(marker).groups()
+        resolved = resolve_marker(evidence, territory, key)
+        previews[marker] = format_value(resolved.value, resolved.unit)
+    return previews
+
+
+def short_unit(unit: str) -> str:
+    """«% de la población activa» → «%»; las demás unidades no se acortan."""
+    stripped = unit.strip()
+    for prefix in ("p. p.", "%"):
+        if stripped.startswith(prefix):
+            return prefix
+    return unit
+
+
 def render_text(text: str, evidence_set: EvidenceSet) -> str:
-    """Sustituye cada marcador por su valor formateado. Error si alguno no resuelve."""
+    """Sustituye cada marcador por su valor formateado. Error si alguno no resuelve.
+
+    En una misma frase, la unidad larga de un porcentaje se escribe solo la primera vez.
+    """
+    seen_units: set[str] = set()
 
     def replace(match: re.Match) -> str:
         eid, territory, key = match.groups()
         resolved = resolve_marker(evidence_set.get(eid), territory, key)
-        return format_value(resolved.value, resolved.unit)
+        unit = short_unit(resolved.unit) if resolved.unit in seen_units else resolved.unit
+        seen_units.add(resolved.unit)
+        return format_value(resolved.value, unit)
 
     return MARKER_RE.sub(replace, text)
 
 
 def render_claim(claim: Claim, evidence_set: EvidenceSet) -> str:
-    """Texto renderizado con las citas ``[E1][E3]`` al final."""
+    """Texto renderizado con las citas ``[E1][E3]`` antes del punto final."""
     citations = "".join(f"[{eid}]" for eid in claim.evidence_ids)
-    return f"{render_text(claim.text, evidence_set).rstrip()} {citations}".strip()
+    text = render_text(claim.text, evidence_set).rstrip()
+    end = text[-1] if text and text[-1] in ".!?" else ""
+    body = text[:-1].rstrip() if end else text
+    return f"{body} {citations}{end or '.'}".strip() if citations else text

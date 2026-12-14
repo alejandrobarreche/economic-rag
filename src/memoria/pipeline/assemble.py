@@ -220,7 +220,7 @@ def full_answer(
         target = claim.section if claim.section in section_ids else section_ids[0]
         by_section.setdefault(target, []).append(render_claim(claim, evidence_set))
     sections = [
-        AnswerSection(id=s.id, title=s.title, paragraphs=by_section[s.id])
+        AnswerSection(id=s.id, title=s.title, paragraphs=[" ".join(by_section[s.id])])
         for s in template.sections
         if by_section.get(s.id)
     ]
