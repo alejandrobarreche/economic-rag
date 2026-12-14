@@ -3,7 +3,7 @@
 questions:
   - id: X002
     question: ¿Qué consecuencias económicas tuvo la Primera Guerra Mundial para Alemania?
-    tags: [externa]
+    tags: [externa, corpus_1412]
     expected_status: complete
     expected_type: qualitative
     expected_indicators: []
@@ -65,7 +65,7 @@ questions:
     notes: Nombrar FMI y BIRF (Banco Mundial) y sus funciones citando documentos.
   - id: X015
     question: ¿Qué pasos llevaron de la Comunidad Económica Europea a la unión monetaria?
-    tags: [externa]
+    tags: [externa, corpus_1412]
     expected_status: complete
     expected_type: qualitative
     expected_indicators: []
@@ -89,7 +89,7 @@ questions:
   - id: X029
     question: ¿Qué papel desempeñó el Plan Marshall en la reconstrucción comercial y financiera de Europa
       tras la Segunda Guerra Mundial?
-    tags: [externa]
+    tags: [externa, corpus_1412]
     expected_status: complete
     expected_type: qualitative
     expected_indicators: []
@@ -139,7 +139,7 @@ questions:
     expected_indicators: [gdp_real]
     expected_territories: [KOR]
     expected_period: [1997, 1998]
-    expected_sources: [wb_wdi, imf_weo]
+    expected_sources: [wb_wdi]
     notes: Debe calcular y presentar la variación porcentual exacta del PIB real surcoreano entre ambos
       años indicando la base metodológica y la fuente. Corea del Sur entra en el catálogo el 14-12 (B1).
   - id: X043
@@ -155,15 +155,15 @@ questions:
       definición y fuente estadística para permitir la comparación.
   - id: X044
     question: ¿Qué volumen de exportaciones de mercancías registró Chile en 1975 frente a 1985?
-    tags: [externa]
+    tags: [externa, corpus_1412]
     expected_status: complete
     expected_type: quantitative
-    expected_indicators: [exports_gs]
+    expected_indicators: [exports_merchandise]
     expected_territories: [CHL]
     expected_period: [1975, 1985]
     expected_sources: [wb_wdi]
     notes: Debe entregar las cifras exactas de exportaciones chilenas para 1975 y 1985 especificando la
-      unidad monetaria y si se trata de valores corrientes o constantes. Chile entra en el catálogo el 14-12 (B1); el Banco Mundial da bienes y servicios, no solo mercancías.
+      unidad monetaria y separando las exportaciones de mercancías de la serie de bienes y servicios.
   - id: X048
     question: ¿Cómo afectó la crisis de deuda europea al desempleo de España y Grecia?
     tags: [externa]
@@ -300,7 +300,7 @@ questions:
       Eurostat y FMI.
   - id: X084
     question: ¿Cuánto creció el PIB de Alemania entre 1985 y 1995?
-    tags: [externa]
+    tags: [externa, corpus_1412]
     expected_status: complete
     expected_type: quantitative
     expected_indicators: [gdp_real]

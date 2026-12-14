@@ -115,6 +115,7 @@ sources:
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=5000&date=1960:2025", filename: tx_val_mrch_cd_wt.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
       - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
     license: CC BY 4.0
@@ -141,6 +142,7 @@ sources:
         GC.DOD.TOTL.GD.ZS: public_debt_gdp
         NE.TRD.GNFS.ZS: trade_gdp
         NE.EXP.GNFS.CD: exports_gs
+        TX.VAL.MRCH.CD.WT: exports_merchandise
         NE.IMP.GNFS.CD: imports_gs
         SP.POP.TOTL: population
       unit_overrides:
@@ -159,6 +161,7 @@ sources:
         gdp_nominal: 0.000001
         gdp_real: 0.000001
         exports_gs: 0.000001
+        exports_merchandise: 0.000001
         imports_gs: 0.000001
         population: 0.001
     notes: >-

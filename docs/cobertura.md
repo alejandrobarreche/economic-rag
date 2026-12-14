@@ -47,6 +47,36 @@ Archivo generado por `memoria docs`; no editar a mano.
 | exports_gs | USA | 1970 | 2024 | 55 | wb_wdi |
 | exports_gs | WLD | 1970 | 2025 | 56 | wb_wdi |
 | exports_gs | ZAF | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | ARG | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | AUS | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | BRA | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | CAN | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | CHL | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | CHN | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | DEU | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | EMU | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | ESP | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | EUU | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | FRA | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | GBR | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | GRC | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | IDN | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | IND | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | IRL | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | ITA | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | JPN | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | KOR | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | MEX | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | NGA | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | NLD | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | PRT | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | RUS | 1992 | 2025 | 34 | wb_wdi |
+| exports_merchandise | SAU | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | SWE | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | TUR | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | USA | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | WLD | 1960 | 2025 | 66 | wb_wdi |
+| exports_merchandise | ZAF | 1960 | 2025 | 66 | wb_wdi |
 | gdp_nominal | ARG | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | AUS | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | BRA | 1960 | 2025 | 112 | imf_weo, wb_wdi |

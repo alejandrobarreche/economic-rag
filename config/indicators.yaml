@@ -118,6 +118,19 @@ indicators:
     synonyms_es: [exportaciones, exportaciones de bienes y servicios, ventas al exterior]
     synonyms_en: [exports, exports of goods and services]
 
+  - id: exports_merchandise
+    name_es: Exportaciones de mercancías
+    name_en: Merchandise exports
+    description_es: Valor de las exportaciones de mercancías a precios corrientes, sin servicios.
+    measure: level
+    price_basis: nominal
+    unit: millones de dólares corrientes
+    base_year: null
+    aggregation: sum
+    weight_indicator: null
+    synonyms_es: [exportaciones de mercancías, exportaciones de bienes]
+    synonyms_en: [merchandise exports, goods exports]
+
   - id: imports_gs
     name_es: Importaciones de bienes y servicios
     name_en: Imports of goods and services

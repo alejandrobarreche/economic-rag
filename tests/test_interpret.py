@@ -399,3 +399,13 @@ def test_x043_asks_only_for_debt() -> None:
     )
     [sq] = plan.subquestions
     assert sq.indicators == ["public_debt_gdp"] and sq.territories == ["GRC", "IRL"]
+
+
+def test_x044_asks_for_merchandise_exports() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿Qué volumen de exportaciones de mercancías registró Chile en 1975 frente a 1985?",
+        CATALOG,
+    )
+    [sq] = plan.subquestions
+    assert sq.indicators == ["exports_merchandise"]
+    assert sq.territories == ["CHL"] and sq.period == (1975, 1985)

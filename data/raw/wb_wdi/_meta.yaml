@@ -1,6 +1,6 @@
 source_id: wb_wdi
 url: https://datatopics.worldbank.org/world-development-indicators/
-downloaded_at: '2026-12-14T19:02:39.990715Z'
+downloaded_at: '2026-12-14T19:35:25.640950Z'
 files:
 - name: ny_gdp_mktp_cd.json
   url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025
@@ -46,3 +46,7 @@ files:
   url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025
   sha256: 55e461be26163d96c8abc4ad0dc11c93a0c48a820d3a4f26009620c2d9658dca
   bytes: 446507
+- name: tx_val_mrch_cd_wt.json
+  url: https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=5000&date=1960:2025
+  sha256: 31fd235075b8ea79471c3be506000ab49c057e05392fa3d412310d701150075b
+  bytes: 503506
