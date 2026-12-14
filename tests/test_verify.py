@@ -149,3 +149,11 @@ def test_years_in_subquestion_period_are_allowed() -> None:
     checks = {r.check: r.passed for r in check_claim(c, EVIDENCE, [(2007, 2020)])}
     assert checks[C.CHECK_YEARS_IN_EVIDENCE_RANGE]
     assert not result(c, C.CHECK_YEARS_IN_EVIDENCE_RANGE)
+
+
+def test_neighbor_context_counts_as_cited_text() -> None:
+    with_context = TEXT.model_copy(update={"context_after": "El acuerdo fijó 35 dólares la onza."})
+    evidence = EvidenceSet(evidences=[with_context])
+    c = claim("El oro quedó a 35 dólares la onza.", ["E1"])
+    assert all(r.passed for r in check_claim(c, evidence))
+    assert not result(c, C.CHECK_NO_LITERAL_NUMBERS)  # sin el contexto, la cifra no está

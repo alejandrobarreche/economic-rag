@@ -164,6 +164,12 @@ class RetrievalSettings(_Section):
     top_k_bm25: int = Field(gt=0, description="Candidatos de BM25")
     rrf_k: int = Field(gt=0, description="Constante k de Reciprocal Rank Fusion")
     top_k_final: int = Field(gt=0, description="Fragmentos tras la fusión")
+    neighbor_top_n: int = Field(
+        default=0,
+        ge=0,
+        description="Mejores evidencias de texto de cada subpregunta que llevan el fragmento "
+        "anterior y el siguiente del documento como contexto",
+    )
     max_per_document: int | None = Field(
         default=None, gt=0, description="Máximo de fragmentos de un mismo documento en top_k_final"
     )

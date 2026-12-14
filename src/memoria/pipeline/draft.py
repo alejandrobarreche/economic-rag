@@ -38,6 +38,8 @@ def build_draft_input(
             source=f"{ev.citation.title} — {ev.citation.publisher}".strip(" —"),
             period=ev.period,
             text=ev.text if ev.kind == EvidenceKind.text else None,
+            context_before=ev.context_before,
+            context_after=ev.context_after,
             rows=ev.rows,
             stats=ev.stats,
             markers=marker_previews(ev),
@@ -96,7 +98,7 @@ def request_semantic_check(
                 claim_id=c.claim_id,
                 text=render_claim(c, evidence_set),
                 evidence=[
-                    ev.text
+                    ev.full_text
                     or "; ".join(f"{r.territory} {r.period}: {r.value} {r.unit}" for r in ev.rows)
                     for eid in c.evidence_ids
                     if (ev := evidence_set.get(eid)) is not None

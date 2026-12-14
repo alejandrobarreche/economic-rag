@@ -6,6 +6,7 @@ Recibes en JSON (DraftInput) la pregunta, su tipo, las secciones de la plantilla
 
 - La respuesta es una lista de afirmaciones (`claims`). Cada una es **una frase** con su sección (`section`), su subpregunta (`subquestion_id`), sus evidencias (`evidence_ids`) y su tipo (`kind`).
 - La aplicación une en un párrafo las frases de una misma sección, en el orden en que las escribes, y añade las citas `[E1]` al final de cada frase. No escribas tú las citas.
+- Las mejores evidencias de texto traen además `context_before` y `context_after`: el fragmento anterior y el siguiente del mismo documento. Sirven para entender el pasaje (a qué se refiere un «este acuerdo», qué año es «ese año») y **forman parte de la misma evidencia**: lo que digan se cita con el id de esa evidencia, sin más.
 - Después añade las tablas con los datos de cada serie, la lista de fuentes y, si hay huecos, la sección «Lo que no puedo afirmar con la evidencia disponible».
 
 ## Reglas de contenido (se comprueban en código)

@@ -192,6 +192,32 @@
           "description": "Texto del fragmento (evidencias de texto)",
           "title": "Text"
         },
+        "context_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento anterior del mismo documento; forma parte de la evidencia",
+          "title": "Context Before"
+        },
+        "context_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento siguiente del mismo documento; forma parte de la evidencia",
+          "title": "Context After"
+        },
         "rows": {
           "description": "Filas (evidencias de datos)",
           "items": {

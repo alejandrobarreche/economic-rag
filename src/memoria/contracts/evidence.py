@@ -120,6 +120,12 @@ class Evidence(Contract):
     subquestion_ids: list[str] = Field(description="Subpreguntas a las que responde")
     citation: Citation = Field(description="Procedencia (para data, una evidencia por fuente)")
     text: str | None = Field(default=None, description="Texto del fragmento")
+    context_before: str | None = Field(
+        default=None, description="Fragmento anterior del mismo documento (contexto)"
+    )
+    context_after: str | None = Field(
+        default=None, description="Fragmento siguiente del mismo documento (contexto)"
+    )
     chunk_id: str | None = Field(default=None, description="Fragmento de origen")
     period: tuple[int, int] | None = Field(default=None, description="Periodo que cubre")
     rows: list[DataRow] = Field(default_factory=list, description="Filas de datos")
@@ -140,6 +146,11 @@ class Evidence(Contract):
         description="Fragmentos casi idénticos (o el mismo artículo en otro idioma) que "
         "dicen lo mismo; no se envían al LLM",
     )
+
+    @property
+    def full_text(self) -> str:
+        """Texto con su contexto anterior y siguiente: todo lo que se puede citar."""
+        return "\n\n".join(t for t in (self.context_before, self.text, self.context_after) if t)
 
     @property
     def price_bases(self) -> set[PriceBasis]:

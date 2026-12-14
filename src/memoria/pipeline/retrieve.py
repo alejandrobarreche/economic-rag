@@ -117,8 +117,13 @@ class Retriever:
         rrf = dict(fused)
 
         evidences = []
-        for chunk_id in selected:
+        for rank, chunk_id in enumerate(selected):
             chunk = idx.chunks[chunk_id]
+            before = after = None
+            if rank < cfg.neighbor_top_n:
+                before, after = (
+                    self.neighbor_text(chunk_id, step, set(selected)) for step in (-1, 1)
+                )
             evidences.append(
                 Evidence(
                     evidence_id="E?",
@@ -126,6 +131,8 @@ class Retriever:
                     subquestion_ids=[sq.id],
                     citation=self.citation(chunk_id),
                     text=chunk.text,
+                    context_before=before,
+                    context_after=after,
                     chunk_id=chunk_id,
                     period=chunk.period,
                     score=rerank.get(chunk_id, rrf[chunk_id]),
@@ -136,6 +143,16 @@ class Retriever:
                 )
             )
         return evidences
+
+    def neighbor_text(self, chunk_id: str, step: int, exclude: set[str]) -> str | None:
+        """Texto del fragmento ``step`` posiciones más allá en el mismo documento
+        (``<doc_id>:<n>``), salvo que no exista o ya sea una evidencia."""
+        doc_id, _, n = chunk_id.rpartition(":")
+        if not n.isdigit():
+            return None
+        neighbor = f"{doc_id}:{int(n) + step}"
+        chunk = self.index().chunks.get(neighbor)
+        return chunk.text if chunk is not None and neighbor not in exclude else None
 
     def citation(self, chunk_id: str) -> Citation:
         """Procedencia de un fragmento."""

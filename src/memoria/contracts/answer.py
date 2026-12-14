@@ -95,6 +95,14 @@ class EvidenceForLLM(Contract):
     source: str = Field(description="Título y editor de la fuente")
     period: tuple[int, int] | None = Field(default=None, description="Periodo que cubre")
     text: str | None = Field(default=None, description="Texto del fragmento (evidencias de texto)")
+    context_before: str | None = Field(
+        default=None,
+        description="Fragmento anterior del mismo documento; forma parte de la evidencia",
+    )
+    context_after: str | None = Field(
+        default=None,
+        description="Fragmento siguiente del mismo documento; forma parte de la evidencia",
+    )
     rows: list[DataRow] = Field(default_factory=list, description="Filas (evidencias de datos)")
     stats: list[SeriesStats] = Field(default_factory=list, description="Estadísticas por serie")
     markers: dict[str, str] = Field(

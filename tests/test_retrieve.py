@@ -147,3 +147,49 @@ def test_same_article_in_other_language_shares_quota(project_root: Path) -> None
     assert selected == ["wiki_es:x:1", "wiki_es:x:2", "other:z:1"]
     [copy] = concordant["wiki_es:x:1"]
     assert copy.chunk_id == "wiki_en:y:1" and copy.reason == "same_article"
+
+
+def test_best_text_evidences_carry_neighbors(project_root: Path) -> None:
+    from memoria.contracts import EvidenceSet, ValidatedPlan
+    from memoria.pipeline.draft import build_draft_input
+
+    settings = get_settings(
+        [
+            "retrieval.neighbor_top_n=1",
+            "retrieval.max_per_document=null",
+            "retrieval.top_k_final=1",
+        ],
+        root=project_root,
+    )
+    catalog = load_catalog(project_root)
+    retriever = Retriever(settings, catalog)
+    sq = SubQuestion(
+        id="q1", text="¿Qué instituciones creó el sistema de Bretton Woods?",
+        type=QuestionType.qualitative, episodes=["bretton_woods_postwar"], period=(1944, 1971),
+    )  # fmt: skip
+    found = retriever.text_evidence(sq)
+    chunks = retriever.index().chunks
+    first, rest = found[0], found[1:]
+    selected = {e.chunk_id for e in found}
+    doc_id, _, n = first.chunk_id.rpartition(":")
+    for step, context in ((-1, first.context_before), (1, first.context_after)):
+        neighbor = chunks.get(f"{doc_id}:{int(n) + step}")
+        expected = neighbor.text if neighbor and neighbor.chunk_id not in selected else None
+        assert context == expected
+    assert first.context_before or first.context_after
+    assert all(e.context_before is None and e.context_after is None for e in rest)
+
+    from memoria.config import load_templates
+    from memoria.contracts import QueryPlan
+
+    vplan = ValidatedPlan(
+        plan=QueryPlan(question="?", type="qualitative", template="qualitative", subquestions=[sq])
+    )
+    evidences = [e.model_copy(update={"evidence_id": f"E{i}"}) for i, e in enumerate(found, 1)]
+    draft_input = build_draft_input(
+        vplan,
+        EvidenceSet(evidences=evidences),
+        load_templates(project_root).templates["qualitative"],
+    )
+    assert draft_input.evidences[0].context_after == first.context_after
+    assert draft_input.evidences[0].context_before == first.context_before

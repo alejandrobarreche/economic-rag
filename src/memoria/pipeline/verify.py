@@ -63,7 +63,7 @@ def check_claim(
         f"cita evidencias inexistentes: {', '.join(missing)}" if missing else "",
     )
     cited = [ev for ev in cited if ev is not None]
-    texts = [ev.text or "" for ev in cited if ev.kind == EvidenceKind.text]
+    texts = [ev.full_text for ev in cited if ev.kind == EvidenceKind.text]
 
     if not claim.evidence_ids:
         add(C.CHECK_CLAIM_HAS_CITATION, False, "la afirmación no cita ninguna evidencia")

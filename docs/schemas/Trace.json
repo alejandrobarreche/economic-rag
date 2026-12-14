@@ -615,6 +615,32 @@
           "description": "Texto del fragmento",
           "title": "Text"
         },
+        "context_before": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento anterior del mismo documento (contexto)",
+          "title": "Context Before"
+        },
+        "context_after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fragmento siguiente del mismo documento (contexto)",
+          "title": "Context After"
+        },
         "chunk_id": {
           "anyOf": [
             {
