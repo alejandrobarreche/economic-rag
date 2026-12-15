@@ -429,7 +429,7 @@ def answer_question(
 
     with _timed(trace, "retrieve"):
         if passage is None:
-            evidence_set = retrieve(vplan, settings, catalog, trace.rerank_calls)
+            evidence_set = retrieve(vplan, settings, catalog, trace.rerank_calls, trace.notes)
         else:
             evidence_set = renumber(EvidenceSet(evidences=[passage]))
             trace.notes.append(f"Lectura del pasaje verificado {passage.chunk_id}.")
@@ -451,7 +451,7 @@ def answer_question(
     if decision.status == GateStatus.insufficient and fallback is not None:
         # Sin datos y sin parte de texto: antes de abstenerse se busca en los documentos.
         with _timed(trace, "retrieve_text_fallback"):
-            retried = retrieve(fallback, settings, catalog, trace.rerank_calls)
+            retried = retrieve(fallback, settings, catalog, trace.rerank_calls, trace.notes)
             trace.retrieved_source_ids = sorted(
                 set(trace.retrieved_source_ids)
                 | {ev.citation.source_id for ev in retried.evidences}

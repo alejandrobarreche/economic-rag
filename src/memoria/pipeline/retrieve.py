@@ -29,7 +29,7 @@ from memoria.indexing.fusion import rrf_fuse
 from memoria.indexing.run import LoadedIndex, load_index
 from memoria.indexing.vector_store import SearchFilters, cosine
 from memoria.pipeline.data_tool import collect_data_evidence
-from memoria.pipeline.rerank import get_reranker
+from memoria.pipeline.rerank import RerankerError, get_reranker
 from memoria.pipeline.thresholds import text_passes
 
 
@@ -72,6 +72,7 @@ class Retriever:
     _articles: dict[tuple[str, str], str] | None = None
     _published: dict[str, date] | None = None
     rerank_calls: list[RerankCall] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
 
     def index(self) -> LoadedIndex:
         if self._index is None:
@@ -305,13 +306,18 @@ class Retriever:
 
         Cada pasaje supera los umbrales de la puerta frente a los de su propia búsqueda, y no
         está en ``known`` ni es copia de uno de ellos. Van sin fragmentos vecinos para no
-        alargar el prompt.
+        alargar el prompt. La búsqueda es un añadido: si el reranker la rechaza, se anota en
+        ``notes`` y la respuesta sigue con las evidencias generales.
         """
         cfg = self.settings.retrieval
         query = sq.model_copy(
             update={"text": section.search_query, "query_en": section.search_query_en}
         )
-        found = self.text_evidence(query)
+        try:
+            found = self.text_evidence(query)
+        except RerankerError as exc:
+            self.notes.append(f"Sin búsqueda de «{section.title}» para {sq.id}: {exc}")
+            return []
         store = self.index().vector_store
         ids = [*known, *(ev.chunk_id for ev in found)]
         vectors = store.vectors(ids) if cfg.dedup_similarity is not None else {}
@@ -422,8 +428,10 @@ def retrieve(
     settings: Settings,
     catalog: Catalog,
     rerank_calls: list[RerankCall] | None = None,
+    notes: list[str] | None = None,
 ) -> EvidenceSet:
-    """Etapa 3 completa. Las llamadas al reranker se añaden a ``rerank_calls``."""
+    """Etapa 3 completa. Las llamadas al reranker se añaden a ``rerank_calls`` y los avisos
+    de búsquedas omitidas, a ``notes``."""
     sources = {s.id: s for s in load_sources(settings.root)}
     retriever = Retriever(settings, catalog, sources)
     try:
@@ -432,3 +440,5 @@ def retrieve(
         retriever.close()
         if rerank_calls is not None:
             rerank_calls += retriever.rerank_calls
+        if notes is not None:
+            notes += retriever.notes

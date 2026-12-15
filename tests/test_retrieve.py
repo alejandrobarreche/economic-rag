@@ -311,3 +311,20 @@ def test_sections_do_not_replace_general_support(project_root: Path, monkeypatch
     decision, kept = apply_gate(vplan, evidence, r.settings, r.catalog)
     assert decision.per_subquestion == {"q1": "sufficient", "q2": "insufficient"}
     assert "f08" not in {e.chunk_id for e in kept.evidences}
+
+
+def test_failed_section_search_keeps_the_answer(project_root: Path, monkeypatch) -> None:
+    from memoria.pipeline.rerank import RerankerError
+
+    vplan, r, _, _ = _compared(project_root, monkeypatch, 2, FOUND)
+    search = Retriever.text_evidence
+
+    def rejected(self, sq):
+        if "monetaria" in sq.text:
+            raise RerankerError("HTTP 422")
+        return search(self, sq)
+
+    monkeypatch.setattr(Retriever, "text_evidence", rejected)
+    evidence = r.retrieve(vplan)
+    assert [e.chunk_id for e in evidence.evidences if e.section_id] == ["f08"]
+    assert len(r.notes) == 2 and "HTTP 422" in r.notes[0]
