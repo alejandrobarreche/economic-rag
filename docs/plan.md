@@ -24,6 +24,7 @@
 
 - **Hecho**: evaluación con LLM de los dos bancos (18 + 30 preguntas), revisión externa de las respuestas y ocho arreglos medidos (ver «Plan de mejora tras la evaluación del 14-12»).
 - **Plan de mejora 14-12**: fases A, C, D y F completas; de B queda B4, con las cinco fuentes ya ingeridas pero sin mejora medida con la recuperación actual. De E quedan las opcionales (E1 y A4). Resultado en los tres bancos: principal 17/18, v2 26/30, v3 20/21 (V3_21 fuera por un error del reranker).
+- **Revisión del 15-12**: B4 evaluado con la recuperación ampliada y no adoptado; X085 corregido (reintento vacío y desglose de Europa Occidental por países). v2 queda en 27/30.
 - **Mediciones**: [`experimentos/mejoras-14-12.md`](experimentos/mejoras-14-12.md).
 
 ## Estado a 09-12
@@ -133,7 +134,7 @@ Salen de la revisión del estado (07-12), del informe `memoria quality` y de la 
 | B1 | Ampliar `territories.yaml` con 12 países, sinónimos y adjetivos; quitarlos de `places.yaml` y actualizar la ingesta | WEO y Maddison ya incluían los países; la descarga de WDI requería ampliar la lista | X042, X044 y X062 con datos; `memoria coverage` | [x] |
 | B2 | Rupturas de serie en el catálogo (`breaks`, p. ej. Alemania 1991 y URSS/Rusia) que la respuesta avise si el periodo las cruza | X084 no advirtió de la reunificación alemana | Test y X084 | [x] |
 | B3 | Informe de texto por episodio (`memoria coverage --text`) | Encontrar los huecos del corpus con método | Lista de episodios con poco texto | [x] |
-| B4 | Fuentes para los huecos: Unión Europea de Pagos y OECE, estabilización alemana de 1923–24 (Rentenmark, Plan Dawes), Plan Werner, SME y Acta Única, reunificación alemana; preferir fuentes institucionales y académicas a Wikipedia | X029, X002 y X015 quedaron cortas; muchas respuestas solo citan Wikipedia | Mejor completitud en X002, X015 y X029 | [ ] Cinco fuentes ingeridas (559 documentos, 122 591 fragmentos), pero con `top_k` en 20 y 30 candidatos X002 y X029 siguen citando Wikipedia. Con 45/45 y 55 candidatos X029 cita el Departamento de Estado y un estudio académico; falta evaluar ese cambio en los tres bancos |
+| B4 | Fuentes para los huecos: Unión Europea de Pagos y OECE, estabilización alemana de 1923–24 (Rentenmark, Plan Dawes), Plan Werner, SME y Acta Única, reunificación alemana; preferir fuentes institucionales y académicas a Wikipedia | X029, X002 y X015 quedaron cortas; muchas respuestas solo citan Wikipedia | Mejor completitud en X002, X015 y X029 | [ ] Cinco fuentes ingeridas (559 documentos, 122 591 fragmentos), pero con `top_k` en 20 y 30 candidatos X002 y X029 siguen citando Wikipedia. Evaluado el 15-12 con 45/45 y 55 candidatos: no se adopta, porque X002 sigue citando solo Wikipedia y el banco principal baja de 17 a 16 |
 
 ### Fase C · Robustez en la demo
 

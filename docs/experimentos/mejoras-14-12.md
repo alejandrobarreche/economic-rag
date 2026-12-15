@@ -93,8 +93,41 @@ que además compara ejecuciones con otros cambios, no mide causalmente ese contr
 
 - **X086** pasa de `partial` a `complete`: conserva la variación del 16,9 % que antes
   eliminaba la verificación. La expectativa se actualizó a `complete`.
-- **X085** pasa de `partial` a `insufficient`: la respuesta explica por qué ninguna fuente
-  publica el agregado de Europa Occidental, pero ya no ofrece el desglose por países. Se
-  conserva la expectativa `partial` y queda como regresión conocida.
+- **X085** pasa de `partial` a `insufficient`: el reintento llegó sin afirmaciones y sustituyó
+  al primer borrador, que tenía una válida. Corregido el 15-12 (ver abajo).
 - **V3_04** sigue pasando la puerta (`complete` cuando se espera `insufficient`): es la
   trampa cualitativa que el umbral 0,67 resolvería a costa de X085.
+
+## Revisión del 15-12
+
+### B4: recuperación ampliada, no se adopta
+
+`top_k_dense` y `top_k_bm25` en 45 y 55 candidatos para el reranker, frente a 20/20 y 30:
+
+| Banco | Referencia | Ampliada | Ejecución |
+|---|---:|---:|---|
+| Principal | 17/18 | 16/18 | `20261215-082336-9bc92e` |
+| v2 | 26/30 | 27/30 | `20261215-083157-58f90c` |
+| v3 | 20/21 | 20/21 | `20261215-083712-343dc3` |
+
+- `retrieval_hit` sigue en 1,00 y el acierto de tipo no cambia.
+- X029 cita dos fuentes nuevas (`varios_historia` y `state_economic_milestones`) entre siete.
+- X002 sigue citando solo Wikipedia y `anexo_03` baja de `complete` a `partial`: no se cumple el
+  criterio de adopción.
+- La latencia media sube entre 3 y 5 segundos por pregunta.
+
+`anexo_03` y X086 bajan porque el LLM añade huecos al borrador. X086 también baja con la
+configuración vigente (`20261215-084428-85ec7f`), así que no se debe a la recuperación; con una
+sola ejecución, lo de `anexo_03` no se puede separar de la variación del modelo.
+
+### X085: dos fallos corregidos
+
+- **Reintento vacío**: si el último borrador no tiene afirmaciones válidas, se parte del más
+  reciente que sí las tenga.
+- **Desglose por países**: las respuestas `partial` anteriores citaban solo la enciclopedia y
+  llegaban a decir que no había series por países. JST tiene la tasa anual de 1970–1979 de nueve,
+  y «Europa Occidental» (`WEU`) los muestra ahora por separado, sin calcular una media. La
+  expectativa sigue en `partial`, porque ninguna fuente publica la cifra conjunta.
+
+Con los dos arreglos y la configuración vigente, v2 queda en 27/30 (`20261215-084428-85ec7f`):
+X085 pasa a `partial`, X086 baja a `partial` y siguen fallando X061 y X077.
