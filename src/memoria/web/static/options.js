@@ -178,42 +178,51 @@ function initOptions() {
   };
 }
 
-/* Portada: saludo y sugerencias que cambian en cada conversación nueva y cada tres minutos. */
-const ROTATE_MS = 3 * 60 * 1000;
-const GREETINGS = [
-  "¿Qué quieres explorar hoy?",
-  "¿Qué crisis quieres entender?",
-  "¿Qué país quieres mirar de cerca?",
-  "¿Por qué década empezamos?",
-  "¿Qué dato quieres comprobar?",
-];
 const KIND = {
   quantitative: ["Datos", '<path d="M4 4v16h16M8 15l4-5 3 3 5-7"/>'],
   qualitative: ["Textos", '<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zm0 0v14"/>'],
   mixed: ["Datos y textos", '<path d="M4 5h16M4 10h7M4 15h5M4 20h5M12 20l3-5 2 2 4-6"/>'],
 };
-let greeting = Math.floor(Math.random() * GREETINGS.length), rotation = 0;
+let rotation = 0, exampleKind = "", exampleQuestions = [];
 
 async function rotateExamples() {
   const ticket = ++rotation;
-  greeting = (greeting + 1) % GREETINGS.length;
-  $("greeting").textContent = GREETINGS[greeting];
   const seed = Math.floor(Math.random() * 1e6);
-  const questions = await api(`/api/suggestions?n=5&seed=${seed}`).catch(() => []);
-  if (ticket !== rotation || !questions.length) return;
+  $("examples").setAttribute("aria-busy", "true");
+  const questions = await api(`/api/suggestions?n=12&seed=${seed}`).catch(() => null);
+  if (ticket !== rotation) return;
+  $("examples").removeAttribute("aria-busy");
+  exampleQuestions = questions;
+  renderExamples();
+}
+
+function selectExampleType(event) {
+  const selected = event.target.closest("button[data-kind]");
+  if (!selected) return;
+  exampleKind = selected.dataset.kind;
+  for (const button of $("example-types").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === selected));
+  }
+  renderExamples();
+}
+
+function renderExamples() {
+  if ($("examples").hasAttribute("aria-busy")) return;
+  const questions = (exampleQuestions || []).filter(q => !exampleKind || q.type === exampleKind).slice(0, 4);
+  if (!questions.length) {
+    $("examples").textContent = exampleQuestions
+      ? "No hay preguntas sugeridas de este tipo." : "No se pudieron cargar las sugerencias.";
+    return;
+  }
   $("examples").replaceChildren(...questions.map((q) => {
     const [kind, path] = KIND[q.type] || KIND.mixed;
     const b = document.createElement("button");
     b.type = "button";
-    b.title = `${kind}: ${q.reason}`;
+    b.title = q.reason;
     b.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg><span>${esc(q.question)}</span>`;
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>
+      <span><small>${kind}</small>${esc(q.question)}</span>`;
     b.onclick = () => reuse(q.question);
     return b;
   }));
 }
-setInterval(() => {
-  const idle = $("main").classList.contains("empty") && !document.hidden && !$("input").value
-    && !$("examples").matches(":hover, :focus-within");
-  if (idle) rotateExamples();
-}, ROTATE_MS);

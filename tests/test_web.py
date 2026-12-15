@@ -129,6 +129,7 @@ def test_chat_citation_recovers_saved_evidence(client, settings, question, field
     citations = f"{path}/{trace_id}/citations"
 
     detail = client.get(f"{citations}/{evidence_id}").raise_for_status().json()
+    assert detail["claims"] == []
     assert detail["citation"]["title"] == expected.citation.title
     assert detail["period"] == (list(expected.period) if expected.period else None)
     if field == "rows":
@@ -145,6 +146,37 @@ def test_chat_citation_recovers_saved_evidence(client, settings, question, field
         client.get(f"/api/chats/{other}/messages/{trace_id}/citations/{evidence_id}").status_code
         == 404
     )
+
+
+def test_report_citation_saves_only_a_published_claim_and_its_citation(client, settings) -> None:
+    from memoria.pipeline.run import load_trace
+    from memoria.quality.citation_reports import REPORTS_FILE
+
+    chat_id = client.post("/api/chats", json={}).json()["chat_id"]
+    path = f"/api/chats/{chat_id}/messages"
+    response = client.post(path, json={"text": COVERED}).raise_for_status().json()
+    reply = response["messages"][-1]
+    trace_id = reply["trace_id"]
+    trace = load_trace(settings, trace_id)
+    evidence_id = trace.answer.sources[0].evidence_id
+    citation = f"{path}/{trace_id}/citations/{evidence_id}"
+    claim = client.get(citation).raise_for_status().json()["claims"][0]
+    report_url = f"{citation}/reports"
+    payload = {"claim_id": claim["claim_id"]}
+
+    assert client.post(report_url, json={"claim_id": "c999"}).status_code == 404
+    other_chat_id = client.post("/api/chats", json={}).json()["chat_id"]
+    other_url = report_url.replace(chat_id, other_chat_id)
+    assert client.post(other_url, json=payload).status_code == 404
+    saved = client.post(report_url, json=payload).raise_for_status().json()
+    assert saved["text"] == claim["text"]
+    assert saved["text"] in reply["content"]
+    assert saved["trace_id"] == trace_id
+    assert saved["evidence_id"] == evidence_id
+    assert saved["question"] == COVERED
+    assert client.post(report_url, json=payload).raise_for_status().json() == saved
+    assert client.get("/api/citation-reports").raise_for_status().json() == [saved]
+    assert len((settings.paths.reviews / REPORTS_FILE).read_text().splitlines()) == 1
 
 
 def test_recover_topic_after_rejected_follow_up(client, settings: Settings, monkeypatch) -> None:

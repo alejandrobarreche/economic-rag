@@ -130,6 +130,13 @@ class ChatAsk(Contract):
     )
 
 
+class CitationClaim(Contract):
+    """Afirmación renderizada a la que acompaña una cita."""
+
+    claim_id: str
+    text: str
+
+
 class ChatCitation(Contract):
     """Pasaje o datos que respaldan una cita de una respuesta guardada."""
 
@@ -140,3 +147,22 @@ class ChatCitation(Contract):
     context_before: str | None = None
     context_after: str | None = None
     table: AnswerTable | None = None
+    claims: list[CitationClaim] = Field(default_factory=list)
+
+
+class CitationReportInput(Contract):
+    """Afirmación marcada por el lector en la ficha de una cita."""
+
+    claim_id: str = Field(min_length=1, max_length=100)
+
+
+class CitationReport(CitationClaim):
+    """Aviso de que una evidencia no respalda una afirmación concreta."""
+
+    chat_id: str
+    trace_id: str
+    evidence_id: str
+    question: str
+    citation: Citation
+    chunk_id: str | None = None
+    marked_at: datetime

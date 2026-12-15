@@ -50,7 +50,65 @@ function citationLink(citation) {
   }
 }
 
-function renderCitation(content, detail) {
+function withoutCitationMarkers(text) {
+  return text.replace(/\s*\[(?:E?\d+)(?:,\s*E?\d+)*\]/g, "");
+}
+
+function plainClaim(text) {
+  const parsed = document.createElement("template");
+  parsed.innerHTML = markdown(withoutCitationMarkers(text));
+  return parsed.content.textContent.trim().replace(/\s+/g, " ");
+}
+
+function citationFeedback(claims, reportPath, anchor) {
+  const form = document.createElement("form");
+  form.className = "citation-feedback";
+  const fieldset = document.createElement("fieldset");
+  const status = citationElement("p", "");
+  status.setAttribute("role", "status");
+  const submit = citationElement("button", "Esta cita no respalda la afirmación");
+  submit.type = "submit";
+  const options = claims.map(claim => ({...claim, label: plainClaim(claim.text)}));
+  const normalized = withoutCitationMarkers(anchor).replace(/\s+/g, " ").trim();
+  const matches = options.filter(({label}) => {
+    const body = label.replace(/[.!?]$/, "").trim();
+    return body && (normalized === body || normalized.endsWith(" " + body));
+  });
+  const selected = options.length === 1 ? options[0] : matches.length === 1 ? matches[0] : null;
+
+  fieldset.append(citationElement("legend", selected ? "Afirmación citada" : "¿Qué afirmación quieres marcar?"));
+  if (selected) {
+    fieldset.append(citationElement("p", selected.label));
+  } else {
+    for (const {claim_id, label} of options) {
+      const choice = document.createElement("input");
+      choice.type = "radio";
+      choice.required = true;
+      choice.name = "claim";
+      choice.value = claim_id;
+      const row = citationElement("label", label);
+      row.prepend(choice);
+      fieldset.append(row);
+    }
+  }
+  form.append(fieldset, submit, status);
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const claim_id = selected?.claim_id || new FormData(form).get("claim");
+    fieldset.disabled = submit.disabled = true;
+    status.textContent = "Guardando aviso…";
+    try {
+      await api(reportPath, {method: "POST", body: JSON.stringify({claim_id})});
+      status.textContent = "Aviso guardado en Revisar citas.";
+    } catch (error) {
+      fieldset.disabled = submit.disabled = false;
+      status.textContent = error.message || "No se pudo guardar el aviso.";
+    }
+  };
+  return form;
+}
+
+function renderCitation(content, detail, reportPath, anchor) {
   const {citation, author, period, text, table} = detail;
   const pages = citation.page_end && citation.page_end !== citation.page_start
     ? `pp. ${citation.page_start}–${citation.page_end}` : `p. ${citation.page_start}`;
@@ -65,6 +123,7 @@ function renderCitation(content, detail) {
   if (metadata.length) content.append(citationElement("p", metadata.join(" · ")));
   const link = citationLink(citation);
   if (link) content.append(link);
+  if (detail.claims.length) content.append(citationFeedback(detail.claims, reportPath, anchor));
   if (text) {
     const excerpt = citationElement("blockquote", text);
     content.append(excerpt);
@@ -97,6 +156,37 @@ function renderCitation(content, detail) {
   }
 }
 
+async function openCitationReports() {
+  const dialog = document.getElementById("reports-dialog");
+  const content = document.getElementById("reports-content");
+  content.textContent = "Cargando avisos…";
+  dialog.showModal();
+  try {
+    const reports = await api("/api/citation-reports");
+    if (!reports.length) {
+      content.textContent = "Todavía no hay citas marcadas.";
+      return;
+    }
+    content.replaceChildren(...reports.map(report => {
+      const card = document.createElement("article");
+      const link = citationElement("a", "Abrir conversación");
+      link.href = `#${encodeURIComponent(report.chat_id)}`;
+      link.onclick = () => dialog.close();
+      const date = new Date(report.marked_at).toLocaleString("es-ES");
+      card.append(
+        citationElement("p", date),
+        citationElement("h3", report.question),
+        citationElement("blockquote", plainClaim(report.text)),
+        citationElement("p", `[${report.evidence_id.slice(1)}] ${report.citation.title} · ${report.citation.publisher}`),
+        link,
+      );
+      return card;
+    }));
+  } catch {
+    content.textContent = "No se pudieron cargar los avisos.";
+  }
+}
+
 function linkCitations(container, ids, path, references) {
   const cache = new Map();
   function load(id) {
@@ -109,7 +199,7 @@ function linkCitations(container, ids, path, references) {
     return cache.get(id);
   }
 
-  function buttonFor(id) {
+  function buttonFor(id, anchor) {
     const number = id.slice(1);
     const button = citationElement("button", `[${number}]`);
     button.type = "button";
@@ -148,7 +238,9 @@ function linkCitations(container, ids, path, references) {
       content.scrollTop = 0;
       try {
         const detail = await load(id);
-        if (citationDialog.open && request === citationRequest) renderCitation(content, detail);
+        if (citationDialog.open && request === citationRequest) {
+          renderCitation(content, detail, `${path}/${id}/reports`, anchor);
+        }
       } catch {
         if (!citationDialog.open || request !== citationRequest) return;
         const fallback = citationElement("button", "Ver referencia guardada");
@@ -172,11 +264,19 @@ function linkCitations(container, ids, path, references) {
   }
   for (const node of nodes) {
     const fragment = document.createDocumentFragment();
+    const block = node.parentElement.closest("p, li, blockquote");
+    const range = document.createRange();
+    if (block && !references.contains(block)) range.selectNodeContents(block);
     let start = 0;
     for (const match of node.data.matchAll(/\[(E\d+(?:,\s*E\d+)*)\]/g)) {
       const group = match[1].split(/,\s*/);
       if (!group.every(id => ids.has(id))) continue;
-      fragment.append(node.data.slice(start, match.index), ...group.map(buttonFor));
+      let anchor = "";
+      if (block && !references.contains(block)) {
+        range.setEnd(node, match.index);
+        anchor = range.toString();
+      }
+      fragment.append(node.data.slice(start, match.index), ...group.map(id => buttonFor(id, anchor)));
       start = match.index + match[0].length;
     }
     if (start) {

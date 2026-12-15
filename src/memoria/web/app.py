@@ -21,13 +21,14 @@ from memoria.contracts import (
     ChatRole,
     ChatSummary,
     ChatUpdate,
+    Evidence,
     ModelCatalog,
     ModelOption,
     QuestionType,
     SuggestedQuestion,
     Trace,
 )
-from memoria.contracts.chat import ChatCitation
+from memoria.contracts.chat import ChatCitation, CitationReport, CitationReportInput
 from memoria.llm.base import LLMClient
 from memoria.web.chats import NEW_CHAT_TITLE, ChatNotFoundError, ChatStore, title_from
 
@@ -243,14 +244,7 @@ def create_app(
     def read_chat(chat_id: str) -> Chat:
         return with_suggestions(get_chat(chat_id))
 
-    @app.get(
-        "/api/chats/{chat_id}/messages/{trace_id}/citations/{evidence_id}",
-        response_model=ChatCitation,
-    )
-    def read_citation(
-        chat_id: str, trace_id: str, evidence_id: str = PathParam(pattern=r"^E[1-9][0-9]*$")
-    ) -> ChatCitation:
-        from memoria.pipeline.assemble import data_table
+    def get_cited_evidence(chat_id: str, trace_id: str, evidence_id: str) -> tuple[Trace, Evidence]:
         from memoria.pipeline.run import TraceNotFoundError, load_trace
 
         chat = get_chat(chat_id)
@@ -267,7 +261,18 @@ def create_app(
             or not any(ref.evidence_id == evidence_id for ref in trace.answer.sources)
         ):
             raise HTTPException(404, "Esta evidencia no figura entre las citas de la respuesta")
+        return trace, ev
 
+    citation_path = "/api/chats/{chat_id}/messages/{trace_id}/citations/{evidence_id}"
+
+    @app.get(citation_path, response_model=ChatCitation)
+    def read_citation(
+        chat_id: str, trace_id: str, evidence_id: str = PathParam(pattern=r"^E[1-9][0-9]*$")
+    ) -> ChatCitation:
+        from memoria.pipeline.assemble import data_table
+        from memoria.quality.citation_reports import cited_claims
+
+        trace, ev = get_cited_evidence(chat_id, trace_id, evidence_id)
         citation = ev.citation
         author = None
         if ev.text:
@@ -288,7 +293,41 @@ def create_app(
             context_before=ev.context_before,
             context_after=ev.context_after,
             table=data_table(ev, load_catalog(settings.root)) if ev.rows else None,
+            claims=cited_claims(trace, ev),
         )
+
+    @app.post(citation_path + "/reports", response_model=CitationReport)
+    def report_citation(
+        chat_id: str, trace_id: str, evidence_id: str, body: CitationReportInput
+    ) -> CitationReport:
+        from memoria.quality.citation_reports import cited_claims, save_citation_report
+
+        trace, evidence = get_cited_evidence(chat_id, trace_id, evidence_id)
+        claim = next(
+            (item for item in cited_claims(trace, evidence) if item.claim_id == body.claim_id), None
+        )
+        if claim is None:
+            raise HTTPException(404, "La cita no acompaña a esa afirmación en la respuesta")
+        return save_citation_report(
+            settings,
+            CitationReport(
+                claim_id=claim.claim_id,
+                text=claim.text,
+                chat_id=chat_id,
+                trace_id=trace_id,
+                evidence_id=evidence_id,
+                question=trace.question,
+                citation=evidence.citation,
+                chunk_id=evidence.chunk_id,
+                marked_at=datetime.now(UTC),
+            ),
+        )
+
+    @app.get("/api/citation-reports", response_model=list[CitationReport])
+    def citation_reports() -> list[CitationReport]:
+        from memoria.quality.citation_reports import read_citation_reports
+
+        return read_citation_reports(settings)
 
     @app.patch("/api/chats/{chat_id}", response_model=Chat)
     def update_chat(chat_id: str, body: ChatUpdate) -> Chat:

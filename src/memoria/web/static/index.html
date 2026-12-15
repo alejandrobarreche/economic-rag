@@ -6,6 +6,7 @@
 <title>Botín</title>
 <link rel="icon" href="/static/bull.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/citations.css">
+<link rel="stylesheet" href="/static/workspace.css">
 <style>
   :root {
     --bg: #fff;
@@ -272,15 +273,25 @@
 
 <div class="app" id="app">
   <aside class="sidebar">
+    <div class="workspace-brand"><img src="/static/bull.svg" alt="" width="24" height="24"> Botín</div>
+    <button class="workspace-action workspace-new" type="button" id="workspace-new-chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Nueva conversación
+    </button>
     <label class="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input id="search" type="search" placeholder="Buscar conversaciones" aria-label="Buscar en títulos y mensajes">
     </label>
     <nav class="chat-list" id="chat-list" aria-label="Conversaciones"></nav>
+    <button class="workspace-action workspace-review" type="button" id="review-citations" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c6-5 8 4 14 0v10c-6 4-8-5-14 0"/></svg> Revisar citas
+    </button>
   </aside>
 
   <main class="main empty" id="main">
-    <div class="hero" id="hero"></div>
+    <div class="hero">
+      <img class="bull" src="/static/bull.svg" alt="">
+      <h1>¿Por qué década empezamos?</h1>
+    </div>
     <div class="scroll" id="scroll"><div class="thread" id="thread"></div></div>
     <div class="composer-wrap">
       <form class="composer" id="composer">
@@ -312,7 +323,19 @@
           </button>
         </div>
       </form>
-      <div class="examples" id="examples" aria-label="Preguntas sugeridas"></div>
+      <section class="explore" aria-labelledby="explore-heading">
+        <div class="explore-header">
+          <h2 id="explore-heading">Explorar el corpus</h2>
+          <button type="button" id="more-examples">Otras preguntas</button>
+        </div>
+        <div id="example-types" class="example-types" role="group" aria-label="Tipo de pregunta">
+          <button type="button" data-kind="" aria-pressed="true">Todas</button>
+          <button type="button" data-kind="qualitative" aria-pressed="false">Episodios</button>
+          <button type="button" data-kind="quantitative" aria-pressed="false">Series históricas</button>
+          <button type="button" data-kind="mixed" aria-pressed="false">Datos y contexto</button>
+        </div>
+        <div class="examples" id="examples" aria-label="Preguntas sugeridas" aria-live="polite"></div>
+      </section>
     </div>
   </main>
 </div>
@@ -324,6 +347,14 @@
     <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
   </header>
   <div id="citation-content" class="citation-content" aria-live="polite"></div>
+</dialog>
+
+<dialog id="reports-dialog" class="citation-dialog" aria-labelledby="reports-title">
+  <header>
+    <h2 id="reports-title">Revisar citas</h2>
+    <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+  </header>
+  <div id="reports-content" class="citation-content citation-reports" aria-live="polite"></div>
 </dialog>
 
 <script src="/static/controls.js"></script>
@@ -681,14 +712,18 @@ const narrow = matchMedia("(max-width: 760px)");
 $("app").classList.toggle("collapsed", narrow.matches);
 narrow.onchange = () => $("app").classList.toggle("collapsed", narrow.matches);
 $("toggle-side").addEventListener("click", () => $("app").classList.toggle("collapsed"));
-$("new-chat").addEventListener("click", () => { history.pushState(null, "", "/"); openChat(null); });
+function newConversation() {
+  history.pushState(null, "", "/");
+  openChat(null);
+}
+$("new-chat").addEventListener("click", newConversation);
+$("workspace-new-chat").addEventListener("click", newConversation);
+$("review-citations").addEventListener("click", openCitationReports);
+$("more-examples").addEventListener("click", rotateExamples);
+$("example-types").addEventListener("click", selectExampleType);
 window.addEventListener("hashchange", () => openChat(location.hash.slice(1) || null));
 
 (async () => {
-  $("hero").append(bull());
-  const title = document.createElement("h1");
-  title.id = "greeting";
-  $("hero").append(title);
   const [catalog, defaults] = await Promise.all([api("/api/models"), api("/api/options")]);
   state.defaults = defaults;
   state.models = catalog.models; state.defaultModel = catalog.default;

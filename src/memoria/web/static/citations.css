@@ -101,6 +101,23 @@
   white-space: nowrap;
 }
 
+.citation-feedback {
+  margin: 16px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.citation-feedback fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.citation-feedback legend { padding: 0; font-size: 13px; font-weight: 650; }
+.citation-feedback p { margin: 4px 0 8px; }
+.citation-feedback label { display: flex; align-items: baseline; gap: 6px; margin: 6px 0; font-size: 14px; }
+.citation-feedback button { color: #763b13; }
+.citation-feedback button:disabled { opacity: .6; cursor: default; }
+.citation-feedback [role="status"]:empty { display: none; }
+.citation-reports article { padding-bottom: 16px; }
+.citation-reports article + article { padding-top: 16px; border-top: 1px solid var(--line); }
+.citation-reports article > p:first-child { margin-top: 0; }
+
 @media (max-width: 760px) {
   .citation-button { min-width: 27px; min-height: 24px; }
   .citation-dialog {
