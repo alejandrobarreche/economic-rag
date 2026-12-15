@@ -1,27 +1,26 @@
 # Pendientes a 15-12
 
-B4 y X085 están revisados (detalle en
+B4, X085 y X086 están revisados (detalle en
 [`experimentos/mejoras-14-12.md`](experimentos/mejoras-14-12.md)). El índice y el almacén locales
 están al día: no hace falta `memoria build`.
 
 | Banco | Resultado | Ejecución |
 |---|---:|---|
-| Principal | 17/18 | `20261214-194141-acaf43` |
-| v2 | 27/30 | `20261215-084428-85ec7f` |
-| v3 | 20/21 | `20261214-195157-172175` |
+| Principal | 16/18 | `20261215-085434-e8d495` |
+| v2 | 28/30 | `20261215-085523-244094` |
+| v3 | 20/21 | `20261215-085754-2df608` |
 
-El principal y v3 son anteriores a los arreglos de X085.
+## 1. Revisar anexo_03
 
-## 1. Decidir la expectativa de X086
-
-La pregunta compara el PIB de Brasil en moneda local corriente y en dólares constantes. El banco
-espera `complete`, pero las dos ejecuciones del 15-12 dan `partial` porque falta la serie en moneda
-local. Decidir si la respuesta correcta es `partial` o si hay que añadir esa serie.
+Pregunta por las diferencias entre las crisis de 1929 y 2008. Baja de `complete` a
+`partial` porque la respuesta declara que no tiene evidencia de las políticas monetaria y fiscal.
+La respuesta `complete` anterior perdía esas mismas frases en la verificación sin avisar. Falta
+comprobar si el corpus tiene esos pasajes y no se recuperan.
 
 ## 2. B4: X002 sigue citando solo Wikipedia
 
-La recuperación ampliada (45/45 y 55 candidatos) no se adopta: no arregla X002 y el banco
-principal baja de 17 a 16. El problema está en la selección del reranker, no en el corpus.
+La recuperación ampliada (45/45 y 55 candidatos) no se adopta: no arregla X002 y añade de 3 a 5
+segundos por pregunta. El problema está en la selección del reranker, no en el corpus.
 
 ## 3. Opcional: medir el intérprete LLM (E1)
 
@@ -29,7 +28,7 @@ principal baja de 17 a 16. El problema está en la selección del reranker, no e
 conda run -n economic-rag --no-capture-output memoria eval --bank v2 --set pipeline.interpreter=llm
 ```
 
-Comparar `type_accuracy` y `llm_calls` con `20261215-084428-85ec7f` (28/30 y 79 llamadas).
+Comparar `type_accuracy` y `llm_calls` con `20261215-085523-244094` (28/30 y 78 llamadas).
 
 ## 4. Opcional: banco común con el compañero (A4)
 

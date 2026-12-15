@@ -117,8 +117,9 @@ que además compara ejecuciones con otros cambios, no mide causalmente ese contr
 - La latencia media sube entre 3 y 5 segundos por pregunta.
 
 `anexo_03` y X086 bajan porque el LLM añade huecos al borrador. X086 también baja con la
-configuración vigente (`20261215-084428-85ec7f`), así que no se debe a la recuperación; con una
-sola ejecución, lo de `anexo_03` no se puede separar de la variación del modelo.
+configuración vigente (`20261215-084428-85ec7f`) y `anexo_03` también
+(`20261215-085434-e8d495`): ninguna de las dos bajadas se debe a la recuperación. La decisión se
+apoya en que X002 no mejora y en la latencia, no en el banco principal.
 
 ### X085: dos fallos corregidos
 
@@ -139,3 +140,18 @@ moneda local y que además decía, en contra de su propia tabla, que el PIB de 1
 del de 1980. `partial` es lo correcto. Con esa expectativa, la ejecución `20261215-084428-85ec7f`
 pasa de 27/30 a 28/30. La del 14-12 (`20261214-194741-86e5e8`) sigue en 26/30, porque se midió
 con la expectativa `partial`. Las filas de `experiments.csv` conservan el valor original.
+
+En el código, si se pide moneda local y solo hay series en dólares, la respuesta lo declara y avisa
+cuando la inflación anual alcanza `retrieval.high_inflation_pct`. La comprobación
+`level_comparison` rechaza comparaciones con el nivel de un año que los datos desmienten: de las
+5243 afirmaciones de las trazas guardadas rechaza solo la de X086.
+
+### Medición final del 15-12
+
+| Banco | Resultado | Ejecución |
+|---|---:|---|
+| Principal | 16/18 | `20261215-085434-e8d495` |
+| v2 | 28/30 | `20261215-085523-244094` |
+| v3 | 20/21 | `20261215-085754-2df608` |
+
+Parte de las respuestas salió de la caché, así que la latencia de estas filas no es comparable.
