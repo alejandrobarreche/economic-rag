@@ -1,21 +1,23 @@
 # Pendientes a 15-12
 
-B4, X085 y X086 están revisados (detalle en
+B4, X085, X086 y anexo_03 están revisados (detalle en
 [`experimentos/mejoras-14-12.md`](experimentos/mejoras-14-12.md)). El índice y el almacén locales
 están al día: no hace falta `memoria build`.
 
 | Banco | Resultado | Ejecución |
 |---|---:|---|
-| Principal | 16/18 | `20261215-085434-e8d495` |
-| v2 | 28/30 | `20261215-085523-244094` |
-| v3 | 20/21 | `20261215-085754-2df608` |
+| Principal | 17/18 | `20261215-093034-7581be` |
+| v2 | 28/30 | `20261215-093124-4058d1` |
+| v3 | 20/21 | `20261215-093205-712394` |
 
-## 1. Revisar anexo_03
+## 1. Afinar la búsqueda por apartados
 
-Pregunta por las diferencias entre las crisis de 1929 y 2008. Baja de `complete` a
-`partial` porque la respuesta declara que no tiene evidencia de las políticas monetaria y fiscal.
-La respuesta `complete` anterior perdía esas mismas frases en la verificación sin avisar. Falta
-comprobar si el corpus tiene esos pasajes y no se recuperan.
+`anexo_03` ya explica las políticas monetaria y fiscal (`retrieval.section_passages`). Quedan:
+
+- **Episodios cercanos**: un pasaje de 2008 puede acabar atribuido a la crisis del euro.
+- **Huecos**: `anexo_03` no declara en «Lo que no puedo afirmar» que falta la política fiscal de 1929;
+  solo lo dice en la síntesis.
+- **Intérprete**: «¿En qué se diferencian…?» no se reconoce como comparación.
 
 ## 2. B4: X002 sigue citando solo Wikipedia
 
@@ -28,7 +30,7 @@ segundos por pregunta. El problema está en la selección del reranker, no en el
 conda run -n economic-rag --no-capture-output memoria eval --bank v2 --set pipeline.interpreter=llm
 ```
 
-Comparar `type_accuracy` y `llm_calls` con `20261215-085523-244094` (28/30 y 78 llamadas).
+Comparar `type_accuracy` y `llm_calls` con `20261215-093124-4058d1` (28/30 y 78 llamadas).
 
 ## 4. Opcional: banco común con el compañero (A4)
 

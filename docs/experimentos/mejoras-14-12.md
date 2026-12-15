@@ -155,3 +155,29 @@ cuando la inflación anual alcanza `retrieval.high_inflation_pct`. La comprobaci
 | v3 | 20/21 | `20261215-085754-2df608` |
 
 Parte de las respuestas salió de la caché, así que la latencia de estas filas no es comparable.
+
+### anexo_03: búsqueda por apartados, se adopta
+
+La pregunta «¿Qué diferencias existen entre las crisis de 1929 y 2008?» solo hacía dos búsquedas
+generales y recuperaba Wikipedia, aunque el corpus tiene pasajes sobre las políticas de ambas
+crisis. Ahora, al comparar episodios, los apartados con `search_query` en
+`config/answer_templates.yaml` (política monetaria y fiscal) se buscan también por episodio y
+añaden hasta `retrieval.section_passages` pasajes cada uno (2; con 0 se desactiva).
+
+| Banco | Sin ella | Con ella | Ejecución |
+|---|---:|---:|---|
+| Principal | 16/18 | 17/18 | `20261215-093034-7581be` |
+| v2 | 28/30 | 28/30 | `20261215-093124-4058d1` |
+| v3 | 20/21 | 20/21 | `20261215-093205-712394` |
+
+`anexo_03` pasa de `partial` a `complete` y cita `bde_crisis_2008_2014`. Es la única pregunta de los
+bancos que activa la búsqueda: el resultado descarta efectos en las demás, pero no mide si funciona
+en general. Se probaron aparte otras cuatro comparaciones:
+
+- 1973 y 2008, y 2008 y la covid-19: explican las políticas de las dos crisis con citas.
+- Gran Depresión y deuda europea: pasa de `partial` a `complete`, pero atribuye a la crisis del
+  euro las bajadas de tipos de septiembre de 2008, que están en un pasaje añadido por esta búsqueda.
+- Crisis asiática y 2008: sin cambios, porque «se diferencian» no se reconoce como comparación.
+
+Son cuatro llamadas más al reranker por pregunta de dos episodios. Si el reranker rechaza una de
+esas búsquedas, la respuesta sigue sin ella y queda anotado en `Trace.notes`.
