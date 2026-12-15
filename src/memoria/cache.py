@@ -3,7 +3,8 @@
 Cada respuesta válida se guarda en ``data/cache/<tipo>/<sha256>.json``:
 
 - LLM: clave = tarea + modelo + ``prompt_sha256`` (el prompt ya incluye los fallos del
-  borrador anterior, así que cada intento tiene su clave).
+  borrador anterior, así que cada intento tiene su clave). La temperatura y el
+  razonamiento se añaden solo si no son los de base (0 y sin razonamiento).
 - Reranker: clave = modelo + consulta + huella de cada texto.
 
 Modos (``llm.cache`` y ``retrieval.reranker.cache``):
@@ -72,9 +73,14 @@ class CachedLLM:
         self.mode = settings.llm.cache
         self.replay = settings.pipeline.replay_on_failure
         self.store = JSONCache(settings.paths.cache / "llm")
+        self.variant: list[str] = []
+        if settings.llm.temperature:
+            self.variant.append(f"temperature={settings.llm.temperature:g}")
+        if settings.llm.reasoning_effort not in (None, "disabled"):
+            self.variant.append(f"reasoning={settings.llm.reasoning_effort}")
 
     def _key(self, task: LLMTask, system: str, user: str) -> str:
-        return cache_key(task.value, self.model, prompt_sha256(system, user))
+        return cache_key(task.value, self.model, prompt_sha256(system, user), *self.variant)
 
     def _from_cache[T: BaseModel](
         self, key: str, schema: type[T], origin: CallOrigin, attempt: int

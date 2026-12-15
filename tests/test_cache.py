@@ -147,3 +147,14 @@ def test_pipeline_marks_replayed_answer(project_copy: Path, catalog: Catalog) ->
     assert second.markdown == first.markdown
     assert {c.origin for c in trace.llm_calls} == {CallOrigin.replay}
     assert any("modo repetición" in n for n in trace.notes)
+
+
+def test_llm_cache_separates_temperature_and_reasoning(project_copy: Path) -> None:
+    settings = _settings(project_copy, "read_write")
+    base = CachedLLM(FakeLLM(settings), settings)
+    _semantic(base)
+    for update in ({"temperature": 0.7}, {"reasoning_effort": "low"}):
+        changed = settings.model_copy(update={"llm": settings.llm.model_copy(update=update)})
+        _, call = _semantic(CachedLLM(FakeLLM(changed), changed))
+        assert call.origin == CallOrigin.live
+    assert _semantic(base)[1].origin == CallOrigin.cache_hit
