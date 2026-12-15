@@ -131,3 +131,11 @@ sola ejecución, lo de `anexo_03` no se puede separar de la variación del model
 
 Con los dos arreglos y la configuración vigente, v2 queda en 27/30 (`20261215-084428-85ec7f`):
 X085 pasa a `partial`, X086 baja a `partial` y siguen fallando X061 y X077.
+
+### X086: se corrige la expectativa, no el sistema
+
+El 14-12 se cambió de `partial` a `complete` por una ejecución que no avisaba de que falta el PIB en
+moneda local y que además decía, en contra de su propia tabla, que el PIB de 1990 quedó por debajo
+del de 1980. `partial` es lo correcto. Con esa expectativa, la ejecución `20261215-084428-85ec7f`
+pasa de 27/30 a 28/30 y la del 14-12 (`20261214-194741-86e5e8`) de 26/30 a 25/30; las filas de
+`experiments.csv` conservan el valor medido en su momento.
