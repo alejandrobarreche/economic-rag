@@ -171,13 +171,15 @@ añaden hasta `retrieval.section_passages` pasajes cada uno (2; con 0 se desacti
 | v3 | 20/21 | 20/21 | `20261215-093205-712394` |
 
 `anexo_03` pasa de `partial` a `complete` y cita `bde_crisis_2008_2014`. Es la única pregunta de los
-bancos que activa la búsqueda: el resultado descarta efectos en las demás, pero no mide si funciona
+bancos que la activa y llega a responderse (V3_21 también compara episodios, pero falla antes con
+el HTTP 422 del reranker): el resultado descarta efectos en las demás, pero no mide si funciona
 en general. Se probaron aparte otras cuatro comparaciones:
 
 - 1973 y 2008, y 2008 y la covid-19: explican las políticas de las dos crisis con citas.
 - Gran Depresión y deuda europea: pasa de `partial` a `complete`, pero atribuye a la crisis del
   euro las bajadas de tipos de septiembre de 2008, que están en un pasaje añadido por esta búsqueda.
-- Crisis asiática y 2008: sin cambios, porque «se diferencian» no se reconoce como comparación.
+- Crisis asiática y 2008: sin cambios, porque «se diferencian» no se reconocía como comparación.
+  Corregido después en `COMPARATIVE_TERMS`; ningún plan de los tres bancos cambia.
 
 Son cuatro llamadas más al reranker por pregunta de dos episodios. Si el reranker rechaza una de
 esas búsquedas, la respuesta sigue sin ella y queda anotado en `Trace.notes`.

@@ -392,6 +392,23 @@ def test_question_types_e3(question: str, qtype: Q) -> None:
     assert HeuristicInterpreter(SETTINGS).interpret(question, CATALOG).type == qtype
 
 
+@pytest.mark.parametrize("verb", ["se diferencian", "se parecen", "se distinguen"])
+def test_comparison_verbs_split_by_episode(verb: str) -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        f"¿En qué {verb} la crisis asiática de 1997 y la crisis de 2008?", CATALOG
+    )
+    assert plan.type == plan.template == Q.comparative
+    assert [sq.episodes for sq in plan.subquestions] == [["asian_crisis_1997"], ["gfc_2008"]]
+
+
+def test_comparison_verb_with_series_stays_quantitative() -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(
+        "¿En qué se diferencia la inflación de España de la de Alemania entre 1990 y 2000?",
+        CATALOG,
+    )
+    assert plan.type == Q.quantitative
+
+
 def test_x043_asks_only_for_debt() -> None:
     plan = HeuristicInterpreter(SETTINGS).interpret(
         "Compara la relación deuda pública sobre PIB de Grecia y de Irlanda en el año 2012.",

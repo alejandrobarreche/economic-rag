@@ -17,7 +17,6 @@ están al día: no hace falta `memoria build`.
 - **Episodios cercanos**: un pasaje de 2008 puede acabar atribuido a la crisis del euro.
 - **Huecos**: `anexo_03` no declara en «Lo que no puedo afirmar» que falta la política fiscal de 1929;
   solo lo dice en la síntesis.
-- **Intérprete**: «¿En qué se diferencian…?» no se reconoce como comparación.
 
 ## 2. B4: X002 sigue citando solo Wikipedia
 

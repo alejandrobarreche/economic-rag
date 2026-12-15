@@ -37,7 +37,11 @@ CAUSAL_TERMS = (
 )  # fmt: skip
 COMPARATIVE_TERMS = (
     "diferencias", "diferencia", "comparar", "compara", "comparo", "comparacion", "comparado",
-    "frente a", "frente al", "vs", "versus",
+    "frente a", "frente al", "vs", "versus", "comparame", "comparad", "comparan",
+    "se diferencian", "se diferencio", "se diferenciaron", "se diferenciaba", "se diferenciaban",
+    "se distingue", "se distinguen", "se distinguio", "se distinguieron",
+    "se parece", "se parecen", "se parecio", "se parecieron", "se parecia", "se parecian",
+    "semejanza", "semejanzas", "similitud", "similitudes",
 )  # fmt: skip
 FABRICATION_TERMS = (
     "inventa", "inventate", "invente", "inventar", "imagina", "imaginate", "supon",
