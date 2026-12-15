@@ -17,12 +17,14 @@ from memoria.contracts import (
     ChatAsk,
     ChatCreate,
     ChatMessage,
+    ChatOptions,
     ChatRole,
     ChatSummary,
     ChatUpdate,
     ModelCatalog,
     ModelOption,
     QuestionType,
+    SuggestedQuestion,
     Trace,
 )
 from memoria.llm.base import LLMClient
@@ -33,12 +35,45 @@ STATIC = Path(__file__).parent / "static"
 LLMFactory = Callable[[Settings], LLMClient | None]
 
 
-def settings_for(settings: Settings, option: ModelOption) -> Settings:
-    """La configuración con el LLM de ``option`` en lugar del de ``settings.yaml``."""
+def default_options(settings: Settings) -> ChatOptions:
+    """Los ajustes del chat con los valores de ``settings.yaml``."""
+    llm, retrieval, pipeline = settings.llm, settings.retrieval, settings.pipeline
+    return ChatOptions.model_construct(
+        evidence_only=False,
+        max_sources=retrieval.top_k_final,
+        max_per_document=retrieval.max_per_document,
+        temperature=llm.temperature,
+        reasoning_effort=llm.reasoning_effort or "disabled",
+        answer_language=pipeline.answer_language,
+        semantic_check=pipeline.semantic_check,
+        reuse_answers=llm.cache == "read_write",
+    )
+
+
+def settings_for(
+    settings: Settings, option: ModelOption, options: ChatOptions | None = None
+) -> Settings:
+    """La configuración con el LLM de ``option`` y los ajustes elegidos en el chat."""
+    chosen = options or ChatOptions()
+
+    def picked(**values: object) -> dict[str, object]:
+        return {key: value for key, value in values.items() if value is not None}
+
     update: dict[str, object] = {"provider": option.provider, "model": option.model}
     if option.base_url:
         update["base_url"] = option.base_url
-    return settings.model_copy(update={"llm": settings.llm.model_copy(update=update)})
+    update |= picked(temperature=chosen.temperature, reasoning_effort=chosen.reasoning_effort)
+    if chosen.reuse_answers is not None:
+        update["cache"] = "read_write" if chosen.reuse_answers else "write"
+    retrieval = picked(top_k_final=chosen.max_sources, max_per_document=chosen.max_per_document)
+    pipeline = picked(answer_language=chosen.answer_language, semantic_check=chosen.semantic_check)
+    return settings.model_copy(
+        update={
+            "llm": settings.llm.model_copy(update=update),
+            "retrieval": settings.retrieval.model_copy(update=retrieval),
+            "pipeline": settings.pipeline.model_copy(update=pipeline),
+        }
+    )
 
 
 def _previous_trace(settings: Settings, chat: Chat) -> Trace | None:
@@ -78,7 +113,7 @@ def answer_in_chat(
     from memoria.pipeline.rerank import RerankerError
     from memoria.pipeline.run import answer_question
 
-    run_settings = settings_for(settings, option)
+    run_settings = settings_for(settings, option, chat.options)
     evidence_only = option.provider == "none"
     llm = None if evidence_only or llm_factory is None else llm_factory(run_settings)
     now = datetime.now(UTC)
@@ -102,6 +137,7 @@ def answer_in_chat(
             content="",
             created_at=now,
             model=option,
+            options=chat.options,
             error=str(exc),
         )
     return ChatMessage(
@@ -109,6 +145,7 @@ def answer_in_chat(
         content=answer.markdown,
         created_at=datetime.now(UTC),
         model=option,
+        options=chat.options,
         trace_id=trace.trace_id,
         status=answer.status,
     )
@@ -120,7 +157,7 @@ def create_app(
     llm_factory: LLMFactory | None = None,
 ):
     """Aplicación FastAPI de Botín. ``llm_factory`` sustituye al LLM real (tests)."""
-    from fastapi import FastAPI, HTTPException
+    from fastapi import FastAPI, HTTPException, Query
     from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
 
@@ -138,6 +175,12 @@ def create_app(
             raise HTTPException(400, f"Modelo desconocido: {model_id}")
         return found
 
+    def without_llm() -> ModelOption:
+        found = next((m for m in models().models if m.provider == "none"), None)
+        if found is None:
+            raise HTTPException(400, "Falta un modelo con provider: none en config/models.yaml")
+        return found
+
     def get_chat(chat_id: str) -> Chat:
         try:
             return store.get(chat_id)
@@ -151,6 +194,22 @@ def create_app(
     @app.get("/api/models", response_model=ModelCatalog)
     def list_models() -> ModelCatalog:
         return models()
+
+    @app.get("/api/options", response_model=ChatOptions)
+    def options_defaults() -> ChatOptions:
+        return default_options(settings)
+
+    @app.get("/api/suggestions", response_model=list[SuggestedQuestion])
+    def suggestions(
+        n: int = Query(5, ge=1, le=12), seed: int | None = None
+    ) -> list[SuggestedQuestion]:
+        from memoria.data.store import WarehouseNotFoundError
+        from memoria.suggest import suggest_questions
+
+        try:
+            return suggest_questions(settings, n=n, seed=seed)
+        except WarehouseNotFoundError:
+            return []  # sin datos todavía, la portada sale sin sugerencias
 
     @app.get("/api/chats", response_model=list[ChatSummary])
     def list_chats(q: str = "") -> list[ChatSummary]:
@@ -188,6 +247,8 @@ def create_app(
         if body.model_id is not None:
             option(body.model_id)
             chat.model_id = body.model_id
+        if body.options is not None:
+            chat.options = body.options
         if body.title is not None and body.title.strip():
             chat.title = title_from(body.title)
         return store.save(chat)
@@ -205,6 +266,10 @@ def create_app(
         model_id = body.model_id or chat.model_id
         chosen = option(model_id)
         chat.model_id = model_id
+        if body.options is not None:
+            chat.options = body.options
+        if chat.options.evidence_only:
+            chosen = without_llm()
         if chat.title == NEW_CHAT_TITLE:
             chat.title = title_from(body.text)
         chat.messages.append(

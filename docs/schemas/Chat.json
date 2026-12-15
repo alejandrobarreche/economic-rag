@@ -1,6 +1,15 @@
 {
   "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
   "$defs": {
+    "AnswerLanguage": {
+      "description": "Idioma en que el LLM redacta las afirmaciones.",
+      "enum": [
+        "es",
+        "en"
+      ],
+      "title": "AnswerLanguage",
+      "type": "string"
+    },
     "AnswerStatus": {
       "description": "Estado de la respuesta.",
       "enum": [
@@ -42,6 +51,18 @@
           ],
           "default": null,
           "description": "Modelo con que se respondió (solo assistant)"
+        },
+        "options": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ChatOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ajustes con que se respondió (solo assistant)"
         },
         "trace_id": {
           "anyOf": [
@@ -98,6 +119,122 @@
       "title": "ChatMessage",
       "type": "object"
     },
+    "ChatOptions": {
+      "additionalProperties": false,
+      "description": "Ajustes de una conversación. ``None`` = el valor de ``config/settings.yaml``.",
+      "properties": {
+        "evidence_only": {
+          "default": false,
+          "description": "Responder sin LLM, solo con fuentes",
+          "title": "Evidence Only",
+          "type": "boolean"
+        },
+        "max_sources": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Textos por subpregunta (retrieval.top_k_final)",
+          "title": "Max Sources"
+        },
+        "max_per_document": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Textos de un mismo documento",
+          "title": "Max Per Document"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "llm.temperature",
+          "title": "Temperature"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "disabled",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "llm.reasoning_effort (solo openai_compatible)",
+          "title": "Reasoning Effort"
+        },
+        "answer_language": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnswerLanguage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Idioma de la redacción"
+        },
+        "semantic_check": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Comprobar con el LLM que la evidencia respalda cada afirmación",
+          "title": "Semantic Check"
+        },
+        "reuse_answers": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Usar la respuesta del LLM guardada para el mismo prompt",
+          "title": "Reuse Answers"
+        }
+      },
+      "title": "ChatOptions",
+      "type": "object"
+    },
     "ChatRole": {
       "description": "Quién escribe el mensaje.",
       "enum": [
@@ -151,6 +288,39 @@
           "default": null,
           "description": "URL del servidor (ollama)",
           "title": "Base Url"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Una línea para el menú",
+          "title": "Description"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SVG de web/static/icons/, sin extensión",
+          "title": "Icon"
+        },
+        "free": {
+          "default": false,
+          "description": "Usarlo no cuesta dinero: se muestra «0 €»",
+          "title": "Free",
+          "type": "boolean"
         }
       },
       "required": [
@@ -191,6 +361,10 @@
       "description": "Modelo elegido ahora en la conversación",
       "title": "Model Id",
       "type": "string"
+    },
+    "options": {
+      "$ref": "#/$defs/ChatOptions",
+      "description": "Ajustes elegidos"
     },
     "messages": {
       "description": "Mensajes",

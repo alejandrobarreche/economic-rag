@@ -1,19 +1,29 @@
 # Modelos que se pueden elegir en Botín (memoria web). Cada conversación guarda el suyo.
-# provider: none (solo evidencias, sin LLM) | ollama | openai_compatible (OpenRouter, con .env)
+# provider: none (botón «Solo fuentes», sin LLM) | ollama | openai_compatible (OpenRouter, con .env)
+# icon: nombre de un SVG de src/memoria/web/static/icons/ | free: true muestra «0 €»
 default: openrouter-nemotron
 models:
   - id: evidence-only
-    label: Solo evidencias
+    label: Solo fuentes
     provider: none
   - id: openrouter-nemotron
-    label: Nemotron 3.5 Super (gratis)
+    label: Nemotron 3.5 Super
+    description: De NVIDIA, por internet con OpenRouter
+    icon: nvidia
+    free: true
     provider: openai_compatible
     model: nvidia/nemotron-3.5-super-vl:free
   - id: ollama-gemma3-4b
-    label: gemma3:4b
+    label: Gemma 3 4B
+    description: De Google, en tu equipo con Ollama
+    icon: ollama
+    free: true
     provider: ollama
     model: gemma3:4b
   - id: ollama-phi4-reasoning
-    label: phi4-reasoning
+    label: Phi-4 Reasoning
+    description: De Microsoft, en tu equipo con Ollama
+    icon: ollama
+    free: true
     provider: ollama
     model: phi4-reasoning:latest

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field
 
-from memoria.contracts.answer import AnswerStatus
+from memoria.contracts.answer import AnswerLanguage, AnswerStatus
 from memoria.contracts.base import Contract
 
 
@@ -19,6 +20,11 @@ class ModelOption(Contract):
     provider: str = Field(description="none | proveedor de LLM registrado")
     model: str | None = Field(default=None, description="Modelo del proveedor")
     base_url: str | None = Field(default=None, description="URL del servidor (ollama)")
+    description: str | None = Field(default=None, description="Una línea para el menú")
+    icon: str | None = Field(
+        default=None, pattern=r"^[a-z0-9-]+$", description="SVG de web/static/icons/, sin extensión"
+    )
+    free: bool = Field(default=False, description="Usarlo no cuesta dinero: se muestra «0 €»")
 
 
 class ModelCatalog(Contract):
@@ -26,6 +32,31 @@ class ModelCatalog(Contract):
 
     default: str = Field(description="Id del modelo por defecto")
     models: list[ModelOption] = Field(description="Modelos disponibles")
+
+
+class ChatOptions(Contract):
+    """Ajustes de una conversación. ``None`` = el valor de ``config/settings.yaml``."""
+
+    evidence_only: bool = Field(default=False, description="Responder sin LLM, solo con fuentes")
+    max_sources: int | None = Field(
+        default=None, ge=1, le=20, description="Textos por subpregunta (retrieval.top_k_final)"
+    )
+    max_per_document: int | None = Field(
+        default=None, ge=1, le=10, description="Textos de un mismo documento"
+    )
+    temperature: float | None = Field(default=None, ge=0, le=1, description="llm.temperature")
+    reasoning_effort: Literal["disabled", "low", "medium", "high"] | None = Field(
+        default=None, description="llm.reasoning_effort (solo openai_compatible)"
+    )
+    answer_language: AnswerLanguage | None = Field(
+        default=None, description="Idioma de la redacción"
+    )
+    semantic_check: bool | None = Field(
+        default=None, description="Comprobar con el LLM que la evidencia respalda cada afirmación"
+    )
+    reuse_answers: bool | None = Field(
+        default=None, description="Usar la respuesta del LLM guardada para el mismo prompt"
+    )
 
 
 class ChatRole(StrEnum):
@@ -44,6 +75,9 @@ class ChatMessage(Contract):
     model: ModelOption | None = Field(
         default=None, description="Modelo con que se respondió (solo assistant)"
     )
+    options: ChatOptions | None = Field(
+        default=None, description="Ajustes con que se respondió (solo assistant)"
+    )
     trace_id: str | None = Field(default=None, description="Traza del flujo RAG")
     status: AnswerStatus | None = Field(default=None, description="Estado de la respuesta")
     suggestions: list[str] = Field(default_factory=list, description="Seguimientos con respaldo")
@@ -58,6 +92,7 @@ class Chat(Contract):
     created_at: datetime = Field(description="Creación")
     updated_at: datetime = Field(description="Último mensaje")
     model_id: str = Field(description="Modelo elegido ahora en la conversación")
+    options: ChatOptions = Field(default_factory=ChatOptions, description="Ajustes elegidos")
     messages: list[ChatMessage] = Field(default_factory=list, description="Mensajes")
 
 
@@ -81,6 +116,7 @@ class ChatUpdate(Contract):
 
     model_id: str | None = Field(default=None, description="Modelo nuevo")
     title: str | None = Field(default=None, description="Título nuevo")
+    options: ChatOptions | None = Field(default=None, description="Ajustes nuevos")
 
 
 class ChatAsk(Contract):
@@ -88,3 +124,6 @@ class ChatAsk(Contract):
 
     text: str = Field(min_length=1, description="Pregunta")
     model_id: str | None = Field(default=None, description="Modelo; por defecto el del chat")
+    options: ChatOptions | None = Field(
+        default=None, description="Ajustes; por defecto los del chat"
+    )

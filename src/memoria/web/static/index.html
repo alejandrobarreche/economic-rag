@@ -60,10 +60,8 @@
   .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: end; padding: 60px 12px 24px; }
   .main.empty .scroll { display: none; }
   .main:not(.empty) .hero { display: none; }
-  .bull { width: 154px; height: 120px; }
-  .msg.assistant .avatar.thinking { width: 66px; height: 51px; animation: bob 7s ease-in-out infinite; }
-  @keyframes bob { 28% { transform: rotate(-6deg); } 62% { transform: translateY(3px); } 70% { transform: translateY(-2px); } }
-
+  .bull { width: 52px; height: 52px; }
+  
   .msg { margin: 0 0 28px; line-height: 1.6; font-size: 15.5px; }
   .msg.user { display: flex; flex-direction: column; align-items: flex-end; }
   .msg.user .bubble {
@@ -71,7 +69,7 @@
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
   .msg.assistant { display: flex; gap: 14px; align-items: flex-start; }
-  .msg.assistant .avatar { width: 50px; height: 39px; flex: none; margin-top: 2px; }
+  .msg.assistant .avatar { width: 28px; height: 28px; flex: none; margin-top: -2px; }
   .msg.assistant .body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .error { color: var(--danger); }
@@ -97,25 +95,80 @@
     line-height: 1.5; max-height: 220px; outline: none; padding: 4px 0;
   }
   .composer textarea::placeholder { color: #707070; }
-  .controls { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-  .model-pick { position: relative; }
+  .controls { display: flex; align-items: center; gap: 6px; margin-left: -10px; }
+  .pick { position: relative; }
+  .model-pick { margin-left: auto; min-width: 0; }
+  .ctl { height: 36px; padding: 0 10px; border-radius: 999px; display: flex; align-items: center; gap: 7px; font-size: 14px; color: #57514c; }
+  .ctl:hover { background: #e9e9e9; color: var(--text); }
+  .ctl svg { flex: none; }
+  .ctl:disabled, .model-btn:disabled { opacity: .45; cursor: default; }
+  .only-sources[aria-pressed=true] { background: #f5e6d8; color: #763b13; box-shadow: inset 0 0 0 1px #dcb897; }
+  #settings-btn { position: relative; }
+  #settings-btn.changed::after { content: ""; position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: #a8571f; }
+  .price { font-size: 12px; font-weight: 600; color: #22663d; background: #e4f3e9; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .brand { width: 18px; height: 18px; object-fit: contain; flex: none; }
+
+  .panel {
+    position: absolute; left: 0; bottom: calc(100% + 8px); width: min(640px, calc(100vw - 32px)); overflow-y: auto;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.1);
+    padding: 14px 18px 16px; display: none; z-index: 10; font-size: 14px; text-align: left;
+  }
+  .panel.open { display: block; }
+  .panel header { display: flex; justify-content: space-between; align-items: center; min-height: 28px; font-weight: 600; }
+  .panel header button { font-size: 13px; font-weight: 500; color: #85421a; padding: 4px 8px; margin-right: -8px; border-radius: 8px; }
+  .panel header button:hover { background: var(--field); }
+  .panel h3 { font-size: 12px; font-weight: 500; color: var(--muted); margin: 12px 0 0; }
+  #settings-rows { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 10px 32px; }
+  #settings-rows section:nth-child(2) { grid-column: 2; grid-row: 1 / 3; }
+  .setting { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; margin-top: 12px; }
+  .setting p { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .setting.off > :not(p) { opacity: .4; }
+  .setting output { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .setting input[type=range] {
+    grid-column: 1 / -1; width: 100%; height: 20px; margin: 0; appearance: none; background: transparent; cursor: pointer;
+  }
+  .setting input[type=range]::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 2px; background: linear-gradient(to right, #a8571f var(--fill), #ddd var(--fill));
+  }
+  .setting input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #ddd; }
+  .setting input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: #a8571f; }
+  .setting input[type=range]::-webkit-slider-thumb {
+    appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid #a8571f;
+  }
+  .setting input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid #a8571f; }
+  .setting input[role=switch] {
+    appearance: none; width: 36px; height: 22px; margin: 0; border-radius: 11px; background: #8b8681; cursor: pointer; position: relative; transition: background .15s;
+  }
+  .setting input[role=switch]::before { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .setting input[role=switch]:checked { background: #a8571f; }
+  .setting input[role=switch]:checked::before { transform: translateX(14px); }
+  .setting.choice { grid-template-columns: 1fr; }
+  .segments { display: flex; background: var(--field); border-radius: 10px; padding: 3px; }
+  .segments label { flex: 1; position: relative; text-align: center; cursor: pointer; }
+  .segments input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .segments span { display: block; padding: 5px 4px; border-radius: 8px; font-size: 13px; }
+  .segments input:checked + span { background: #fff; box-shadow: 0 1px 3px #0002; font-weight: 600; }
+  .panel input:focus-visible, .segments input:focus-visible + span { outline: 2px solid #9db8ff; outline-offset: 2px; }
   .model-btn {
     background: #fff; border-radius: 999px; padding: 8px 14px 8px 16px; font-size: 14px;
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 8px; max-width: 100%;
   }
+  #model-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .model-btn:hover { background: #fafafa; }
   .menu {
-    position: absolute; right: 0; bottom: calc(100% + 8px); background: #fff; min-width: 280px;
+    position: absolute; right: 0; bottom: calc(100% + 8px); background: #fff; min-width: 370px; overflow-y: auto;
     border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.08);
     padding: 6px; display: none; z-index: 10;
   }
   .menu.open { display: block; }
   .menu button {
     width: 100%; text-align: left; padding: 8px 10px; border-radius: 9px; font-size: 14px;
-    display: flex; justify-content: space-between; gap: 12px;
+    display: flex; align-items: center; gap: 12px;
   }
+  .menu .about { flex: 1; min-width: 0; }
+  .menu .about small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+  .menu .tick { width: 17px; flex: none; color: #a8571f; }
   .menu button:hover { background: var(--side); }
-  .menu .provider { color: var(--muted); font-size: 12px; }
   .send {
     width: 40px; height: 40px; border-radius: 50%; background: #111; color: #fff;
     display: grid; place-items: center;
@@ -124,13 +177,20 @@
   .hero h1 { font-size: clamp(22px, 3vw, 29px); letter-spacing: -.8px; margin: 14px 0 0; font-weight: 580; }
   .examples, .actions, .series-bar { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; color: #635c56; font-size: 13px; }
   .actions { margin-top: 6px; }
-  .examples { margin: 16px auto; justify-content: center; gap: 8px; }
+  .examples { max-width: 760px; margin: 14px auto 0; flex-direction: column; align-items: stretch; gap: 2px; }
+  .main.empty { overflow-y: auto; }
   .main:not(.empty) .examples { display: none; }
   .examples button, .actions button, .series-bar button { padding: 5px 9px; border-radius: 9px; }
-  .examples button { border: 1px solid var(--line); border-radius: 24px; padding: 9px 14px; }
+  .examples button {
+    display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 9px 22px; border-radius: 12px;
+    font-size: 14px; line-height: 1.4; animation: appear .3s ease-out backwards;
+  }
+  .examples button svg { flex: none; margin-top: 1px; color: #945328; }
+  @keyframes appear { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .examples button { animation: none; } }
   .examples button:hover, .actions button:hover, .series-bar button:hover, .md summary:hover { background: var(--field); color: #251913; }
   .composer:focus-within { box-shadow: 0 0 0 1px #d5c6b8; }
-  .waiting { display: block; padding-top: 8px; color: #755037; }
+  .waiting { display: block; color: #755037; }
   .md > :first-child { margin-top: 0; }
   .md details { margin: 14px 0; color: #56514d; font-size: 14px; }
   .md summary { cursor: pointer; width: fit-content; font-weight: 550; padding: 4px 8px; border-radius: 8px; }
@@ -168,13 +228,15 @@
     .thread { padding: 56px 14px 4px; }
     .composer-wrap { padding: 0 12px 16px; }
     .model-btn { font-size: 12px; padding: 8px; }
-    .menu { min-width: min(260px, 72vw); right: -36px; }
+    .menu { min-width: min(300px, 84vw); right: -46px; }
     .msg.assistant { display: block; }
     .msg.assistant .avatar { margin-bottom: 4px; }
     .chat-item .del { opacity: 1; }
-    .examples button { font-size: 12px; padding: 6px 9px; }
+    .examples button { font-size: 13px; padding: 8px 12px; }
+    .only-sources span { display: none; }
+    .panel { left: -54px; }
+    #settings-rows { display: block; }
   }
-  @media (prefers-reduced-motion: reduce) { .msg.assistant .avatar.thinking { animation: none; } }
   .search { margin: 4px 3px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-radius: 12px; color: #65605a; background: #ededed; }
   .search input { flex: 1; width: 0; font: inherit; font-size: 14px; outline: none; border: 0; background: transparent; }
   .search:focus-within { box-shadow: 0 0 0 1px #b58e71; background: white; }
@@ -223,8 +285,22 @@
       <form class="composer" id="composer">
         <textarea id="input" rows="1" placeholder="Pregunta sobre historia económica" aria-label="Mensaje"></textarea>
         <div class="controls">
-          <div class="model-pick">
-            <button type="button" class="model-btn" id="model-btn" aria-haspopup="listbox">
+          <button type="button" class="ctl only-sources" id="only-sources" aria-pressed="false" aria-label="Solo fuentes">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4M8 8h7M8 12h3"/><circle cx="16" cy="16" r="3.5"/><path d="m18.6 18.6 2.9 2.9"/></svg>
+            <span>Solo fuentes</span>
+          </button>
+          <div class="pick">
+            <button type="button" class="ctl" id="settings-btn" aria-label="Ajustes" aria-haspopup="dialog" aria-expanded="false">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>
+            </button>
+            <div class="panel" id="settings" role="dialog" aria-label="Ajustes de esta conversación">
+              <header>Ajustes de esta conversación <button type="button" id="settings-reset" hidden>Restablecer</button></header>
+              <div id="settings-rows"></div>
+            </div>
+          </div>
+          <div class="pick model-pick">
+            <button type="button" class="model-btn" id="model-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="model-icon" style="display:contents"></span>
               <span id="model-label">…</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -235,16 +311,17 @@
           </button>
         </div>
       </form>
+      <div class="examples" id="examples" aria-label="Preguntas sugeridas"></div>
     </div>
   </main>
 </div>
 
 <script src="/static/controls.js"></script>
 <script src="/static/series.js"></script>
+<script src="/static/options.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { models: [], defaultModel: null, chats: [], chat: null, modelId: null, busy: false };
-const PROVIDER = { none: "sin LLM", ollama: "local", openai_compatible: "OpenRouter", fake: "prueba" };
+const state = { models: [], defaultModel: null, chats: [], chat: null, modelId: null, options: {}, defaults: {}, busy: false };
 const STATUS = { complete: "completa", partial: "parcial", insufficient: "sin evidencia suficiente", evidence_only: "solo evidencias" };
 
 function bull(extra = "", mood = "") {
@@ -317,14 +394,22 @@ function markdown(src) {
 
 function modelById(id) { return state.models.find((m) => m.id === id); }
 
+function brandIcon(model) {
+  return model?.icon ? `<img class="brand" src="/static/icons/${esc(model.icon)}.svg" alt="">` : "";
+}
+
 function renderModels() {
   const current = modelById(state.modelId);
   $("model-label").textContent = current ? current.label : "Sin modelo";
+  $("model-icon").innerHTML = brandIcon(current);
   $("model-menu").innerHTML = "";
-  for (const m of state.models) {
+  for (const m of state.models.filter((m) => m.provider !== "none")) {
     const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("role", "option");
-    b.innerHTML = `<span>${esc(m.label)}</span><span class="provider">${PROVIDER[m.provider] || m.provider}</span>`;
+    const selected = m.id === state.modelId;
+    b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", selected);
+    b.innerHTML = `${brandIcon(m)}<span class="about">${esc(m.label)}${m.description ? `<small>${esc(m.description)}</small>` : ""}</span>` +
+      (m.free ? '<span class="price">0 €</span>' : "") +
+      `<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${selected ? icons.check : ""}</svg>`;
     b.onclick = () => selectModel(m.id);
     $("model-menu").appendChild(b);
   }
@@ -332,8 +417,8 @@ function renderModels() {
 
 async function selectModel(id) {
   state.modelId = id;
-  $("model-menu").classList.remove("open");
-  renderModels();
+  closePopovers();
+  renderModels(); renderOptions();
   if (state.chat) {
     state.chat.model_id = id;
     await api(`/api/chats/${state.chat.chat_id}`, { method: "PATCH", body: JSON.stringify({ model_id: id }) });
@@ -424,7 +509,8 @@ function messageEl(msg, previous, prior, latest) {
   if (!msg.pending) {
     if (previous?.role === "user") actions.append(iconButton("retry", msg.error ? "Reintentar" : "Volver a preguntar", () => reuse(previous.content)));
     body.append(actions);
-    const bits = [msg.model?.label, STATUS[msg.status], msg.trace_id && "Traza " + msg.trace_id].filter(Boolean);
+    const usesLlm = msg.model?.provider !== "none";
+    const bits = [msg.model?.label, usesLlm && STATUS[msg.status], ...optionSummary(msg.options, usesLlm), msg.trace_id && "Traza " + msg.trace_id].filter(Boolean);
     if (bits.length) {
       const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = bits.join(" · ");
       body.append(meta);
@@ -497,7 +583,10 @@ async function openChat(id) {
   state.chat = chat;
   state.modelId = chat?.model_id || state.defaultModel;
   fillInput(drafts.get(draftKey()) || "");
-  renderModels(); renderList();
+  loadOptions(chat);
+  closePopovers();
+  renderModels(); renderOptions(); renderList();
+  if (!chat) rotateExamples();
   renderThread(chat && pending?.chat_id === id ? pending.extra : []);
   if (narrow.matches) $("app").classList.add("collapsed");
   $("input").focus();
@@ -514,6 +603,8 @@ async function removeChat(id) {
 async function send(text) {
   const origin = navigation;
   const model_id = state.modelId;
+  const options = {...state.options};
+  closePopovers();
   let chat = state.chat;
   const question = {role:"user", content:text};
   const extra = [question, {role:"assistant", pending:true, start:Date.now()}];
@@ -534,7 +625,7 @@ async function send(text) {
       renderList();
     }
     const result = await api(`/api/chats/${chat.chat_id}/messages`, {
-      method:"POST", body:JSON.stringify({text, model_id}),
+      method:"POST", body:JSON.stringify({text, model_id, options}),
     });
     if (state.chat?.chat_id === result.chat_id) {
       state.chat = result;
@@ -553,7 +644,8 @@ async function send(text) {
 
 function updateSend() {
   $("send").disabled = state.busy || !$("input").value.trim();
-  $("model-btn").disabled = state.busy;
+  $("only-sources").disabled = $("settings-btn").disabled = state.busy;
+  renderOptionState();
   $("send").title = state.busy ? "Hay una consulta en curso" : "Enviar";
 }
 
@@ -569,8 +661,7 @@ $("input").addEventListener("input", () => { autosize(); updateSend(); });
 $("input").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("composer").requestSubmit(); }
 });
-$("model-btn").addEventListener("click", (e) => { e.stopPropagation(); $("model-menu").classList.toggle("open"); });
-document.addEventListener("click", () => $("model-menu").classList.remove("open"));
+initOptions();
 const narrow = matchMedia("(max-width: 760px)");
 $("app").classList.toggle("collapsed", narrow.matches);
 narrow.onchange = () => $("app").classList.toggle("collapsed", narrow.matches);
@@ -580,18 +671,11 @@ window.addEventListener("hashchange", () => openChat(location.hash.slice(1) || n
 
 (async () => {
   $("hero").append(bull());
-  const greeting = document.createElement("h1");
-  greeting.textContent = "¿Qué quieres explorar hoy?";
-  $("hero").append(greeting);
-  const examples = document.createElement("div");
-  examples.className = "examples";
-  for (const [label, question] of [
-    ["Explorar el IPC", "¿Cómo evolucionó el nivel del índice de precios en Estados Unidos entre 1994 y 2024?"],
-    ["Entender una crisis", "¿Qué provocó la crisis financiera de 2008?"],
-    ["Comparar indicadores", "¿Cómo evolucionaron la inflación y el desempleo en España entre 2008 y 2023?"]
-  ]) examples.append(control(label, () => reuse(question)));
-  $("composer").after(examples);
-  const catalog = await api("/api/models");
+  const title = document.createElement("h1");
+  title.id = "greeting";
+  $("hero").append(title);
+  const [catalog, defaults] = await Promise.all([api("/api/models"), api("/api/options")]);
+  state.defaults = defaults;
   state.models = catalog.models; state.defaultModel = catalog.default;
   await refreshList();
   await openChat(location.hash.slice(1) || null);

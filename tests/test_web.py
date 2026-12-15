@@ -130,3 +130,74 @@ def test_recover_topic_after_rejected_follow_up(client, settings: Settings, monk
     assert trace.follows == original
     assert trace.validated_plan.answerable
     assert "economía" in trace.resolved_question
+
+
+def test_catalog_icons_exist() -> None:
+    from memoria.web.app import STATIC
+
+    icons = {m.icon for m in load_models().models if m.icon}
+    assert icons
+    assert all((STATIC / "icons" / f"{icon}.svg").is_file() for icon in icons)
+
+
+def test_settings_for_applies_chat_options(settings: Settings) -> None:
+    from memoria.contracts import ChatOptions
+    from memoria.web.app import default_options, settings_for
+
+    option = ModelOption(id="x", label="X", provider="fake")
+    options = ChatOptions(
+        max_sources=3,
+        max_per_document=1,
+        temperature=0.7,
+        reasoning_effort="low",
+        answer_language="en",
+        semantic_check=False,
+        reuse_answers=False,
+    )
+    changed = settings_for(settings, option, options)
+    assert default_options(changed) == options
+    assert changed.llm.cache == "write"
+    # Sin ajustes, la configuración del proyecto no cambia.
+    assert default_options(settings_for(settings, option)) == default_options(settings)
+
+
+def test_chat_options_are_saved_and_used(client, monkeypatch: pytest.MonkeyPatch) -> None:
+    from memoria.pipeline import run
+
+    used: list[Settings] = []
+    original = run.answer_question
+
+    def spy(text, run_settings, **kwargs):
+        used.append(run_settings)
+        return original(text, run_settings, **kwargs)
+
+    monkeypatch.setattr(run, "answer_question", spy)
+
+    chat = client.post("/api/chats", json={}).json()
+    path = f"/api/chats/{chat['chat_id']}"
+    options = {"evidence_only": True, "max_sources": 1}
+    reply = client.post(
+        f"{path}/messages",
+        json={"text": COVERED, "options": options},
+    ).json()
+    last = reply["messages"][-1]
+    assert last["model"]["provider"] == "none"
+    assert last["options"]["max_sources"] == 1
+    assert reply["model_id"] == chat["model_id"]  # el modelo elegido se conserva
+    assert used[0].retrieval.top_k_final == 1
+    assert client.get(path).json()["options"]["evidence_only"] is True
+    assert (
+        client.patch(path, json={"options": {"temperature": 0.5}}).json()["options"]
+        == (client.get(path).json()["options"])
+    )
+    assert client.patch(path, json={"options": {"temperature": 9}}).status_code == 422
+
+
+def test_home_suggestions_change_with_seed(client) -> None:
+    def questions(seed: int) -> list[str]:
+        response = client.get("/api/suggestions", params={"n": 2, "seed": seed})
+        return [q["question"] for q in response.json()]
+
+    assert len(questions(1)) == 2
+    assert questions(1) == questions(1)
+    assert len({tuple(questions(seed)) for seed in range(8)}) > 1

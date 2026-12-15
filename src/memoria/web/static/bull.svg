@@ -1,81 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 124">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
   <title>Botín</title>
   <style>
     .mood { display:none }
     .mood:target { display:inline }
     .mood:target ~ .ready { display:none }
     @media (prefers-reduced-motion: no-preference) {
-      #thinking:target .eyes { transform-origin: 80px 62px; animation: blink 7s infinite }
-      #thinking:target .pupils { animation: look 7s ease-in-out infinite }
-      #thinking:target .brows { transform-origin: 80px 50px; animation: concentrate 7s ease-in-out infinite }
-      #thinking:target .breath { animation: puff 7s ease-out infinite }
+      #thinking:target .eyes { transform-origin:24px 25px; animation: blink 4s infinite }
+      #thinking:target .look { animation: look 4s ease-in-out infinite }
     }
-    @keyframes look {
-      0%, 16%, 92%, 100% { transform: translate(0,0) }
-      24%, 46% { transform: translate(-6px,1px) }
-      54%, 84% { transform: translate(-3px,4px) }
-    }
-    @keyframes blink {
-      0%, 18%, 22%, 62%, 75%, 100% { transform: scaleY(1) }
-      20%, 65%, 71% { transform: scaleY(.1) }
-    }
-    @keyframes concentrate {
-      0%, 14%, 90%, 100% { transform: rotate(0) }
-      26%, 43% { transform: rotate(12deg) }
-      56%, 74% { transform: translateY(5px) }
-    }
-    @keyframes puff {
-      0%, 63% { opacity:0; transform:translate(0,0) scale(.25) }
-      68% { opacity:.9 }
-      83%, 100% { opacity:0; transform:translate(-36px,19px) scale(1.45) }
-    }
+    @keyframes look { 0%,40%,100% { transform:translateX(-1.2px) } 50%,90% { transform:translateX(1.2px) } }
+    @keyframes blink { 0%,43%,49%,100% { transform:scaleY(1) } 46% { transform:scaleY(.1) } }
   </style>
-  <defs>
-    <linearGradient id="bronze" x2=".28" y2="1">
-      <stop stop-color="#b87545"/><stop offset=".45" stop-color="#70402c"/><stop offset="1" stop-color="#321f1c"/>
-    </linearGradient>
-    <linearGradient id="gold" x2="0" y2="1">
-      <stop stop-color="#ffe2a1"/><stop offset="1" stop-color="#c88139"/>
-    </linearGradient>
-    <g id="side" stroke="#38231d" stroke-width="4" stroke-linejoin="round">
-      <path fill="url(#bronze)" d="M81 11Q46 3 35 33Q17 52 21 80L55 98H81"/>
-      <path fill="#37211b" d="M52 48Q24 42 8 56Q24 77 48 62"/>
-      <path fill="#c47a50" stroke="none" d="M40 54Q26 51 16 57Q31 57 34 62Z"/>
-      <path fill="url(#gold)" d="M54 31C26 35 13 19 3 5Q3 45 45 52Z"/>
-    </g>
-    <g id="cloud" fill="#aa9582">
-      <circle r="9"/><circle cx="-9" cy="3" r="7"/><circle cx="7" cy="5" r="6"/>
-    </g>
-  </defs>
-  <use href="#side"/><use href="#side" transform="translate(160) scale(-1 1)"/>
-  <path fill="url(#bronze)" stroke="#321e19" stroke-width="4" d="M80 17C39 17 26 41 43 75L56 98Q80 125 104 98L117 75C134 41 121 17 80 17Z"/>
-  <path fill="#e7a25b" opacity=".55" d="M45 42Q54 15 97 24Q62 24 45 42"/>
-  <path fill="#42241b" d="M39 42Q50 53 73 58L60 82Q38 72 39 42M121 42Q110 53 87 58L100 82Q122 72 121 42"/>
-  <rect x="49" y="71" width="62" height="35" rx="17" fill="#b97650" stroke="#321e19" stroke-width="4"/>
-  <path fill="none" stroke="#f4b77c" stroke-width="3" stroke-linecap="round" d="M59 78Q65 74 86 76"/>
-  <g fill="#301c17"><ellipse cx="65" cy="88" rx="6" ry="7"/><ellipse cx="95" cy="88" rx="6" ry="7"/></g>
-  <path d="M66 91a15 15 0 1 0 28 0" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
-  <g class="mood" id="thinking" fill="white">
-    <g class="eyes">
-    <circle cx="56" cy="62" r="7"/><circle cx="104" cy="62" r="7"/>
-    <g class="pupils">
-    <circle cx="59" cy="59" r="4" fill="#261813"/><circle cx="107" cy="59" r="4" fill="#261813"/>
-    </g></g>
-    <path class="brows" d="M48 51l17 1m29 0 15-8" stroke="#261813" stroke-width="5" stroke-linecap="round"/>
-    <g opacity=".85">
-      <g transform="translate(63 89)"><use class="breath" opacity="0" href="#cloud"/></g>
-      <g transform="translate(97 89) scale(-1 1)"><use class="breath" opacity="0" href="#cloud"/></g>
-    </g>
+  <path fill="#e2a24e" d="M5 4C2 14 7 21 17 21h14C41 21 46 14 43 4c-2 6-6 9-12 9H17C11 13 7 10 5 4Z"/>
+  <path fill="#5e2f17" d="M13 20C8 18 4 20 2 24c3 4 8 4 12 2ZM35 20c5-2 9 0 11 4-3 4-8 4-12 2Z"/>
+  <path fill="#7c421f" d="M24 12c-8 0-13 4-13 11 0 6 3 10 5 14 1 5 4 8 8 8s7-3 8-8c2-4 5-8 5-14 0-7-5-11-13-11Z"/>
+  <rect x="14" y="32" width="20" height="13" rx="6.5" fill="#f0cba2"/>
+  <g fill="#5e2f17"><circle cx="20" cy="37" r="1.5"/><circle cx="28" cy="37" r="1.5"/></g>
+  <g class="mood" id="thinking" fill="#fff6e8"><g class="look"><g class="eyes">
+    <circle cx="18.5" cy="24" r="2"/><circle cx="29.5" cy="24" r="2"/></g></g>
   </g>
-  <g class="mood" id="happy">
-    <path d="M49 65q7-13 14 0m34 0q7-13 14 0" fill="none" stroke="#ffedce" stroke-width="5" stroke-linecap="round"/>
+  <g class="mood" id="happy" fill="none" stroke="#fff6e8" stroke-width="2.2" stroke-linecap="round">
+    <path d="M16 26q2.5-4 5 0m6 0q2.5-4 5 0"/>
   </g>
-  <g class="mood" id="unsure" fill="#ffedce">
-    <path d="M46 57l18-9m32 0 18 9" stroke="#281613" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="58" cy="65" r="4"/><circle cx="102" cy="65" r="4"/>
+  <g class="mood" id="unsure" fill="#fff6e8">
+    <circle cx="18.5" cy="26" r="2"/><circle cx="29.5" cy="26" r="2"/>
+    <path d="m15.5 22 5-2m7 0 5 2" stroke="#fff6e8" stroke-width="1.8" stroke-linecap="round"/>
   </g>
-  <g class="ready" fill="#ffedce">
-    <path d="M46 54l21 6Q52 74 46 54M114 54l-21 6Q108 74 114 54"/>
-    <circle cx="57" cy="59" r="4" fill="#211614"/><circle cx="103" cy="59" r="4" fill="#211614"/>
-  </g>
+  <g class="ready" fill="#fff6e8"><circle cx="18.5" cy="25" r="2"/><circle cx="29.5" cy="25" r="2"/></g>
 </svg>

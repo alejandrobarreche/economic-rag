@@ -45,6 +45,39 @@
           "default": null,
           "description": "URL del servidor (ollama)",
           "title": "Base Url"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Una línea para el menú",
+          "title": "Description"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "SVG de web/static/icons/, sin extensión",
+          "title": "Icon"
+        },
+        "free": {
+          "default": false,
+          "description": "Usarlo no cuesta dinero: se muestra «0 €»",
+          "title": "Free",
+          "type": "boolean"
         }
       },
       "required": [
