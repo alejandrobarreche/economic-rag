@@ -14,7 +14,7 @@
         "sections": {
           "description": "Secciones en orden",
           "items": {
-            "$ref": "#/$defs/TemplateSection"
+            "$ref": "#/$defs/SearchableSection"
           },
           "minItems": 1,
           "title": "Sections",
@@ -27,9 +27,9 @@
       "title": "AnswerTemplate",
       "type": "object"
     },
-    "TemplateSection": {
+    "SearchableSection": {
       "additionalProperties": false,
-      "description": "Sección de una plantilla de respuesta.",
+      "description": "Sección de plantilla con búsqueda propia; la búsqueda no se envía al LLM.",
       "properties": {
         "id": {
           "description": "Id estable de la sección",
@@ -46,13 +46,39 @@
           "description": "Qué contiene, qué no y qué hacer si no hay evidencia",
           "title": "Guidance",
           "type": "string"
+        },
+        "search_query": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Consulta de texto del apartado al comparar episodios; se le añade el nombre de cada episodio. None = sin búsqueda propia",
+          "title": "Search Query"
+        },
+        "search_query_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "La misma consulta en inglés, para BM25",
+          "title": "Search Query En"
         }
       },
       "required": [
         "id",
         "title"
       ],
-      "title": "TemplateSection",
+      "title": "SearchableSection",
       "type": "object"
     }
   },

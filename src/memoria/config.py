@@ -190,6 +190,12 @@ class RetrievalSettings(_Section):
         description="Similitud coseno entre fragmentos a partir de la cual se tratan como "
         "copia; el peor se anota como fuente concordante. None = sin quitar duplicados",
     )
+    section_passages: int = Field(
+        default=0,
+        ge=0,
+        description="Al comparar episodios, pasajes que añade como máximo la búsqueda propia de "
+        "cada apartado (search_query en answer_templates.yaml) y episodio. 0 = desactivada",
+    )
     reranker: RerankerSettings
     gate: GateSettings
     conflicts: ConflictSettings

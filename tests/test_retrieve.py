@@ -225,3 +225,89 @@ def test_english_chunks_reranked_with_english_query(project_root: Path, monkeypa
     assert fake.queries == [(query, ["es:1"]), (english, ["en:1"])]
     assert scores == {"es:1": 0.1, "en:1": 0.5}
     assert len(split.rerank_calls) == 2
+
+
+# --- Búsqueda por apartados al comparar episodios -------------------------------------
+
+
+def _compared(project_root: Path, monkeypatch, passages: int, found: dict, episodes=None):
+    """Recupera una comparación con ``found``: (apartado | "general", episodio) → lista de
+    (chunk_id, similitud densa). Devuelve el plan, la configuración y las evidencias."""
+    from memoria.contracts import Citation, Evidence, QueryPlan, ValidatedPlan
+
+    ids = {cid for hits in found.values() for cid, _ in hits}
+    axis = sorted(ids)
+    chunks = {cid: ("s", cid, [float(cid == a) for a in axis]) for cid in ids}
+    retriever = _retriever(project_root, chunks, section_passages=passages)
+    searched: list[tuple[str, str]] = []
+
+    def text_evidence(self, sq):
+        key = next((k for k in ("monetaria", "fiscal") if k in sq.text), "general")
+        searched.append((key, sq.episodes[0]))
+        return [
+            Evidence(
+                evidence_id="E?", kind="text", subquestion_ids=[sq.id], text=cid, chunk_id=cid,
+                citation=Citation(source_id="s", title=cid, publisher="P"),
+                dense_similarity=sim, context_before="antes",
+            )
+            for cid, sim in found.get((key, sq.episodes[0]), [])
+        ]  # fmt: skip
+
+    monkeypatch.setattr(Retriever, "text_evidence", text_evidence)
+    subquestions = [
+        SubQuestion(id=f"q{n}", text=f"¿Qué diferencias hay? ({ep})", type="comparative",
+                    episodes=[ep])
+        for n, ep in enumerate(episodes or ["great_depression", "gfc_2008"], start=1)
+    ]  # fmt: skip
+    vplan = ValidatedPlan(
+        plan=QueryPlan(question="¿Qué diferencias hay?", type="comparative",
+                       template="comparative", subquestions=subquestions)
+    )  # fmt: skip
+    return vplan, retriever, retriever.retrieve(vplan), searched
+
+
+FOUND = {
+    ("general", "great_depression"): [("g29", 0.9), ("weak29", 0.01)],
+    ("general", "gfc_2008"): [("g08", 0.9)],
+    # Repetido, por debajo del umbral, el que la búsqueda general no respaldaba, y dos más.
+    ("monetaria", "great_depression"): [
+        ("g29", 0.9), ("low", 0.01), ("weak29", 0.8), ("m29", 0.7), ("extra", 0.6),
+    ],
+    ("fiscal", "gfc_2008"): [("f08", 0.8)],
+}  # fmt: skip
+
+
+def test_compared_episodes_search_each_section(project_root: Path, monkeypatch) -> None:
+    from memoria.pipeline.gate import apply_gate
+
+    vplan, r, evidence, searched = _compared(project_root, monkeypatch, 2, FOUND)
+    assert len(searched) == 6
+    added = [(e.chunk_id, e.section_id, e.subquestion_ids) for e in evidence.evidences
+             if e.section_id]  # fmt: skip
+    assert added == [
+        ("weak29", "monetary_policy", ["q1"]),
+        ("m29", "monetary_policy", ["q1"]),
+        ("f08", "fiscal_policy", ["q2"]),
+    ]
+    assert all(e.context_before is None for e in evidence.evidences if e.section_id)
+
+    _, kept = apply_gate(vplan, evidence, r.settings, r.catalog)
+    assert [e.chunk_id for e in kept.evidences] == ["g29", "weak29", "m29", "g08", "f08"]
+    assert [e.evidence_id for e in kept.evidences] == ["E1", "E2", "E3", "E4", "E5"]
+
+
+def test_section_search_only_when_enabled_and_comparing(project_root: Path, monkeypatch) -> None:
+    _, _, off, searched = _compared(project_root, monkeypatch, 0, FOUND)
+    assert len(searched) == 2 and not any(e.section_id for e in off.evidences)
+    _, _, single, searched = _compared(project_root, monkeypatch, 2, FOUND, ["great_depression"])
+    assert len(searched) == 1 and not any(e.section_id for e in single.evidences)
+
+
+def test_sections_do_not_replace_general_support(project_root: Path, monkeypatch) -> None:
+    from memoria.pipeline.gate import apply_gate
+
+    found = {**FOUND, ("general", "gfc_2008"): [("g08", 0.01)]}
+    vplan, r, evidence, _ = _compared(project_root, monkeypatch, 2, found)
+    decision, kept = apply_gate(vplan, evidence, r.settings, r.catalog)
+    assert decision.per_subquestion == {"q1": "sufficient", "q2": "insufficient"}
+    assert "f08" not in {e.chunk_id for e in kept.evidences}

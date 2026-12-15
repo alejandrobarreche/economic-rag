@@ -521,6 +521,19 @@
           "title": "Break Notes",
           "type": "array"
         },
+        "section_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Apartado de la plantilla cuya búsqueda propia la encontró; None = búsqueda general de la subpregunta. No se envía al LLM",
+          "title": "Section Id"
+        },
         "concordant": {
           "description": "Fragmentos casi idénticos (o el mismo artículo en otro idioma) que dicen lo mismo; no se envían al LLM",
           "items": {

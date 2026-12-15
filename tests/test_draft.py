@@ -191,3 +191,10 @@ def test_data_summary_for_semantic_check() -> None:
     assert "Agregado del FMI." in summary
     assert "USA 2025: 4,3 % de la población activa" in summary  # redondeado como en la frase
     assert "USA change_pct: -26,0 %" in summary
+
+
+def test_section_search_is_not_sent_to_llm(project_root: Path) -> None:
+    template = _templates(project_root)["comparative"]
+    assert any(s.search_query for s in template.sections)
+    sent = build_draft_input(VPLAN, EvidenceSet(evidences=[]), template).model_dump_json()
+    assert "search_query" not in sent

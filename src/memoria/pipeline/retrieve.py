@@ -7,7 +7,7 @@ from datetime import date
 
 import duckdb
 
-from memoria.config import Settings, load_sources
+from memoria.config import Settings, load_sources, load_templates
 from memoria.contracts import (
     Catalog,
     Citation,
@@ -18,6 +18,7 @@ from memoria.contracts import (
     EvidenceSet,
     RerankCall,
     ScoreKind,
+    SearchableSection,
     SourceRecord,
     SubQuestion,
     ValidatedPlan,
@@ -29,6 +30,7 @@ from memoria.indexing.run import LoadedIndex, load_index
 from memoria.indexing.vector_store import SearchFilters, cosine
 from memoria.pipeline.data_tool import collect_data_evidence
 from memoria.pipeline.rerank import get_reranker
+from memoria.pipeline.thresholds import text_passes
 
 
 def text_query(sq: SubQuestion, catalog: Catalog, *, english: bool = False) -> str:
@@ -49,6 +51,12 @@ def text_query(sq: SubQuestion, catalog: Catalog, *, english: bool = False) -> s
         if sq.query_en:
             extra.append(sq.query_en)
     return " ".join(dict.fromkeys([sq.text, *extra]))
+
+
+def compared_subquestions(vplan: ValidatedPlan) -> list[SubQuestion]:
+    """Subpreguntas de texto de un solo episodio, si entre todas comparan al menos dos."""
+    single = [sq for sq in vplan.plan.subquestions if not sq.indicators and len(sq.episodes) == 1]
+    return single if len({sq.episodes[0] for sq in single}) > 1 else []
 
 
 @dataclass
@@ -282,6 +290,83 @@ class Retriever:
             kept_here.append(cid)
         return selected, concordant
 
+    def searchable_sections(self, vplan: ValidatedPlan) -> list[SearchableSection]:
+        """Apartados de la plantilla del plan con búsqueda propia."""
+        if not self.settings.retrieval.section_passages:
+            return []
+        template = load_templates(self.settings.root).templates.get(vplan.plan.template)
+        return [s for s in template.sections if s.search_query] if template else []
+
+    def section_evidence(
+        self, sq: SubQuestion, section: SearchableSection, known: list[str]
+    ) -> list[Evidence]:
+        """Hasta ``retrieval.section_passages`` pasajes nuevos sobre un apartado y el episodio
+        de ``sq``.
+
+        Cada pasaje supera los umbrales de la puerta frente a los de su propia búsqueda, y no
+        está en ``known`` ni es copia de uno de ellos. Van sin fragmentos vecinos para no
+        alargar el prompt.
+        """
+        cfg = self.settings.retrieval
+        query = sq.model_copy(
+            update={"text": section.search_query, "query_en": section.search_query_en}
+        )
+        found = self.text_evidence(query)
+        store = self.index().vector_store
+        ids = [*known, *(ev.chunk_id for ev in found)]
+        vectors = store.vectors(ids) if cfg.dedup_similarity is not None else {}
+        kept = list(known)
+        added: list[Evidence] = []
+        for ev in found:
+            if len(added) >= cfg.section_passages:
+                break
+            if ev.chunk_id in kept or not text_passes(ev, found, self.settings):
+                continue
+            if ev.chunk_id in vectors and any(
+                cosine(vectors[ev.chunk_id], vectors[k]) >= cfg.dedup_similarity
+                for k in kept
+                if k in vectors
+            ):
+                continue
+            kept.append(ev.chunk_id)
+            added.append(
+                ev.model_copy(
+                    update={
+                        "section_id": section.id,
+                        "context_before": None,
+                        "context_after": None,
+                    }
+                )
+            )
+        return added
+
+    def add_section_evidence(
+        self, vplan: ValidatedPlan, evidences: list[Evidence]
+    ) -> list[Evidence]:
+        """Añade, detrás de las evidencias de cada episodio comparado, las de sus apartados.
+
+        Un fragmento de la búsqueda general que la puerta va a descartar no cuenta como
+        conocido: puede entrar por el apartado.
+        """
+        compared = compared_subquestions(vplan)
+        sections = self.searchable_sections(vplan) if compared else []
+        if not sections:
+            return evidences
+        known: list[str] = []
+        for sq in compared:
+            own = [e for e in evidences if sq.id in e.subquestion_ids]
+            known += [e.chunk_id for e in own if text_passes(e, own, self.settings)]
+        result = list(evidences)
+        for sq in compared:
+            extra: list[Evidence] = []
+            for section in sections:
+                found = self.section_evidence(sq, section, known)
+                known += [e.chunk_id for e in found]
+                extra += found
+            last = max((n for n, e in enumerate(result) if sq.id in e.subquestion_ids), default=-1)
+            result[last + 1 : last + 1] = extra
+        return result
+
     def retrieve(self, vplan: ValidatedPlan) -> EvidenceSet:
         """Evidencias numeradas ``E1…En`` por orden de subpregunta."""
         evidences: list[Evidence] = []
@@ -315,6 +400,7 @@ class Retriever:
                         "No se encontraron fragmentos de texto en las fuentes incorporadas."
                     )
             evidences += found
+        evidences = self.add_section_evidence(vplan, evidences)
         return renumber(EvidenceSet(evidences=evidences, gaps=gaps))
 
 

@@ -102,13 +102,26 @@ class TemplateSection(Contract):
     )
 
 
+class SearchableSection(TemplateSection):
+    """Sección de plantilla con búsqueda propia; la búsqueda no se envía al LLM."""
+
+    search_query: str | None = Field(
+        default=None,
+        description="Consulta de texto del apartado al comparar episodios; se le añade el "
+        "nombre de cada episodio. None = sin búsqueda propia",
+    )
+    search_query_en: str | None = Field(
+        default=None, description="La misma consulta en inglés, para BM25"
+    )
+
+
 class AnswerTemplate(Contract):
     """Estructura de la respuesta para un tipo de pregunta."""
 
     type_guidance: str = Field(
         default="", description="Cómo se organiza la respuesta de este tipo de pregunta"
     )
-    sections: list[TemplateSection] = Field(min_length=1, description="Secciones en orden")
+    sections: list[SearchableSection] = Field(min_length=1, description="Secciones en orden")
 
 
 class AnswerTemplates(Contract):

@@ -2,7 +2,8 @@
 # «Fuentes» y, si hay huecos, «Lo que no puedo afirmar con la evidencia disponible».
 # guidance: qué va en la sección, qué no y qué hacer sin evidencia; el LLM la recibe en
 # DraftInput.sections. type_guidance: cómo se organiza la respuesta de ese tipo
-# (DraftInput.type_guidance).
+# (DraftInput.type_guidance). search_query y search_query_en: búsqueda propia del apartado al
+# comparar episodios (retrieval.section_passages); no llegan al LLM.
 templates:
   qualitative:
     type_guidance: >-
@@ -72,10 +73,18 @@ templates:
         title: Política monetaria
         guidance: >-
           Qué hicieron los bancos centrales en cada episodio. Sin evidencia, vacía.
+        search_query: >-
+          ¿Qué política monetaria aplicaron los bancos centrales? Tipos de interés, liquidez y
+          oferta monetaria
+        search_query_en: monetary policy central bank interest rates liquidity money supply
       - id: fiscal_policy
         title: Política fiscal
         guidance: >-
           Gasto, impuestos, rescates y déficit en cada episodio. Sin evidencia, vacía.
+        search_query: >-
+          ¿Qué política fiscal aplicaron los gobiernos? Gasto público, impuestos, estímulo,
+          rescates y déficit
+        search_query_en: fiscal policy government spending taxes stimulus bailout budget deficit
       - id: impact
         title: Impacto
         guidance: >-

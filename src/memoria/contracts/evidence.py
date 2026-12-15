@@ -148,6 +148,11 @@ class Evidence(Contract):
     break_notes: list[str] = Field(
         default_factory=list, description="Rupturas de serie que cruza el periodo (reunificación…)"
     )
+    section_id: str | None = Field(
+        default=None,
+        description="Apartado de la plantilla cuya búsqueda propia la encontró; None = búsqueda "
+        "general de la subpregunta. No se envía al LLM",
+    )
     concordant: list[ConcordantSource] = Field(
         default_factory=list,
         description="Fragmentos casi idénticos (o el mismo artículo en otro idioma) que "

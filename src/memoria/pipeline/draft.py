@@ -28,6 +28,7 @@ from memoria.contracts import (
     SemanticCheckResult,
     SemanticClaimInput,
     SemanticVerdict,
+    TemplateSection,
     ValidatedPlan,
 )
 from memoria.llm.base import LLMClient, schema_text, with_prompts
@@ -132,7 +133,9 @@ def build_draft_input(
         question=vplan.plan.question,
         question_type=vplan.plan.type,
         type_guidance=template.type_guidance,
-        sections=template.sections,
+        sections=[
+            TemplateSection(id=s.id, title=s.title, guidance=s.guidance) for s in template.sections
+        ],
         subquestions=vplan.plan.subquestions,
         evidences=evidences,
         gaps=evidence_set.gaps,
