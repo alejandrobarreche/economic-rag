@@ -65,6 +65,8 @@ def collect_data_evidence(
             query_results.append(agg)
             if not agg.rows and agg.note:
                 result.notes.append(agg.note)
+            elif agg.gap:
+                result.notes.append(agg.gap)
 
         all_rows = [r.row for qr in query_results for r in qr.rows]
         conflicts = queries.detect_conflicts(all_rows, settings.retrieval.conflicts.rel_tolerance)

@@ -316,12 +316,12 @@ questions:
     expected_status: partial
     expected_type: mixed
     expected_indicators: [unemployment_rate]
-    expected_territories: [EUROPE]
+    expected_territories: [WEU]
     expected_period: [1970, 1979]
-    expected_sources: [wikipedia_es, wikipedia_en]
+    expected_sources: [jst_macrohistory]
     notes: Debe señalar que Europa Occidental admite distintas delimitaciones institucionales o geográficas,
-      explicitar qué grupo de países incluye antes de dar cifras y citar la fuente. Sin serie de desempleo
-      de Europa en los años setenta.
+      explicitar qué grupo de países incluye antes de dar cifras y citar la fuente. Ninguna fuente publica el
+      agregado, pero JST tiene la tasa anual de nueve países; por eso se espera una respuesta parcial.
   - id: X086
     question: ¿Cuánto aumentó el PIB de Brasil entre 1980 y 1990 comparando los datos en moneda local corriente
       con los dólares constantes?

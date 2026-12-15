@@ -109,6 +109,24 @@ def test_territory_with_components(con: duckdb.DuckDBPyConnection, catalog: Cata
     assert "Europa emergente y en desarrollo: ninguna fuente publica" in result.note
 
 
+def test_region_shown_by_country(
+    con: duckdb.DuckDBPyConnection, catalog: Catalog, settings: Settings
+) -> None:
+    """X085: Europa Occidental se desglosa por países, sin media, y declara lo que falta."""
+    sq = SubQuestion(
+        id="q1", text="PIB", type="aggregate", period=(2015, 2016),
+        territories=["WEU"], indicators=["gdp_real"],
+    )  # fmt: skip
+    result = collect_data_evidence(sq, con, catalog, {}, settings)
+    found = {r.territory for e in result.evidences for r in e.rows}
+    assert found == {"ESP", "DEU", "FRA"}  # los que tienen datos en el proyecto de test
+    assert "Suecia" in result.evidences[0].aggregation_note
+    assert result.notes == [
+        "Europa Occidental: ninguna fuente publica una cifra conjunta; "
+        "solo hay datos de países por separado."
+    ]
+
+
 def test_aggregate_with_members(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
     result = queries.aggregate(con, catalog, "gdp_real", "EMU", 2015, 2016)
     by_period = {r.row.period: r.row.value for r in result.rows}

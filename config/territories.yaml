@@ -83,6 +83,17 @@ territories:
     notes: >-
       Definición tomada de los agregados del FMI (WEO). Quedan fuera las economías
       avanzadas europeas que no usan el euro, como Reino Unido, Suiza, Suecia o Noruega.
+  - code: WEU
+    name_es: Europa Occidental
+    type: region
+    members: []
+    source_codes: {}
+    components: [DEU, ESP, FRA, GBR, IRL, ITA, NLD, PRT, SWE]
+    coverage_countries: [DEU, ESP, FRA, GBR, IRL, ITA, NLD, PRT, SWE]
+    synonyms_es: [europa del oeste, europa oeste, paises de europa occidental]
+    notes: >-
+      Europa Occidental admite distintas delimitaciones; aquí son los nueve países del catálogo
+      con series largas. Quedan fuera, entre otros, Austria, Bélgica, Grecia, Noruega y Suiza.
   - code: ASIA
     name_es: Asia
     type: region

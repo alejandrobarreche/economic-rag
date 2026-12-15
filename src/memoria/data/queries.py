@@ -51,6 +51,7 @@ class QueryResult:
     rows: list[SeriesRow] = field(default_factory=list)
     sql: list[str] = field(default_factory=list)
     note: str | None = None
+    gap: str | None = None  # lo que falta aunque haya filas (agregado que nadie publica)
 
 
 def render_sql(sql: str, params: list) -> str:
@@ -199,12 +200,24 @@ def _components(
     start: int | None,
     end: int | None,
 ) -> QueryResult:
-    """Territorio sin agregado propio: devuelve cada componente por separado."""
-    parts = [aggregate(con, catalog, indicator, c, start, end) for c in territory.components]
+    """Territorio sin agregado propio: devuelve cada componente por separado.
+
+    Los componentes pueden ser agregados publicados o países. Con países, la cifra conjunta
+    sigue faltando y se declara en ``gap``.
+    """
+    countries = [c for c in territory.components if not catalog.territory(c).is_aggregate]
+    parts = [
+        aggregate(con, catalog, indicator, c, start, end)
+        for c in territory.components
+        if c not in countries
+    ]
+    if countries:
+        parts.append(series(con, [indicator], countries, start, end))
     names = [catalog.territory(c).name_es for c in territory.components]
+    listed = " y ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names)
     note = (
         f"{territory.name_es}: ninguna fuente publica este agregado; se muestran por separado, "
-        f"sin combinarlos, {' y '.join(names)}."
+        f"sin combinarlos, {listed}."
     )
     if territory.notes:
         note += f" {territory.notes}"
@@ -213,6 +226,12 @@ def _components(
         rows=[r for p in parts for r in p.rows],
         sql=[s for p in parts for s in p.sql],
         note=" ".join([note, *details]),
+        gap=(
+            f"{territory.name_es}: ninguna fuente publica una cifra conjunta; "
+            "solo hay datos de países por separado."
+            if countries
+            else None
+        ),
     )
 
 
