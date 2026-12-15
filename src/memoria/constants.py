@@ -23,6 +23,7 @@ CHECK_SEMANTIC_SUPPORT = "semantic_support"
 CHECK_NO_REPEATED_DATA = "no_repeated_data"
 CHECK_DATES_COHERENT = "dates_coherent"
 CHECK_ATTRIBUTION = "attribution"
+CHECK_LEVEL_COMPARISON = "level_comparison"
 
 ALL_CHECKS = (
     CHECK_CITATIONS_EXIST,
@@ -36,6 +37,7 @@ ALL_CHECKS = (
     CHECK_NO_REPEATED_DATA,
     CHECK_DATES_COHERENT,
     CHECK_ATTRIBUTION,
+    CHECK_LEVEL_COMPARISON,
 )
 
 # Estadísticas admitidas en los marcadores {{E<n>:<territorio>:<estadística>}}.

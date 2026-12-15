@@ -191,6 +191,9 @@ def check_claim(
 
     add(C.CHECK_DATES_COHERENT, *_dates_coherent(numbers, cited))
 
+    wrong_levels = false_comparisons(claim, cited)
+    add(C.CHECK_LEVEL_COMPARISON, not wrong_levels, "; ".join(wrong_levels))
+
     norm = normalize_text(plain)
     bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
     problems = []
@@ -210,6 +213,64 @@ def check_claim(
         else "",
     )
     return results
+
+
+# «por debajo del nivel de 1980», «por encima del valor registrado en 2008», «inferior al nivel
+# de 1980». Se exige «nivel», «valor», «cifra» o «dato» para no confundirlo con comparar ritmos.
+LEVEL_COMPARISON_RE = re.compile(
+    r"\b(por debajo|por encima|inferior|superior|menor|mayor) (?:del?|al?)(?: (?:la|los|las))? "
+    r"(?:nivel(?:es)?|valor(?:es)?|cifras?|datos?)(?: \w+)? (?:de|en) ((?:1[89]|20)\d{2})\b"
+)
+BELOW = {"por debajo", "inferior", "menor"}
+NEGATION_RE = re.compile(r"\b(?:no|nunca|ni|sin|tampoco|jamas|salvo|excepto)\b")
+
+
+def _marker_years(match: re.Match, cited: list[Evidence]) -> str:
+    """Año al que se refiere un marcador («1990» para ``end``), o nada si no es un año."""
+    eid, territory, key = match.groups()
+    if key not in MARKER_STATS:
+        return f" {key[:4]} "
+    for ev in cited:
+        for s in ev.stats if ev.evidence_id == eid else []:
+            if s.territory == territory:
+                periods = {"start": s.start_period, "end": s.end_period,
+                           "min": s.min_period, "max": s.max_period}  # fmt: skip
+                return f" {periods.get(key, '')[:4]} "
+    return " "
+
+
+def false_comparisons(claim: Claim, cited: list[Evidence]) -> list[str]:
+    """Comparaciones con el nivel de un año que los datos citados desmienten (X086).
+
+    Es prudente a propósito: los años comparables son los que la frase menciona antes (o
+    todos los de la serie, si no menciona ninguno), y solo falla si la comparación es falsa
+    para todos ellos en todas las series citadas.
+    """
+    if not cited or any(ev.kind != EvidenceKind.data for ev in cited):
+        return []
+    text = normalize_text(MARKER_RE.sub(lambda m: _marker_years(m, cited), claim.text))
+    series: dict[tuple[str, str, str], dict[str, float]] = {}
+    for ev in cited:
+        for r in ev.rows:
+            key = (ev.evidence_id, r.indicator_id, r.territory)
+            series.setdefault(key, {})[r.period[:4]] = r.value
+    wrong = []
+    for match in LEVEL_COMPARISON_RE.finditer(text):
+        before, reference = text[: match.start()], match.group(2)
+        if NEGATION_RE.search(text):
+            continue
+        mentioned = set(re.findall(r"\b(?:1[89]|20)\d{2}\b", before)) - {reference}
+        pairs = [
+            (values[year], values[reference])
+            for values in series.values()
+            if reference in values
+            for year in (mentioned or set(values) - {reference})
+            if year in values
+        ]
+        below = match.group(1) in BELOW
+        if pairs and all(v > ref if below else v < ref for v, ref in pairs):
+            wrong.append(f"los datos citados desmienten «{match.group(0)}»")
+    return wrong
 
 
 # Instituciones que el LLM suele nombrar como fuente → textos que debe contener el editor

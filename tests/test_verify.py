@@ -96,6 +96,29 @@ def test_claim_checks(check: str, good: Claim, bad: Claim) -> None:
     assert not result(bad, check)
 
 
+@pytest.mark.parametrize(
+    ("text", "ok"),
+    [
+        # 2019: 100; 2020: 90.
+        ("El PIB cayó en 2020, situándose por debajo del nivel de 2019.", True),
+        ("El PIB cambió en 2020, situándose por encima del nivel de 2019.", False),
+        ("El PIB terminó en {{E2:ESP:end}}, por encima del valor registrado en 2019.", False),
+        ("El PIB terminó en {{E2:ESP:end}}, inferior al nivel de 2019.", True),
+        ("La serie se mantuvo por encima del nivel de 2019.", False),
+        ("En 2020 no se situó por encima del nivel de 2019.", True),  # negación: no se juzga
+        ("En 2020 creció a un ritmo superior al de 2019.", True),  # ritmos, no niveles
+        ("En 2020 quedó por encima del nivel de 1980.", True),  # sin dato de referencia
+    ],
+)
+def test_level_comparison_matches_the_data(text: str, ok: bool) -> None:
+    assert result(claim(text, ["E2"]), C.CHECK_LEVEL_COMPARISON) is ok
+
+
+def test_level_comparison_ignores_text_evidence() -> None:
+    c = claim("En 2020 quedó por encima del nivel de 2019.", ["E1", "E2"])
+    assert result(c, C.CHECK_LEVEL_COMPARISON)
+
+
 def test_claim_without_citations_fails() -> None:
     assert not result(claim("Algo.", []), C.CHECK_CLAIM_HAS_CITATION)
 

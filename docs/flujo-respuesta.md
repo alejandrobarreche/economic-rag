@@ -100,6 +100,7 @@ Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes
 | `conflicts_disclosed` | Se cita una evidencia con conflicto que no está en `conflicts_disclosed` |
 | `dates_coherent` | La afirmación solo cita textos con fecha de publicación y todos son anteriores a un año que menciona (salvo que ese año esté escrito en el texto). Sin fecha, no se comprueba |
 | `attribution` | La afirmación atribuye algo a una institución («según la Reserva Federal…», «el FMI señala…») y ninguna evidencia citada es de ese editor. Las instituciones y sus editores están en `INSTITUTIONS` (`pipeline/verify.py`) |
+| `level_comparison` | La afirmación compara con un año («por debajo del nivel de 1980») y los datos citados dicen lo contrario en todas las lecturas posibles. Si la frase es ambigua, lleva una negación o cita textos, no se comprueba |
 | `no_repeated_data` | Todos los marcadores de la afirmación ya han salido en frases anteriores de la misma sección (detalle: «repite datos de cN») |
 | `semantic_support` | Con `pipeline.semantic_check` (activada): el LLM juzga la afirmación `unsupported`. Solo se ejecuta si el borrador ha pasado las comprobaciones en código; si falla, se reintenta la redacción como con cualquier otra comprobación |
 
