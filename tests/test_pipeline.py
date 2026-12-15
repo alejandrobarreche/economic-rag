@@ -191,6 +191,13 @@ def test_empty_retry_keeps_valid_claims(settings: Settings, catalog: Catalog) ->
     assert any("uno anterior" in note for note in trace.notes)
 
 
+def test_unknowns_drop_shorter_repetitions() -> None:
+    from memoria.pipeline.assemble import _dedupe
+
+    items = ["Brasil: sin serie.", "Brasil: sin serie. Hubo inflación.", "Otro.", "Otro.", ""]
+    assert _dedupe(items) == ["Brasil: sin serie. Hubo inflación.", "Otro."]
+
+
 def test_evidence_only(settings: Settings, catalog: Catalog) -> None:
     answer, trace = answer_question(COVERED, settings, evidence_only=True, catalog=catalog)
     assert answer.status == AnswerStatus.evidence_only

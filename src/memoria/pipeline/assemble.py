@@ -194,7 +194,9 @@ def issue_unknowns(vplan: ValidatedPlan) -> list[str]:
 
 
 def _dedupe(items: list[str]) -> list[str]:
-    return list(dict.fromkeys(i for i in items if i))
+    """Sin repetidos ni textos que otro más largo ya empieza diciendo igual."""
+    unique = list(dict.fromkeys(i for i in items if i))
+    return [i for i in unique if not any(o != i and o.startswith(i) for o in unique)]
 
 
 def evidence_only_answer(
