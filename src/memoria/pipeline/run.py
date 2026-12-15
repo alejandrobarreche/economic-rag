@@ -181,6 +181,15 @@ def _rescue_claims(
     return rescued
 
 
+def _latest_with_valid_claims(drafts: list[tuple[Draft, VerificationReport]]) -> int:
+    """Índice del borrador más reciente con alguna afirmación válida; si no hay, el último."""
+    for index in range(len(drafts) - 1, -1, -1):
+        draft, report = drafts[index]
+        if any(c.claim_id not in report.failed_claim_ids for c in draft.claims):
+            return index
+    return len(drafts) - 1
+
+
 def _draft_with_verification(
     llm: LLMClient,
     settings: Settings,
@@ -188,12 +197,15 @@ def _draft_with_verification(
     evidence_set: EvidenceSet,
     trace: Trace,
 ) -> Draft:
-    """Redacta, verifica y reintenta; al final rescata o elimina lo que no pasa."""
+    """Redacta, verifica y reintenta; al final rescata o elimina lo que no pasa.
+
+    Si el último borrador se queda sin afirmaciones válidas, se parte del más reciente que
+    sí las tenga: un reintento vacío no borra lo que ya estaba verificado.
+    """
     template = load_templates(settings.root).templates[vplan.plan.template]
     glossary = load_glossary(settings.root)
     failures: list[str] = []
-    draft = Draft()
-    report = VerificationReport(passed=False)
+    checked_drafts: list[tuple[Draft, VerificationReport]] = []
     attempts = 1 + settings.pipeline.max_draft_retries
     for attempt in range(1, attempts + 1):
         draft_input = build_draft_input(
@@ -210,7 +222,6 @@ def _draft_with_verification(
         except LLMOutputError as exc:
             trace.notes.append(f"Borrador {attempt} no válido: {exc}")
             failures = [f"La respuesta no era un Draft válido: {exc}"]
-            draft = Draft()
             continue
         # support y rescued los pone la aplicación, nunca el LLM.
         for claim in draft.claims:
@@ -234,8 +245,17 @@ def _draft_with_verification(
         trace.verifications.append(report)
         if report.passed:
             return draft
+        checked_drafts.append((draft, report))
         failures = failure_messages(report)
 
+    index = _latest_with_valid_claims(checked_drafts)
+    draft, report = (
+        checked_drafts[index] if checked_drafts else (Draft(), VerificationReport(passed=False))
+    )
+    if checked_drafts and index != len(checked_drafts) - 1:
+        trace.notes.append(
+            "El último borrador no tenía afirmaciones válidas: se usan las de uno anterior."
+        )
     failed = set(report.failed_claim_ids)
     survivors = [c for c in draft.claims if c.claim_id not in failed]
     checked = any(r.check == C.CHECK_SEMANTIC_SUPPORT for r in report.results)
@@ -255,7 +275,7 @@ def _draft_with_verification(
                     claim.support = verdicts[claim.claim_id].verdict
             report = build_report(report.results + semantic_results(verdicts))
             if trace.verifications:
-                trace.verifications[-1] = report
+                trace.verifications[index] = report
             failed = set(report.failed_claim_ids)
     rescuable = _semantic_only_failures(report) & failed
     rescued: dict[str, Claim] = {}

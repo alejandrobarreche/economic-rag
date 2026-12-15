@@ -61,6 +61,7 @@ Se envía al LLM `config/prompts/draft.md` como instrucciones y un `DraftInput` 
 
 Comprobaciones en código (sección 3). Si alguna falla, se reintenta la redacción una vez (`max_draft_retries`) con la lista de fallos. Si vuelve a fallar:
 
+- Se parte del último borrador; si no le queda ninguna afirmación válida, del más reciente que sí la tenga.
 - Si el último borrador no llegó a la comprobación semántica (falló en código), las afirmaciones que sí pasan las comprobaciones en código la pasan ahora (1 llamada): ninguna afirmación llega a la respuesta sin ella.
 - Con `pipeline.rescue_claims`, las afirmaciones cuyo único fallo es `semantic_support` se envían al LLM con la tarea `rewrite` (`config/prompts/rewrite.md`) para limitarlas a lo que dice su evidencia; se verifican otra vez en código y con la comprobación semántica, y las que pasan quedan con `rescued: true`.
 - Las demás afirmaciones que fallan se eliminan y las subpreguntas que se quedan sin afirmaciones pasan a «Lo que no puedo afirmar».

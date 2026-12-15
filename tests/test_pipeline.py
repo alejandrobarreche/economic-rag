@@ -175,6 +175,22 @@ def test_failing_claims_are_removed_after_retries(settings: Settings, catalog: C
     assert "30 %" not in answer.markdown
 
 
+def test_empty_retry_keeps_valid_claims(settings: Settings, catalog: Catalog) -> None:
+    """X085: un reintento sin afirmaciones no borra las que ya eran válidas."""
+    first = FakeLLM(settings, catalog=catalog)
+    _, ok_trace = answer_question(COVERED, settings, llm=first, catalog=catalog)
+    good = ok_trace.drafts[0].claims[0]
+    bad = Claim(claim_id="c9", section="summary", subquestion_id="q1", kind="figure",
+                text="El paro llegó al 30 %.", evidence_ids=["E1"])  # fmt: skip
+    responses = {LLMTask.draft: [Draft(claims=[good, bad]), Draft()]}
+    llm = FakeLLM(settings, catalog=catalog, responses=responses)
+    answer, trace = answer_question(COVERED, settings, llm=llm, catalog=catalog)
+    [kept] = trace.final_draft.claims
+    assert kept.claim_id == good.claim_id and kept.support == SemanticVerdictKind.supported
+    assert answer.status != AnswerStatus.insufficient and "30 %" not in answer.markdown
+    assert any("uno anterior" in note for note in trace.notes)
+
+
 def test_evidence_only(settings: Settings, catalog: Catalog) -> None:
     answer, trace = answer_question(COVERED, settings, evidence_only=True, catalog=catalog)
     assert answer.status == AnswerStatus.evidence_only
