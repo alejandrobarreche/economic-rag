@@ -1,5 +1,6 @@
 """Botín: conversaciones guardadas en disco y modelo por conversación."""
 
+import shutil
 from pathlib import Path
 
 import pytest
@@ -177,6 +178,43 @@ def test_report_citation_saves_only_a_published_claim_and_its_citation(client, s
     assert client.post(report_url, json=payload).raise_for_status().json() == saved
     assert client.get("/api/citation-reports").raise_for_status().json() == [saved]
     assert len((settings.paths.reviews / REPORTS_FILE).read_text().splitlines()) == 1
+
+
+def test_evaluation_archive_reads_saved_runs_outside_chat_history(settings, tmp_path) -> None:
+    from fastapi.testclient import TestClient
+
+    from memoria.config import get_settings
+    from memoria.eval.run import run_eval
+    from memoria.web.app import create_app
+
+    root = tmp_path / "archive"
+    shutil.copytree(settings.root, root, ignore=shutil.ignore_patterns("traces", "chats"))
+    archive_settings = get_settings(root=root)
+    questions = root / "eval" / "questions.yaml"
+    shutil.copyfile(questions, questions.with_name("questions_extra.yaml"))
+    run = run_eval(archive_settings, subset="anexo")
+    client = TestClient(create_app(archive_settings))
+    normal_chat = client.post("/api/chats", json={}).raise_for_status().json()
+    before = client.get("/api/chats").raise_for_status().json()
+
+    banks = client.get("/api/evaluation").raise_for_status().json()
+    assert [bank["bank"] for bank in banks] == ["", "extra"]
+    assert len(banks[0]["questions"]) == len(banks[1]["questions"]) == 18
+    assert banks[0]["runs"][0]["run_id"] == run.run_id
+    assert banks[1]["runs"] == []
+
+    path = f"/api/evaluation/runs/{run.run_id}"
+    saved = client.get(path).raise_for_status().json()
+    assert len(saved["results"]) < len(banks[0]["questions"])
+    result = next(item for item in saved["results"] if item["question"] == COVERED)
+    assert result["trace_id"] and result["answer"]
+    path += f"/questions/{result['id']}/citations"
+    citation = client.get(f"{path}/E1").raise_for_status().json()
+    assert citation["table"]["rows"]
+    assert client.get(f"{path}/E999").status_code == 404
+    assert client.get("/api/evaluation/runs/not-a-run").status_code == 404
+    assert client.get("/api/chats").raise_for_status().json() == before
+    assert [chat["chat_id"] for chat in before] == [normal_chat["chat_id"]]
 
 
 def test_recover_topic_after_rejected_follow_up(client, settings: Settings, monkeypatch) -> None:

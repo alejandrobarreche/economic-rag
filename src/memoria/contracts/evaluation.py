@@ -119,3 +119,21 @@ class EvalRun(Contract):
     n_questions: int = Field(description="Preguntas evaluadas")
     metrics: EvalMetrics = Field(description="Métricas")
     results: list[EvalQuestionResult] = Field(description="Detalle por pregunta")
+
+
+class EvalArchiveRun(Contract):
+    """Ejecución disponible en el selector del archivo web."""
+
+    run_id: str
+    timestamp: str
+    n_questions: int
+    llm_model: str | None
+    evidence_only: bool
+
+
+class EvalArchiveBank(Contract):
+    """Preguntas del banco y ejecuciones guardadas, de más reciente a más antigua."""
+
+    bank: str
+    questions: list[EvalQuestion]
+    runs: list[EvalArchiveRun]

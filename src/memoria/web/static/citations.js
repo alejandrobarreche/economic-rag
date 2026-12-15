@@ -213,6 +213,7 @@ function linkCitations(container, ids, path, references) {
       previewAnchor = button;
       const {citation, text, table} = await load(id).catch(() => ({}));
       if (!citation || previewAnchor !== button || !button.isConnected) return;
+      (button.closest("dialog") || document.body).append(citationPreview);
       citationPreview.replaceChildren(citationElement("strong", citation.title),
         citationElement("span", text || (table && `${table.rows.length} observaciones`) || ""));
       citationPreview.hidden = false;

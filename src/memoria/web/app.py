@@ -11,6 +11,8 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from memoria.config import ConfigError, Settings, get_source, load_catalog, load_models
 from memoria.contracts import (
     Chat,
@@ -21,6 +23,7 @@ from memoria.contracts import (
     ChatRole,
     ChatSummary,
     ChatUpdate,
+    EvalRun,
     Evidence,
     ModelCatalog,
     ModelOption,
@@ -29,6 +32,7 @@ from memoria.contracts import (
     Trace,
 )
 from memoria.contracts.chat import ChatCitation, CitationReport, CitationReportInput
+from memoria.contracts.evaluation import EvalArchiveBank
 from memoria.llm.base import LLMClient
 from memoria.web.chats import NEW_CHAT_TITLE, ChatNotFoundError, ChatStore, title_from
 
@@ -244,12 +248,9 @@ def create_app(
     def read_chat(chat_id: str) -> Chat:
         return with_suggestions(get_chat(chat_id))
 
-    def get_cited_evidence(chat_id: str, trace_id: str, evidence_id: str) -> tuple[Trace, Evidence]:
+    def trace_citation(trace_id: str, evidence_id: str) -> tuple[Trace, Evidence]:
         from memoria.pipeline.run import TraceNotFoundError, load_trace
 
-        chat = get_chat(chat_id)
-        if not any(m.trace_id == trace_id and m.role == ChatRole.assistant for m in chat.messages):
-            raise HTTPException(404, "La respuesta no pertenece a esta conversación")
         try:
             trace = load_trace(settings, trace_id)
         except TraceNotFoundError as exc:
@@ -263,16 +264,15 @@ def create_app(
             raise HTTPException(404, "Esta evidencia no figura entre las citas de la respuesta")
         return trace, ev
 
-    citation_path = "/api/chats/{chat_id}/messages/{trace_id}/citations/{evidence_id}"
+    def get_cited_evidence(chat_id: str, trace_id: str, evidence_id: str) -> tuple[Trace, Evidence]:
+        chat = get_chat(chat_id)
+        if not any(m.trace_id == trace_id and m.role == ChatRole.assistant for m in chat.messages):
+            raise HTTPException(404, "La respuesta no pertenece a esta conversación")
+        return trace_citation(trace_id, evidence_id)
 
-    @app.get(citation_path, response_model=ChatCitation)
-    def read_citation(
-        chat_id: str, trace_id: str, evidence_id: str = PathParam(pattern=r"^E[1-9][0-9]*$")
-    ) -> ChatCitation:
+    def citation_detail(ev: Evidence) -> ChatCitation:
         from memoria.pipeline.assemble import data_table
-        from memoria.quality.citation_reports import cited_claims
 
-        trace, ev = get_cited_evidence(chat_id, trace_id, evidence_id)
         citation = ev.citation
         author = None
         if ev.text:
@@ -293,8 +293,49 @@ def create_app(
             context_before=ev.context_before,
             context_after=ev.context_after,
             table=data_table(ev, load_catalog(settings.root)) if ev.rows else None,
-            claims=cited_claims(trace, ev),
         )
+
+    @app.get("/api/evaluation", response_model=list[EvalArchiveBank])
+    def evaluation_archive() -> list[EvalArchiveBank]:
+        from memoria.web.evaluation import archive_banks
+
+        return archive_banks(settings)
+
+    @app.get("/api/evaluation/runs/{run_id}", response_model=EvalRun)
+    def evaluation_run(run_id: str) -> EvalRun:
+        from memoria.web.evaluation import load_saved_run
+
+        try:
+            return load_saved_run(settings, run_id)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, "Ejecución de evaluación no encontrada") from exc
+        except ValidationError as exc:
+            raise HTTPException(409, "La ejecución de evaluación no se puede leer") from exc
+
+    @app.get(
+        "/api/evaluation/runs/{run_id}/questions/{question_id}/citations/{evidence_id}",
+        response_model=ChatCitation,
+    )
+    def evaluation_citation(run_id: str, question_id: str, evidence_id: str) -> ChatCitation:
+        run = evaluation_run(run_id)
+        result = next((item for item in run.results if item.id == question_id), None)
+        if result is None or not result.trace_id:
+            raise HTTPException(404, "La pregunta no tiene una traza en esta ejecución")
+        _, ev = trace_citation(result.trace_id, evidence_id)
+        return citation_detail(ev)
+
+    citation_path = "/api/chats/{chat_id}/messages/{trace_id}/citations/{evidence_id}"
+
+    @app.get(citation_path, response_model=ChatCitation)
+    def read_citation(
+        chat_id: str, trace_id: str, evidence_id: str = PathParam(pattern=r"^E[1-9][0-9]*$")
+    ) -> ChatCitation:
+        from memoria.quality.citation_reports import cited_claims
+
+        trace, ev = get_cited_evidence(chat_id, trace_id, evidence_id)
+        detail = citation_detail(ev)
+        detail.claims = cited_claims(trace, ev)
+        return detail
 
     @app.post(citation_path + "/reports", response_model=CitationReport)
     def report_citation(
