@@ -21,9 +21,16 @@ from memoria.pipeline.validate import validate_plan
 from memoria.spanish import contract, phrase
 
 QUALITATIVE = "¿Qué causas y consecuencias económicas tuvo {episode}?"
-QUANTITATIVE = "¿Cómo evolucionó {indicator} en {territory} entre {start} y {end}?"
-MIXED = "¿Cómo evolucionó {indicator} en {territory} en torno a {event} y por qué?"
+QUANTITATIVE = "¿Cómo {evolved} {indicator} en {territory} entre {start} y {end}?"
+MIXED = "¿Cómo {evolved} {indicator} en {territory} en torno a {event} y por qué?"
 MIXED_MEASURES = {Measure.growth_rate, Measure.ratio}  # lo que un texto puede explicar
+
+
+def _indicator(name: str) -> dict[str, str]:
+    """El indicador con su artículo y el verbo en el número que le toca."""
+    text = phrase(name, common=True)
+    plural = text.startswith(("los ", "las "))
+    return {"indicator": text, "evolved": "evolucionaron" if plural else "evolucionó"}
 
 
 def _interleave(groups: dict[str, list]) -> list:
@@ -56,7 +63,7 @@ def _quantitative(
         ind, ter = catalog.indicator(r.indicator_id), catalog.territory(r.territory)
         start = max(r.first_year, r.last_year - span)
         text = QUANTITATIVE.format(
-            indicator=phrase(ind.name_es, common=True),
+            **_indicator(ind.name_es),
             territory=ter.name_es,
             start=start,
             end=r.last_year,
@@ -85,7 +92,7 @@ def _mixed(catalog: Catalog, rows: list[CoverageRow]) -> Iterator[tuple[str, str
                 ind = catalog.indicator(r.indicator_id)
                 text = contract(
                     MIXED.format(
-                        indicator=phrase(ind.name_es, common=True),
+                        **_indicator(ind.name_es),
                         territory=ter.name_es,
                         event=phrase(ev.name_es, ev.article_es),
                     )

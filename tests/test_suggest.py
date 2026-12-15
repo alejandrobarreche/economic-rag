@@ -39,3 +39,10 @@ def test_suggestions_are_answerable_and_varied(settings: Settings) -> None:
     types = {q.type for q in questions}
     assert QuestionType.quantitative in types
     assert suggest_questions(settings, n=6, seed=1) == suggest_questions(settings, n=6, seed=1)
+
+
+def test_indicator_verb_agrees_in_number() -> None:
+    from memoria.suggest import _indicator
+
+    assert _indicator("Inflación (IPC)")["evolved"] == "evolucionó"
+    assert _indicator("Importaciones de bienes y servicios")["evolved"] == "evolucionaron"
