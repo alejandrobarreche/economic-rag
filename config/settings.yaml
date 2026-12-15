@@ -50,6 +50,7 @@ retrieval:
     min_period_coverage: 0.8      # fracción de años pedidos con dato
   conflicts:
     rel_tolerance: 0.01
+  high_inflation_pct: 50          # inflación anual desde la que se avisa de no leer cifras nominales
 
 pipeline:
   interpreter: heuristic          # heuristic | llm

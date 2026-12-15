@@ -127,6 +127,47 @@ def test_region_shown_by_country(
     ]
 
 
+def test_missing_local_currency_is_a_gap(
+    con: duckdb.DuckDBPyConnection, catalog: Catalog, settings: Settings, monkeypatch
+) -> None:
+    """X086: se pide moneda local y solo hay dólares; con inflación alta, se avisa."""
+
+    def row(indicator: str, territory: str, year: int, value: float, unit: str):
+        basis = "not_applicable" if unit == "%" else "nominal"
+        return queries.SeriesRow(
+            row=DataRow(indicator_id=indicator, territory=territory, period=str(year),
+                        value=value, unit=unit, price_basis=basis, source_id="s"),
+            series_code="X",
+        )  # fmt: skip
+
+    table = [
+        row("gdp_nominal", "BRA", 1980, 1.0, "millones de dólares corrientes"),
+        row("gdp_nominal", "ESP", 1980, 1.0, "millones de euros corrientes"),
+        row("gdp_nominal", "USA", 1980, 1.0, "millones de dólares corrientes"),
+        row("gdp_nominal", "GBR", 1980, 1.0, "millones de dólares corrientes"),
+        row("inflation_cpi", "BRA", 1980, 90.2, "%"),
+        row("inflation_cpi", "BRA", 1990, 2947.7, "%"),
+        row("inflation_cpi", "GBR", 1980, 18.0, "%"),
+    ]
+
+    def fake_series(_con, indicators, territories, *_args, **_kwargs):
+        rows = [
+            r for r in table if r.row.indicator_id in indicators and r.row.territory in territories
+        ]
+        return queries.QueryResult(rows=rows)
+
+    monkeypatch.setattr(queries, "series", fake_series)
+    sq = SubQuestion(
+        id="q1", text="PIB en moneda local corriente", type="quantitative", period=(1980, 1990),
+        territories=["BRA", "ESP", "USA", "GBR"], indicators=["gdp_nominal"],
+    )  # fmt: skip
+    brazil, uk = collect_data_evidence(sq, con, catalog, {}, settings).notes
+    assert brazil.startswith("Brasil:") and "2.947,7 % en 1990" in brazil
+    assert uk.startswith("Reino Unido:") and "inflación" not in uk
+    other = sq.model_copy(update={"text": "PIB en dólares"})
+    assert collect_data_evidence(other, con, catalog, {}, settings).notes == []
+
+
 def test_aggregate_with_members(con: duckdb.DuckDBPyConnection, catalog: Catalog) -> None:
     result = queries.aggregate(con, catalog, "gdp_real", "EMU", 2015, 2016)
     by_period = {r.row.period: r.row.value for r in result.rows}

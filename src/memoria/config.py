@@ -193,6 +193,9 @@ class RetrievalSettings(_Section):
     reranker: RerankerSettings
     gate: GateSettings
     conflicts: ConflictSettings
+    high_inflation_pct: float = Field(
+        gt=0, description="Inflación anual (%) desde la que se avisa de no leer cifras nominales"
+    )
 
 
 class PipelineSettings(_Section):

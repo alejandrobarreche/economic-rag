@@ -5,6 +5,7 @@ Nunca se escribe SQL libre: las funciones reciben ids del catálogo validados.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -19,9 +20,13 @@ from memoria.contracts import (
     EvidenceKind,
     SourceRecord,
     SubQuestion,
+    normalize_text,
 )
 from memoria.data import queries
 from memoria.data.stats import compute_series_stats
+from memoria.pipeline.render import format_number
+
+LOCAL_CURRENCY_RE = re.compile(r"\bmoneda (?:local|nacional)\b")
 
 
 @dataclass
@@ -109,7 +114,54 @@ def collect_data_evidence(
                     break_notes=break_notes(rows, catalog),
                 )
             )
+    if LOCAL_CURRENCY_RE.search(normalize_text(sq.text)):
+        result.notes += local_currency_gaps(sq, result.evidences, con, catalog, settings)
     return result
+
+
+def _in_local_currency(row: DataRow) -> bool:
+    """Las series en euros son de países del euro; el dólar solo es moneda local en EE. UU."""
+    unit = normalize_text(row.unit)
+    return "euros" in unit or (row.territory == "USA" and "dolares" in unit)
+
+
+def local_currency_gaps(
+    sq: SubQuestion,
+    evidences: list[Evidence],
+    con: duckdb.DuckDBPyConnection,
+    catalog: Catalog,
+    settings: Settings,
+) -> list[str]:
+    """Países de los que se pide una serie en moneda local y solo la hay en dólares (X086).
+
+    Si además la inflación del periodo fue muy alta, avisa de que las cifras nominales no
+    miden el crecimiento.
+    """
+    by_country: dict[str, list[DataRow]] = defaultdict(list)
+    for ev in evidences:
+        for row in ev.rows:
+            if re.search(r"\b(?:dolares|euros)\b", normalize_text(row.unit)):
+                by_country[row.territory].append(row)
+    start, end = sq.period if sq.period else (None, None)
+    gaps = []
+    for code, rows in by_country.items():
+        territory = catalog.territory(code)
+        if territory.is_aggregate or any(_in_local_currency(r) for r in rows):
+            continue
+        gap = (
+            f"{territory.name_es}: las fuentes incorporadas no tienen la serie en moneda local, "
+            "solo en dólares."
+        )
+        prices = queries.series(con, ["inflation_cpi"], [code], start, end).rows
+        peak = max((p.row for p in prices), key=lambda r: r.value, default=None)
+        if peak and peak.value >= settings.retrieval.high_inflation_pct:
+            gap += (
+                f" La inflación anual llegó al {format_number(peak.value, 1)} % en {peak.period} "
+                f"({peak.source_id}): las cifras nominales en moneda local no medirían el "
+                "crecimiento; la referencia es la variación real."
+            )
+        gaps.append(gap)
+    return gaps
 
 
 def break_notes(rows: list[DataRow], catalog: Catalog) -> list[str]:
