@@ -8,8 +8,9 @@ from typing import Literal
 
 from pydantic import Field
 
-from memoria.contracts.answer import AnswerLanguage, AnswerStatus
+from memoria.contracts.answer import AnswerLanguage, AnswerStatus, AnswerTable
 from memoria.contracts.base import Contract
+from memoria.contracts.evidence import Citation
 
 
 class ModelOption(Contract):
@@ -127,3 +128,15 @@ class ChatAsk(Contract):
     options: ChatOptions | None = Field(
         default=None, description="Ajustes; por defecto los del chat"
     )
+
+
+class ChatCitation(Contract):
+    """Pasaje o datos que respaldan una cita de una respuesta guardada."""
+
+    citation: Citation
+    author: str | None = None
+    period: tuple[int, int] | None = None
+    text: str | None = None
+    context_before: str | None = None
+    context_after: str | None = None
+    table: AnswerTable | None = None

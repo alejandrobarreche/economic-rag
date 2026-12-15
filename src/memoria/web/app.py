@@ -11,7 +11,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from memoria.config import Settings, load_catalog, load_models
+from memoria.config import ConfigError, Settings, get_source, load_catalog, load_models
 from memoria.contracts import (
     Chat,
     ChatAsk,
@@ -27,6 +27,7 @@ from memoria.contracts import (
     SuggestedQuestion,
     Trace,
 )
+from memoria.contracts.chat import ChatCitation
 from memoria.llm.base import LLMClient
 from memoria.web.chats import NEW_CHAT_TITLE, ChatNotFoundError, ChatStore, title_from
 
@@ -158,6 +159,7 @@ def create_app(
 ):
     """Aplicación FastAPI de Botín. ``llm_factory`` sustituye al LLM real (tests)."""
     from fastapi import FastAPI, HTTPException, Query
+    from fastapi import Path as PathParam
     from fastapi.responses import FileResponse
     from fastapi.staticfiles import StaticFiles
 
@@ -240,6 +242,53 @@ def create_app(
     @app.get("/api/chats/{chat_id}", response_model=Chat)
     def read_chat(chat_id: str) -> Chat:
         return with_suggestions(get_chat(chat_id))
+
+    @app.get(
+        "/api/chats/{chat_id}/messages/{trace_id}/citations/{evidence_id}",
+        response_model=ChatCitation,
+    )
+    def read_citation(
+        chat_id: str, trace_id: str, evidence_id: str = PathParam(pattern=r"^E[1-9][0-9]*$")
+    ) -> ChatCitation:
+        from memoria.pipeline.assemble import data_table
+        from memoria.pipeline.run import TraceNotFoundError, load_trace
+
+        chat = get_chat(chat_id)
+        if not any(m.trace_id == trace_id and m.role == ChatRole.assistant for m in chat.messages):
+            raise HTTPException(404, "La respuesta no pertenece a esta conversación")
+        try:
+            trace = load_trace(settings, trace_id)
+        except TraceNotFoundError as exc:
+            raise HTTPException(404, "La traza de esta respuesta no está disponible") from exc
+        ev = trace.evidence_set.get(evidence_id) if trace.evidence_set else None
+        if (
+            ev is None
+            or trace.answer is None
+            or not any(ref.evidence_id == evidence_id for ref in trace.answer.sources)
+        ):
+            raise HTTPException(404, "Esta evidencia no figura entre las citas de la respuesta")
+
+        citation = ev.citation
+        author = None
+        if ev.text:
+            try:
+                source = get_source(citation.source_id, settings.root)
+            except ConfigError:
+                pass  # Una traza sigue siendo legible aunque cambie el inventario.
+            else:
+                matches = [d for d in source.downloads if (d.title or d.filename) == citation.title]
+                if len(matches) == 1:
+                    author = matches[0].author
+                    citation = citation.model_copy(update={"url": matches[0].url})
+        return ChatCitation(
+            citation=citation,
+            author=author,
+            period=ev.period,
+            text=ev.text,
+            context_before=ev.context_before,
+            context_after=ev.context_after,
+            table=data_table(ev, load_catalog(settings.root)) if ev.rows else None,
+        )
 
     @app.patch("/api/chats/{chat_id}", response_model=Chat)
     def update_chat(chat_id: str, body: ChatUpdate) -> Chat:

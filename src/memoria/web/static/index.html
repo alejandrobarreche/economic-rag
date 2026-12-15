@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Botín</title>
 <link rel="icon" href="/static/bull.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/citations.css">
 <style>
   :root {
     --bg: #fff;
@@ -316,7 +317,17 @@
   </main>
 </div>
 
+<div id="citation-preview" class="citation-preview" hidden></div>
+<dialog id="citation-dialog" class="citation-dialog" aria-labelledby="citation-title">
+  <header>
+    <h2 id="citation-title">Fuente citada</h2>
+    <form method="dialog"><button type="submit" autofocus>Cerrar</button></form>
+  </header>
+  <div id="citation-content" class="citation-content" aria-live="polite"></div>
+</dialog>
+
 <script src="/static/controls.js"></script>
+<script src="/static/citations.js"></script>
 <script src="/static/series.js"></script>
 <script src="/static/options.js"></script>
 <script>
@@ -501,7 +512,10 @@ function messageEl(msg, previous, prior, latest) {
   } else {
     const md = document.createElement("div");
     md.className = "md";
-    el.series = enhanceAnswer(md, msg.content, prior);
+    const chatId = state.chat?.chat_id;
+    const citationPath = chatId && msg.trace_id &&
+      `/api/chats/${encodeURIComponent(chatId)}/messages/${encodeURIComponent(msg.trace_id)}/citations`;
+    el.series = enhanceAnswer(md, msg.content, prior, citationPath);
     body.append(md);
     actions.append(copyButton(readingText(msg.content)));
     if (msg.content.includes("## Fuentes")) actions.append(copyButton(displayText(msg.content), "Copiar con citas"));
@@ -523,6 +537,7 @@ function messageEl(msg, previous, prior, latest) {
 
 function renderThread(extra = []) {
   clearInterval(timer);
+  hideCitationPreview();
   const messages = [...(state.chat?.messages || []), ...extra];
   $("main").classList.toggle("empty", messages.length === 0);
   const thread = $("thread"); thread.replaceChildren();

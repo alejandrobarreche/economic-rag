@@ -1,24 +1,25 @@
-// El Markdown original se conserva en el historial y en la vista con citas.
+// El Markdown original se conserva en el historial y al copiar con citas.
 function displayText(source) {
   // Las abstenciones antiguas podían incluir el texto interno del seguimiento.
   return source.replace(/No hay fragmentos de texto suficientemente relevantes sobre «[^\n]*?\(Tema anterior: [^\n]*?\)» en las fuentes incorporadas\./g,
     "No encontré textos que respalden una respuesta sobre ese tema.");
 }
 
-function readingText(source) {
-  return displayText(source).split(/^## Fuentes\s*$/m)[0]
+function readingText(source, showCitations = false) {
+  const text = displayText(source).split(/^## Fuentes\s*$/m)[0]
     .replace(/^No dispongo de evidencia suficiente para responder\n/, "No dispongo de evidencia suficiente para responder.\n\n")
     .replace(/^## (Resumen|Tablas de datos)\s*$/gm, "")
-    .replace(/^\*\*\[E\d+\] (.+?) — .*\*\*$/gm, "**$1**")
-    .replace(/^\*\*\[E\d+\]\*\* +/gm, "")
-    .replace(/ *\[E\d+(?:,\s*E\d+)*\]/g, "")
+    .replace(/^\*\*(\[E\d+\] )(.+?) — .*\*\*$/gm, showCitations ? "**$1$2**" : "**$2**")
     .replace(/(\d) índice \((\d{4}(?:[-–]\d{4})? = 100)\)/g, "$1 puntos")
     .trim();
+  return showCitations ? text : text
+    .replace(/^\*\*\[E\d+\]\*\* +/gm, "")
+    .replace(/ *\[E\d+(?:,\s*E\d+)*\]/g, "");
 }
 
-function enhanceAnswer(container, source, prior) {
+function enhanceAnswer(container, source, prior, citationPath) {
   const sources = displayText(source).split(/^## Fuentes\s*$/m)[1];
-  container.innerHTML = markdown(readingText(source));
+  container.innerHTML = markdown(readingText(source, Boolean(sources && citationPath)));
   const tables = [...container.querySelectorAll("table")];
   const series = extractSeries(tables);
   const panel = comparison(series);
@@ -55,11 +56,16 @@ function enhanceAnswer(container, source, prior) {
   tables.forEach(table => enhanceTable(table, !panel));
   if (sources) {
     const details = document.createElement("details");
-    const count = sources.match(/^- \[E\d+\]/gm)?.length;
+    const ids = [...sources.matchAll(/^- \[(E\d+)\]/gm)].map(match => match[1]);
+    const count = ids.length;
     details.innerHTML = '<summary>' + (count === 1 ? "1 fuente" : (count || "") + " fuentes") +
-      '</summary>' + markdown(sources) +
-      '<details><summary>Ver respuesta con citas</summary>' + markdown(displayText(source).split(/^## Fuentes\s*$/m)[0]) + '</details>';
+      '</summary>' + markdown(sources);
+    if (!citationPath) {
+      details.innerHTML += '<details><summary>Ver respuesta con citas</summary>' +
+        markdown(displayText(source).split(/^## Fuentes\s*$/m)[0]) + '</details>';
+    }
     container.append(details);
+    if (citationPath) linkCitations(container, new Set(ids), citationPath, details);
   }
   return series;
 }
