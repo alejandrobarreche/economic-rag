@@ -58,9 +58,9 @@ API v2 del Banco Mundial, un archivo por indicador. Incluye los agregados WLD (m
 
 `eurostat` · Oficina Estadística de la Unión Europea
 
-- [Página de origen](<https://ec.europa.eu/eurostat/data/database>) · `download` · 2026-11-29
+- [Página de origen](<https://ec.europa.eu/eurostat/data/database>) · `download` · 2026-12-17
 - **Licencia** · Reutilización libre citando la fuente (Decisión 2011/833/UE)
-- **Cobertura** · 1995–2025; ESP, DEU, FRA, ITA, PRT, GRC, IRL, EMU, EUU
+- **Cobertura** · 1995–2025
 
 API SDMX de Eurostat: nama_10_gdp, nama_10_pc, prc_hicp_aind, une_rt_a y gov_10dd_edpt1. Zona euro = EA21 (composición fija de 2026, con Bulgaria), salvo en el IAPC, que no publica EA21 y usa EA (composición de cada año); UE = EU27_2020. PIB desde 1995, IAPC desde 1996, desempleo desde 2009 y deuda desde 1995.
 
@@ -95,15 +95,15 @@ Descargado a mano: FRED no responde a descargas automáticas desde este equipo. 
 ## Documentos · 61
 
 <details>
-<summary><b>JSON</b> · Nombres de países en español (CLDR y Banco Mundial)</summary>
+<summary><b>JSON</b> · Nombres de países en español (CLDR, Banco Mundial y Wikidata)</summary>
 
-`country_names` · Unicode CLDR y Banco Mundial
+`country_names` · Unicode CLDR, Banco Mundial y Wikidata
 
 - [Página de origen](<https://cldr.unicode.org/>) · `download` · 2026-12-17
-- **Licencia** · Unicode License v3 (CLDR) y CC BY 4.0 (Banco Mundial)
+- **Licencia** · Unicode License v3 (CLDR), CC BY 4.0 (Banco Mundial) y CC0 (Wikidata)
 - **Cobertura** · 1900–2026
 
-Alimenta el catálogo de territorios (countries_source en config/territories.yaml): nombre común de cada país (CLDR), código ISO3 y nombre oficial (Banco Mundial). Así cualquier país que publiquen las fuentes de datos se ingiere y se reconoce en las preguntas sin añadirlo a mano.
+Alimenta el catálogo de territorios (countries_source en config/territories.yaml): nombre común de cada país (CLDR), código ISO3 y nombre oficial en español e inglés (Banco Mundial) y los Estados que ya no existen con su código ISO3 (Wikidata). Así cualquier país que publiquen las fuentes de datos se ingiere y se reconoce en las preguntas sin añadirlo a mano.
 
 </details>
 

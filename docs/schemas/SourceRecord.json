@@ -254,7 +254,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Columnas originales: territory, indicator, period y value según el layout (wide_indicators solo usa territory y period)",
+          "description": "Columnas originales: territory, indicator, period y value según el layout (wide_indicators solo usa territory y period). Opcionales: territory_name (nombre del territorio, si el código no es ISO), indicator_name, indicator_unit e indicator_scale (metadatos con los que entran las series sin indicator_map)",
           "title": "Columns",
           "type": "object"
         },
@@ -338,7 +338,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Código original de la serie → id del catálogo de indicadores",
+          "description": "Código original de la serie → id común del catálogo de indicadores. Las series que no están aquí entran como indicadores propios de la fuente si columns trae indicator_name",
           "title": "Indicator Map",
           "type": "object"
         },
@@ -377,8 +377,7 @@
       },
       "required": [
         "layout",
-        "columns",
-        "indicator_map"
+        "columns"
       ],
       "title": "TabularMapping",
       "type": "object"

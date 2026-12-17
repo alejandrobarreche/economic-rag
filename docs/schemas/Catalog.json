@@ -365,6 +365,19 @@
           "$ref": "#/$defs/TerritoryType",
           "description": "Tipo de territorio"
         },
+        "iso2": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Código ISO alfa-2, para las fuentes que lo usan (Eurostat); no se busca en las preguntas («ES» sería la palabra «es»)",
+          "title": "Iso2"
+        },
         "members": {
           "description": "Miembros para calcular el agregado",
           "items": {
