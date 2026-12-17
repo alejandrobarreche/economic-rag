@@ -269,8 +269,10 @@ def save_review(
     return path
 
 
-def rebuild_review(settings: Settings, run_id: str) -> Path:
-    """Rehace ``eval/runs/<run_id>.md`` desde su JSON y las trazas guardadas, sin el LLM."""
+def load_run(
+    settings: Settings, run_id: str
+) -> tuple[EvalRun, list[EvalQuestion], dict[str, Trace]]:
+    """Ejecución guardada, su banco y las trazas que sigan en disco (por id de pregunta)."""
     from memoria.eval.run import load_questions
     from memoria.pipeline.run import TraceNotFoundError, load_trace
 
@@ -286,4 +288,10 @@ def rebuild_review(settings: Settings, run_id: str) -> Path:
             traces[result.id] = load_trace(settings, result.trace_id)
         except TraceNotFoundError:
             continue
-    return save_review(settings, run, load_questions(settings, bank=run.bank or None), traces)
+    return run, load_questions(settings, bank=run.bank or None), traces
+
+
+def rebuild_review(settings: Settings, run_id: str) -> Path:
+    """Rehace ``eval/runs/<run_id>.md`` desde su JSON y las trazas guardadas, sin el LLM."""
+    run, questions, traces = load_run(settings, run_id)
+    return save_review(settings, run, questions, traces)

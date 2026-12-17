@@ -89,7 +89,14 @@ from memoria.contracts.evidence import (
     ScoreKind,
     SeriesStats,
 )
-from memoria.contracts.export import ExportColumn, ExportConfig, ExportField
+from memoria.contracts.export import (
+    AuditColumn,
+    AuditConfig,
+    AuditField,
+    ExportColumn,
+    ExportConfig,
+    ExportField,
+)
 from memoria.contracts.glossary import Glossary, GlossaryTerm
 from memoria.contracts.marks import (
     ClaimView,
@@ -172,6 +179,7 @@ PUBLIC_MODELS: tuple[type[Contract], ...] = (
     EvalQuestionSet,
     EvalRun,
     ExportConfig,
+    AuditConfig,
     Glossary,
     ReadingMark,
     MarkSummary,
@@ -190,6 +198,9 @@ __all__ = [
     "AnswerTable",
     "AnswerTemplate",
     "AnswerTemplates",
+    "AuditColumn",
+    "AuditConfig",
+    "AuditField",
     "CallOrigin",
     "Catalog",
     "CharRepair",

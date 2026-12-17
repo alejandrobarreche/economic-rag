@@ -327,13 +327,25 @@ def eval_command(
     review: str | None = typer.Option(
         None, "--review", help="Solo rehace eval/runs/<run_id>.md desde las trazas (sin LLM)"
     ),
+    audit: str | None = typer.Option(
+        None, "--audit", help="Solo escribe eval/runs/<run_id>.xlsx para puntuar a mano (sin LLM)"
+    ),
     overrides: list[str] | None = SetOption,
 ) -> None:
     """Banco de preguntas; añade una fila a eval/experiments.csv."""
+    from memoria.eval.audit import audit_run
     from memoria.eval.review import rebuild_review
     from memoria.eval.run import run_eval
 
     settings = _settings(overrides)
+    if audit:
+        try:
+            path = audit_run(settings, audit)
+        except (ConfigError, FileNotFoundError, FileExistsError, ValueError) as exc:
+            _fail(str(exc))
+            return
+        console.print(f"Excel de auditoría: {path}")
+        return
     if review:
         try:
             path = rebuild_review(settings, review)

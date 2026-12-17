@@ -1,0 +1,86 @@
+{
+  "$comment": "Archivo generado por `memoria docs`; no editar a mano.",
+  "$defs": {
+    "AuditColumn": {
+      "additionalProperties": false,
+      "description": "Una columna del Excel de auditoría.",
+      "properties": {
+        "header": {
+          "description": "Texto de la cabecera",
+          "title": "Header",
+          "type": "string"
+        },
+        "field": {
+          "$ref": "#/$defs/AuditField",
+          "description": "Dato que va en la columna"
+        },
+        "width": {
+          "default": 20,
+          "description": "Ancho de la columna en caracteres",
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "header",
+        "field"
+      ],
+      "title": "AuditColumn",
+      "type": "object"
+    },
+    "AuditField": {
+      "description": "Dato de una pregunta evaluada que puede ir en una columna del Excel de auditoría.",
+      "enum": [
+        "id",
+        "question",
+        "type",
+        "reference_answer",
+        "expected_status",
+        "bank_notes",
+        "expected_sources",
+        "retrieved_sources",
+        "source_recall",
+        "status",
+        "answer",
+        "correctness",
+        "fidelity",
+        "completeness",
+        "remarks",
+        "trace_id"
+      ],
+      "title": "AuditField",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Contenido de ``config/audit.yaml``: Excel para puntuar una evaluación.",
+  "properties": {
+    "sheet": {
+      "description": "Nombre de la hoja",
+      "title": "Sheet",
+      "type": "string"
+    },
+    "list_separator": {
+      "default": "\n",
+      "description": "Separador entre elementos de una lista en una celda",
+      "title": "List Separator",
+      "type": "string"
+    },
+    "columns": {
+      "description": "Columnas en orden",
+      "items": {
+        "$ref": "#/$defs/AuditColumn"
+      },
+      "minItems": 1,
+      "title": "Columns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sheet",
+    "columns"
+  ],
+  "title": "AuditConfig",
+  "type": "object"
+}

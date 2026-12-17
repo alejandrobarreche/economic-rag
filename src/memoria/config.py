@@ -22,6 +22,7 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PrivateAttr,
 from memoria.contracts import (
     AnswerLanguage,
     AnswerTemplates,
+    AuditConfig,
     Catalog,
     EpisodeDef,
     ExportConfig,
@@ -507,6 +508,11 @@ def load_export_config(root: Path | str | None = None) -> ExportConfig:
     return ExportConfig.model_validate(read_yaml(_config_path(root, "export.yaml")))
 
 
+def load_audit_config(root: Path | str | None = None) -> AuditConfig:
+    """Carga ``config/audit.yaml`` (columnas del Excel de ``memoria eval --audit``)."""
+    return AuditConfig.model_validate(read_yaml(_config_path(root, "audit.yaml")))
+
+
 def load_models(root: Path | str | None = None) -> ModelCatalog:
     """Carga ``config/models.yaml`` (modelos que se pueden elegir en Botín)."""
     catalog = ModelCatalog.model_validate(read_yaml(_config_path(root, "models.yaml")))
@@ -657,6 +663,11 @@ def check_project(root: Path | str | None = None) -> list[ConfigProblem]:
         load_export_config(project_root)
     except (ConfigError, ValidationError, yaml.YAMLError) as exc:
         problems.append(ConfigProblem("config/export.yaml", "(archivo)", str(exc)))
+
+    try:
+        load_audit_config(project_root)
+    except (ConfigError, ValidationError, yaml.YAMLError) as exc:
+        problems.append(ConfigProblem("config/audit.yaml", "(archivo)", str(exc)))
 
     for prompt in ("system", "interpret", "draft", "semantic_check", "rewrite", "text_repair"):
         if not (project_root / "config" / "prompts" / f"{prompt}.md").is_file():

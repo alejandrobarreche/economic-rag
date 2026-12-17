@@ -41,6 +41,7 @@ memoria ask "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
 memoria ask "…" --evidence-only                 # solo evidencias, sin LLM
 memoria ask "…" --json                          # Answer completo en JSON
 memoria eval                                    # banco de preguntas → eval/experiments.csv
+memoria eval --audit <run_id>                   # Excel para puntuar a mano esa evaluación
 memoria coverage                                # indicador × territorio × periodo
 memoria coverage --text                         # fragmentos indexados por episodio
 memoria docs                                    # regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/

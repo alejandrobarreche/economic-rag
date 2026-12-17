@@ -1,0 +1,25 @@
+# Columnas del Excel que escribe `memoria eval --audit <run_id>`: una fila por pregunta del
+# banco, con las puntuaciones en blanco para quien evalúa.
+# Datos disponibles (field): id, question, type, reference_answer, expected_status, bank_notes,
+# expected_sources, retrieved_sources, source_recall, status, answer, correctness, fidelity,
+# completeness, remarks, trace_id. reference_answer, correctness, fidelity, completeness y
+# remarks los rellena quien evalúa; las tres puntuaciones solo admiten 0, 1 o 2.
+sheet: Auditoría
+list_separator: "\n"
+columns:
+  - {header: ID, field: id, width: 12}
+  - {header: Pregunta, field: question, width: 45}
+  - {header: Tipo, field: type, width: 14}
+  - {header: Respuesta esperada, field: reference_answer, width: 45}
+  - {header: Estado esperado, field: expected_status, width: 14}
+  - {header: Notas del banco, field: bank_notes, width: 40}
+  - {header: Fuentes esperadas, field: expected_sources, width: 26}
+  - {header: Fuentes recuperadas, field: retrieved_sources, width: 26}
+  - {header: Recall@K por fuente, field: source_recall, width: 12}
+  - {header: Estado obtenido, field: status, width: 14}
+  - {header: Respuesta obtenida, field: answer, width: 100}
+  - {header: Corrección (0–2), field: correctness, width: 12}
+  - {header: Fidelidad (0–2), field: fidelity, width: 12}
+  - {header: Completitud (0–2), field: completeness, width: 13}
+  - {header: Observaciones, field: remarks, width: 50}
+  - {header: Traza, field: trace_id, width: 12}

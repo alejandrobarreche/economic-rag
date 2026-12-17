@@ -49,6 +49,7 @@ memoria ask "pregunta"                   # --evidence-only sin LLM; --json para 
 memoria warmup                           # Precarga índice, embedder y reranker local
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria eval --bank v2                   # Banco eval/questions_v2.yaml (v3: trampas cualitativas y patrones de error)
+memoria eval --audit <run_id>            # Excel para puntuar 0–2 una evaluación guardada, sin LLM; columnas en config/audit.yaml
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
 memoria suggest [--n 9] [--seed s]       # Preguntas que el corpus puede responder (sin LLM)
@@ -74,6 +75,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos |
 | `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
 | `config/export.yaml` | Columnas del Excel de `memoria export` |
+| `config/audit.yaml` | Columnas del Excel de `memoria eval --audit` |
 | `config/glossary.yaml` | Glosario inglés → español que recibe el LLM al redactar |
 | `config/models.yaml` | Modelos que se pueden elegir en Botín |
 | `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
