@@ -72,6 +72,13 @@ class EvalQuestionResult(Contract):
         default=0, description="Afirmaciones finales que la comprobación semántica juzga apoyadas"
     )
     latency_s: float = Field(default=0.0, description="Tiempo de respuesta")
+    retrieval_s: float | None = Field(
+        default=None, description="Tiempo de recuperación; None si el reranker salió de la caché"
+    )
+    generation_s: float | None = Field(
+        default=None,
+        description="Tiempo de redactar y verificar; None sin LLM o si algo salió de la caché",
+    )
     llm_calls: int = Field(default=0, description="Llamadas al LLM")
     input_tokens: int = Field(default=0, description="Tokens de entrada")
     output_tokens: int = Field(default=0, description="Tokens de salida")
@@ -103,7 +110,15 @@ class EvalMetrics(Contract):
     claim_retention: float | None = Field(
         default=None, description="Afirmaciones finales / afirmaciones del primer borrador"
     )
-    mean_latency_s: float | None = Field(description="Latencia media")
+    mean_latency_s: float | None = Field(description="Latencia media, con y sin caché")
+    median_retrieval_s: float | None = Field(
+        default=None, description="Mediana del tiempo de recuperación, sin lo servido por la caché"
+    )
+    retrieval_timed: int = Field(default=0, description="Preguntas de esa mediana")
+    median_generation_s: float | None = Field(
+        default=None, description="Mediana del tiempo de generación, sin lo servido por la caché"
+    )
+    generation_timed: int = Field(default=0, description="Preguntas de esa mediana")
     llm_calls: int = Field(description="Llamadas al LLM")
     input_tokens: int = Field(description="Tokens de entrada")
     output_tokens: int = Field(description="Tokens de salida")

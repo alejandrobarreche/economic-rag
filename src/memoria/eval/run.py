@@ -30,7 +30,8 @@ CSV_COLUMNS = [
     "type_accuracy", "retrieval_hit", "citation_validity", "number_verification",
     "mean_latency_s", "llm_calls", "input_tokens", "output_tokens",
     "final_citation_validity", "final_number_verification", "final_semantic_support",
-    "claim_retention", "source_recall",
+    "claim_retention", "source_recall", "median_retrieval_s", "retrieval_timed",
+    "median_generation_s", "generation_timed",
 ]  # fmt: skip
 
 

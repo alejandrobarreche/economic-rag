@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from statistics import median
+
 from memoria import constants as C
 from memoria.contracts import (
     AnswerStatus,
+    CallOrigin,
     EvalMetrics,
     EvalQuestion,
     EvalQuestionResult,
     ExpectedStatus,
+    LLMCall,
+    LLMTask,
+    RerankCall,
     SemanticVerdictKind,
     Trace,
     VerificationReport,
@@ -17,6 +24,9 @@ from memoria.pipeline.verify import verify_draft
 
 CITATION_CHECKS = (C.CHECK_CITATIONS_EXIST, C.CHECK_CLAIM_HAS_CITATION)
 NUMBER_CHECKS = (C.CHECK_PLACEHOLDERS_RESOLVE, C.CHECK_NO_LITERAL_NUMBERS)
+
+RETRIEVAL_STAGES = ("retrieve", "gate", "retrieve_text_fallback")
+GENERATION_STAGES = ("draft_verify",)
 
 NO_INDEX = "no_index"
 ERROR = "error"
@@ -79,6 +89,16 @@ def source_recall(question: EvalQuestion, trace: Trace) -> float | None:
     return round(len(expected & retrieved_sources(trace)) / len(expected), 4)
 
 
+def stage_seconds(
+    trace: Trace, stages: tuple[str, ...], calls: Sequence[LLMCall | RerankCall]
+) -> float | None:
+    """Tiempo de esas etapas; None si no se ejecutaron o si alguna llamada salió de la caché."""
+    timings = [trace.timings_ms[s] for s in stages if s in trace.timings_ms]
+    if not timings or any(c.origin != CallOrigin.live for c in calls):
+        return None
+    return round(sum(timings) / 1000, 3)
+
+
 def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> EvalQuestionResult:
     """Resultado de una pregunta a partir de su traza."""
     status = trace.answer.status.value if trace.answer else ERROR
@@ -110,6 +130,12 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
         final_numbers_valid=final[2],
         final_supported=final[3],
         latency_s=round(latency_s, 3),
+        retrieval_s=stage_seconds(trace, RETRIEVAL_STAGES, trace.rerank_calls),
+        generation_s=stage_seconds(
+            trace,
+            GENERATION_STAGES,
+            [c for c in trace.llm_calls if c.task != LLMTask.interpret],
+        ),
         llm_calls=len(trace.llm_calls),
         input_tokens=sum(c.input_tokens for c in trace.llm_calls),
         output_tokens=sum(c.output_tokens for c in trace.llm_calls),
@@ -135,6 +161,9 @@ def aggregate_metrics(results: list[EvalQuestionResult]) -> EvalMetrics:
     claims = sum(r.claims for r in results)
     final = sum(r.final_claims for r in results)
     latencies = [r.latency_s for r in results if r.status not in (NO_INDEX, ERROR)]
+    # Mediana: la primera pregunta carga los modelos y los reintentos por cuota pesan mucho.
+    retrieval = [r.retrieval_s for r in results if r.retrieval_s is not None]
+    generation = [r.generation_s for r in results if r.generation_s is not None]
     return EvalMetrics(
         status_accuracy=_ratio([r.status_ok for r in results if r.status_ok is not None]),
         type_accuracy=_ratio([r.type_ok for r in results if r.type_ok is not None]),
@@ -151,6 +180,10 @@ def aggregate_metrics(results: list[EvalQuestionResult]) -> EvalMetrics:
         final_semantic_support=_share(sum(r.final_supported for r in results), final),
         claim_retention=_share(final, claims),
         mean_latency_s=round(sum(latencies) / len(latencies), 3) if latencies else None,
+        median_retrieval_s=round(median(retrieval), 3) if retrieval else None,
+        retrieval_timed=len(retrieval),
+        median_generation_s=round(median(generation), 3) if generation else None,
+        generation_timed=len(generation),
         llm_calls=sum(r.llm_calls for r in results),
         input_tokens=sum(r.input_tokens for r in results),
         output_tokens=sum(r.output_tokens for r in results),

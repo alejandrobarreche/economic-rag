@@ -139,8 +139,46 @@
               "type": "null"
             }
           ],
-          "description": "Latencia media",
+          "description": "Latencia media, con y sin caché",
           "title": "Mean Latency S"
+        },
+        "median_retrieval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mediana del tiempo de recuperación, sin lo servido por la caché",
+          "title": "Median Retrieval S"
+        },
+        "retrieval_timed": {
+          "default": 0,
+          "description": "Preguntas de esa mediana",
+          "title": "Retrieval Timed",
+          "type": "integer"
+        },
+        "median_generation_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mediana del tiempo de generación, sin lo servido por la caché",
+          "title": "Median Generation S"
+        },
+        "generation_timed": {
+          "default": 0,
+          "description": "Preguntas de esa mediana",
+          "title": "Generation Timed",
+          "type": "integer"
         },
         "llm_calls": {
           "description": "Llamadas al LLM",
@@ -307,6 +345,32 @@
           "description": "Tiempo de respuesta",
           "title": "Latency S",
           "type": "number"
+        },
+        "retrieval_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tiempo de recuperación; None si el reranker salió de la caché",
+          "title": "Retrieval S"
+        },
+        "generation_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tiempo de redactar y verificar; None sin LLM o si algo salió de la caché",
+          "title": "Generation S"
         },
         "llm_calls": {
           "default": 0,

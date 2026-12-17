@@ -11,8 +11,8 @@ import pytest
 
 from memoria.config import get_settings, load_sources
 from memoria.constants import ABSTENTION_MESSAGE
-from memoria.contracts import EvalQuestion, EvalRun, Trace
-from memoria.eval.metrics import source_recall, status_matches
+from memoria.contracts import EvalQuestion, EvalRun, RerankCall, Trace
+from memoria.eval.metrics import source_recall, stage_seconds, status_matches
 from memoria.eval.review import rebuild_review
 from memoria.eval.run import load_questions, run_eval
 from memoria.llm.base import LLMError
@@ -246,3 +246,19 @@ def test_source_recall(expected: list[str], recall: float | None) -> None:
         index_hash="i", retrieved_source_ids=["a", "c"],
     )  # fmt: skip
     assert source_recall(_question(expected), trace) == recall
+
+
+def test_stage_seconds_skips_cached_calls() -> None:
+    trace = Trace(
+        trace_id="t", created_at=datetime.now(UTC), question="q", settings_hash="s",
+        index_hash="i", timings_ms={"retrieve": 1200, "gate": 300, "draft_verify": 9000},
+    )  # fmt: skip
+
+    def call(origin: str) -> RerankCall:
+        return RerankCall(model="m", query="q", n_texts=1, latency_ms=1, origin=origin)
+
+    stages = ("retrieve", "gate", "retrieve_text_fallback")
+    assert stage_seconds(trace, stages, []) == 1.5
+    assert stage_seconds(trace, stages, [call("live")]) == 1.5
+    assert stage_seconds(trace, stages, [call("live"), call("cache_hit")]) is None
+    assert stage_seconds(trace, ("no_ejecutada",), []) is None
