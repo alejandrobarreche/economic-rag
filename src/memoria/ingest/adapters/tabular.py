@@ -11,13 +11,20 @@ import pandas as pd
 
 from memoria import registry
 from memoria.contracts import (
+    Aggregation,
+    Catalog,
+    IndicatorDef,
+    Measure,
     Observation,
+    PriceBasis,
     SourceFormat,
     SourceRecord,
     TabularLayout,
     TabularMapping,
+    normalize_text,
     parse_period,
 )
+from memoria.contracts.sources import OPTIONAL_COLUMNS
 from memoria.ingest.adapters.base import AdapterError, AdapterOutput, BaseAdapter
 
 YEAR_COLUMN_RE = re.compile(r"^\s*(\d{4})(?:\.0)?\s*$")
@@ -89,9 +96,14 @@ def normalize_period(raw: str, frequency: str | None = None) -> str:
 
 
 def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
-    """Devuelve columnas ``territory``, ``indicator``, ``period`` y ``value``."""
+    """Devuelve columnas ``territory``, ``indicator``, ``period`` y ``value``, más las
+    opcionales de ``OPTIONAL_COLUMNS`` que declare el mapeo (nombre del territorio y
+    metadatos de la serie)."""
     cols = dict(mapping.columns)
-    needed = list(cols.values())
+    extras = {k: cols.pop(k) for k in list(cols) if k in OPTIONAL_COLUMNS}
+    if mapping.layout == TabularLayout.wide_indicators:
+        extras = {k: v for k, v in extras.items() if k == "territory_name"}
+    needed = list(cols.values()) + list(extras.values())
     if mapping.layout == TabularLayout.wide_indicators:
         needed += list(mapping.indicator_map)
     missing = [c for c in needed if c not in frame.columns]
@@ -100,20 +112,22 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
     if mapping.fixed_territory:
         frame = frame.assign(_territory=mapping.fixed_territory)
         cols["territory"] = "_territory"
+    frame = frame.rename(columns={v: f"_{k}" for k, v in extras.items()})
+    extra_cols = [f"_{k}" for k in extras]
     if mapping.layout == TabularLayout.wide_indicators:
         long = frame.melt(
-            id_vars=[cols["territory"], cols["period"]],
+            id_vars=[cols["territory"], cols["period"], *extra_cols],
             value_vars=list(mapping.indicator_map),
             var_name="indicator",
             value_name="value",
         )
-        long.columns = [cols["territory"], "period", "indicator", "value"]
+        long.columns = [cols["territory"], "period", *extra_cols, "indicator", "value"]
         cols["indicator"] = "indicator"
     elif mapping.layout == TabularLayout.wide_years:
         year_cols = [c for c in frame.columns if YEAR_COLUMN_RE.match(str(c))]
         if not year_cols:
             raise AdapterError("layout wide_years sin columnas de año")
-        id_vars = [cols["territory"], cols["indicator"]]
+        id_vars = [cols["territory"], cols["indicator"], *extra_cols]
         if mapping.last_actual_column:
             if mapping.last_actual_column not in frame.columns:
                 raise AdapterError(f"falta la columna {mapping.last_actual_column}")
@@ -126,10 +140,12 @@ def to_long(frame: pd.DataFrame, mapping: TabularMapping) -> pd.DataFrame:
             last = pd.to_numeric(long[mapping.last_actual_column], errors="coerce")
             long = long[last.isna() | (long["period"].astype(int) <= last)]
     else:
-        long = frame[[cols["territory"], cols["indicator"], cols["period"], cols["value"]]].copy()
-        long.columns = [cols["territory"], cols["indicator"], "period", "value"]
+        long = frame[
+            [cols["territory"], cols["indicator"], cols["period"], cols["value"], *extra_cols]
+        ].copy()
+        long.columns = [cols["territory"], cols["indicator"], "period", "value", *extra_cols]
     long = long.rename(columns={cols["territory"]: "territory", cols["indicator"]: "indicator"})
-    long = long[["territory", "indicator", "period", "value"]]
+    long = long[["territory", "indicator", "period", "value", *extra_cols]]
     long["period"] = long["period"].map(lambda p: normalize_period(p, mapping.frequency))
     if mapping.min_year is not None or mapping.max_year is not None:
         years = pd.to_numeric(long["period"].str.extract(r"^(\d+)")[0], errors="coerce")
@@ -163,6 +179,82 @@ def annual_means(long: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+# Traducción de las palabras de unidad más comunes de los metadatos (FMI, Banco Mundial).
+UNIT_WORDS_ES = {
+    "percent": "%",
+    "billions": "miles de millones de",
+    "millions": "millones de",
+    "thousands": "miles de",
+    "us dollar": "dólares estadounidenses",
+    "domestic currency": "moneda nacional",
+    "index": "índice",
+    "persons": "personas",
+}
+REAL_RE = re.compile(r"\b(constant prices|volume|real)\b", re.I)
+NOMINAL_RE = re.compile(r"\b(current prices|us dollar|domestic currency|cents|dollars?)\b", re.I)
+GROWTH_RE = re.compile(r"percent change|annual growth|growth rate|% change", re.I)
+
+
+def unit_es(unit: str, scale: str) -> str:
+    """Unidad legible en español a partir de la unidad y la escala de la fuente."""
+    parts = []
+    for part in (scale, unit):
+        part = (part or "").strip()
+        if not part or part.lower() in ("units", "nan", "none"):
+            continue
+        parts.append(UNIT_WORDS_ES.get(part.lower(), part))
+    text = " ".join(parts).removesuffix(" de")
+    return text or "unidades de la fuente"
+
+
+def infer_measure(name: str, unit: str) -> tuple[Measure, PriceBasis]:
+    """Magnitud y base de precios de una serie a partir de su nombre y su unidad."""
+    text = f"{name} {unit}"
+    if GROWTH_RE.search(text) or (unit.strip().lower() == "percent" and REAL_RE.search(text)):
+        basis = PriceBasis.real if REAL_RE.search(text) else PriceBasis.not_applicable
+        return Measure.growth_rate, basis
+    if unit.strip().lower() == "index":
+        return Measure.index, PriceBasis.not_applicable
+    if unit.strip().lower() == "percent" or "percent of" in text.lower():
+        return Measure.ratio, PriceBasis.not_applicable
+    if REAL_RE.search(text):
+        return Measure.level, PriceBasis.real
+    if NOMINAL_RE.search(text):
+        return Measure.level, PriceBasis.nominal
+    return Measure.level, PriceBasis.not_applicable
+
+
+def territory_resolver(catalog: Catalog, source: SourceRecord, mapping: TabularMapping):
+    """Función ``(código, nombre) → código del catálogo o None``.
+
+    Orden: códigos propios de la fuente (``territory_map`` y ``source_codes``), código del
+    catálogo, código ISO alfa-2 y, si la fuente trae el nombre, el nombre (en español o en
+    inglés, como sinónimo del catálogo).
+    """
+    explicit = {
+        t.source_codes[source.id]: t.code
+        for t in catalog.territories
+        if source.id in t.source_codes
+    } | mapping.territory_map
+    known = {t.code for t in catalog.territories}
+    iso2 = {t.iso2: t.code for t in catalog.territories if t.iso2}
+    names = catalog.synonym_index("territories")
+
+    def resolve(code: object, name: object | None) -> str | None:
+        code = str(code).strip()
+        if code in explicit:
+            return explicit[code]
+        if code in known:
+            return code
+        if code in iso2:
+            return iso2[code]
+        if name is not None and str(name).strip():
+            return names.get(normalize_text(str(name)))
+        return None
+
+    return resolve
+
+
 @registry.adapters.register("tabular")
 class TabularAdapter(BaseAdapter):
     """Aplica el ``tabular_mapping`` de la fuente y produce Observaciones."""
@@ -186,6 +278,7 @@ class TabularAdapter(BaseAdapter):
             raise AdapterError(f"{source.id}: falta downloaded_at")
         observations: list[Observation] = []
         warnings: list[str] = []
+        self.indicators: dict[str, IndicatorDef] = {}
         for path in self.files(source, raw_dir):
             try:
                 long = to_long(read_table(path, source.format, mapping), mapping)
@@ -194,42 +287,99 @@ class TabularAdapter(BaseAdapter):
             obs, warns = self._observations(source, mapping, long, path.name)
             observations += obs
             warnings += warns
-        return AdapterOutput(observations=observations, warnings=warnings)
+        return AdapterOutput(
+            observations=observations,
+            warnings=warnings,
+            indicators=sorted(self.indicators.values(), key=lambda i: i.id),
+        )
+
+    def _source_indicators(
+        self, source: SourceRecord, mapping: TabularMapping, long: pd.DataFrame
+    ) -> dict[str, IndicatorDef]:
+        """Indicadores propios de la fuente para las series sin ``indicator_map``, con el
+        nombre y la unidad de sus metadatos. Sin nombre en la fuente no se crea ninguno,
+        ni para niveles reales, que necesitan un año base que los metadatos no dan."""
+        if "_indicator_name" not in long:
+            return {}
+        rows = long[~long["indicator"].isin(mapping.indicator_map)].drop_duplicates("indicator")
+        own = f"{source.id}__"  # los de una ingesta anterior de esta fuente no cuentan
+        taken = {
+            term
+            for kind in ("indicators", "indicators_en")
+            for term, ind_id in self.catalog.synonym_index(kind).items()
+            if not ind_id.startswith(own)
+        }
+        out: dict[str, IndicatorDef] = dict(self.indicators)
+        for row in rows.to_dict("records"):
+            code = str(row["indicator"])
+            if code in out:
+                continue
+            name = str(row["_indicator_name"]).strip() or code
+            unit = str(row.get("_indicator_unit") or "")
+            scale = str(row.get("_indicator_scale") or "")
+            measure, basis = infer_measure(name, unit)
+            if basis == PriceBasis.real and measure != Measure.growth_rate:
+                continue
+            if normalize_text(name) in taken:
+                name = f"{name} ({code})"
+            taken.add(normalize_text(name))
+            slug = re.sub(r"[^a-z0-9]+", "_", code.lower()).strip("_")
+            out[code] = IndicatorDef(
+                id=f"{source.id}__{slug}",
+                name_es=name,
+                name_en=name,
+                description_es=f"Serie {code} de {source.title}, con el nombre de la fuente.",
+                measure=measure,
+                price_basis=basis,
+                unit=unit_es(unit, scale),
+                aggregation=Aggregation.none,
+                synonyms_en=[name],
+                note_es="Indicador propio de la fuente: nombre y unidad tal como los publica.",
+            )
+        return out
 
     def _observations(
         self, source: SourceRecord, mapping: TabularMapping, long: pd.DataFrame, filename: str
     ) -> tuple[list[Observation], list[str]]:
         warnings: list[str] = []
         long = long.dropna(subset=["value"])
-        unmapped = long[~long["indicator"].isin(mapping.indicator_map)]
+        auto = self._source_indicators(source, mapping, long)
+        self.indicators.update(auto)
+        unmapped = long[
+            ~long["indicator"].isin(mapping.indicator_map) & ~long["indicator"].isin(auto)
+        ]
         if len(unmapped):
             n_series = unmapped["indicator"].nunique()
             warnings.append(
-                f"{source.id}/{filename}: {n_series} series sin indicator_map ignoradas "
+                f"{source.id}/{filename}: {n_series} series sin indicator_map ignoradas: la "
+                f"fuente no da su nombre (indicator_name) o son niveles reales sin año base "
                 f"({len(unmapped)} filas)"
             )
-        long = long[long["indicator"].isin(mapping.indicator_map)]
-        known_codes = {t.code for t in self.catalog.territories}
-        # Códigos con los que la fuente publica agregados (territories.yaml: source_codes).
-        territory_map = {
-            t.source_codes[source.id]: t.code
-            for t in self.catalog.territories
-            if source.id in t.source_codes
-        } | mapping.territory_map
-        long = long.assign(territory_code=long["territory"].map(lambda t: territory_map.get(t, t)))
-        unknown = long[~long["territory_code"].isin(known_codes)]
+        long = long[long["indicator"].isin(mapping.indicator_map) | long["indicator"].isin(auto)]
+        resolve = territory_resolver(self.catalog, source, mapping)
+        names = long["_territory_name"] if "_territory_name" in long else [None] * len(long)
+        long = long.assign(
+            territory_code=[
+                resolve(code, name) for code, name in zip(long["territory"], names, strict=True)
+            ]
+        )
+        unknown = long[long["territory_code"].isna()]
         if len(unknown):
-            names = sorted(unknown["territory"].unique())[:5]
+            names = sorted(unknown["territory"].astype(str).unique())[:5]
             warnings.append(
                 f"{source.id}/{filename}: {len(unknown)} filas de territorios fuera del catálogo "
                 f"ignoradas (p. ej. {names})"
             )
-        long = long[long["territory_code"].isin(known_codes)]
+        long = long[long["territory_code"].notna()]
 
         observations = []
         for row in long.itertuples(index=False):
-            indicator_id = mapping.indicator_map[row.indicator]
-            indicator = self.catalog.indicator(indicator_id)
+            if row.indicator in mapping.indicator_map:
+                indicator_id = mapping.indicator_map[row.indicator]
+                indicator = self.catalog.indicator(indicator_id)
+            else:
+                indicator = auto[row.indicator]
+                indicator_id = indicator.id
             if indicator is None:
                 raise AdapterError(f"{source.id}: indicador «{indicator_id}» fuera del catálogo")
             try:

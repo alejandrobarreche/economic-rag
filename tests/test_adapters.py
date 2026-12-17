@@ -140,8 +140,8 @@ def test_ingest_writes_interim_and_warehouse(project_root: Path) -> None:
         assert con.execute("SELECT count(*) FROM documents").fetchone()[0] == 2
         assert con.execute("SELECT count(*) FROM sources").fetchone()[0] == 5
         assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 14
-        # 35 de territories.yaml + 6 países de la lista de referencia sintética
-        assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 35 + 6
+        # 35 de territories.yaml + 6 países y 2 Estados históricos de la referencia sintética
+        assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 35 + 6 + 2
     finally:
         con.close()
 

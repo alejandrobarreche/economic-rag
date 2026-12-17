@@ -1,6 +1,6 @@
 source_id: country_names
 url: https://cldr.unicode.org/
-downloaded_at: '2026-12-17T22:27:57.755391Z'
+downloaded_at: '2026-12-17T22:50:42.665175Z'
 files:
 - name: cldr_territories_es.json
   url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/es/territories.json
@@ -14,3 +14,11 @@ files:
   url: https://api.worldbank.org/v2/es/country?format=json&per_page=400
   sha256: dbd55a6dff676301f1c20db6a9c912c02d7a7df20fc037e293b5d400bfd4e39a
   bytes: 117541
+- name: worldbank_countries_en.json
+  url: https://api.worldbank.org/v2/country?format=json&per_page=400
+  sha256: c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce
+  bytes: 113954
+- name: wikidata_iso_alpha3.json
+  url: https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcode%20%3Fes%20%3Fen%20%28GROUP_CONCAT%28DISTINCT%20%3Falias%3B%20separator%3D%22%7C%22%29%20AS%20%3Faliases%29%20WHERE%20%7B%20%3Fitem%20p%3AP298%20%3Fst%20.%20%3Fst%20ps%3AP298%20%3Fcode%20.%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fes%20FILTER%28lang%28%3Fes%29%3D%22es%22%29%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fen%20FILTER%28lang%28%3Fen%29%3D%22en%22%29%20%7D%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falias%20FILTER%28lang%28%3Falias%29%3D%22es%22%29%20%7D%20%7D%20GROUP%20BY%20%3Fcode%20%3Fes%20%3Fen%20ORDER%20BY%20%3Fcode
+  sha256: bec24d6b2dff3286928926e8a992bbbf49670aa6bc8bddcacc24f05bce0cb092
+  bytes: 121652

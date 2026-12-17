@@ -10,7 +10,13 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 from pydantic import Field
 
-from memoria.config import ConfigError, Settings, load_catalog, load_sources
+from memoria.config import (
+    ConfigError,
+    Settings,
+    load_catalog,
+    load_sources,
+    source_indicators_path,
+)
 from memoria.constants import RAW_META_FILENAME
 from memoria.contracts import Document, Observation, SourceKind, SourceRecord, SourceStatus
 from memoria.contracts.base import Contract
@@ -133,6 +139,19 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
         documents = repaired.documents
         write_documents(documents_path(settings, source.id), documents)
         write_observations(observations_path(settings, source.id), output.observations)
+        indicators_file = source_indicators_path(settings, source.id)
+        if output.indicators:
+            indicators_file.parent.mkdir(parents=True, exist_ok=True)
+            indicators_file.write_text(
+                json.dumps(
+                    [i.model_dump(mode="json", exclude_none=True) for i in output.indicators],
+                    ensure_ascii=False,
+                    indent=1,
+                ),
+                encoding="utf-8",
+            )
+        else:
+            indicators_file.unlink(missing_ok=True)
         report.sources.append(
             SourceIngestSummary(
                 source_id=source.id,
@@ -155,6 +174,7 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
         if p.stem in active_ids
         for doc in read_documents(p)
     ]
+    catalog = load_catalog(settings.root)  # con los indicadores propios recién creados
     rebuild_warehouse(settings, catalog, sources, obs_files, all_documents)
     _write_manifest(settings, active)
     return report

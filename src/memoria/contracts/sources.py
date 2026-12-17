@@ -115,6 +115,9 @@ class Download(Contract):
         return value
 
 
+OPTIONAL_COLUMNS = {"territory_name", "indicator_name", "indicator_unit", "indicator_scale"}
+
+
 class TabularMapping(Contract):
     """Cómo convertir una tabla original en Observaciones."""
 
@@ -124,7 +127,9 @@ class TabularMapping(Contract):
     columns: dict[str, str] = Field(
         description=(
             "Columnas originales: territory, indicator, period y value según el layout "
-            "(wide_indicators solo usa territory y period)"
+            "(wide_indicators solo usa territory y period). Opcionales: territory_name "
+            "(nombre del territorio, si el código no es ISO), indicator_name, indicator_unit "
+            "e indicator_scale (metadatos con los que entran las series sin indicator_map)"
         )
     )
     frequency: Literal["annual", "quarterly", "monthly"] | None = Field(
@@ -147,7 +152,10 @@ class TabularMapping(Contract):
         default=None, description="Territorio de todas las filas si la tabla no tiene columna"
     )
     indicator_map: dict[str, str] = Field(
-        description="Código original de la serie → id del catálogo de indicadores"
+        default_factory=dict,
+        description="Código original de la serie → id común del catálogo de indicadores. "
+        "Las series que no están aquí entran como indicadores propios de la fuente si "
+        "columns trae indicator_name",
     )
     territory_map: dict[str, str] = Field(
         default_factory=dict, description="Código original del territorio → código del catálogo"
@@ -177,6 +185,7 @@ class TabularMapping(Contract):
         if missing:
             raise ValueError(f"columns debe incluir {sorted(missing)} para layout {self.layout}")
         allowed = required | ({"territory"} if not self.fixed_territory else set())
+        allowed |= OPTIONAL_COLUMNS
         unknown = set(self.columns) - allowed
         if unknown:
             raise ValueError(f"columns tiene claves desconocidas: {sorted(unknown)}")

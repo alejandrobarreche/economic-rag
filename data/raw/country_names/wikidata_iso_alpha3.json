@@ -1,0 +1,5384 @@
+{
+  "head" : {
+    "vars" : [ "code", "es", "en", "aliases" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "code" : {
+        "type" : "literal",
+        "value" : "ABW"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aruba"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aruba"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "aw|Isla de Aruba"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AFG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Afganistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Afghanistan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AFI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorio Francés de los Afars y de los Issas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French Territory of the Afars and the Issas"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Territorio de los Afars y los Issas|Territorio frances de los Afars y de los Issas|Territorio Frances de los Afars y de los Issas|Territorio francés de los Afars y de los Issas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AGO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Angola"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Angola"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Angola"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AIA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Anguila"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anguilla"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Archipielago Anguila|Archipiélago Anguila|Archipielago de Anguila|Archipiélago de Anguila"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ALA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Åland"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Åland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Åland"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ALB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Albania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Albania"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Albania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AND"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Andorra"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andorra"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Principado de Andorra"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ANT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antillas Neerlandesas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Netherlands Antilles"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "AA. NN.|AANN|Antillas Holandesas|Curazao y Dependencias|Indias Occidentales Holandesas|Indias Occidentales Neerlandesas|Nederlandse Antillen"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ARE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Emiratos Árabes Unidos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United Arab Emirates"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "EAU"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ARG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Argentina"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Argentina"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Argentina|Nación Argentina"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ARM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Armenia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Armenia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Armenia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ASC"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ascension"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ASM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Samoa Americana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "American Samoa"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Samoa de los Estados Unidos|Samoa Estadounidense|Territorio de Samoa Americana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ATA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antártida"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antarctica"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Antártica|Antártica o Antártida|Antártico|Antártida o Antártica|continente antártico|continente austral"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ATB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorio Antártico Británico"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Antarctic Territory"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Antartica Britanica|Antártica Británica|Antartida Britanica|Antártida Británica|Territorio Antartico Britanico"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ATF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tierras Australes y Antárticas Francesas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French Southern and Antarctic Lands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Territorios Australes Franceses|Tierras Australes y Antarticas Francesas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ATG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antigua y Barbuda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Antigua and Barbuda"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ATN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tierra de la Reina Maud"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Queen Maud Land"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Antartica Noruega|Antártica Noruega|Antartida Noruega|Antártida Noruega|Antaruega|Antáruega|Dronning Maud|Territorio Antartico Noruego|Territorio Noruego Antára Noruego|Territorio Noruego Antartico"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AUS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Australia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Australia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Mancomunidad de Australia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AUT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Austria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Austria"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Austria"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "AZE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Azerbaiyán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Azerbaijan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Azerbaiyán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BDI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Burundi"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Burundi"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Burundi"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BEL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bélgica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belgium"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Bélgica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BEN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Benín"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Benin"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Benín"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BES"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Caribe neerlandés"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Caribbean Netherlands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "🇧🇶|Caribe Neerlandés|Caribisch Nederland|Islas BES|Karibische Niederlande"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BFA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Burkina Faso"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Burkina Faso"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BGD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bangladés"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bangladesh"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Bangladesh|República Popular de Bangladés"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BGR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bulgaria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bulgaria"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Bulgaria"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BHR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Baréin"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bahrain"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Bahrain|Bahráin|Bahréin|Barein|Reino de Barein|Reino de Baréin"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BHS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bahamas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Bahamas"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Mancomunidad de las Bahamas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BIH"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bosnia y Herzegovina"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bosnia and Herzegovina"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Bosnia-Herzegovia|República de Bosnia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BLM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Bartolomé"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Barthélemy"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Collectivite d'outre-mer de Saint-Barthelemy|Collectivité d'outre-mer de Saint-Barthélemy|Isla de Saint Barthelemy|Isla de Saint Barthèlemy|Isla de Saint-Barthelemy|Isla de Saint-Barthèlemy|Isla de San Bartolome|Isla de San Bartolomé|Saint Barth|Saint-Barth|Saint-Barthélémy|San Bartalome|San Bartalomé|San Bartolome"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BLR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bielorrusia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belarus"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Belarús|República de Belarús"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BLZ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Belice"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belize"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BMU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bermudas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bermuda"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla Saint David's|Islas Bermudas|Islas Saint Davids"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BOL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bolivia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bolivia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Bolivia|Estado Plurinacional de Bolivia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BRA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Brasil"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brazil"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Federativa de Brasil|República Federativa del Brasil|🇧🇷"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BRB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barbados"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BRN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Brunéi"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brunei"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Bruney|Estado de Brunéi, Morada de la Paz|Estado de Bruney Darussalam"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BTN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Bután"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bhutan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Bután|Bhután"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BUR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Birmania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Myanmar"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Miagmá|Miamá|Mianmá|República de la Unión de Myanmar|Unión de Myanmar"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BVT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla Bouvet"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bouvet Island"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BWA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Botsuana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Botswana"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Botsuana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "BYS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Socialista Soviética de Bielorrusia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Byelorussian Soviet Socialist Republic"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CAF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Centroafricana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Central African Republic"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CAN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canadá"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canada"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "CA|CAN|Dominio de Canadá|Norteamérica Británica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CCK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "islas Cocos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cocos (Keeling) Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Coco Islands|Isla de Cocos|Islas Keeling|Keeling|Las Islas Cocos"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CHE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Suiza"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Switzerland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Confederación Suiza|Confederación Helvética"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CHL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chile"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chile"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ".cl|CHI|República de Chile"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CHN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Popular China"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "People's Republic of China"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "China Popular|República Popular de China"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CIV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Costa de Marfil"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ivory Coast"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Costa de Marfil"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CMR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Camerún"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cameroon"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Camerún"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "COD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Democrática del Congo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Democratic Republic of the Congo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Congo Kinshasa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "COG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Congo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Republic of the Congo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República del Congo|Congo Brazzaville"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "COK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Cook"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cook Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "COL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Colombia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Colombia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "🇨🇴|República de Colombia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "COM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Comoras"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Comoros"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Comores|Unión de las Comoras"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CPT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla Clipperton"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Clipperton Island"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla de Clipperton|Isla de la Pasion|Isla de la Pasión"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CPV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cabo Verde"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cape Verde"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Cabo Verde"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CRI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Costa Rica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Costa Rica"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Costa Rica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CRQ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sark"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sark"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "isla de Sark"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CSK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Checoslovaquia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Czechoslovakia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Checoeslovaco|Checoeslovaquia|Checoslovaco|Republica Checoslovaca|Segunda Republica Checoslovaquia|Czechoslovakia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CTE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Canton y Enderbury"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Canton and Enderbury Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CUB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cuba"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Cuba"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CUW"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Curazao"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Curaçao"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "🇨🇼|Isla de Curazao"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CXR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla de Navidad"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Christmas Island"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla Christmas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CYM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Caimán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cayman Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Cayman Islands|Islas Caiman"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CYP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chipre"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cyprus"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Chipre"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "CZE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Checa"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Czech Republic"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Chequia|Bohemia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DDR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alemania Oriental"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "East Germany"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Alemania del Este|República Democrática Alemana|República Democrática de Alemania|Alemania Socialista|Alemania Comunista|DDR|RDA"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DEU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alemania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Germany"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Federal de Alemania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DGA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Diego García"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla de Diego Garcia|Isla de Diego García|Isla Diego Garcia|Isla Diego García"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DHY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República de Dahomey"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Republic of Dahomey"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Republica de Dahomey"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DJI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yibuti"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Djibouti"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Djibouti|República de Yibuti"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DMA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dominica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dominica"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Mancomunidad de Dominica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DNK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reino de Dinamarca"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Denmark"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DNK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dinamarca"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Denmark"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DOM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Dominicana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dominican Republic"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "DZA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Argelia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Algeria"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Argelina Democrática y Popular|República Democrática Popular de Argelia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ECU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ecuador"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ecuador"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "el Ecuador|Estado Ecuatoriano"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "EGY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Egipto"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Egypt"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Árabe de Egipto"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ERI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eritrea"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eritrea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Eritrea"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ESH"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sahara Occidental"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Western Sahara"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Sáhara Occidental"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ESH"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Árabe Saharaui Democrática"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sahrawi Arab Democratic Republic"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "RASD|Republica Arabe Saharaui Democratica|Republica Saharaui|República Saharaui"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ESP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "España"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Spain"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de España"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "EST"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estonia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estonia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Estonia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ETH"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Etiopía"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ethiopia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Asamblea Parlamentaria Federal|República Democrática Federal de Etiopía"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FIN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Finlandia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Finland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Finlandia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FJI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Fiyi"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fiji"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Fiji|República de Fiji|República de Fiyi"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FLK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Malvinas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Falkland Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Falklands"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FRA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "France"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Francesa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FRO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Feroe"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Faroe Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Faeroerne|Feroé|Isla feroe|Islas Faroe|Islas Feroé|Islas Feroes"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FSM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estados Federados de Micronesia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Federated States of Micronesia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Micronesia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "FXX"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Francia metropolitana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "metropolitan France"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GAB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gabón"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gabon"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Gabonesa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GBR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reino Unido"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United Kingdom"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "El Reino Unido|Reino Unido de Gran Bretaña e Irlanda del Norte|Reino Unido de la Gran Bretaña e Irlanda del Norte"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GEL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Gilbert y Ellice"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gilbert and Ellice Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GEO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Georgia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Georgia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Georgia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GGY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guernsey"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guernsey"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Bailía de Guernsey|Bailia del Guernsey|Bailía del Guernsey|Bailiazgo de Guernsey|GB-GSY|🇬🇬"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GHA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ghana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ghana"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Ghana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GIB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gibraltar"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gibraltar"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "la Roca"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GIN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guinea"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guinea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Guinea Francesa|Guinea-Conakri|República de Guinea"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GLP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guadalupe"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guadeloupe"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GMB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Gambia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Gambia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Gambia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GNB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guinea-Bisáu"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guinea-Bissau"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Guinea-Bisau|Guinea-Bissau|República de Guinea-Bisáu"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GNQ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guinea Ecuatorial"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Equatorial Guinea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Guinea Ecuatorial"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GRC"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Grecia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Greece"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Hélade|Hellás|República Helénica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GRD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Granada"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Grenada"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla de Granada"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GRL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Groenlandia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Greenland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GTM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guatemala"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guatemala"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GUF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guayana Francesa"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French Guiana"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Departamento de Guayana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GUM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guam"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guam"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "San Juan|🇬🇺|Guaham|Guahan|Guåhån|Guajam|Isla de San Juan|Territorio de Guam"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "GUY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Guyana"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guyana"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Cooperativa de Guyana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HKG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hong Kong"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hong Kong"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Xianggang"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HMD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Heard y McDonald"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Heard Island and McDonald Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Heard|Isla Heard|Isla Heard e Islas McDonald|Isla McDonald|Islas McDonald"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HND"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Honduras"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Honduras"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Higueras|Guaymuras|República de Honduras"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HRV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Croacia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Croatia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Croacia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HTI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Haití"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Haiti"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Haití"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HUN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hungría"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hungary"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "HVO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Alto Volta"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Republic of Upper Volta"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Volta Superior"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IDN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Indonesia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Indonesia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Indonesia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IMN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla de Man"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Isle of Man"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IND"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "India"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "India"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de la India|La India"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IOT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorio Británico del Océano Índico"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Indian Ocean Territory"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Archipielago Chagos|Islas Chagos|Territorio Británico en el Océano Índico|Territorios Británicos Del Océano Índico"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IRL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Irlanda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Republic of Ireland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Irlanda"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IRN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Irán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Iran"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Islámica de Irán|República Islámica del Irán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "IRQ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Irak"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Iraq"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "iraquí|República de Irak|República de Iraq"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ISL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islandia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Iceland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Islandia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ISR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Israel"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Israel"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Israel"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ITA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Italia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Italy"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Italiana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "JAM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jamaica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jamaica"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "JEY"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jersey"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "bailía de Jersey|Bailiazgo de Jersey"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "JOR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Jordania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jordan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino Hachemita de Jordania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "JPN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Japón"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Japan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Japón"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "JTN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Atolón Johnston"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Johnston Atoll"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Atolon johnston"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KAZ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kazajistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kazakhstan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Kazajastán|Kazajia|Kazakstán|República de Kazajistán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KEN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kenia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kenya"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Kenya|República de Kenia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KGZ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kirguistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kyrgyzstan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Kirguisia|Kirguizistán|República Kirguisa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KHM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Camboya"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cambodia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Camboya"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KIR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kiribati"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kiribati"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Kiribati"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KNA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Cristóbal y Nieves"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Kitts and Nevis"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Federación de San Cristóbal y Nieves"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KOR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Corea del Sur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Korea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Corea|Sudcorea|Surcorea"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "KWT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kuwait"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kuwait"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Kuwait"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LAO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Laos"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Democrática Popular Lao"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LBN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Líbano"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lebanon"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Libanesa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LBR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Liberia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Liberia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LBY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Libia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Libya"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Libia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LCA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santa Lucía"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Lucia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LIE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Liechtenstein"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liechtenstein"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Principado de Liechtenstein"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LKA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sri Lanka"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sri Lanka"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Ceilán|Esrilanca|Heladiva|República Democrática Socialista de Sri Lanka"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LSO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lesoto"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lesotho"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Lesotho|Reino de Lesotho|Reino de Lesoto"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LTU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Lituania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lithuania"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Lituania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LUX"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Luxemburgo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Luxembourg"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Gran Ducado de Luxemburgo"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "LVA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Letonia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Latvia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Letonia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MAC"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Macao"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Macau"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Provincia de Macao"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MAF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Martín"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Martin"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Collectivite de Saint-Martin|Collectivité de Saint-Martin|San Martin|Colectividad de San Martin|Colectividad de San Martín|Collectivite de Saint Martin|Collectivité de Saint Martin"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MAR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Marruecos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Morocco"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Marruecos"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MCO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mónaco"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Monaco"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Principado de Mónaco"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MDA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Moldavia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Moldova"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Moldovia|República de Moldova"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MDG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Madagascar"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Madagascar"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Madagascar|República Malgache"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MDV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Maldivas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maldives"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Maldivas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MEX"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "México"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mexico"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Méjico|MXN|República Mexicana|Estados Unidos Mexicanos|Estados Unidos Mejicanos|República Mejicana"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MHL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Marshall"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marshall Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas de los Pintados|República de las Islas Marshall"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MID"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Midway"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Midway Atoll"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Archipielago Midway|Archipiélago Midway|Atolon Midway|Atolón Midway|Islas Middlebrooks|Midway Islands"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MKD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Macedonia del Norte"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Macedonia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Antigua República Yugoslava de Macedonia|Ex República Yugoslava de Macedonia|República de Macedonia|República de Macedonia del Norte"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MLI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mali"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mali"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Malí|Malí|República de Mali"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MLT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malta"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malta"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Malta"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MMR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Birmania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Myanmar"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Miagmá|Miamá|Mianmá|República de la Unión de Myanmar|Unión de Myanmar"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MNE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montenegro"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MNG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mongolia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mongolia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MNP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Marianas del Norte"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Northern Mariana Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Mancomunidad de las Islas Marías del Norte|Islas Marianas Septentrionales"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MOZ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mozambique"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mozambique"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Mozambique"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MRT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mauritania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritania"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Islámica de Mauritania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MSR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Montserrat"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Montserrat"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "🇲🇸"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MTQ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Martinica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Martinique"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "🇲🇶"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MUS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mauricio"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mauritius"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Mauricio"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MWI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malaui"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malawi"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Malawi|República de Malaui"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MYS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malasia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malaysia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "MYT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Mayotte"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mayotte"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NAM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Namibia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Namibia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Namibia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NCL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nueva Caledonia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Caledonia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Canaquía|Neocaledonio|Nouvelle Calédonie|Nouvelle-Caledonie"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NER"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Níger"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Niger"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Niger|República del Níger"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NFK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla Norfolk"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Norfolk Island"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla de Norfolk|Islas Norfolk"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NGA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nigeria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nigeria"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Federal de Nigeria"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NHB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nuevas Hébridas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Hebrides"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Condominio Franco-Británico|Nuevas Hebridas|Condominio Anglo Frances|Condominio Anglo Francés|Condominio Anglo-Frances|Condominio Anglo-Francés|Condominio Franco Britanico|Condominio Franco Británico|Condominio Franco-Britanico"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NIC"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nicaragua"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nicaragua"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Nicaragua"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NIU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Niue"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Niue"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Isla Niue"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NLD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Países Bajos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Netherlands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Los Paises Bajos|Holanda|Neerlandia|Los Países Bajos|Paises Bajos"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NLD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reino de los Países Bajos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of the Netherlands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Países Bajos"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NOR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Noruega"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Norway"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Noruega"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NPL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nepal"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Federal Democrática de Nepal"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NRU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nauru"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nauru"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Nauru|Naoero|Naurú|República de Naoero|República de Naurú"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "NZL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Nueva Zelanda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "New Zealand"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Nueva Zelandia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "OMN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Omán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Oman"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Sultanato de Omán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PAK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pakistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pakistan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Paquistán|República Islámica del Pakistán|República Islámica del Paquistán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PAN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Panamá"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Panama"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Panamá"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PCI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorio en Fideicomiso de las Islas del Pacífico"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trust Territory of the Pacific Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Mandato de las Islas del Pacifico|Mandato de las Islas del Pacífico|Protectorado de las Naciones Unidas sobre las islas del Pacifico|Protectorado de las Naciones Unidas sobre las islas del Pacífico|Territorio de Fideicomiso de las Islas del Pacifico|Territorio de Fideicomiso de las Islas del Pacífico|Territorio en Fideicomiso de las Islas del Pacifico|Territorio Fiduciario de las Islas del Pacifico|Territorio Fiduciario de las Islas del Pacífico|TTPI"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PCN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Pitcairn"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pitcairn Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Las Islas Pitcairn"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PER"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Perú"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peru"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República del Perú"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PHL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Filipinas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Philippines"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Filipinas"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PLW"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palaos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palau"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Palau|República de Palaos"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PNG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Papúa Nueva Guinea"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Papua New Guinea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado Independiente de Papua Nueva Guinea|Estado Independiente de Papúa Nueva Guinea|Papua Nueva Guinea"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "POL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Polonia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Poland"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Polonia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PRI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Puerto Rico"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Puerto Rico"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado Libre Asociado de Puerto Rico|Isla del Encanto|Mancomunidad de Puerto Rico|Territorio de Puerto Rico|Territorio Estadounidense de Puerto Rico"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PRK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Corea del Norte"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Korea"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Corea Popular|Norcorea|República Popular Democrática de Corea|RPDC"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PRT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Portugal"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Portugal"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Portugal"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PRY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Paraguay"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Paraguay"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Paraguay|República del Paraguay"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PSE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palestina"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Palestine"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de Palestina"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PSE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Territorios Palestinos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Occupied Palestinian territory"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Palestina|Estado de Palestina"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "PYF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Polinesia Francesa"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "French Polynesia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Francopolinesio"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "QAT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Catar"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Qatar"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "catarí|qatarí|Qatar|Estado de Catar|Estado de Qatar"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "REU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Reunión"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Réunion"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ROU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rumania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Romania"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Rumanía"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "RUS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Rusia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Russia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Federación de Rusia|Federación Rusa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "RWA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ruanda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rwanda"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Ruandesa|🇷🇼|Rwanda"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SAU"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arabia Saudí"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saudi Arabia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Arabia Saudita|Reino de Arabia Saudí|Reino de Arabia Saudita"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SCG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Serbia y Montenegro"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Serbia and Montenegro"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SDN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sudán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sudan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Sudán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SEN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Senegal"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Senegal"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SGP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Singapur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Singapore"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Ciudad de Singapur|República de Singapur"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SGS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Georgias del Sur y Sandwich del Sur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Georgia and the South Sandwich Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Georgia del Sur y las Islas Sandwich del Sur|Territorio Británico de Ultramar de las Islas Georgias del Sur y Sándwich del Sur|Georgia del Sur e Islas Sandwich del Sur|IGSSS|Islas Georgias del Sur e Islas Sandwich del Sur|Islas Georgias del Sur y las Islas Sandwich del Sur"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SHN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santa Elena, Ascensión y Tristán de Acuña"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Helena, Ascension and Tristan da Cunha"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Santa Elena|Ascension y Tristan da Cunha|Ascension y Tristán da Cunha|Ascensión y Tristan da Cunha|Ascensión y Tristán da Cunha|Islas Santa Elena|Saint Helena|Santa Helena, Ascensión y Tristán de Acuña"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SJM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Svalbard y Jan Mayen"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Svalbard and Jan Mayen"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SLB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Salomón"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Solomon Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Solomón"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SLE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sierra Leona"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sierra Leone"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Sierra Leona"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SLV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "El Salvador"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "El Salvador"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de El Salvador"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SMR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Marino"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Marino"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Serenísima República de San Marino|República de San Marino"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SOM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Somalia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Somalia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Federal de Somalia|Somalía"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SPM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Pedro y Miquelón"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Pierre and Miquelon"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Once Mil Vírgenes|Saint Pierre y Miquelon|Saint Pierre y Miquelón|Saint-Pierre y Miquelon|San Pedro y Miguelon|San Pedro y Miguelón|San Pedro y Miquelon|San Pier y Miquelon|San Pier y Miquelón"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SRB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Serbia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Serbia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Serbia|Servia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SSD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sudán del Sur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Sudan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Sudán del Sur"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "STP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Santo Tomé y Príncipe"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "São Tomé and Príncipe"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Democrática de Santo Tomé y Príncipe"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SUN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Unión Soviética"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Soviet Union"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Union de Republicas Socialistas Sovieticas|Unión de Repúblicas Socialistas Soviéticas|Union Sovietica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SUR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Surinam"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Suriname"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Surinam"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SVK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eslovaquia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Slovakia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Eslovaca"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SVN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Eslovenia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Slovenia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Eslovenia|🇸🇮"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SWE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Suecia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sweden"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Suecia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SWZ"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Suazilandia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eswatini"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Esuatini|Reino de Esuatini|Reino de Suazilandia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SXM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Martín"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sint Maarten"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Sint Maarten Land|🇸🇽"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SYC"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seychelles"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de las Seychelles"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "SYR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Siria"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Syria"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Árabe Siria"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TAA"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tristan da Cunha"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TCA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Turcas y Caicos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turks and Caicos Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TCD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chad"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chad"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Chad"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TGO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Togo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Togo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Togolesa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "THA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tailandia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Thailand"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Tailandia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TJK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tayikistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tajikistan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Tayikistán|Tajikistán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TKL"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tokelau"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tokelau"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TKM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Turkmenistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turkmenistan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Turcmenistán|Türkmenistán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TLS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Timor Oriental"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timor-Leste"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Democrática de Timor Oriental"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TMP"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Timor Oriental"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Timor-Leste"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Democrática de Timor Oriental"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TON"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tonga"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tonga"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Reino de Tonga"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TTO"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Trinidad y Tobago"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trinidad and Tobago"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Trinidad y Tobago|Trinidad y Tabago"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TUN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Túnez"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tunisia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Tunicia|República Tunecina"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TUR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Turquía"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turkey"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Turquía|República Turca"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TUV"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tuvalu"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tuvalu"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Ellice"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TWN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República de China"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Taiwan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Taiwán|China|China Nacionalista|Taipéi|China Taipei|China Taipéi|China libre|China ROC|Taiwán ROC"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "TZA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tanzania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tanzania"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Unida de Tanzanía|República Unida de Tanzania"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "UGA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Uganda"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uganda"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Uganda"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "UKR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ucrania"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ukraine"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Ukrainia|Ucraina"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "UMI"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas ultramarinas de Estados Unidos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United States Minor Outlying Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "UNK"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Republica de Kosovo|República de Kosovo"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "URY"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Uruguay"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uruguay"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Oriental de Uruguay"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "USA"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Estados Unidos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United States"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estados Unidos de América|Unión Americana|EE.UU.|EE.UU. de América|EEUU|los Estados|Los Estados Unidos|Los Estados Unidos de América"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "UZB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Uzbekistán"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uzbekistan"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Uzbekistán"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VAT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ciudad del Vaticano"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vatican City"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado de la Ciudad del Vaticano|Vaticano|Santa Sede"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VCT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Vicente y las Granadinas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint Vincent and the Grenadines"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : ""
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VEN"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Venezuela"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Venezuela"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Venezuela|Estados Unidos de Venezuela|RB Venezuela|República Bolivariana de Venezuela"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VGB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Vírgenes Británicas"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "British Virgin Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Vírgenes"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VIR"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Islas Vírgenes de los Estados Unidos"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "United States Virgin Islands"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Islas Vírgenes Estadounidenses"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VNM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vietnam"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vietnam"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República Socialista de Vietnam"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "VUT"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Vanuatu"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vanuatu"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Vanuatu"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "WLF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Wallis y Futuna"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wallis and Futuna"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Colectividad de Wallis y Futuna|Islas Wallis y Futuna|Territorio de las Islas Wallis y Futuna|Uvea mo Futuna|Wallis y Fortuna"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "WSM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Samoa"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samoa"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Estado Independiente de Samoa"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "XKS"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Republica de Kosovo|República de Kosovo"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "XKX"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kosovo"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Republica de Kosovo|República de Kosovo"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "YEM"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yemen"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yemen"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Yemen"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "YMD"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Yemen del Sur"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Yemen"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Fuerza Aerea de la Republica Democratica Popular de Yemen|Fuerza Aérea de la República Democrática Popular de Yemen|Republica Democratica Popular del Yemen|República Democrática Popular del Yemen"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "YUG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Federativa Socialista de Yugoslavia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Socialist Federal Republic of Yugoslavia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "R.F.S. de Yugoslavia|Republica Federal Socialista de Yugoslavia|República Federal Socialista de Yugoslavia|Republica Federativa Socialista de Yugoslavia|Republica Socialista Federal de Yugoslavia|República Socialista Federal de Yugoslavia|Republica Socialista Federativa de Yugoslavia|República Socialista Federativa de Yugoslavia|RFS Yugoslavia|RFSY|SFRJ"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "YUG"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "República Federal de Yugoslavia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Federal Republic of Yugoslavia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "Serbia|FR Yugoslavia|Republica Federal de Yugoslavia|RF Yugoslavia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ZAF"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Sudáfrica"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South Africa"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Sudáfrica"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ZMB"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Zambia"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zambia"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Zambia"
+      }
+    }, {
+      "code" : {
+        "type" : "literal",
+        "value" : "ZWE"
+      },
+      "es" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Zimbabue"
+      },
+      "en" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Zimbabwe"
+      },
+      "aliases" : {
+        "type" : "literal",
+        "value" : "República de Zimbabue|Zimbagüe"
+      }
+    } ]
+  }
+}

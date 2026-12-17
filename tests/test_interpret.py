@@ -117,10 +117,10 @@ def test_trap_validation_issues() -> None:
     def validated(question: str):
         return validate_plan(interp.interpret(question, CATALOG), CATALOG, SETTINGS)
 
-    yugoslavia = validated("¿Cuál fue la tasa de desempleo de Yugoslavia en 1935?")
-    assert not yugoslavia.answerable
-    assert yugoslavia.issues[0].kind == PlanIssueKind.unknown_territory
-    assert yugoslavia.issues[0].dropped
+    prussia = validated("¿Cuál fue la tasa de desempleo de Prusia en 1935?")
+    assert not prussia.answerable
+    assert prussia.issues[0].kind == PlanIssueKind.unknown_territory
+    assert prussia.issues[0].dropped
 
     teruel = validated("¿Cuántos empleos destruyó la crisis de 2008 en la provincia de Teruel?")
     assert not teruel.answerable
@@ -289,6 +289,9 @@ def test_unknown_proper_noun_territory_is_not_the_world() -> None:
             "¿Cuál fue la tasa de desempleo de la República Democrática del Congo en 1962?",
             "COD",
         ),
+        # Estados que ya no existen (Wikidata), con nombre corto y siglas generados.
+        ("¿Cuánto creció el PIB de la URSS entre 1970 y 1980?", "SUN"),
+        ("¿Cuál fue el PIB per cápita de Yugoslavia en 1980?", "YUG"),
     ],
 )
 def test_any_country_of_the_reference_list_is_a_territory(question: str, code: str) -> None:
@@ -301,8 +304,8 @@ def test_any_country_of_the_reference_list_is_a_territory(question: str, code: s
 @pytest.mark.parametrize(
     ("question", "place"),
     [
-        ("¿Cuál fue la tasa de desempleo de Yugoslavia en 1962?", "Yugoslavia"),
-        ("¿Cuánto creció el PIB de Checoslovaquia entre 1970 y 1980?", "Checoslovaquia"),
+        ("¿Cuál fue la tasa de desempleo de Prusia en 1900?", "Prusia"),
+        ("¿Cuánto creció el PIB de Persia entre 1920 y 1930?", "Persia"),
     ],
 )
 def test_country_outside_catalog_is_not_the_world(question: str, place: str) -> None:

@@ -36,8 +36,8 @@ sources:
   # ── Datos ──────────────────────────────────────────────────────────────────
 
   - id: country_names
-    title: Nombres de países en español (CLDR y Banco Mundial)
-    publisher: Unicode CLDR y Banco Mundial
+    title: Nombres de países en español (CLDR, Banco Mundial y Wikidata)
+    publisher: Unicode CLDR, Banco Mundial y Wikidata
     category: international_org
     kind: reference
     format: json
@@ -47,7 +47,9 @@ sources:
       - {url: "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/es/territories.json", filename: cldr_territories_es.json}
       - {url: "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/codeMappings.json", filename: cldr_code_mappings.json}
       - {url: "https://api.worldbank.org/v2/es/country?format=json&per_page=400", filename: worldbank_countries_es.json}
-    license: Unicode License v3 (CLDR) y CC BY 4.0 (Banco Mundial)
+      - {url: "https://api.worldbank.org/v2/country?format=json&per_page=400", filename: worldbank_countries_en.json}
+      - {url: "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fcode%20%3Fes%20%3Fen%20%28GROUP_CONCAT%28DISTINCT%20%3Falias%3B%20separator%3D%22%7C%22%29%20AS%20%3Faliases%29%20WHERE%20%7B%20%3Fitem%20p%3AP298%20%3Fst%20.%20%3Fst%20ps%3AP298%20%3Fcode%20.%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fes%20FILTER%28lang%28%3Fes%29%3D%22es%22%29%20%7D%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fen%20FILTER%28lang%28%3Fen%29%3D%22en%22%29%20%7D%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falias%20FILTER%28lang%28%3Falias%29%3D%22es%22%29%20%7D%20%7D%20GROUP%20BY%20%3Fcode%20%3Fes%20%3Fen%20ORDER%20BY%20%3Fcode", filename: wikidata_iso_alpha3.json}
+    license: Unicode License v3 (CLDR), CC BY 4.0 (Banco Mundial) y CC0 (Wikidata)
     downloaded_at: 2026-12-17
     coverage:
       period: [1900, 2026]
@@ -56,7 +58,8 @@ sources:
     status: active
     notes: >-
       Alimenta el catálogo de territorios (countries_source en config/territories.yaml):
-      nombre común de cada país (CLDR), código ISO3 y nombre oficial (Banco Mundial). Así
+      nombre común de cada país (CLDR), código ISO3 y nombre oficial en español e inglés
+      (Banco Mundial) y los Estados que ya no existen con su código ISO3 (Wikidata). Así
       cualquier país que publiquen las fuentes de datos se ingiere y se reconoce en las
       preguntas sin añadirlo a mano.
 
@@ -78,7 +81,7 @@ sources:
     tabular_mapping:
       layout: wide_indicators
       sheet: Full data
-      columns: {territory: countrycode, period: year}
+      columns: {territory: countrycode, period: year, territory_name: country}
       min_year: 1820
       indicator_map:
         gdppc: gdp_real_pc
@@ -156,6 +159,8 @@ sources:
       columns:
         territory: countryiso3code
         indicator: indicator.id
+        territory_name: country.value
+        indicator_name: indicator.value
         period: date
         value: value
       indicator_map:
@@ -205,16 +210,16 @@ sources:
     origin: download
     url: https://ec.europa.eu/eurostat/data/database
     downloads:
-      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CLV20_MEUR+CP_MEUR+CLV_PCH_PRE.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: nama_10_gdp.csv}
-      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CLV20_EUR_HAB.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: nama_10_pc.csv}
-      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00.ES+DE+FR+IT+PT+EL+IE+EA+EU27_2020?format=SDMX-CSV", filename: prc_hicp_aind.csv}
-      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: une_rt_a.csv}
-      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV", filename: gov_10dd_edpt1.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CLV20_MEUR+CP_MEUR+CLV_PCH_PRE.B1GQ.?format=SDMX-CSV", filename: nama_10_gdp.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CLV20_EUR_HAB.B1GQ.?format=SDMX-CSV", filename: nama_10_pc.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00.?format=SDMX-CSV", filename: prc_hicp_aind.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.?format=SDMX-CSV", filename: une_rt_a.csv}
+      - {url: "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.?format=SDMX-CSV", filename: gov_10dd_edpt1.csv}
     license: Reutilización libre citando la fuente (Decisión 2011/833/UE)
-    downloaded_at: 2026-11-29
+    downloaded_at: 2026-12-17
     coverage:
       period: [1995, 2025]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, EMU, EUU]
+      territories: []  # todos los países de la fuente: ver `memoria coverage`
       episodes: []
     status: active
     tabular_mapping:
@@ -228,7 +233,7 @@ sources:
         RCH_A_AVG: inflation_cpi
         PC_ACT: unemployment_rate
         PC_GDP: public_debt_gdp
-      territory_map: {ES: ESP, DE: DEU, FR: FRA, IT: ITA, PT: PRT, EL: GRC, IE: IRL, EA: EMU}
+      territory_map: {EL: GRC, UK: GBR, EA: EMU}  # códigos que no son ISO; los ISO2 se traducen solos
       unit_overrides:
         gdp_nominal: millones de euros corrientes
         gdp_real: millones de euros (volúmenes encadenados, 2020)
@@ -262,7 +267,7 @@ sources:
     status: active
     tabular_mapping:
       layout: wide_years
-      columns: {territory: COUNTRY.ID, indicator: INDICATOR.ID}
+      columns: {territory: COUNTRY.ID, indicator: INDICATOR.ID, territory_name: COUNTRY, indicator_name: INDICATOR, indicator_unit: UNIT, indicator_scale: SCALE}
       last_actual_column: LATEST_ACTUAL_ANNUAL_DATA
       max_year: 2025
       indicator_map:

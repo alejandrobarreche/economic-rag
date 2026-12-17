@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 from helpers import FIXTURES
 
-from memoria.config import get_settings, load_catalog, load_sources
+from memoria.config import get_settings, load_catalog, load_sources, source_indicators_path
 from memoria.contracts import TerritoryDef, TerritoryType
 from memoria.countries import merge_countries, read_reference_countries
 from memoria.ingest.adapters.tabular import TabularAdapter
@@ -87,3 +87,90 @@ def test_tabular_source_keeps_countries_of_the_reference(fresh_project: Path) ->
 def test_reference_source_is_not_ingested(fresh_project: Path) -> None:
     report = ingest(get_settings(root=fresh_project))
     assert "country_names" not in {s.source_id for s in report.sources}
+
+
+def test_historical_states_never_take_names_of_current_countries() -> None:
+    countries = {c.code: c for c in read_reference_countries(RAW)}
+    merged = {t.code: t for t in merge_countries([], list(countries.values()))}
+    assert merged["SUN"].name_es == "Unión Soviética"
+    assert "URSS" in merged["SUN"].synonyms_es  # siglas del nombre oficial
+    assert "Yugoslavia" in merged["YUG"].synonyms_es  # nombre corto sin la forma de Estado
+    assert "Serbia" in merged["YUG"].synonyms_es  # nadie más lo usa en esta lista
+    assert "BUR" not in merged  # «Birmania» ya es de Myanmar
+    assert "Birmania" in merged["MMR"].synonyms_es
+    assert "Somalía" not in merged["SOM"].synonyms_es  # Wikidata solo añade Estados nuevos
+
+
+def _long_source(fresh_project: Path, csv: str, columns: dict[str, str]):
+    source = next(s for s in load_sources(fresh_project) if s.id == "fx_gdp")
+    mapping = source.tabular_mapping.model_copy(update={"columns": columns})
+    raw = fresh_project / "extra"
+    raw.mkdir(exist_ok=True)
+    (raw / "data.csv").write_text(csv, encoding="utf-8")
+    return source.model_copy(update={"tabular_mapping": mapping}), raw
+
+
+def test_territory_by_iso2_code_or_by_source_name(fresh_project: Path) -> None:
+    catalog = load_catalog(fresh_project)
+    source, raw = _long_source(
+        fresh_project,
+        "country,name,code,year,value\nES,Spain,GDPR,2020,1\nKOS,Kosovo,GDPR,2020,2\n"
+        "G999,Nowhere,GDPR,2020,3\n",
+        {
+            "territory": "country",
+            "territory_name": "name",
+            "indicator": "code",
+            "period": "year",
+            "value": "value",
+        },
+    )
+    output = TabularAdapter(catalog).run(source, raw)
+    assert {o.territory for o in output.observations} == {"ESP", "XKX"}
+
+
+def test_unmapped_series_become_indicators_of_the_source(fresh_project: Path) -> None:
+    catalog = load_catalog(fresh_project)
+    source, raw = _long_source(
+        fresh_project,
+        "country,code,name,unit,scale,year,value\n"
+        "SOM,GDPR,GDP,Euro,Units,2020,1\n"
+        "SOM,BCA,Current account balance,US dollar,Billions,2020,2\n"
+        "SOM,BCA_NGDPD,Current account balance,Percent,Units,2020,3\n"
+        "SOM,NGDP_RPCH,GDP constant prices percent change,Percent,Units,2020,4\n"
+        "SOM,NGDP_R,GDP constant prices,Domestic currency,Billions,2020,5\n",
+        {
+            "territory": "country",
+            "indicator": "code",
+            "indicator_name": "name",
+            "indicator_unit": "unit",
+            "indicator_scale": "scale",
+            "period": "year",
+            "value": "value",
+        },
+    )
+    output = TabularAdapter(catalog).run(source, raw)
+    auto = {i.id: i for i in output.indicators}
+    assert set(auto) == {"fx_gdp__bca", "fx_gdp__bca_ngdpd", "fx_gdp__ngdp_rpch"}
+    assert auto["fx_gdp__bca"].unit == "miles de millones de dólares estadounidenses"
+    assert auto["fx_gdp__bca"].price_basis == "nominal"
+    assert auto["fx_gdp__bca_ngdpd"].name_es == "Current account balance (BCA_NGDPD)"
+    assert auto["fx_gdp__bca_ngdpd"].measure == "ratio"
+    assert auto["fx_gdp__ngdp_rpch"].measure == "growth_rate"
+    assert auto["fx_gdp__ngdp_rpch"].price_basis == "real"
+    # El PIB mapeado sigue en su indicador común; el nivel real sin año base no entra.
+    by_series = {o.series_code: o.indicator_id for o in output.observations}
+    assert by_series["GDPR"] == "gdp_real" and "NGDP_R" not in by_series
+
+
+def test_catalog_includes_indicators_of_active_sources(fresh_project: Path) -> None:
+    settings = get_settings(root=fresh_project)
+    path = source_indicators_path(settings, "fx_gdp")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        '[{"id": "fx_gdp__bca", "name_es": "Current account balance", '
+        '"description_es": "Serie BCA", "measure": "level", "price_basis": "nominal", '
+        '"unit": "dólares", "aggregation": "none", "name_en": "Current account balance", '
+        '"synonyms_en": ["Current account balance"]}]',
+        encoding="utf-8",
+    )
+    assert load_catalog(fresh_project).indicator("fx_gdp__bca") is not None

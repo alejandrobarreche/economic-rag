@@ -98,6 +98,11 @@ class TerritoryDef(Contract):
     code: str = Field(description="Código (ISO3 para países)")
     name_es: str = Field(description="Nombre en español")
     type: TerritoryType = Field(description="Tipo de territorio")
+    iso2: str | None = Field(
+        default=None,
+        description="Código ISO alfa-2, para las fuentes que lo usan (Eurostat); no se busca "
+        "en las preguntas («ES» sería la palabra «es»)",
+    )
     members: list[str] = Field(
         default_factory=list, description="Miembros para calcular el agregado"
     )

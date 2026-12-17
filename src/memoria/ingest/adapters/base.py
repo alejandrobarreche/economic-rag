@@ -10,7 +10,14 @@ from pydantic import Field
 
 from memoria import registry
 from memoria.constants import RAW_META_FILENAME
-from memoria.contracts import Catalog, Document, Observation, SourceFormat, SourceRecord
+from memoria.contracts import (
+    Catalog,
+    Document,
+    IndicatorDef,
+    Observation,
+    SourceFormat,
+    SourceRecord,
+)
 from memoria.contracts.base import Contract
 
 
@@ -24,6 +31,10 @@ class AdapterOutput(Contract):
     documents: list[Document] = Field(default_factory=list, description="Documentos de texto")
     observations: list[Observation] = Field(default_factory=list, description="Observaciones")
     warnings: list[str] = Field(default_factory=list, description="Avisos para el resumen")
+    indicators: list[IndicatorDef] = Field(
+        default_factory=list,
+        description="Indicadores propios de la fuente, creados desde sus metadatos",
+    )
 
 
 class BaseAdapter(ABC):

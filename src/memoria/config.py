@@ -473,12 +473,22 @@ def _config_path(root: Path | str | None, filename: str) -> Path:
     return resolve_root(root) / "config" / filename
 
 
+def source_indicators_path(settings: Settings, source_id: str) -> Path:
+    """``data/interim/indicators/<id>.json``: indicadores propios de una fuente tabular,
+    creados en la ingesta desde sus metadatos (series sin ``indicator_map``)."""
+    return settings.paths.interim / "indicators" / f"{source_id}.json"
+
+
 def load_catalog(root: Path | str | None = None) -> Catalog:
     """Carga los catálogos de indicadores, territorios y episodios.
 
-    Los países salen de la fuente de referencia que nombra ``countries_source`` en
-    ``territories.yaml`` (ver :mod:`memoria.countries`): el YAML solo añade sinónimos,
-    rupturas y agregados. Un nombre de ``places.yaml`` que ya es territorio se omite.
+    Lo que se deduce de las fuentes no se escribe a mano:
+
+    - Los países salen de la fuente de referencia que nombra ``countries_source`` en
+      ``territories.yaml`` (ver :mod:`memoria.countries`): el YAML solo añade sinónimos,
+      rupturas y agregados. Un nombre de ``places.yaml`` que ya es territorio se omite.
+    - Los indicadores propios de cada fuente activa (``source_indicators_path``) se suman a
+      los de ``indicators.yaml``, que reúne los comunes a varias fuentes.
     """
     data: dict[str, Any] = {}
     countries_source: str | None = None
@@ -490,9 +500,10 @@ def load_catalog(root: Path | str | None = None) -> Catalog:
         data[key] = content.get(key, [])
         if key == "territories":
             countries_source = content.get("countries_source")
+    settings = get_settings(root=root)
     if countries_source:
         territories = [TerritoryDef.model_validate(t) for t in data["territories"]]
-        raw_dir = get_settings(root=root).paths.raw / countries_source
+        raw_dir = settings.paths.raw / countries_source
         data["territories"] = merge_countries(territories, read_reference_countries(raw_dir))
         terms = {
             normalize_text(term)
@@ -500,6 +511,14 @@ def load_catalog(root: Path | str | None = None) -> Catalog:
             for term in (t.code, t.name_es, *t.synonyms_es)
         }
         data["places"] = [p for p in data.get("places", []) if normalize_text(p) not in terms]
+    active = {s.id for s in load_sources(root) if s.status == "active"}
+    for source_id in sorted(active):
+        path = source_indicators_path(settings, source_id)
+        if path.is_file():
+            data["indicators"] = [
+                *data["indicators"],
+                *json.loads(path.read_text(encoding="utf-8")),
+            ]
     return Catalog.model_validate(data)
 
 

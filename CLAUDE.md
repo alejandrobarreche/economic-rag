@@ -98,7 +98,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - **Índices**: cada índice vive en `data/index/<hash>/`, con el hash de la sección `indexing` de la configuración.
 - **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`. Comparaciones entre territorios de una evidencia: `A-B` (diferencia) y `A/B` (cociente en %, solo niveles).
 - **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio en niveles e índices reales; opcional en tasas de crecimiento real (cada país usa su año base).
-- **Sin listas fijas**: lo que puede deducirse de una fuente (países, sus nombres y códigos) se genera desde ella (`kind: reference`); los YAML solo añaden lo que no se deduce. No filtres descargas por país.
+- **Sin listas fijas**: lo que puede deducirse de una fuente se genera desde ella. Países, Estados históricos, nombres y códigos ISO salen de `country_names` (`kind: reference`). Las series sin `indicator_map` entran como indicadores propios de la fuente (`<fuente>__<serie>`, en `data/interim/indicators/`) si la fuente da su nombre (`columns.indicator_name`). Los YAML solo añaden lo que no se deduce. No filtres descargas por país.
 - **Discrepancias**: si dos fuentes dan valores distintos para el mismo indicador, territorio y periodo, conserva ambos; nunca promedies.
 - **Fixtures**: los datos sintéticos de test viven en `tests/fixtures/`, nunca en `data/`.
 

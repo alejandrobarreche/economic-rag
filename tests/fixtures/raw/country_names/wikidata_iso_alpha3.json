@@ -1,0 +1,7 @@
+{"head": {"vars": ["code", "es", "en", "aliases"]}, "results": {"bindings": [
+  {"code": {"value": "SUN"}, "es": {"value": "Unión Soviética"}, "en": {"value": "Soviet Union"}, "aliases": {"value": "Unión de Repúblicas Socialistas Soviéticas|Union Sovietica"}},
+  {"code": {"value": "YUG"}, "es": {"value": "República Federativa Socialista de Yugoslavia"}, "en": {"value": "Socialist Federal Republic of Yugoslavia"}},
+  {"code": {"value": "YUG"}, "es": {"value": "República Federal de Yugoslavia"}, "en": {"value": "Federal Republic of Yugoslavia"}, "aliases": {"value": "Serbia"}},
+  {"code": {"value": "BUR"}, "es": {"value": "Birmania"}, "en": {"value": "Burma"}},
+  {"code": {"value": "SOM"}, "es": {"value": "Somalia"}, "aliases": {"value": "Somalía"}}
+]}}

@@ -1,24 +1,24 @@
 source_id: eurostat
 url: https://ec.europa.eu/eurostat/data/database
-downloaded_at: '2026-11-29T19:34:45.553535Z'
+downloaded_at: '2026-12-17T22:53:34.874123Z'
 files:
 - name: nama_10_gdp.csv
-  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CLV20_MEUR+CP_MEUR+CLV_PCH_PRE.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV
-  sha256: fc18944f3a922955e222e69ac15ccca98bbd141f0954095e89cc356821083258
-  bytes: 70549
+  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CLV20_MEUR+CP_MEUR+CLV_PCH_PRE.B1GQ.?format=SDMX-CSV
+  sha256: 7a981de2a2a8e1287416e92679bcdcc3095700d22b94febd578a7613088b4e51
+  bytes: 316935
 - name: nama_10_pc.csv
-  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CLV20_EUR_HAB.B1GQ.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV
-  sha256: 22363d82cedd0495093d594b4ea777ff6dd9fe7cbb4256b841962eed119bfdab
-  bytes: 24014
+  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CLV20_EUR_HAB.B1GQ.?format=SDMX-CSV
+  sha256: 79b58826a4060b5f55d66a1dafbd448386939e1c9d335f7a601a09a4a6b1fc2a
+  bytes: 104213
 - name: prc_hicp_aind.csv
-  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00.ES+DE+FR+IT+PT+EL+IE+EA+EU27_2020?format=SDMX-CSV
-  sha256: 92c8ce97e7d91aeed7102ead3eca5833eb0e6ad6740efd1af89f1d6fd4dc3ba0
-  bytes: 20079
+  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_aind/A.RCH_A_AVG.CP00.?format=SDMX-CSV
+  sha256: d1aa5749a315e34893af3c972f4d81a2ee688710072d5bccb971233ad0890c62
+  bytes: 91219
 - name: une_rt_a.csv
-  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV
-  sha256: 89362ee88e391401af3b3ad959298a069e12c22d561e1c93763f2a2031156f9e
-  bytes: 11614
+  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.?format=SDMX-CSV
+  sha256: 6241f15e4d6537ef24c646877558d452b83eef9173eccf701a6c3cd04ac2f038
+  bytes: 44687
 - name: gov_10dd_edpt1.csv
-  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.ES+DE+FR+IT+PT+EL+IE+EA21+EU27_2020?format=SDMX-CSV
-  sha256: d2b93615bf4a478761b1a396bc2e3bbef19f1d5003ba2b7b49ac812986cbfaed
-  bytes: 21179
+  url: https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.?format=SDMX-CSV
+  sha256: fce4ed27d1b408a0d9bb28cec5156cff667fa5b62a2165dbbc150fab070cefb6
+  bytes: 72752

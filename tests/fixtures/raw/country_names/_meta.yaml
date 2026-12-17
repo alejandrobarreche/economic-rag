@@ -9,6 +9,9 @@ files:
 - name: cldr_territories_es.json
   sha256: c29ce426ec1d087cc38ae521602fefa523bd4685f0b27d0ce4307172dd74728c
   bytes: 325
+- name: wikidata_iso_alpha3.json
+  sha256: ac022294d4e4243cfe394d4823f0f7fdc4dfc40b47c247048bd95b1d2ef3aaab
+  bytes: 770
 - name: worldbank_countries_es.json
-  sha256: 05b883e0dbd923bc3a25ac4e682cc908ec6c964a208ffcbb5739dcce344d5fe9
-  bytes: 911
+  sha256: 0d6d50ca83bfe6456a0ee0503d4e762cefe2c85c6c968e2f9f1dd2fa93756e25
+  bytes: 1132
