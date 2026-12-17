@@ -129,5 +129,16 @@ def test_comparison_markers_between_territories() -> None:
     )
     assert render_text("{{E1:ESP/EMU:end}}", EvidenceSet(evidences=[gdp])) == "74,0 %"
     assert render_text("{{E1:ESP-EMU:start}}", EvidenceSet(evidences=[gdp])) == "-22,00 dólares"
+    # La diferencia se ofrece con el valor más alto delante, y el orden puede cambiar (X048).
+    assert "{{E1:EMU-ESP:start}}" in markers_for(gdp)
+    assert "{{E1:ESP-EMU:start}}" not in markers_for(gdp)
+    crossed = evidence(
+        rows("ESP", "% activa", {2009: 17.9, 2012: 22.1}),
+        rows("GRC", "% activa", {2009: 9.8, 2012: 25.0}),
+    )
+    previews = marker_previews(crossed)
+    assert previews["{{E1:ESP-GRC:start}}"] == "8,1 p. p."
+    assert previews["{{E1:GRC-ESP:end}}"] == "2,9 p. p."
+    assert "{{E1:ESP-GRC:end}}" not in previews
     mismatched = evidence(rows("ESP", "dólares", {2000: 78}), rows("EMU", "dólares", {2012: 100}))
     assert "{{E1:ESP/EMU:end}}" not in markers_for(mismatched)

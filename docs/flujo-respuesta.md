@@ -82,6 +82,7 @@ Sintaxis: `{{E<n>:<territorio>:<periodo|estadística>}}`.
 | `{{E3:ESP:2015}}` | Valor de la evidencia E3 para España en el periodo `2015` |
 | `{{E3:ESP:2015-Q2}}` | Valor trimestral |
 | `{{E3:ESP:change_abs}}` | Estadística de la serie de España en E3 |
+| `{{E3:GRC-ESP:end}}` | Diferencia entre Grecia y España al final del periodo. Se ofrece con el valor más alto delante, así que siempre es positiva |
 
 Estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs` (final − inicial), `change_pct` (variación porcentual), `cagr` (tasa anual compuesta, %).
 
@@ -102,6 +103,7 @@ Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes
 | `dates_coherent` | La afirmación solo cita textos con fecha de publicación y todos son anteriores a un año que menciona (salvo que ese año esté escrito en el texto). Sin fecha, no se comprueba |
 | `attribution` | La afirmación atribuye algo a una institución («según la Reserva Federal…», «el FMI señala…») y ninguna evidencia citada es de ese editor. Las instituciones y sus editores están en `INSTITUTIONS` (`pipeline/verify.py`) |
 | `level_comparison` | La afirmación compara con un año («por debajo del nivel de 1980») y los datos citados dicen lo contrario en todas las lecturas posibles. Si la frase es ambigua, lleva una negación o cita textos, no se comprueba |
+| `difference_sign` | Un marcador de diferencia `A-B` da un valor negativo («superaba en −2,9 p. p.»). El detalle indica el marcador en el orden correcto para el reintento |
 | `no_repeated_data` | Todos los marcadores de la afirmación ya han salido en frases anteriores de la misma sección (detalle: «repite datos de cN») |
 | `semantic_support` | Con `pipeline.semantic_check` (activada): el LLM juzga la afirmación `unsupported`. Solo se ejecuta si el borrador ha pasado las comprobaciones en código; si falla, se reintenta la redacción como con cualquier otra comprobación |
 

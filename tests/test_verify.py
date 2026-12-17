@@ -338,3 +338,25 @@ def test_figures_in_the_unit_of_cited_data() -> None:
         EvidenceSet(evidences=[data]),
     )
     assert next(r.passed for r in results if r.check == C.CHECK_NO_LITERAL_NUMBERS)
+
+
+def test_negative_difference_is_rejected_with_the_right_marker() -> None:
+    rows = [
+        DataRow(indicator_id="unemployment_rate", territory=t, period="2015", value=v, unit="%",
+                price_basis="not_applicable", source_id="s")
+        for t, v in [("ESP", 22.1), ("GRC", 25.0)]
+    ]  # fmt: skip
+    data = Evidence(
+        evidence_id="E6", kind="data", subquestion_ids=["q1"], citation=CIT, period=(2015, 2015),
+        rows=rows, stats=[compute_series_stats([r], (2015, 2015)) for r in rows],
+    )  # fmt: skip
+
+    def check(pair: str) -> tuple[bool, str]:
+        c = claim(f"El desempleo griego superaba al español en {{{{E6:{pair}:end}}}}.", ["E6"])
+        results = check_claim(c, EvidenceSet(evidences=[data]))
+        found = next(r for r in results if r.check == C.CHECK_DIFFERENCE_SIGN)
+        return found.passed, found.detail
+
+    assert check("GRC-ESP") == (True, "")
+    passed, detail = check("ESP-GRC")
+    assert not passed and "{{E6:GRC-ESP:end}}" in detail

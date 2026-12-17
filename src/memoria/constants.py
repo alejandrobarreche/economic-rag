@@ -24,6 +24,7 @@ CHECK_NO_REPEATED_DATA = "no_repeated_data"
 CHECK_DATES_COHERENT = "dates_coherent"
 CHECK_ATTRIBUTION = "attribution"
 CHECK_LEVEL_COMPARISON = "level_comparison"
+CHECK_DIFFERENCE_SIGN = "difference_sign"
 
 ALL_CHECKS = (
     CHECK_CITATIONS_EXIST,
@@ -38,6 +39,7 @@ ALL_CHECKS = (
     CHECK_DATES_COHERENT,
     CHECK_ATTRIBUTION,
     CHECK_LEVEL_COMPARISON,
+    CHECK_DIFFERENCE_SIGN,
 )
 
 # Estadísticas admitidas en los marcadores {{E<n>:<territorio>:<estadística>}}.

@@ -23,7 +23,7 @@ from memoria.contracts import (
     VerificationReport,
     normalize_text,
 )
-from memoria.pipeline.render import MARKER_RE, MarkerError, resolve_marker
+from memoria.pipeline.render import MARKER_RE, MarkerError, positive_difference, resolve_marker
 
 NUMBER_RE = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*(?![\w])")
 YEAR_RE = re.compile(r"^(1[89]\d{2}|20\d{2}|2100)$")
@@ -194,6 +194,9 @@ def check_claim(
     wrong_levels = false_comparisons(claim, cited)
     add(C.CHECK_LEVEL_COMPARISON, not wrong_levels, "; ".join(wrong_levels))
 
+    negative = negative_differences(claim, evidence_set)
+    add(C.CHECK_DIFFERENCE_SIGN, not negative, "; ".join(negative))
+
     norm = normalize_text(plain)
     bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
     problems = []
@@ -270,6 +273,27 @@ def false_comparisons(claim: Claim, cited: list[Evidence]) -> list[str]:
         below = match.group(1) in BELOW
         if pairs and all(v > ref if below else v < ref for v, ref in pairs):
             wrong.append(f"los datos citados desmienten «{match.group(0)}»")
+    return wrong
+
+
+def negative_differences(claim: Claim, evidence_set: EvidenceSet) -> list[str]:
+    """Diferencias ``A-B`` que saldrían negativas («superaba en -2,9 p. p.», X048), con el
+    marcador que hay que usar. No se quita el signo: ocultaría una comparación al revés."""
+    wrong = []
+    for match in MARKER_RE.finditer(claim.text):
+        eid, territory, key = match.groups()
+        if "-" not in territory:
+            continue
+        try:
+            positive = positive_difference(evidence_set.get(eid), territory, key)
+        except MarkerError:
+            continue  # lo señala placeholders_resolve
+        if positive != territory:
+            higher, _, lower = positive.partition("-")
+            wrong.append(
+                f"{match.group(0)} es negativa; usa {{{{{eid}:{positive}:{key}}}}} y di que "
+                f"{higher} tiene el valor más alto y {lower} el más bajo"
+            )
     return wrong
 
 

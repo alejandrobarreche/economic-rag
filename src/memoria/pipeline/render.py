@@ -2,7 +2,8 @@
 
 El territorio puede ser una comparación entre dos de la misma evidencia: ``A-B`` (diferencia,
 en puntos porcentuales si la unidad es un porcentaje) o ``A/B`` (A como porcentaje de B, solo
-para niveles)."""
+para niveles). La diferencia se ofrece al LLM con el territorio de valor más alto delante, para
+que sea positiva: «Grecia superaba a España en 2,9 p. p.»."""
 
 from __future__ import annotations
 
@@ -129,6 +130,14 @@ def resolve_marker(evidence: Evidence | None, territory: str, key: str) -> Resol
     return ResolvedValue(row.value, unit)
 
 
+def positive_difference(evidence: Evidence, territory: str, key: str) -> str:
+    """``A-B`` en el orden que da una diferencia positiva en ese periodo o estadística."""
+    if resolve_marker(evidence, territory, key).value >= 0:
+        return territory
+    first, _, second = (t.strip() for t in territory.partition("-"))
+    return f"{second}-{first}"
+
+
 def markers_for(evidence: Evidence) -> list[str]:
     """Todos los marcadores válidos de una evidencia de datos."""
     if evidence.kind != EvidenceKind.data:
@@ -145,11 +154,15 @@ def markers_for(evidence: Evidence) -> list[str]:
     for a, b in combinations(territories, 2):
         for op, keys in (("-", DIFF_KEYS), ("/", RATIO_KEYS)):
             for key in keys:
+                pair = f"{a}{op}{b}"
                 try:
-                    resolve_marker(evidence, f"{a}{op}{b}", key)
+                    if op == "-":
+                        pair = positive_difference(evidence, pair, key)
+                    else:
+                        resolve_marker(evidence, pair, key)
                 except MarkerError:
                     continue
-                markers.append(f"{{{{{eid}:{a}{op}{b}:{key}}}}}")
+                markers.append(f"{{{{{eid}:{pair}:{key}}}}}")
     return markers
 
 
