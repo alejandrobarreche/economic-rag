@@ -1,8 +1,8 @@
 # Nomenclátor de países y Estados históricos SIN datos en el catálogo de territorios.
 # El intérprete los detecta por nombre en las preguntas de datos: si la pregunta nombra
 # uno, ese territorio no está disponible y nunca se sustituye por el agregado «Mundo».
-# No repitas aquí nombres ni sinónimos de config/territories.yaml (lo comprueba Catalog).
-# Si un país pasa a tener datos, quítalo de aquí y añádelo a territories.yaml.
+# Un nombre que ya es territorio (porque está en la lista de referencia de países,
+# countries_source) se omite al cargar el catálogo: no hace falta quitarlo a mano.
 places:
   # Europa
   - Austria

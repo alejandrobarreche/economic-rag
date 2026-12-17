@@ -138,9 +138,10 @@ def test_ingest_writes_interim_and_warehouse(project_root: Path) -> None:
     try:
         assert con.execute("SELECT count(*) FROM observations").fetchone()[0] == 12 + 27 + 3
         assert con.execute("SELECT count(*) FROM documents").fetchone()[0] == 2
-        assert con.execute("SELECT count(*) FROM sources").fetchone()[0] == 4
+        assert con.execute("SELECT count(*) FROM sources").fetchone()[0] == 5
         assert con.execute("SELECT count(*) FROM indicators").fetchone()[0] == 14
-        assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 35
+        # 35 de territories.yaml + 6 países de la lista de referencia sintética
+        assert con.execute("SELECT count(*) FROM territories").fetchone()[0] == 35 + 6
     finally:
         con.close()
 

@@ -1,0 +1,14 @@
+# Metadatos de datos SINTÉTICOS de test.
+source_id: country_names
+url: null
+downloaded_at: '2026-01-15T10:00:00Z'
+files:
+- name: cldr_code_mappings.json
+  sha256: 575890d254eb59e7dfea2641d501de9b9c8271df0d30e2b01eaf5ecbc158753b
+  bytes: 300
+- name: cldr_territories_es.json
+  sha256: c29ce426ec1d087cc38ae521602fefa523bd4685f0b27d0ce4307172dd74728c
+  bytes: 325
+- name: worldbank_countries_es.json
+  sha256: 05b883e0dbd923bc3a25ac4e682cc908ec6c964a208ffcbb5739dcce344d5fe9
+  bytes: 911

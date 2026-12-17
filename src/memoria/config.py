@@ -33,7 +33,9 @@ from memoria.contracts import (
     PriceBasis,
     SourceRecord,
     TerritoryDef,
+    normalize_text,
 )
+from memoria.countries import merge_countries, read_reference_countries
 
 ROOT_ENV_VAR = "MEMORIA_ROOT"
 SETTINGS_RELPATH = Path("config") / "settings.yaml"
@@ -472,14 +474,32 @@ def _config_path(root: Path | str | None, filename: str) -> Path:
 
 
 def load_catalog(root: Path | str | None = None) -> Catalog:
-    """Carga los catálogos de indicadores, territorios y episodios."""
+    """Carga los catálogos de indicadores, territorios y episodios.
+
+    Los países salen de la fuente de referencia que nombra ``countries_source`` en
+    ``territories.yaml`` (ver :mod:`memoria.countries`): el YAML solo añade sinónimos,
+    rupturas y agregados. Un nombre de ``places.yaml`` que ya es territorio se omite.
+    """
     data: dict[str, Any] = {}
+    countries_source: str | None = None
     for key, filename in CATALOG_FILES.items():
         path = _config_path(root, filename)
         if key in OPTIONAL_CATALOGS and not path.is_file():
             continue
         content = read_yaml(path) or {}
         data[key] = content.get(key, [])
+        if key == "territories":
+            countries_source = content.get("countries_source")
+    if countries_source:
+        territories = [TerritoryDef.model_validate(t) for t in data["territories"]]
+        raw_dir = get_settings(root=root).paths.raw / countries_source
+        data["territories"] = merge_countries(territories, read_reference_countries(raw_dir))
+        terms = {
+            normalize_text(term)
+            for t in data["territories"]
+            for term in (t.code, t.name_es, *t.synonyms_es)
+        }
+        data["places"] = [p for p in data.get("places", []) if normalize_text(p) not in terms]
     return Catalog.model_validate(data)
 
 

@@ -1,0 +1,5 @@
+{"supplemental": {"codeMappings": {
+  "001": {"_numeric": "001"}, "EU": {"_numeric": "967", "_alpha3": "QUU"},
+  "ES": {"_alpha3": "ESP"}, "SO": {"_alpha3": "SOM"}, "KZ": {"_alpha3": "KAZ"},
+  "CG": {"_alpha3": "COG"}, "CD": {"_alpha3": "COD"}, "MM": {"_alpha3": "MMR"}, "GB": {"_alpha3": "GBR"}
+}}}

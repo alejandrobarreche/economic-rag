@@ -73,7 +73,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 |---|---|
 | `config/settings.yaml` | Fragmentación, embeddings, recuperación, umbrales, flujo y LLM |
 | `config/sources.yaml` | Inventario de fuentes con URL, licencia, fecha y cobertura |
-| `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos |
+| `config/indicators.yaml`, `territories.yaml`, `episodes.yaml` | Catálogos y sinónimos; los países salen solos de la fuente `country_names` (`countries_source`) |
 | `config/prompts/`, `config/answer_templates.yaml` | Prompts del LLM y estructura de respuesta por tipo |
 | `config/export.yaml` | Columnas del Excel de `memoria export` |
 | `config/audit.yaml` | Columnas del Excel de `memoria eval --audit` |
@@ -98,6 +98,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 - **Índices**: cada índice vive en `data/index/<hash>/`, con el hash de la sección `indexing` de la configuración.
 - **Marcadores**: `{{E<n>:<territorio>:<periodo|estadística>}}`; estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs`, `change_pct`, `cagr`. Comparaciones entre territorios de una evidencia: `A-B` (diferencia) y `A/B` (cociente en %, solo niveles).
 - **Observaciones**: `price_basis` (`nominal`, `real`, `not_applicable`) siempre explícito; `base_year` obligatorio en niveles e índices reales; opcional en tasas de crecimiento real (cada país usa su año base).
+- **Sin listas fijas**: lo que puede deducirse de una fuente (países, sus nombres y códigos) se genera desde ella (`kind: reference`); los YAML solo añaden lo que no se deduce. No filtres descargas por país.
 - **Discrepancias**: si dos fuentes dan valores distintos para el mismo indicador, territorio y periodo, conserva ambos; nunca promedies.
 - **Fixtures**: los datos sintéticos de test viven en `tests/fixtures/`, nunca en `data/`.
 

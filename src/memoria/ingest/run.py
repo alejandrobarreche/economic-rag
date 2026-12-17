@@ -12,7 +12,7 @@ from pydantic import Field
 
 from memoria.config import ConfigError, Settings, load_catalog, load_sources
 from memoria.constants import RAW_META_FILENAME
-from memoria.contracts import Document, Observation, SourceRecord, SourceStatus
+from memoria.contracts import Document, Observation, SourceKind, SourceRecord, SourceStatus
 from memoria.contracts.base import Contract
 from memoria.data.store import rebuild_warehouse
 from memoria.ingest.adapters.base import AdapterError, adapter_for
@@ -105,13 +105,17 @@ def ingest(settings: Settings, source_id: str | None = None) -> IngestReport:
     """Ingiere las fuentes activas (o solo ``source_id``) y reconstruye el almacén."""
     catalog = load_catalog(settings.root)
     sources = load_sources(settings.root)
-    active = [s for s in sources if s.status == SourceStatus.active]
+    active = [
+        s for s in sources if s.status == SourceStatus.active and s.kind != SourceKind.reference
+    ]
     if source_id is not None:
         selected = [s for s in sources if s.id == source_id]
         if not selected:
             raise ConfigError(f"La fuente «{source_id}» no está en config/sources.yaml")
         if selected[0].status != SourceStatus.active:
             raise ConfigError(f"La fuente «{source_id}» no está active")
+        if selected[0].kind == SourceKind.reference:
+            raise ConfigError(f"La fuente «{source_id}» es de referencia: no se ingiere")
     else:
         selected = active
 

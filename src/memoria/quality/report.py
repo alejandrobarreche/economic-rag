@@ -37,6 +37,7 @@ from memoria.contracts import (
     QualityCheck,
     QualityReport,
     Severity,
+    SourceKind,
     SourceProgress,
     SourceRecord,
     SourceStatus,
@@ -238,7 +239,10 @@ def sources_stage(settings: Settings, snap: Snapshot) -> Stage:
     not_ingested = [
         s.id
         for s in active
-        if snap.raw_files[s.id] and s.id not in doc_sources and s.id not in obs_sources
+        if snap.raw_files[s.id]
+        and s.kind != SourceKind.reference
+        and s.id not in doc_sources
+        and s.id not in obs_sources
     ]
     candidates = [s.id for s in snap.sources if s.status == SourceStatus.candidate]
     kinds = Counter(s.kind.value for s in active)

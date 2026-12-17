@@ -42,10 +42,12 @@ class SourceCategory(StrEnum):
 
 
 class SourceKind(StrEnum):
-    """Tipo de fuente: texto (``document``) o datos (``dataset``)."""
+    """Tipo de fuente: texto (``document``), datos (``dataset``) o referencia (``reference``):
+    una lista que alimenta los catálogos, como los nombres de países, y no se ingiere."""
 
     document = "document"
     dataset = "dataset"
+    reference = "reference"
 
 
 class SourceOrigin(StrEnum):
@@ -191,7 +193,7 @@ class SourceRecord(Contract):
         description="encyclopedia | central_bank | international_org | government | academic "
         "| statistics | classic | press | other"
     )
-    kind: SourceKind = Field(description="document | dataset")
+    kind: SourceKind = Field(description="document | dataset | reference")
     format: SourceFormat = Field(description="Formato del original")
     origin: SourceOrigin = Field(description="download | manual")
     url: str | None = Field(default=None, description="URL de origen o página de la fuente")

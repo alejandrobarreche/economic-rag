@@ -117,10 +117,10 @@ def test_trap_validation_issues() -> None:
     def validated(question: str):
         return validate_plan(interp.interpret(question, CATALOG), CATALOG, SETTINGS)
 
-    andorra = validated("¿Cuál fue la tasa de desempleo de Andorra en 1935?")
-    assert not andorra.answerable
-    assert andorra.issues[0].kind == PlanIssueKind.unknown_territory
-    assert andorra.issues[0].dropped
+    yugoslavia = validated("¿Cuál fue la tasa de desempleo de Yugoslavia en 1935?")
+    assert not yugoslavia.answerable
+    assert yugoslavia.issues[0].kind == PlanIssueKind.unknown_territory
+    assert yugoslavia.issues[0].dropped
 
     teruel = validated("¿Cuántos empleos destruyó la crisis de 2008 en la provincia de Teruel?")
     assert not teruel.answerable
@@ -268,31 +268,45 @@ def test_unknown_proper_noun_territory_is_not_the_world() -> None:
 
 
 @pytest.mark.parametrize(
-    ("question", "place"),
+    ("question", "code"),
     [
         # Nombrados dentro de sinónimos de episodios.
         (
             "¿En qué porcentaje varió el PIB real de Tailandia entre 1997 y 1998 durante "
             "la crisis financiera asiática?",
-            "Tailandia",
+            "THA",
         ),
         # Sin «de/en» delante del nombre.
         (
             "¿Qué volumen de exportaciones de mercancías registró Perú en 1975 frente a 1985?",
-            "Perú",
+            "PER",
         ),
         (
             "¿Cuánto cayeron las exportaciones y el PIB per cápita de Ghana entre 1985 y 1987?",
-            "Ghana",
+            "GHA",
         ),
         (
             "¿Cuál fue la tasa de desempleo de la República Democrática del Congo en 1962?",
-            "República Democrática del Congo",
+            "COD",
         ),
     ],
 )
+def test_any_country_of_the_reference_list_is_a_territory(question: str, code: str) -> None:
+    """Los países salen de la lista de referencia (countries_source), no de una lista fija."""
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    data = [sq for sq in plan.subquestions if sq.indicators]
+    assert data and all(sq.territories == [code] for sq in data)
+
+
+@pytest.mark.parametrize(
+    ("question", "place"),
+    [
+        ("¿Cuál fue la tasa de desempleo de Yugoslavia en 1962?", "Yugoslavia"),
+        ("¿Cuánto creció el PIB de Checoslovaquia entre 1970 y 1980?", "Checoslovaquia"),
+    ],
+)
 def test_country_outside_catalog_is_not_the_world(question: str, place: str) -> None:
-    """Un país del nomenclátor sin datos nunca se sustituye por «Mundo» (X042, X044, X062)."""
+    """Un Estado del nomenclátor sin datos nunca se sustituye por «Mundo» (X042, X044, X062)."""
     plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
     data = [sq for sq in plan.subquestions if sq.indicators]
     assert data and all(sq.territories == [place] for sq in data)

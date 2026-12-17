@@ -1,6 +1,13 @@
 # Catálogo de territorios (TerritoryDef). Los agregados se completan en la Fase 1:
 #   members       Países con los que se calcula el agregado si la fuente no lo publica.
 #   source_codes  source_id → código del agregado en esa fuente.
+#
+# Los países no se listan aquí: salen de la fuente de referencia `countries_source`
+# (src/memoria/countries.py), con su nombre común y su nombre oficial como sinónimo.
+# Aquí solo van los agregados y lo que no se puede deducir de esa lista: sinónimos,
+# gentilicios, rupturas de serie y códigos propios de cada fuente.
+countries_source: country_names
+
 territories:
   - {code: ESP, name_es: España, type: country, synonyms_es: [espana, espanol, espanola]}
   - code: DEU

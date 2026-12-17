@@ -4,7 +4,8 @@
 #   id               Identificador (slug): da nombre a data/raw/<id>/.
 #   title            Título de la fuente.
 #   publisher        Organismo o autor que la publica.
-#   kind             document (texto) | dataset (datos).
+#   kind             document (texto) | dataset (datos) | reference (lista que alimenta los
+#                    catálogos, como los nombres de países; no se ingiere).
 #   format           pdf | txt | md | html | csv | xlsx | json.
 #   origin           download (se baja con `memoria fetch`) | manual (se copia a mano
 #                    a data/raw/<id>/ junto con su _meta.yaml).
@@ -34,6 +35,31 @@
 sources:
   # ── Datos ──────────────────────────────────────────────────────────────────
 
+  - id: country_names
+    title: Nombres de países en español (CLDR y Banco Mundial)
+    publisher: Unicode CLDR y Banco Mundial
+    category: international_org
+    kind: reference
+    format: json
+    origin: download
+    url: https://cldr.unicode.org/
+    downloads:
+      - {url: "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/es/territories.json", filename: cldr_territories_es.json}
+      - {url: "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/codeMappings.json", filename: cldr_code_mappings.json}
+      - {url: "https://api.worldbank.org/v2/es/country?format=json&per_page=400", filename: worldbank_countries_es.json}
+    license: Unicode License v3 (CLDR) y CC BY 4.0 (Banco Mundial)
+    downloaded_at: 2026-12-17
+    coverage:
+      period: [1900, 2026]
+      territories: []
+      episodes: []
+    status: active
+    notes: >-
+      Alimenta el catálogo de territorios (countries_source en config/territories.yaml):
+      nombre común de cada país (CLDR), código ISO3 y nombre oficial (Banco Mundial). Así
+      cualquier país que publiquen las fuentes de datos se ingiere y se reconoce en las
+      preguntas sin añadirlo a mano.
+
   - id: maddison_project
     title: Maddison Project Database 2023
     publisher: Groningen Growth and Development Centre (Bolt y van Zanden, 2024)
@@ -46,7 +72,7 @@ sources:
     downloaded_at: 2026-11-29
     coverage:
       period: [1900, 2022]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD]
+      territories: []  # todos los países de la fuente: ver `memoria coverage`
       episodes: []
     status: active
     tabular_mapping:
@@ -106,23 +132,23 @@ sources:
     origin: download
     url: https://datatopics.worldbank.org/world-development-indicators/
     downloads:
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.CD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_mktp_kd_zg.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NY.GDP.PCAP.KD?format=json&per_page=5000&date=1960:2025", filename: ny_gdp_pcap_kd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5000&date=1960:2025", filename: fp_cpi_totl_zg.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SL.UEM.TOTL.ZS?format=json&per_page=5000&date=1960:2025", filename: sl_uem_totl_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=5000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.TRD.GNFS.ZS?format=json&per_page=5000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.EXP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=5000&date=1960:2025", filename: tx_val_mrch_cd_wt.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/NE.IMP.GNFS.CD?format=json&per_page=5000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
-      - {url: "https://api.worldbank.org/v2/country/ESP;DEU;FRA;ITA;PRT;GRC;IRL;GBR;USA;JPN;CHN;IND;BRA;ARG;MEX;KOR;CAN;AUS;RUS;TUR;IDN;ZAF;SAU;CHL;NGA;SWE;NLD;WLD;EMU;EUU;ECS;EAS;SAS;LCN/indicator/SP.POP.TOTL?format=json&per_page=5000&date=1960:2025", filename: sp_pop_totl.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=1960:2025", filename: ny_gdp_mktp_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD?format=json&per_page=20000&date=1960:2025", filename: ny_gdp_mktp_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1960:2025", filename: ny_gdp_mktp_kd_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.KD?format=json&per_page=20000&date=1960:2025", filename: ny_gdp_pcap_kd.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=1960:2025", filename: fp_cpi_totl_zg.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?format=json&per_page=20000&date=1960:2025", filename: sl_uem_totl_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=20000&date=1960:2025", filename: gc_dod_totl_gd_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NE.TRD.GNFS.ZS?format=json&per_page=20000&date=1960:2025", filename: ne_trd_gnfs_zs.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NE.EXP.GNFS.CD?format=json&per_page=20000&date=1960:2025", filename: ne_exp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/TX.VAL.MRCH.CD.WT?format=json&per_page=20000&date=1960:2025", filename: tx_val_mrch_cd_wt.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/NE.IMP.GNFS.CD?format=json&per_page=20000&date=1960:2025", filename: ne_imp_gnfs_cd.json}
+      - {url: "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1960:2025", filename: sp_pop_totl.json}
     license: CC BY 4.0
-    downloaded_at: 2026-12-14
+    downloaded_at: 2026-12-17
     coverage:
       period: [1960, 2025]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU]
+      territories: []  # todos los países de la fuente: ver `memoria coverage`
       episodes: []
     status: active
     tabular_mapping:
@@ -231,7 +257,7 @@ sources:
     downloaded_at: 2026-11-29
     coverage:
       period: [1980, 2025]
-      territories: [ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU]
+      territories: []  # todos los países de la fuente: ver `memoria coverage`
       episodes: []
     status: active
     tabular_mapping:

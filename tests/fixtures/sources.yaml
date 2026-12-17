@@ -84,3 +84,20 @@ sources:
       unit_overrides: {gdp_real: millones de euros de 2015}
       base_years: {gdp_real: 2015}
     notes: Datos sintéticos que discrepan de fx_gdp a propósito.
+
+  - id: country_names
+    title: Nombres de países sintéticos (CLDR y Banco Mundial)
+    publisher: Tests de Memoria económica
+    category: other
+    kind: reference
+    format: json
+    origin: manual
+    url: null
+    license: Datos sintéticos
+    downloaded_at: 2026-01-15
+    coverage:
+      period: [1900, 2026]
+      territories: []
+      episodes: []
+    status: active
+    notes: Datos sintéticos.

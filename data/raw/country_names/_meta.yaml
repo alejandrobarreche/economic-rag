@@ -1,0 +1,16 @@
+source_id: country_names
+url: https://cldr.unicode.org/
+downloaded_at: '2026-12-17T22:27:57.755391Z'
+files:
+- name: cldr_territories_es.json
+  url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-localenames-full/main/es/territories.json
+  sha256: 027b9c91d4e923d506b404415648691ef41ebde721aa454cee4d9f7f66b3ea62
+  bytes: 9892
+- name: cldr_code_mappings.json
+  url: https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/codeMappings.json
+  sha256: e046ac4c62c07f0949cc02a55fe55d4f0a1817d7d5c9b977a77e9b8298cd46c7
+  bytes: 35948
+- name: worldbank_countries_es.json
+  url: https://api.worldbank.org/v2/es/country?format=json&per_page=400
+  sha256: dbd55a6dff676301f1c20db6a9c912c02d7a7df20fc037e293b5d400bfd4e39a
+  bytes: 117541
