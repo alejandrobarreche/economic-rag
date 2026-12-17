@@ -109,4 +109,7 @@ Son el punto de partida, no la respuesta definitiva: valen hasta que una prueba 
 - **Qdrant local** admite un solo proceso por carpeta de índice; no sirve para varios usuarios a la vez.
 - **Cobertura temporal por años**: la puerta mide años con dato también en series trimestrales o mensuales.
 - **Estimación de tokens** de `FakeLLM` aproximada (4 caracteres por token).
+- **Recuperación medida por fuente, no por fragmento**: `source_recall` es Recall@K sobre `expected_sources`, con K = todas las evidencias recuperadas antes de la puerta. Esas fuentes son alternativas, así que un valor bajo no implica una mala respuesta. Precision@K exigiría etiquetar a mano los fragmentos relevantes.
+- **Inflación solo como media anual**: las tres fuentes dan la media anual y la tabla lo avisa; no hay series mensuales para dar la interanual de diciembre de todos los países.
+- **Tasas acumuladas**: no se componen tasas anuales de crecimiento; la variación acumulada se calcula a partir de niveles.
 - **Conflictos**: se detectan y se muestran, pero el sistema no elige entre fuentes.

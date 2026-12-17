@@ -54,6 +54,10 @@ class EvalQuestionResult(Contract):
     retrieval_hit: bool | None = Field(
         default=None, description="Alguna fuente esperada entre las evidencias"
     )
+    source_recall: float | None = Field(
+        default=None,
+        description="Fuentes esperadas recuperadas / fuentes esperadas, antes de la puerta",
+    )
     claims: int = Field(default=0, description="Afirmaciones del primer borrador")
     citation_valid: int = Field(default=0, description="Afirmaciones con citas válidas")
     numbers_valid: int = Field(default=0, description="Afirmaciones con cifras verificadas")
@@ -92,6 +96,9 @@ class EvalMetrics(Contract):
     )
     final_semantic_support: float | None = Field(
         default=None, description="Afirmaciones finales juzgadas «supported» (no «partial»)"
+    )
+    source_recall: float | None = Field(
+        default=None, description="Media de Recall@K por fuente (preguntas con fuentes esperadas)"
     )
     claim_retention: float | None = Field(
         default=None, description="Afirmaciones finales / afirmaciones del primer borrador"

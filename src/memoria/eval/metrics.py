@@ -59,16 +59,33 @@ def final_counts(trace: Trace) -> tuple[int, int, int, int]:
     return total, citation_valid, numbers_valid, supported
 
 
+def retrieved_sources(trace: Trace) -> set[str]:
+    """Fuentes recuperadas antes de la puerta; en trazas antiguas, las que la superaron."""
+    if trace.retrieved_source_ids is not None:
+        return set(trace.retrieved_source_ids)
+    if trace.evidence_set is None:
+        return set()
+    return {ev.citation.source_id for ev in trace.evidence_set.evidences}
+
+
+def source_recall(question: EvalQuestion, trace: Trace) -> float | None:
+    """Recall@K por fuente, con K = todas las evidencias recuperadas para la pregunta.
+
+    ``expected_sources`` son alternativas: un valor bajo no implica una mala respuesta.
+    Tampoco es exhaustiva, y por eso no se calcula la precisión."""
+    expected = set(question.expected_sources)
+    if not expected:
+        return None
+    return round(len(expected & retrieved_sources(trace)) / len(expected), 4)
+
+
 def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> EvalQuestionResult:
     """Resultado de una pregunta a partir de su traza."""
     status = trace.answer.status.value if trace.answer else ERROR
     plan_type = trace.plan.type.value if trace.plan else None
     hit = None
     if question.expected_sources:
-        sources = set(trace.retrieved_source_ids or [])
-        if trace.retrieved_source_ids is None and trace.evidence_set:
-            sources = {ev.citation.source_id for ev in trace.evidence_set.evidences}
-        hit = bool(sources & set(question.expected_sources))
+        hit = bool(retrieved_sources(trace) & set(question.expected_sources))
     citation_valid = numbers_valid = claims = 0
     if trace.verifications:
         first = trace.verifications[0]
@@ -84,6 +101,7 @@ def question_result(question: EvalQuestion, trace: Trace, latency_s: float) -> E
         plan_type=plan_type,
         type_ok=plan_type == question.expected_type.value if plan_type else None,
         retrieval_hit=hit,
+        source_recall=source_recall(question, trace),
         claims=claims,
         citation_valid=citation_valid,
         numbers_valid=numbers_valid,
@@ -104,6 +122,10 @@ def _ratio(values: list[bool]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 
 
+def _mean(values: list[float]) -> float | None:
+    return round(sum(values) / len(values), 4) if values else None
+
+
 def _share(part: int, total: int) -> float | None:
     return round(part / total, 4) if total else None
 
@@ -117,6 +139,7 @@ def aggregate_metrics(results: list[EvalQuestionResult]) -> EvalMetrics:
         status_accuracy=_ratio([r.status_ok for r in results if r.status_ok is not None]),
         type_accuracy=_ratio([r.type_ok for r in results if r.type_ok is not None]),
         retrieval_hit=_ratio([r.retrieval_hit for r in results if r.retrieval_hit is not None]),
+        source_recall=_mean([r.source_recall for r in results if r.source_recall is not None]),
         citation_validity=round(sum(r.citation_valid for r in results) / claims, 4)
         if claims
         else None,

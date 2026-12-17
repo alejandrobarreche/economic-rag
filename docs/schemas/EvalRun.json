@@ -104,6 +104,19 @@
           "description": "Afirmaciones finales juzgadas «supported» (no «partial»)",
           "title": "Final Semantic Support"
         },
+        "source_recall": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Media de Recall@K por fuente (preguntas con fuentes esperadas)",
+          "title": "Source Recall"
+        },
         "claim_retention": {
           "anyOf": [
             {
@@ -233,6 +246,19 @@
           "default": null,
           "description": "Alguna fuente esperada entre las evidencias",
           "title": "Retrieval Hit"
+        },
+        "source_recall": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fuentes esperadas recuperadas / fuentes esperadas, antes de la puerta",
+          "title": "Source Recall"
         },
         "claims": {
           "default": 0,

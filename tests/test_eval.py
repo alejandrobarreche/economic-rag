@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import csv
 import shutil
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from memoria.config import get_settings, load_sources
 from memoria.constants import ABSTENTION_MESSAGE
-from memoria.contracts import EvalRun
-from memoria.eval.metrics import status_matches
+from memoria.contracts import EvalQuestion, EvalRun, Trace
+from memoria.eval.metrics import source_recall, status_matches
 from memoria.eval.review import rebuild_review
 from memoria.eval.run import load_questions, run_eval
 from memoria.llm.base import LLMError
@@ -135,9 +136,7 @@ def test_retrieval_hit_from_expected_sources(project_root: Path, tmp_path: Path)
 
 
 def test_retrieval_hit_counts_sources_rejected_by_gate() -> None:
-    from datetime import UTC, datetime
-
-    from memoria.contracts import EvalQuestion, EvidenceSet, Trace
+    from memoria.contracts import EvidenceSet
     from memoria.eval.metrics import question_result
 
     question = EvalQuestion(
@@ -189,8 +188,6 @@ def test_final_metrics_recheck_rescued_claims() -> None:
 
 
 def _trace_with_final(draft: object) -> object:
-    from datetime import UTC, datetime
-
     from memoria.contracts import (
         Citation,
         Evidence,
@@ -231,3 +228,21 @@ def test_eval_counts_llm_fallback_as_error(
     run = run_eval(settings, subset="anexo")
     answered = [r for r in run.results if r.id == "anexo_04"]
     assert answered[0].status == "error" and "cuota" in (answered[0].error or "")
+
+
+def _question(sources: list[str]) -> EvalQuestion:
+    return EvalQuestion(
+        id="q", question="¿?", expected_type="qualitative", expected_status="complete",
+        expected_sources=sources,
+    )  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("expected", "recall"), [(["a", "b"], 0.5), (["a"], 1.0), (["z"], 0.0), ([], None)]
+)
+def test_source_recall(expected: list[str], recall: float | None) -> None:
+    trace = Trace(
+        trace_id="t", created_at=datetime.now(UTC), question="¿?", settings_hash="s",
+        index_hash="i", retrieved_source_ids=["a", "c"],
+    )  # fmt: skip
+    assert source_recall(_question(expected), trace) == recall
