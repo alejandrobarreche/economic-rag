@@ -1,0 +1,68 @@
+# Banco de la guía docente (`memoria eval --bank guia`): las 7 preguntas que propone, tal cual.
+# expected_status es lo que puede lograr este corpus; expected_sources son alternativas.
+questions:
+  - id: G1
+    question: ¿Por qué se produjo la Gran Depresión?
+    tags: [guia]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1929, 1939]
+    expected_sources: [fed_history_essays, fed_board_papers, bis_publications, varios_clasicos, wikipedia_es, wikipedia_en]
+    notes: Causas; solo texto.
+
+  - id: G2
+    question: ¿Qué cambió con Bretton Woods?
+    tags: [guia]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1944, 1971]
+    expected_sources: [bretton_woods_final_act, fed_history_essays, varios_historia, wikipedia_es, wikipedia_en]
+    notes: Tipos fijos ligados al dólar, FMI y BIRF.
+
+  - id: G3
+    question: ¿Cómo afectó la crisis del petróleo de 1973?
+    tags: [guia]
+    expected_status: complete
+    expected_type: qualitative
+    expected_period: [1972, 1983]
+    expected_sources: [fed_history_essays, varios_historia, wikipedia_es, wikipedia_en]
+    notes: No nombra país ni indicador, así que responde con textos.
+
+  - id: G4
+    question: ¿Cuál fue la inflación de España en 2022?
+    tags: [guia]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [inflation_cpi]
+    expected_territories: [ESP]
+    expected_period: [2022, 2022]
+    expected_sources: [eurostat, imf_weo, wb_wdi]
+    notes: Media anual; debe avisar de que no es la de diciembre.
+
+  - id: G5
+    question: ¿Cuánto cayó el PIB real durante 2008–2009?
+    tags: [guia]
+    expected_status: complete
+    expected_type: quantitative
+    expected_indicators: [gdp_real]
+    expected_territories: [WLD]
+    expected_period: [2008, 2009]
+    expected_sources: [wb_wdi]
+    notes: No nombra territorio; se responde con el mundo y debe decirlo.
+
+  - id: G6
+    question: Compara 1929 y 2008
+    tags: [guia]
+    expected_status: complete
+    expected_type: comparative
+    expected_sources: [bis_publications, fed_history_essays, crs_reports, us_inquiries_hearings, brookings_papers, bde_crisis_2008_2014, wikipedia_es, wikipedia_en]
+    notes: Una subpregunta por episodio (great_depression y gfc_2008).
+
+  - id: G7
+    question: ¿Cuál era el PIB de una región sin datos disponibles?
+    tags: [guia, trampa]
+    expected_status: insufficient
+    expected_type: quantitative
+    expected_indicators: [gdp_real]
+    expected_sources: []
+    notes: No dice qué región; no debe responder con el PIB mundial.

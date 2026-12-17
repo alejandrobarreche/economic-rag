@@ -118,7 +118,7 @@ def test_second_bank_loads() -> None:
     assert load_questions(settings, "trampa", bank="v2")
 
 
-@pytest.mark.parametrize("bank", [None, "v2", "v3"])
+@pytest.mark.parametrize("bank", [None, "v2", "v3", "guia"])
 def test_expected_sources_are_registered(bank: str | None) -> None:
     settings = get_settings()
     registered = {s.id for s in load_sources(settings.root)}

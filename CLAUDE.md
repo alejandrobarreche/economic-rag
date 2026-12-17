@@ -49,6 +49,7 @@ memoria ask "pregunta"                   # --evidence-only sin LLM; --json para 
 memoria warmup                           # Precarga índice, embedder y reranker local
 memoria eval                             # Banco de preguntas; añade una fila a eval/experiments.csv
 memoria eval --bank v2                   # Banco eval/questions_v2.yaml (v3: trampas cualitativas y patrones de error)
+memoria eval --bank guia                 # Las 7 preguntas de la guía docente
 memoria eval --audit <run_id>            # Excel para puntuar 0–2 una evaluación guardada, sin LLM; columnas en config/audit.yaml
 memoria export --traces <dir> --out x.xlsx  # Excel de respuestas; columnas en config/export.yaml
 memoria coverage                         # Cobertura indicador × territorio × periodo
@@ -85,7 +86,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 | `src/memoria/pipeline/` | Las 7 etapas del flujo de respuesta |
 | `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y proveedores |
 | `src/memoria/web/` | Botín: servidor FastAPI, chats y página HTML |
-| `eval/` | `questions.yaml`, `questions_v2.yaml` (externas), `questions_v3.yaml` (calibración) y `experiments.csv` |
+| `eval/` | `questions.yaml`, `questions_v2.yaml` (externas), `questions_v3.yaml` (calibración), `questions_guia.yaml` (guía docente) y `experiments.csv` |
 | `data/raw/` | Originales versionados, solo lectura |
 | `data/interim/`, `data/index/`, `data/traces/`, `data/chats/`, `data/cache/`, `data/reviews/`, `data/warehouse.duckdb` | Derivados y marcas locales, fuera de git |
 
