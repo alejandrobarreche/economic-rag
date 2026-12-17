@@ -74,6 +74,17 @@ PLACE_CONTEXT_RE = (
 SUBNATIONAL_RE = re.compile(
     r"\b(provincia|municipio|ciudad|comunidad autonoma|localidad|pueblo|condado) de\b"
 )
+# «el PIB de una región», «la inflación en algún país»: pide un dato de un lugar sin decir cuál.
+UNNAMED_PLACE_RE = re.compile(
+    r"\b(?:de|en) ((?:un|una|alg[uú]n|alguna) (?:pa[ií]s|regi[oó]n|provincia|ciudad|comunidad|"
+    r"municipio|territorio|continente))\b",
+    re.IGNORECASE,
+)
+# «Compara 1929 y 2008», «¿Qué diferencias hay entre 1929 y 2008?»: solo los años dicen el tema.
+BARE_COMPARISON_WORDS = frozenset(
+    "a al ano anos con crisis de del diferencia diferencias el en entre existe existen "
+    "existieron hay hubo la las lo los que son tienen y".split()
+)
 DECADES = {
     "veinte": 1920, "treinta": 1930, "cuarenta": 1940, "cincuenta": 1950, "sesenta": 1960,
     "setenta": 1970, "ochenta": 1980, "noventa": 1990,
@@ -291,6 +302,13 @@ def _drop_fragments(names: list[str]) -> list[str]:
     ]
 
 
+def _only_years(norm: str) -> bool:
+    """¿Es una comparación de años sin más tema («compara 1929 y 2008»)?"""
+    for term in sorted(COMPARATIVE_TERMS, key=len, reverse=True):
+        norm = re.sub(rf"(?<!\w){re.escape(term)}(?!\w)", " ", norm)
+    return set(re.findall(r"[^\W\d]+", norm)) <= BARE_COMPARISON_WORDS
+
+
 class Interpreter(ABC):
     """Convierte una pregunta en un plan."""
 
@@ -322,12 +340,16 @@ class HeuristicInterpreter(Interpreter):
         norm = normalize_text(question)
         feats = analyze(norm, catalog)
         detect_unknown = bool(feats.indicators) or bool(SUBNATIONAL_RE.search(norm))
-        reason = self._out_of_scope_reason(norm, feats)
-
         comparative = _contains(norm, COMPARATIVE_TERMS) and not (
             YEAR_COMPARISON_RE.search(norm) and len(feats.territories) <= 1
         )
+        only_years = comparative and _only_years(norm)
+        if only_years:  # «entre 1929 y 2008» son los dos años que se comparan, no un rango
+            feats.years, feats.ranges = sorted({*feats.all_years}), []
         compared_episodes = self._compared_episodes(feats, catalog) if comparative else []
+        reason = self._out_of_scope_reason(
+            norm, feats, compares_years=only_years and len(compared_episodes) >= 2
+        )
         blocks = self._blocks(question, catalog, detect_unknown)
         subquestions = self._subquestions(question, norm, feats, blocks, compared_episodes, catalog)
 
@@ -344,7 +366,9 @@ class HeuristicInterpreter(Interpreter):
             out_of_scope_reason=reason,
         )
 
-    def _out_of_scope_reason(self, norm: str, feats: Features) -> str | None:
+    def _out_of_scope_reason(
+        self, norm: str, feats: Features, *, compares_years: bool = False
+    ) -> str | None:
         year_min = self.settings.project.year_min
         current = date.today().year
         years = feats.all_years
@@ -361,6 +385,7 @@ class HeuristicInterpreter(Interpreter):
         if (
             not feats.indicators
             and not feats.episodes
+            and not compares_years
             and not any(s in norm for s in ECONOMIC_STEMS)
         ):
             return "La pregunta no trata de historia económica."
@@ -388,6 +413,8 @@ class HeuristicInterpreter(Interpreter):
             norm = normalize_text(clause)
             feats = analyze(norm, catalog)
             unknown = unknown_places(clause, catalog) if detect_unknown else []
+            if detect_unknown and not feats.territories and DATA_REQUEST_RE.search(norm):
+                unknown += UNNAMED_PLACE_RE.findall(clause)
             if feats.indicators:
                 kind, indicators = "data", feats.indicators
             elif previous_indicators and (

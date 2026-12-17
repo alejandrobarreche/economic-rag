@@ -445,3 +445,30 @@ def test_retrieval_scope_for_european_history(question: str, episode: str, perio
     [sq] = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG).subquestions
     assert sq.episodes == [episode] and sq.period == period
     assert "WLD" not in sq.territories
+
+
+@pytest.mark.parametrize(
+    ("question", "in_scope"),
+    [
+        ("Compara 1929 y 2008", True),
+        ("¿Qué diferencias hay entre 1929 y 2008?", True),
+        ("Compara la moda de 1929 y la de 2008", False),
+        ("Compara 1929", False),
+    ],
+)
+def test_comparing_bare_years_is_in_scope(question: str, in_scope: bool) -> None:
+    plan = HeuristicInterpreter(SETTINGS).interpret(question, CATALOG)
+    assert (plan.type == Q.comparative) is in_scope
+    assert (plan.out_of_scope_reason is None) is in_scope
+    if in_scope:
+        assert [sq.episodes for sq in plan.subquestions] == [["great_depression"], ["gfc_2008"]]
+
+
+def test_unnamed_region_is_not_the_world() -> None:
+    interpreter = HeuristicInterpreter(SETTINGS)
+    plan = interpreter.interpret("¿Cuál era el PIB de una región sin datos disponibles?", CATALOG)
+    assert plan.subquestions[0].territories == ["una región"]
+    assert not validate_plan(plan, CATALOG, SETTINGS).answerable
+    # Sin pedir un dato, «un país» es una forma de hablar.
+    plan = interpreter.interpret("¿Cómo afecta la inflación a la deuda de un país?", CATALOG)
+    assert all("un país" not in sq.territories for sq in plan.subquestions)
