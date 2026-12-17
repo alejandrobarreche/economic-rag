@@ -1,4 +1,4 @@
-# Pendientes a 15-12
+# Pendientes a 17-12
 
 B4, X085, X086 y anexo_03 están revisados (detalle en
 [`experimentos/mejoras-14-12.md`](experimentos/mejoras-14-12.md)). El índice y el almacén locales
@@ -6,9 +6,13 @@ están al día: no hace falta `memoria build`.
 
 | Banco | Resultado | Ejecución |
 |---|---:|---|
-| Principal | 17/18 | `20261215-093034-7581be` |
-| v2 | 28/30 | `20261215-093124-4058d1` |
-| v3 | 20/21 | `20261215-093205-712394` |
+| Principal | 17/18 | `20261217-163928-6044e4` |
+| v2 | 28/30 | `20261217-165111-b797c8` |
+| v3 | 20/21 | `20261217-165729-e773db` |
+| Guía docente | 7/7 | `20261217-170049-a4fcf5` |
+
+Los prompts quedan congelados desde `5f33bf5`. Los aciertos son los mismos que el 15-12 en los tres
+bancos comunes, y cada ejecución tiene su Excel para puntuar (`memoria eval --audit`).
 
 ## 1. Afinar la búsqueda por apartados
 
@@ -23,7 +27,15 @@ están al día: no hace falta `memoria build`.
 La recuperación ampliada (45/45 y 55 candidatos) no se adopta: no arregla X002 y añade de 3 a 5
 segundos por pregunta. El problema está en la selección del reranker, no en el corpus.
 
-## 3. Opcional: medir el intérprete LLM (E1)
+## 3. Redacción: lo visto el 17-12
+
+- **Frases eliminadas por enumerar años** (X048, X049, X051): el LLM repite la enumeración en el
+  reintento y se pierden 2 o 3 frases; los datos siguen en la tabla.
+- **Códigos de fuente en el texto** (anexo_08): «eurostat: EA21, wb_wdi: EMU», copiado de la nota del
+  agregado. `no_internal_names` no lo rechaza porque son ids de fuente, no campos.
+- **Frase rescatada sin sentido** (X069): «8,4 % (IAPC, media anual)» suelto en las notas.
+
+## 4. Opcional: medir el intérprete LLM (E1)
 
 ```bash
 conda run -n economic-rag --no-capture-output memoria eval --bank v2 --set pipeline.interpreter=llm
@@ -31,7 +43,7 @@ conda run -n economic-rag --no-capture-output memoria eval --bank v2 --set pipel
 
 Comparar `type_accuracy` y `llm_calls` con `20261215-093124-4058d1` (28/30 y 78 llamadas).
 
-## 4. Opcional: banco común con el compañero (A4)
+## 5. Opcional: banco común con el compañero (A4)
 
 Las 5 preguntas del Excel y las del anexo, ejecutadas en los dos repositorios. No hay nada
 preparado en el repo.
