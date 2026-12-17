@@ -21,7 +21,7 @@ from memoria.contracts import (
     ValidatedPlan,
 )
 from memoria.data.stats import compute_series_stats
-from memoria.pipeline.verify import check_claim, semantic_results, verify_draft
+from memoria.pipeline.verify import check_claim, internal_names, semantic_results, verify_draft
 
 CIT = Citation(source_id="s", title="T", publisher="P")
 TEXT = Evidence(
@@ -383,3 +383,22 @@ def test_denying_a_price_basis_is_not_claiming_it(text: str, ok: bool) -> None:
                     period=(2015, 2015), rows=[row])  # fmt: skip
     results = check_claim(claim(text, ["E6"]), EvidenceSet(evidences=[data]))
     assert next(r.passed for r in results if r.check == C.CHECK_PRICE_BASIS_CONSISTENT) is ok
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("Son tasas, con price_basis not_applicable.", ["price_basis", "not_applicable"]),
+        ("No hay `conflicts` entre las fuentes.", ["conflicts"]),
+        ("The conflicts of the period raised real prices.", []),
+        ("El dato lo publica la fuente (wb_wdi: EMU).", []),
+    ],
+)
+def test_internal_names(text: str, found: list[str]) -> None:
+    assert internal_names(text) == found
+    result = next(
+        r
+        for r in check_claim(claim(text, ["E1"]), EVIDENCE)
+        if r.check == C.CHECK_NO_INTERNAL_NAMES
+    )
+    assert result.passed is not bool(found)

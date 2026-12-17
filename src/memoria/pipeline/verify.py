@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from decimal import Decimal
+from functools import lru_cache
 
 from memoria import constants as C
 from memoria.constants import MARKER_STATS
@@ -13,6 +14,7 @@ from memoria.contracts import (
     Claim,
     ClaimKind,
     Draft,
+    DraftInput,
     Evidence,
     EvidenceKind,
     EvidenceSet,
@@ -212,6 +214,16 @@ def check_claim(
     negative = negative_differences(claim, evidence_set)
     add(C.CHECK_DIFFERENCE_SIGN, not negative, "; ".join(negative))
 
+    internal = internal_names(plain)
+    add(
+        C.CHECK_NO_INTERNAL_NAMES,
+        not internal,
+        f"escribe nombres internos ({', '.join(internal)}); dilo con palabras normales o quita "
+        "esa parte"
+        if internal
+        else "",
+    )
+
     norm = normalize_text(plain)
     bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
     problems = []
@@ -310,6 +322,36 @@ def negative_differences(claim: Claim, evidence_set: EvidenceSet) -> list[str]:
                 f"{higher} tiene el valor más alto y {lower} el más bajo"
             )
     return wrong
+
+
+@lru_cache(maxsize=1)
+def _contract_names() -> frozenset[str]:
+    """Campos y valores que el LLM ve en ``DraftInput`` o escribe en ``Draft``."""
+    names: set[str] = set()
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            names.update(node.get("properties", {}))
+            names.update(v for v in node.get("enum", []) if isinstance(v, str))
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(DraftInput.model_json_schema())
+    walk(Draft.model_json_schema())
+    return frozenset(names)
+
+
+def internal_names(text: str) -> list[str]:
+    """Nombres de campos o valores internos que no debe leer el usuario («price_basis»).
+
+    Los de una sola palabra («conflicts», «real») también son palabras normales en español o
+    en inglés: solo cuentan entre comillas invertidas."""
+    words = re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", text)
+    words += re.findall(r"`([^`]+)`", text)
+    return [w for w in dict.fromkeys(words) if w in _contract_names()]
 
 
 # Instituciones que el LLM suele nombrar como fuente → textos que debe contener el editor

@@ -25,6 +25,7 @@ CHECK_DATES_COHERENT = "dates_coherent"
 CHECK_ATTRIBUTION = "attribution"
 CHECK_LEVEL_COMPARISON = "level_comparison"
 CHECK_DIFFERENCE_SIGN = "difference_sign"
+CHECK_NO_INTERNAL_NAMES = "no_internal_names"
 
 ALL_CHECKS = (
     CHECK_CITATIONS_EXIST,
@@ -40,6 +41,7 @@ ALL_CHECKS = (
     CHECK_ATTRIBUTION,
     CHECK_LEVEL_COMPARISON,
     CHECK_DIFFERENCE_SIGN,
+    CHECK_NO_INTERNAL_NAMES,
 )
 
 # Estadísticas admitidas en los marcadores {{E<n>:<territorio>:<estadística>}}.
