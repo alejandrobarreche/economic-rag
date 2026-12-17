@@ -249,6 +249,19 @@
           "description": "Indicador de ponderación (obligatorio si weighted_mean)",
           "title": "Weight Indicator"
         },
+        "note_es": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Aviso de lectura que acompaña a las tablas del indicador",
+          "title": "Note Es"
+        },
         "synonyms_es": {
           "description": "Sinónimos en español",
           "items": {

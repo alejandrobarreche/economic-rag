@@ -57,6 +57,9 @@ indicators:
     name_es: Inflación (IPC)
     name_en: Inflation (CPI)
     description_es: Variación porcentual anual del índice de precios al consumo.
+    note_es: >-
+      Inflación media anual: compara el índice medio del año con el del año anterior.
+      No es la variación interanual de diciembre, que puede ser distinta.
     measure: growth_rate
     price_basis: not_applicable
     unit: "%"

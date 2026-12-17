@@ -59,6 +59,9 @@ class IndicatorDef(Contract):
     weight_indicator: str | None = Field(
         default=None, description="Indicador de ponderación (obligatorio si weighted_mean)"
     )
+    note_es: str | None = Field(
+        default=None, description="Aviso de lectura que acompaña a las tablas del indicador"
+    )
     synonyms_es: list[str] = Field(default_factory=list, description="Sinónimos en español")
     name_en: str | None = Field(default=None, description="Nombre en inglés")
     synonyms_en: list[str] = Field(

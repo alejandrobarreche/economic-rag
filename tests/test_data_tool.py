@@ -201,6 +201,25 @@ def test_collect_data_evidence(
     assert by_source["fx_gdp_alt"].conflicts
 
 
+def test_inflation_table_says_annual_average(catalog: Catalog) -> None:
+    from memoria.contracts import Citation, DataRow, Evidence
+    from memoria.pipeline.assemble import data_table
+
+    def notes(indicator_id: str) -> str:
+        row = DataRow(
+            indicator_id=indicator_id, territory="ESP", period="2022", value=8.0, unit="%",
+            price_basis="not_applicable", source_id="s",
+        )  # fmt: skip
+        evidence = Evidence(
+            evidence_id="E1", kind="data", subquestion_ids=["q1"], rows=[row],
+            citation=Citation(source_id="s", title="T", publisher="P"),
+        )  # fmt: skip
+        return " ".join(data_table(evidence, catalog).notes)
+
+    assert "Inflación media anual" in notes("inflation_cpi")
+    assert "Inflación media anual" not in notes("unemployment_rate")
+
+
 def test_series_break_notes(project_root: Path) -> None:
     """B2: un periodo que cruza la reunificación alemana lleva el aviso (X084)."""
     from memoria.config import load_catalog

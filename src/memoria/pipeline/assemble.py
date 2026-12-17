@@ -110,6 +110,10 @@ def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
         notes.append(f"Serie original: {evidence.citation.series_code}.")
     if evidence.aggregation_note:
         notes.append(evidence.aggregation_note)
+    for indicator_id in dict.fromkeys(r.indicator_id for r in evidence.rows):
+        indicator = catalog.indicator(indicator_id)
+        if indicator and indicator.note_es:
+            notes.append(indicator.note_es)
     notes += evidence.break_notes
     notes += conflict_notes(evidence)
     ind_names = sorted(
