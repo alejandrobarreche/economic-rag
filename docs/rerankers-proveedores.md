@@ -35,7 +35,7 @@ Los pesos de los rerankers de Jina tienen licencia no comercial (CC-BY-NC); usar
 
 | Modelo | Tamaño | Notas |
 |---|---|---|
-| `BAAI/bge-reranker-v2-m3` | 0,6 B | El que ya está en `config/settings.yaml`, desactivado. Multilingüe |
+| `BAAI/bge-reranker-v2-m3` | 0,6 B | La alternativa local registrada. Multilingüe |
 | `Qwen/Qwen3-Reranker-0.6B` | 0,6 B | Misma familia que nuestros embeddings; puntúa bien en multilingüe |
 | `Qwen/Qwen3-Reranker-4B` | 4 B | Mejor, pero lento en el Mac: el embedding 4B tardó 6 veces más que el 0.6B |
 
@@ -44,6 +44,8 @@ Los pesos de los rerankers de Jina tienen licencia no comercial (CC-BY-NC); usar
 No hay una comparativa fiable en español y con textos de historia económica. En un banco multilingüe de la comunidad (MIRACL), Nemotron 3.5 Rerank 8B y Qwen3-Reranker-8B quedan prácticamente empatados (nDCG@10 de 0,81). La única forma de saberlo para nuestro caso es medirlo con `memoria eval`.
 
 ## 5. Qué conviene para este proyecto
+
+**Decisión vigente**: Nemotron 3.5 Rerank 8B por API desde el 14-12 (`docs/decisiones.md`). Lo que sigue es el análisis previo a elegirlo.
 
 - **El coste no decide**: cualquier opción cuesta menos de 0,30 $ por 100 preguntas.
 - **Una API choca con una regla del proyecto**: el reranker se ejecuta en cada pregunta, y CLAUDE.md prohíbe llamar a APIs al responder. Para usar uno por API hay que cambiar esa regla a propósito y anotarlo en `docs/decisiones.md`. Un reranker local no tiene este problema.

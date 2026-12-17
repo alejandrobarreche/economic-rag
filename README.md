@@ -40,6 +40,7 @@ memoria build                                   # ingest + index
 memoria ask "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
 memoria ask "…" --evidence-only                 # solo evidencias, sin LLM
 memoria ask "…" --json                          # Answer completo en JSON
+memoria web                                     # Botín: chat en http://127.0.0.1:8770
 memoria eval                                    # banco de preguntas → eval/experiments.csv
 memoria eval --audit <run_id>                   # Excel para puntuar a mano esa evaluación
 memoria coverage                                # indicador × territorio × periodo
@@ -59,18 +60,20 @@ Se configura en la sección `llm` de `config/settings.yaml`:
 
 ```yaml
 llm:
-  provider: none        # none | fake | proveedor registrado
-  model: null
+  provider: openai_compatible     # none | fake | ollama | openai_compatible
+  model: nvidia/nemotron-3.5-super-vl:free
   temperature: 0
-  max_output_tokens: 2000
-  timeout_s: 60
+  max_output_tokens: 8000
+  timeout_s: 120
   api_key_env: LLM_API_KEY
+  base_url_env: LLM_BASE_URL
 ```
 
 La clave va en `.env` (copia `.env.example`), nunca en el repositorio ni en las trazas:
 
 ```
 LLM_API_KEY=...
+LLM_BASE_URL=https://openrouter.ai/api/v1
 ```
 
 - `none`: sin LLM. `memoria ask` solo funciona con `--evidence-only` y `memoria eval` se ejecuta en ese modo.

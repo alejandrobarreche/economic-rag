@@ -10,7 +10,7 @@
 | Modelo | Distribuidor | Precio | Límite | Conseguir clave |
 |---|---|---|---|---|
 | Nemotron 3 Ultra, 3.5 Lightning, 3.5 Super VL y otros | NVIDIA Build | 0 $ | Peticiones por minuto limitadas; sin tarjeta | [build.nvidia.com › API keys](https://build.nvidia.com/settings/api-keys) |
-| Nemotron 3 Ultra, 3.5 Lightning, 3.5 Super VL (`:free`) | OpenRouter | 0 $ | 50 peticiones al día; 1.000 si cargas saldo | [openrouter.ai › Keys](https://openrouter.ai/settings/keys) |
+| Nemotron 3 Ultra, 3.5 Lightning, 3.5 Super VL (`:free`) | OpenRouter | 0 $ | 1.000 peticiones al día con saldo, que es nuestro caso (50 sin él) | [openrouter.ai › Keys](https://openrouter.ai/settings/keys) |
 
 Qwen y Kimi ya no tienen versión gratis estable en OpenRouter. NVIDIA Build incluye modelos de otras empresas; mira en su catálogo si están el Qwen o el Kimi que te interesan.
 
@@ -85,8 +85,8 @@ Todos salvo Anthropic ofrecen una API compatible con la de OpenAI: un mismo adap
 
 ## 4. Qué conviene para este proyecto
 
-- **Para desarrollar**: NVIDIA Build u OpenRouter gratis. No uses el gratis en la demo: con 2 o 3 llamadas por pregunta, el límite se agota pronto.
-- **Para la demo**: cualquier modelo barato de pago cuesta menos de 1 $ por 100 preguntas. El precio no decide; deciden la calidad en español, que obedezca las citas y la abstención y que devuelva JSON válido.
+- **En uso, también para la demo**: `nvidia/nemotron-3.5-super-vl:free` por OpenRouter. La cuenta tiene saldo y permite 1.000 peticiones al día.
+- **Si hubiera que cambiar**: cualquier modelo barato de pago cuesta menos de 1 $ por 100 preguntas. El precio no decide; deciden la calidad en español, que obedezca las citas y la abstención y que devuelva JSON válido.
 - **Candidatos a medir con `memoria eval`**: Claude Haiku 5.5, GPT-6 Luna, Qwen3.8-Flash y Nemotron 3 Ultra. Se elige el que mejor puntúe en `eval/experiments.csv`.
 - **Kimi K3 y Claude Sonnet 5.5** son los más caros de la lista; solo compensan si los baratos fallan en el banco de preguntas.
 

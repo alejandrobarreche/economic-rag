@@ -1,7 +1,7 @@
 # Prompt: mejoras antes de la demo (sesión nueva)
 
 **Finalidad**: encargo completo para una sesión nueva de Claude Code. Recoge lo que se puede hacer en código, lo que no y por qué, y lo que depende del equipo.
-**Escrito**: 14-12-2026. Demo hacia el 20-12-2026.
+**Escrito**: 14-12-2026. Es un documento histórico: el estado actual está en [`plan.md`](plan.md) y la cuota de OpenRouter es ya de 1.000 peticiones al día.
 **Cómo se usa**: copia desde «Contexto» hasta el final como primer mensaje de la sesión.
 
 ---

@@ -54,16 +54,16 @@ Estados: **Firme** (no se espera cambiarlo), **A medir** (punto de partida; se d
 
 | Pieza | Qué usamos | Estado | Alternativa principal |
 |---|---|---|---|
-| LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter | Elegido 14-12, provisional | Cualquier modelo compatible con la API de OpenAI |
-| Modelo de embeddings | `Qwen3-Embedding-0.6B` | Velocidad medida; calidad, con el banco en la Fase 4 | Qwen3-Embedding-4B, bge-m3 |
+| LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter | En uso | Cualquier modelo compatible con la API de OpenAI |
+| Modelo de embeddings | `Qwen3-Embedding-0.6B` | En uso; comparado con el 4B, sin medir con el banco | Qwen3-Embedding-4B, bge-m3 |
 | Base de datos vectorial | Qdrant en modo local | Firme, con un riesgo (ver 7) | LanceDB |
-| Búsqueda léxica | bm25s | A medir | BM25 dentro de Qdrant |
+| Búsqueda léxica | bm25s | En uso | BM25 dentro de Qdrant |
 | Fusión de resultados | RRF propia | Firme | La RRF de Qdrant |
-| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter | Elegido 14-12, provisional | `bge-reranker-v2-m3` local |
+| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter | En uso; falta confirmar con el profesor | `bge-reranker-v2-m3` local |
 | Cifras | DuckDB | Firme | SQLite |
-| PDF y OCR | Docling | A medir, Fase 2 | MinerU, Marker |
-| Fragmentación | Corte por tamaño (`langchain-text-splitters`) | A medir, Fase 6 | Corte por estructura de Docling |
-| Interfaz | Página HTML propia con FastAPI | Cambio propuesto, Fase 7 | — |
+| PDF y OCR | Docling | Firme, comparado con Marker y MinerU | MinerU, Marker |
+| Fragmentación | `structured`: por secciones y tablas enteras | En uso | Corte por estructura de Docling |
+| Interfaz | Botín: página HTML propia con FastAPI | Firme | — |
 | Lenguaje y entorno | Python 3.12, conda + pip | Firme | uv |
 | Orquestación | Código propio en 7 etapas | Firme | LangChain, LlamaIndex |
 | Evaluación y trazas | Banco de preguntas propio y JSON por pregunta | Firme | Ragas, Langfuse |
@@ -168,14 +168,14 @@ Se compara cuántas preguntas encuentran el fragmento esperado (`retrieval_hit`)
 
 | Pieza | Qué usamos | Estado | Alternativas |
 |---|---|---|---|
-| Búsqueda léxica | bm25s, con palabras vacías del español | A medir | Guardar BM25 como vectores dispersos en Qdrant (todo en una base); el vector disperso de bge-m3 |
+| Búsqueda léxica | bm25s, con palabras vacías del español | En uso | Guardar BM25 como vectores dispersos en Qdrant (todo en una base); el vector disperso de bge-m3 |
 | Fusión | RRF propia | Firme | La RRF de Qdrant, si la búsqueda léxica pasa a Qdrant |
-| Reranker | Apagado; configurado `bge-reranker-v2-m3` | Cambio propuesto | Qwen3-Reranker-0.6B o 4B (más reciente y mejor en los rankings); mxbai-rerank-large-v2; jina-reranker-v3 |
+| Reranker | `nemotron-3.5-rerank-8b:free` por OpenRouter | En uso | `bge-reranker-v2-m3` local; Qwen3-Reranker-0.6B o 4B (más reciente y mejor en los rankings); mxbai-rerank-large-v2; jina-reranker-v3 |
 
-**Propuesta**: en la Fase 4, pasar el banco sin reranker, con bge-reranker-v2-m3 y con Qwen3-Reranker-0.6B. Se mide cuánto mejora la búsqueda y cuánto tiempo añade.
+**Sin medir**: los rerankers locales no se han comparado con el banco. Al probar uno hay que recalibrar `retrieval.gate.min_rerank_score`.
 
 ```bash
-memoria eval --set retrieval.reranker.enabled=true --set retrieval.reranker.model=<modelo>
+memoria eval --set retrieval.reranker.provider=cross_encoder --set retrieval.reranker.model=<modelo>
 ```
 
 ## 9. Cifras: DuckDB (firme)
@@ -234,10 +234,10 @@ Se decide pasando el banco con cada opción, por ejemplo `memoria eval --set ind
 | Parte | Propuesta | Por qué | Alternativas |
 |---|---|---|---|
 | Backend | FastAPI | Usa Pydantic, así que nuestros contratos se envían tal cual como JSON | Flask |
-| Progreso en vivo | SSE | Muestra cada etapa mientras ocurre; más sencillo que WebSockets | WebSockets |
+| Progreso en vivo (no hecho) | SSE | Muestra cada etapa mientras ocurre; más sencillo que WebSockets | WebSockets |
 | Página | HTML, CSS y JavaScript sin herramientas de compilación | No hay paso de compilación y se puede explicar entero en la defensa | HTMX; React o Svelte si la interfaz crece mucho |
-| Gráficos de series | Observable Plot o Apache ECharts | Cada punto puede llevar su fuente y unidad | Chart.js |
-| Ver el PDF citado | PDF.js | Al pulsar `[E3]` se abre el documento en la página citada | — |
+| Gráficos de series | SVG propio (`static/series.js`) | Sin librerías que cargar | Observable Plot, Apache ECharts |
+| Ver el PDF citado | Enlace al original con `#page=` | El navegador abre el documento en la página citada | PDF.js |
 | Diagramas | Mermaid | Reutiliza el diagrama del flujo que ya se genera | — |
 
 **Qué permite**:
@@ -268,16 +268,7 @@ De LangChain solo usamos los fragmentadores (`langchain-text-splitters`), no el 
 
 ## 14. Próximos pasos
 
-| Paso | Fase | Qué hace falta |
-|---|---|---|
-| Interfaz HTML con FastAPI y SSE | 7 | — (dependencias ya añadidas) |
-| Probar proveedores de LLM con el banco | 2 | Claves de API |
-| Comparar Qwen3-Embedding-0.6B con el 4B y bge-m3 usando el banco | 4 | Instalar el grupo `embeddings` |
-| Comparar Qwen3-Reranker con bge-reranker-v2-m3 | 4 | — |
-| Comparar Docling, MinerU y Marker con PDF reales | 2 | Aprobar MinerU y Marker si se prueban |
-| Hacer que el proveedor de Claude ignore `temperature` | 2 | — |
-| Probar BM25 como vectores dispersos en Qdrant | 4 | Calcular BM25 nosotros o aprobar `fastembed` |
-| Preguntar si se acepta un OCR con modelo de visión-lenguaje | Antes de la Fase 3 | Profesor |
+Lo que falta está en [`plan.md`](plan.md) y lo que queda sin medir, en «Limitaciones conocidas» de [`decisiones.md`](decisiones.md).
 
 ## Fuentes consultadas
 
