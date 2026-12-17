@@ -360,3 +360,26 @@ def test_negative_difference_is_rejected_with_the_right_marker() -> None:
     assert check("GRC-ESP") == (True, "")
     passed, detail = check("ESP-GRC")
     assert not passed and "{{E6:GRC-ESP:end}}" in detail
+
+
+@pytest.mark.parametrize(
+    ("text", "ok"),
+    [
+        ("Son tasas, por lo que no son reales ni nominales.", True),
+        ("Se publica como porcentaje, sin distinción de precios constantes ni corrientes.", True),
+        ("Es una tasa (no aplica nominal ni real).", True),
+        ("No aplican distinción entre precios nominales y reales.", True),
+        ("La serie es nominal y no aplicable el año base.", False),
+        ("Se publica en términos nominales y sin año base.", False),
+        ("La serie no tiene huecos y es real.", False),
+        ("La serie no es nominal sino real.", False),
+        ("No hay años sin dato, en términos reales.", False),
+    ],
+)
+def test_denying_a_price_basis_is_not_claiming_it(text: str, ok: bool) -> None:
+    row = DataRow(indicator_id="unemployment_rate", territory="ESP", period="2015", value=22.1,
+                  unit="%", price_basis="not_applicable", source_id="s")  # fmt: skip
+    data = Evidence(evidence_id="E6", kind="data", subquestion_ids=["q1"], citation=CIT,
+                    period=(2015, 2015), rows=[row])  # fmt: skip
+    results = check_claim(claim(text, ["E6"]), EvidenceSet(evidences=[data]))
+    assert next(r.passed for r in results if r.check == C.CHECK_PRICE_BASIS_CONSISTENT) is ok

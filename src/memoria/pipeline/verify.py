@@ -35,6 +35,21 @@ NOMINAL_RE = re.compile(
     r"\bnominal(?:es)?\b|\bprecios corrientes\b|\b(?:euros|dolares|pesetas|moneda) corrientes?\b"
 )
 
+# Negación que alcanza al final del texto sin cambiar de cláusula: «no aplican las categorías»,
+# «sin distinción de precios»; no «sin año base y es», «no nominal sino».
+DENIED_RE = re.compile(
+    r"\b(?:no|ni|sin|tampoco)\b"
+    r"(?:(?!\b(?:sino|pero)\b|\by (?:es|son|esta|estan)\b)[^.;:,()]){0,60}$"
+)
+
+
+def _asserts(pattern: re.Pattern, norm_text: str) -> bool:
+    """¿Afirma el texto esa base de precios? Negarla («no son reales ni nominales») no cuenta."""
+    return any(
+        DENIED_RE.search(norm_text[: match.start()]) is None
+        for match in pattern.finditer(norm_text)
+    )
+
 
 def _literal_in(number: str, text: str) -> bool:
     """¿Aparece la cifra en el texto? Admite el separador decimal del otro idioma: una
@@ -200,9 +215,9 @@ def check_claim(
     norm = normalize_text(plain)
     bases = {pb for ev in cited if ev.kind == EvidenceKind.data for pb in ev.price_bases}
     problems = []
-    if bases and REAL_RE.search(norm) and PriceBasis.real not in bases:
+    if bases and _asserts(REAL_RE, norm) and PriceBasis.real not in bases:
         problems.append("dice «real» o «constantes» pero los datos citados no son reales")
-    if bases and NOMINAL_RE.search(norm) and PriceBasis.nominal not in bases:
+    if bases and _asserts(NOMINAL_RE, norm) and PriceBasis.nominal not in bases:
         problems.append("dice «nominal» o «corrientes» pero los datos citados no son nominales")
     add(C.CHECK_PRICE_BASIS_CONSISTENT, not problems, "; ".join(problems))
 

@@ -97,7 +97,7 @@ Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes
 | `placeholders_resolve` | Un marcador no corresponde a una evidencia de datos citada, territorio, periodo o estadística disponible |
 | `no_literal_numbers` | Hay cifras que no son años permitidos ni aparecen literalmente en una evidencia de texto citada |
 | `years_in_evidence_range` | Un año queda fuera del periodo de las evidencias citadas (salvo que aparezca literalmente en un texto citado) |
-| `price_basis_consistent` | El texto dice «real», «nominal», «a precios constantes» o «corrientes» y contradice el `price_basis` citado |
+| `price_basis_consistent` | El texto dice «real», «nominal», «a precios constantes» o «corrientes» y contradice el `price_basis` citado. Negarlo («una tasa no es real ni nominal») no cuenta como decirlo |
 | `subquestions_covered` | Una subpregunta con evidencia no tiene afirmaciones ni entrada en `unknowns` |
 | `conflicts_disclosed` | Se cita una evidencia con conflicto que no está en `conflicts_disclosed` |
 | `dates_coherent` | La afirmación solo cita textos con fecha de publicación y todos son anteriores a un año que menciona (salvo que ese año esté escrito en el texto). Sin fecha, no se comprueba |
