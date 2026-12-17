@@ -142,3 +142,40 @@ def test_comparison_markers_between_territories() -> None:
     assert "{{E1:ESP-GRC:end}}" not in previews
     mismatched = evidence(rows("ESP", "dólares", {2000: 78}), rows("EMU", "dólares", {2012: 100}))
     assert "{{E1:ESP/EMU:end}}" not in markers_for(mismatched)
+
+
+def test_long_units_are_shortened_after_the_first_mention() -> None:
+    units = {
+        "E1": "euros por habitante (volúmenes encadenados, 2020)",
+        "E2": "dólares constantes de 2015 por habitante",
+        "E3": "dólares internacionales de 2021 (PPA) por habitante",
+        "E4": "% de la población activa (15-74 años)",
+    }
+    evidences = EvidenceSet(
+        evidences=[
+            Evidence(
+                evidence_id=eid, kind="data", subquestion_ids=["q1"],
+                citation=Citation(source_id="s", title="T", publisher="P"),
+                rows=[DataRow(indicator_id="x", territory="ESP", period=y, value=10, unit=unit,
+                              price_basis="not_applicable", source_id="s")
+                      for y in ("2000", "2023")],
+            )
+            for eid, unit in units.items()
+        ]
+    )  # fmt: skip
+    shown: dict[str, str] = {}
+
+    def render(eid: str) -> str:
+        return render_text(f"{{{{{eid}:ESP:2000}}}} a {{{{{eid}:ESP:2023}}}}", evidences, shown)
+
+    assert render("E1") == f"10,00 {units['E1']} a 10,00 euros por habitante"
+    assert render("E1") == "10,00 euros por habitante a 10,00 euros por habitante"
+    assert render("E2") == f"10,00 {units['E2']} a 10,00 dólares por habitante"
+    # Otros dólares con la misma forma breve: se vuelve a decir cuáles son.
+    assert render("E3") == f"10,00 {units['E3']} a 10,00 dólares por habitante"
+    assert render("E2") == f"10,00 {units['E2']} a 10,00 dólares por habitante"
+    # Un porcentaje conserva en cada frase sobre qué se calcula.
+    assert render("E4") == f"10,0 {units['E4']} a 10,0 %"
+    assert render("E4") == "10,0 % de la población activa a 10,0 %"
+    # Sin estado compartido (comprobación semántica), las unidades van completas.
+    assert render_text("{{E1:ESP:2000}} a {{E1:ESP:2023}}", evidences).count("2020") == 2

@@ -185,10 +185,28 @@ def short_unit(unit: str) -> str:
     return unit
 
 
-def render_text(text: str, evidence_set: EvidenceSet) -> str:
+# Precisiones de una unidad que basta con decir una vez: «(volúmenes encadenados, 2020)»,
+# «constantes de 2015», «internacionales de 2021», «corrientes».
+UNIT_DETAIL_RE = re.compile(
+    r"\s*\([^)]*\)|\s+(?:constantes|internacionales) de \d{4}|\s+corrientes\b"
+)
+
+
+def brief_unit(unit: str) -> str:
+    """Unidad sin precisiones: «dólares constantes de 2015 por habitante» → «dólares por
+    habitante»."""
+    return UNIT_DETAIL_RE.sub("", unit).strip()
+
+
+def render_text(
+    text: str, evidence_set: EvidenceSet, shown_units: dict[str, str] | None = None
+) -> str:
     """Sustituye cada marcador por su valor formateado. Error si alguno no resuelve.
 
     En una misma frase, la unidad larga de un porcentaje se escribe solo la primera vez.
+    ``shown_units`` (unidad breve → última unidad completa a la que se refiere) se comparte
+    entre las frases de una sección: la unidad ya dicha se abrevia, salvo que entre medias
+    haya salido otra con la misma forma breve (dólares corrientes y constantes).
     """
     seen_units: set[str] = set()
 
@@ -197,15 +215,22 @@ def render_text(text: str, evidence_set: EvidenceSet) -> str:
         resolved = resolve_marker(evidence_set.get(eid), territory, key)
         unit = short_unit(resolved.unit) if resolved.unit in seen_units else resolved.unit
         seen_units.add(resolved.unit)
+        if shown_units is not None:
+            brief = brief_unit(resolved.unit)
+            if unit == resolved.unit and shown_units.get(brief) == resolved.unit:
+                unit = brief
+            shown_units[brief] = resolved.unit
         return format_value(resolved.value, unit)
 
     return MARKER_RE.sub(replace, text)
 
 
-def render_claim(claim: Claim, evidence_set: EvidenceSet) -> str:
+def render_claim(
+    claim: Claim, evidence_set: EvidenceSet, shown_units: dict[str, str] | None = None
+) -> str:
     """Texto renderizado con las citas ``[E1][E3]`` antes del punto final."""
     citations = "".join(f"[{eid}]" for eid in claim.evidence_ids)
-    text = render_text(claim.text, evidence_set).rstrip()
+    text = render_text(claim.text, evidence_set, shown_units).rstrip()
     end = text[-1] if text and text[-1] in ".!?" else ""
     body = text[:-1].rstrip() if end else text
     return f"{body} {citations}{end or '.'}".strip() if citations else text

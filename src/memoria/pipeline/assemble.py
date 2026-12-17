@@ -256,10 +256,13 @@ def full_answer(
 ) -> Answer:
     """Respuesta redactada con afirmaciones ya verificadas."""
     by_section: dict[str, list[str]] = {}
+    shown_units: dict[str, dict[str, str]] = {}  # unidades ya dichas en cada sección
     section_ids = [s.id for s in template.sections]
     for claim in draft.claims:
         target = claim.section if claim.section in section_ids else section_ids[0]
-        by_section.setdefault(target, []).append(render_claim(claim, evidence_set))
+        by_section.setdefault(target, []).append(
+            render_claim(claim, evidence_set, shown_units.setdefault(target, {}))
+        )
     sections = [
         AnswerSection(id=s.id, title=s.title, paragraphs=[" ".join(by_section[s.id])])
         for s in template.sections
