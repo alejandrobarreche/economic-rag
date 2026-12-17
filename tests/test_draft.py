@@ -198,3 +198,17 @@ def test_section_search_is_not_sent_to_llm(project_root: Path) -> None:
     assert any(s.search_query for s in template.sections)
     sent = build_draft_input(VPLAN, EvidenceSet(evidences=[]), template).model_dump_json()
     assert "search_query" not in sent
+
+
+def test_data_notes_guidance_agrees_with_the_price_basis_rule() -> None:
+    """La plantilla no puede pedir «nominal o real» en tasas: la verificación lo rechaza."""
+    from memoria.config import load_templates
+
+    guidance = [
+        s.guidance
+        for template in load_templates().templates.values()
+        for s in template.sections
+        if s.id == "data_notes"
+    ]
+    assert len(guidance) == 2
+    assert all("omítelo" in " ".join(g.split()) and "price_basis" not in g for g in guidance)
