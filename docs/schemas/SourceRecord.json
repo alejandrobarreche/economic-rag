@@ -185,10 +185,11 @@
       "type": "string"
     },
     "SourceKind": {
-      "description": "Tipo de fuente: texto (``document``) o datos (``dataset``).",
+      "description": "Tipo de fuente: texto (``document``), datos (``dataset``) o referencia (``reference``):\nuna lista que alimenta los catálogos, como los nombres de países, y no se ingiere.",
       "enum": [
         "document",
-        "dataset"
+        "dataset",
+        "reference"
       ],
       "title": "SourceKind",
       "type": "string"
@@ -407,7 +408,7 @@
     },
     "kind": {
       "$ref": "#/$defs/SourceKind",
-      "description": "document | dataset"
+      "description": "document | dataset | reference"
     },
     "format": {
       "$ref": "#/$defs/SourceFormat",

@@ -21,7 +21,7 @@ Solo se incorporan las fuentes activas del [catálogo](../config/sources.yaml). 
 
 - [Página de origen](<https://dataverse.nl/api/access/datafile/421302>) · `download` · 2026-11-29
 - **Licencia** · CC BY 4.0
-- **Cobertura** · 1900–2022; ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD
+- **Cobertura** · 1900–2022
 
 PIB real por habitante y población a largo plazo (169 países). DOI 10.34894/INZBF2. Se descartan las estimaciones anteriores a 1820, que son dispersas.
 
@@ -45,9 +45,9 @@ PIB real por habitante y población a largo plazo (169 países). DOI 10.34894/IN
 
 `wb_wdi` · Banco Mundial
 
-- [Página de origen](<https://datatopics.worldbank.org/world-development-indicators/>) · `download` · 2026-12-14
+- [Página de origen](<https://datatopics.worldbank.org/world-development-indicators/>) · `download` · 2026-12-17
 - **Licencia** · CC BY 4.0
-- **Cobertura** · 1960–2025; ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU
+- **Cobertura** · 1960–2025
 
 API v2 del Banco Mundial, un archivo por indicador. Incluye los agregados WLD (mundo), EMU (zona euro), EUU (UE) y, a la espera de definir Europa y Asia, ECS (Europa y Asia Central), EAS (Asia Oriental y Pacífico), SAS (Asia Meridional) y LCN (América Latina y Caribe). Desempleo desde 1991; deuda solo del gobierno central.
 
@@ -73,7 +73,7 @@ API SDMX de Eurostat: nama_10_gdp, nama_10_pc, prc_hicp_aind, une_rt_a y gov_10d
 
 - [Página de origen](<https://data.imf.org/en/datasets/IMF.RES:WEO>) · `manual` · 2026-11-29
 - **Licencia** · © Fondo Monetario Internacional; uso con cita de la fuente
-- **Cobertura** · 1980–2025; ESP, DEU, FRA, ITA, PRT, GRC, IRL, GBR, USA, JPN, CHN, IND, BRA, ARG, MEX, KOR, CAN, AUS, RUS, TUR, IDN, ZAF, SAU, CHL, NGA, SWE, NLD, WLD, EMU, EUU
+- **Cobertura** · 1980–2025
 
 Descargado a mano desde el portal de datos del FMI (edición de octubre de 2026). Se descartan las proyecciones: por país, los años posteriores a LATEST_ACTUAL_ANNUAL_DATA; en los grupos, que no traen ese dato, los posteriores a 2025. Grupos: G001 mundo, G163 zona euro, G998 UE y, a la espera de definir Europa y Asia, G903 Europa emergente y en desarrollo y G505 Asia emergente y en desarrollo. Pesa 55 MB: no se versiona.
 
@@ -92,7 +92,20 @@ Descargado a mano: FRED no responde a descargas automáticas desde este equipo. 
 
 </details>
 
-## Documentos · 60
+## Documentos · 61
+
+<details>
+<summary><b>JSON</b> · Nombres de países en español (CLDR y Banco Mundial)</summary>
+
+`country_names` · Unicode CLDR y Banco Mundial
+
+- [Página de origen](<https://cldr.unicode.org/>) · `download` · 2026-12-17
+- **Licencia** · Unicode License v3 (CLDR) y CC BY 4.0 (Banco Mundial)
+- **Cobertura** · 1900–2026
+
+Alimenta el catálogo de territorios (countries_source en config/territories.yaml): nombre común de cada país (CLDR), código ISO3 y nombre oficial (Banco Mundial). Así cualquier país que publiquen las fuentes de datos se ingiere y se reconoce en las preguntas sin añadirlo a mano.
+
+</details>
 
 <details>
 <summary><b>HTML</b> · Federal Reserve History, ensayos</summary>
