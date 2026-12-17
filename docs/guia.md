@@ -23,6 +23,21 @@ pip install -e ".[dev,web]"               # interfaz web: FastAPI y Uvicorn
 
 Las dependencias se declaran solo en `pyproject.toml`. No uses `conda install` para paquetes del proyecto.
 
+## Preparar el corpus
+
+Los archivos de más de 20 MB quedan fuera de Git. Descarga el CSV completo de [World Economic Outlook, octubre de 2026](https://data.imf.org/en/datasets/IMF.RES:WEO) y sustituye la ruta del ejemplo. Puedes contrastar la descarga con los [metadatos originales](data/raw/imf_weo/_meta.yaml).
+
+```bash
+memoria import --source imf_weo /ruta/al/weo.csv
+for fuente in world_bank_reports bis_annual_reports_historical nasa_history openstax_textbooks us_inquiries_hearings
+do
+  memoria fetch --source "$fuente"
+done
+memoria build
+```
+
+La primera ejecución descarga los modelos locales y procesa los PDF con Docling.
+
 ## Recorrido rápido
 
 ```bash
