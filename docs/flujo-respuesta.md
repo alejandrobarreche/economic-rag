@@ -49,7 +49,7 @@
 
 | Subpregunta | Suficiente si |
 |---|---|
-| Texto | Al menos `min_evidence_per_subquestion` fragmentos con similitud ≥ `min_dense_similarity`. Con reranker, además: puntuación ≥ `min_rerank_score` y ≥ `min_rerank_ratio` × la mejor de la subpregunta; la similitud densa solo se exige con `require_dense_with_rerank`. Los que no llegan se descartan |
+| Texto | Al menos `min_evidence_per_subquestion` fragmentos con similitud ≥ `min_dense_similarity`. Con reranker, además: puntuación ≥ `min_rerank_score` y ≥ `min_rerank_ratio` × la mejor de la subpregunta (salvo que llegue a `strong_rerank_score`); la similitud densa solo se exige con `require_dense_with_rerank`. Los que no llegan se descartan |
 | Datos | Para cada indicador × territorio, la fracción de años pedidos con dato ≥ `min_period_coverage`. Los años que faltan van a `missing_periods` |
 
 `GateDecision.status`: `sufficient` (todas), `partial` (alguna) o `insufficient` (ninguna). Con `insufficient` no se llama al LLM. Las subpreguntas sin evidencia van a `EvidenceSet.gaps`.

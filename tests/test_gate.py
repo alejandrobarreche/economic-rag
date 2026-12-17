@@ -204,6 +204,18 @@ def test_gate_relative_rerank_threshold(project_root: Path, catalog: Catalog) ->
     assert kept == ["cE1", "cE2", "cE3"]
 
 
+def test_strong_score_survives_an_exceptional_sibling(
+    project_root: Path, catalog: Catalog
+) -> None:
+    """Crisis de 1973: un fragmento con 0,27 no debe dejar fuera otros buenos con 0,12."""
+    evs = [_reranked("E1", 0.27, 0.8), _reranked("E2", 0.12, 0.8), _reranked("E3", 0.09, 0.8)]
+    ratio = "retrieval.gate.min_rerank_ratio=0.5"
+    _, kept = _gate(project_root, catalog, evs, ratio, "retrieval.gate.strong_rerank_score=0.11")
+    assert kept == ["cE1", "cE2"]
+    _, kept = _gate(project_root, catalog, evs, ratio, "retrieval.gate.strong_rerank_score=null")
+    assert kept == ["cE1"]
+
+
 def test_gate_double_key(project_root: Path, catalog: Catalog) -> None:
     evs = [_reranked("E1", 0.20, 0.7), _reranked("E2", 0.19, 0.3)]
     on = ("retrieval.gate.require_dense_with_rerank=true", "retrieval.gate.min_rerank_ratio=0.5")

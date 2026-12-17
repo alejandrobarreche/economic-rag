@@ -11,7 +11,8 @@ def text_passes(ev: Evidence, siblings: list[Evidence], settings: Settings) -> b
 
     Sin reranker: similitud densa ≥ ``min_dense_similarity``. Con reranker:
     puntuación ≥ ``min_rerank_score`` y ≥ ``min_rerank_ratio`` × la mejor puntuación de
-    los fragmentos de su subpregunta (``siblings``); con ``require_dense_with_rerank``,
+    los fragmentos de su subpregunta (``siblings``), salvo que por sí sola llegue a
+    ``strong_rerank_score``; con ``require_dense_with_rerank``,
     además, la similitud densa mínima (doble llave).
     """
     gate = settings.retrieval.gate
@@ -21,6 +22,7 @@ def text_passes(ev: Evidence, siblings: list[Evidence], settings: Settings) -> b
     if ev.rerank_score is None or ev.rerank_score < gate.min_rerank_score:
         return False
     best = max((e.rerank_score for e in siblings if e.rerank_score is not None), default=0.0)
-    if gate.min_rerank_ratio and ev.rerank_score < gate.min_rerank_ratio * best:
+    strong = gate.strong_rerank_score is not None and ev.rerank_score >= gate.strong_rerank_score
+    if gate.min_rerank_ratio and not strong and ev.rerank_score < gate.min_rerank_ratio * best:
         return False
     return dense_ok or not gate.require_dense_with_rerank

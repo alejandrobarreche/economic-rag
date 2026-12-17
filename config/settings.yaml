@@ -46,6 +46,7 @@ retrieval:
     min_dense_similarity: 0.58    # Qwen3-0.6B: con respuesta 0,65–0,79, sin ella 0,33–0,52 (experiments/embeddings/similarity.py); se afina en la Fase 6
     min_rerank_score: 0.07        # Nemotron Rerank 8B: relevantes 0,077–0,23 (textos en inglés puntúan bajo); trampa de Keynes 0,068; 0,08 descartaba a Volcker (X008). eval 14-12: v2 0,73 → 0,80
     min_rerank_ratio: 0.5         # y al menos la mitad de la mejor puntuación de su subpregunta
+    strong_rerank_score: 0.11     # desde aquí no se aplica la fracción: un fragmento excepcional (0,27) no descarta otros buenos (0,12)
     require_dense_with_rerank: true  # con reranker, también min_dense_similarity (doble llave)
     min_evidence_per_subquestion: 1
     min_period_coverage: 0.8      # fracción de años pedidos con dato

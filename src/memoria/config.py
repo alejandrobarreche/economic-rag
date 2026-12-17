@@ -154,6 +154,10 @@ class GateSettings(_Section):
         le=1,
         description="Fracción mínima de la mejor puntuación del reranker en la subpregunta",
     )
+    strong_rerank_score: float | None = Field(
+        default=None,
+        description="Puntuación desde la que no se aplica min_rerank_ratio",
+    )
     require_dense_with_rerank: bool = Field(
         default=False,
         description="Con reranker, exigir también min_dense_similarity (doble llave)",
