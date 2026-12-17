@@ -1,13 +1,13 @@
 # Memoria económica
 
-Asistente RAG que responde preguntas de historia económica (1900–hoy) mostrando las evidencias que respaldan cada afirmación. La ingesta, los embeddings y la recuperación están en este repositorio; un único LLM, detrás de una interfaz, solo interpreta la pregunta y redacta a partir de las evidencias. Si la evidencia no basta, responde «No dispongo de evidencia suficiente para responder».
+Botín responde preguntas de historia económica desde 1900 con pasajes y series que el lector puede comprobar. Si solo encuentra respaldo para una parte, explica qué falta. Si no puede justificar la respuesta, se abstiene.
 
-- Arquitectura: [`docs/arquitectura.md`](docs/arquitectura.md)
-- Flujo de respuesta y qué se envía al LLM: [`docs/flujo-respuesta.md`](docs/flujo-respuesta.md)
-- Stack técnico y alternativas: [`docs/stack.md`](docs/stack.md)
-- Decisiones y limitaciones: [`docs/decisiones.md`](docs/decisiones.md)
-- Fuentes y cobertura (generados): [`docs/fuentes.md`](docs/fuentes.md), [`docs/cobertura.md`](docs/cobertura.md)
-- Plan de trabajo: [`docs/plan.md`](docs/plan.md)
+**Empieza por el [memo ejecutivo](docs/memo.md)** para conocer el estado del proyecto y las prioridades de entrega.
+
+- [Arquitectura](docs/arquitectura.md) y [flujo del RAG](docs/flujo-rag.md)
+- [Evaluación y experimentos](docs/evaluacion.md) y [enunciado](docs/enunciado/enunciado.md)
+- [Inventario de fuentes](docs/fuentes.md) y [cobertura de series](docs/cobertura.md)
+- Comparativas de [embeddings](docs/proveedores/embeddings.md), [modelos de lenguaje](docs/proveedores/llm.md) y [rerankers](docs/proveedores/rerankers.md)
 
 ## Requisitos
 
@@ -78,7 +78,8 @@ LLM_BASE_URL=https://openrouter.ai/api/v1
 
 - `none`: sin LLM. `memoria ask` solo funciona con `--evidence-only` y `memoria eval` se ejecuta en ese modo.
 - `fake`: `FakeLLM`, determinista, para tests y demostraciones sin API.
-- Las llamadas posibles son `interpret` (solo con `pipeline.interpreter: llm`), `draft` y `semantic_check` (activada; `pipeline.semantic_check: false` la apaga). Ver [`docs/flujo-respuesta.md`](docs/flujo-respuesta.md) y el diagrama generado [`docs/diagramas/flujo-respuesta.md`](docs/diagramas/flujo-respuesta.md).
+- El modelo redacta, comprueba el respaldo y puede reescribir afirmaciones. La interpretación usa reglas por defecto.
+- El [flujo del RAG](docs/flujo-rag.md) también usa un reranker externo para ordenar pasajes, incluso con `--evidence-only`.
 
 ### Cómo añadir un proveedor
 

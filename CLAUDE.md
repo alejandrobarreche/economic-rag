@@ -67,7 +67,7 @@ ruff check --fix . && ruff format .      # Lint y formato
 
 ## Arquitectura
 
-La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en formato largo). Las preguntas pasan por 7 etapas en `src/memoria/pipeline/`: interpretar, validar, recuperar, puerta de suficiencia, redactar, verificar y ensamblar. Llaman al LLM: redactar, la comprobación semántica de verificar (`pipeline.semantic_check`, activada) e interpretar solo con `pipeline.interpreter: llm`.
+La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en formato largo). Las preguntas pasan por 7 etapas en `src/memoria/pipeline/`: interpretar, validar, recuperar, puerta de suficiencia, redactar, verificar y ensamblar. El LLM redacta, revisa el respaldo y puede reescribir afirmaciones. Solo interpreta preguntas con `pipeline.interpreter: llm`.
 
 | Ruta | Qué contiene |
 |---|---|
@@ -129,8 +129,7 @@ La ingesta convierte cada fuente en Documentos (texto) u Observaciones (datos en
 
 ## Más información
 
-- Antes de tocar `src/memoria/pipeline/`, lee `docs/flujo-respuesta.md`.
-- Plan de trabajo y fases: `docs/plan.md`.
-- Stack técnico, alternativas y por qué: `docs/stack.md`.
-- Justificación de las decisiones técnicas: `docs/decisiones.md`.
+- Empieza por `docs/memo.md` para conocer el estado y los pendientes.
+- Antes de tocar `src/memoria/pipeline/`, lee `docs/flujo-rag.md`.
+- Consulta `docs/arquitectura.md` para componentes y datos, y `docs/evaluacion.md` para métricas y límites.
 - Interfaz: HTML propio con backend Python; no uses Streamlit, Gradio ni Chainlit.

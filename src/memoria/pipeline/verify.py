@@ -420,7 +420,7 @@ def _dates_coherent(numbers: list[str], cited: list[Evidence]) -> tuple[bool, st
 def verify_draft(
     draft: Draft, vplan: ValidatedPlan, evidence_set: EvidenceSet
 ) -> VerificationReport:
-    """Todas las comprobaciones de la sección «Verificar» de docs/flujo-respuesta.md."""
+    """Comprueba el borrador antes de la revisión semántica. Véase docs/flujo-rag.md."""
     results: list[CheckResult] = []
     disclosed = set(draft.conflicts_disclosed)
     for claim in draft.claims:

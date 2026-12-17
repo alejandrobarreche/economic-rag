@@ -13,7 +13,7 @@ indexing:
     table_max_chars: 3000        # tablas más largas se parten por filas con su cabecera
   embeddings:
     provider: sentence_transformers   # sentence_transformers | fake
-    model: Qwen/Qwen3-Embedding-0.6B  # medido frente al 4B: docs/decisiones.md
+    model: Qwen/Qwen3-Embedding-0.6B  # medido frente al 4B: docs/evaluacion.md
     query_prefix: "Instruct: Given a question about economic history, retrieve passages that answer it\nQuery: "
     passage_prefix: ""                # Qwen3 no lleva prefijo en los pasajes
     batch_size: 16
@@ -68,7 +68,7 @@ pipeline:
 
 ingest:
   text_repair:                    # caracteres «�» que la extracción no reconoció
-    method: rules                 # none | rules | llm; reglas: mejor resultado medido (ver decisiones.md)
+    method: rules                 # none | rules | llm; reparación activa por reglas
     provider: ollama              # modelo local: no usa la API ni gasta tokens
     model: gemma3:4b
     base_url: http://localhost:11434

@@ -1,6 +1,6 @@
 # Rerankers: modelos, precios y dónde conseguir la clave
 
-**Finalidad**: decidir si activamos el reranker (Fase 4) y con qué modelo.
+**Finalidad**: comparar el coste y la calidad de los modelos de reordenación.
 **Consultado**: 07-12-2026. Los precios cambian; confírmalos en la web del proveedor antes de pagar.
 **Qué hace un reranker**: recibe la pregunta y los fragmentos que ha encontrado la búsqueda híbrida, los puntúa uno a uno y los reordena. Mejora el orden de las 8 evidencias finales, pero añade tiempo a cada pregunta.
 **Cómo leer los precios**: dólares por millón de tokens. Un millón de tokens da para unas 150 preguntas a 6.400 tokens cada una (20 candidatos de unos 300 tokens más la pregunta repetida en cada uno).
@@ -45,15 +45,11 @@ No hay una comparativa fiable en español y con textos de historia económica. E
 
 ## 5. Qué conviene para este proyecto
 
-**Decisión vigente**: Nemotron 3.5 Rerank 8B por API desde el 14-12 (`docs/decisiones.md`). Lo que sigue es el análisis previo a elegirlo.
+El profesor admitió el uso del reranker por API el 17 de diciembre de 2026. Botín utiliza Nemotron 3.5 Rerank 8B por OpenRouter para ordenar pasajes recuperados localmente.
 
-- **El coste no decide**: cualquier opción cuesta menos de 0,30 $ por 100 preguntas.
-- **Una API choca con una regla del proyecto**: el reranker se ejecuta en cada pregunta, y CLAUDE.md prohíbe llamar a APIs al responder. Para usar uno por API hay que cambiar esa regla a propósito y anotarlo en `docs/decisiones.md`. Un reranker local no tiene este problema.
-- **Umbral**: `retrieval.gate.min_rerank_score: 0.30` depende del modelo. Hay que recalibrarlo con cada uno, porque algunos (Nemotron) devuelven puntuaciones sin normalizar, incluso negativas.
-- **Orden recomendado**:
-  1. Medir primero sin reranker para tener la línea base.
-  2. Probar en local `bge-reranker-v2-m3` y `Qwen3-Reranker-0.6B`: `memoria eval --set retrieval.reranker.enabled=true`.
-  3. Solo si la mejora es pequeña y el tiempo grande, probar Voyage rerank-3 (gratis hasta 200 M tokens) o Nemotron gratis en OpenRouter.
+- El coste estimado en esta comparativa es inferior a 0,30 $ por 100 preguntas para todas las opciones.
+- El umbral actual es 0,07. Cada modelo usa una escala distinta y requiere [calibración](../evaluacion.md).
+- Para comparar alternativas, mide primero sin reranker, después con los modelos locales y por último con los servicios externos. Usa las mismas preguntas en cada prueba.
 
 ## Fuentes
 

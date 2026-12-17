@@ -1,6 +1,6 @@
 """Marcas de lectura de respuestas: guardado en ``data/reviews/marks.jsonl`` y resumen de
 las puntuaciones de las evidencias útiles frente a las sobrantes, para recalibrar los
-umbrales de la puerta sin eval (``docs/decisiones.md`` §3.3)."""
+umbrales de la puerta sin eval (``docs/evaluacion.md``)."""
 
 from __future__ import annotations
 

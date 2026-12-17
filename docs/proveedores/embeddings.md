@@ -37,7 +37,7 @@ La gran ventaja de una API es poder usar un modelo grande sin la memoria ni el t
 
 ## 3. Qué hay que tener en cuenta
 
-- **Choca con una regla del proyecto**: cada pregunta se tiene que convertir en vector con el mismo modelo que los fragmentos, así que habría una llamada a la API en cada respuesta. CLAUDE.md lo prohíbe. Usarlo exige cambiar la regla a propósito y anotarlo en `docs/decisiones.md`.
+- El proyecto calcula los vectores en local. Usar una API requeriría enviar también cada consulta de texto al proveedor y revisar las restricciones de red del proyecto.
 - **La demo ya depende de la red** por el LLM, así que el riesgo añadido es pequeño. Aun así, si falla la API de embeddings, falla también el plan B (`--evidence-only`). BM25 seguiría funcionando.
 - **Hay que recalibrar** `min_dense_similarity` (hoy 0,58, medido con el 0.6B) y revisar `query_prefix` con cada modelo. Con Qwen3-Embedding-8B el prefijo sirve tal cual.
 - **Índice nuevo**: al cambiar el modelo cambia el hash y `memoria index` crea otra carpeta en `data/index/`. El índice actual no se pierde.
