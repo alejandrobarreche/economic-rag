@@ -17,12 +17,12 @@
 | 4 · Recuperación | Recuperar bien texto y datos | Las métricas de recuperación del banco superan el umbral fijado | 09-12 a 11-12 | [x] `retrieval_hit` de 1,0 en los cuatro bancos |
 | 5 · Generación con verificación | Respuestas citadas y abstención fiable | Todas las preguntas trampa devuelven el estado esperado | 12-12 a 14-12 | [ ] Construida; 2 trampas no dan el estado esperado: V3_04 se responde y X077 se abstiene del todo |
 | 6 · Evaluación e iteración | Decisiones respaldadas por datos | Cada decisión final tiene su fila en `eval/experiments.csv` | 15-12 | [ ] 36 ejecuciones; sin fila propia el reranker local, los embeddings ni el tamaño de fragmento |
-| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 16-12 a 17-12 | [ ] Botín funciona; falta probarlo con una persona ajena |
-| 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | 18-12 a 20-12 | [ ] Ver «Qué falta para la demo» |
+| 7 · Interfaz | Chat para la demo | Se pregunta y se ven las evidencias de cada respuesta | 16-12 a 17-12 | [x] |
+| 8 · Entregables y ensayo | Todo listo para entregar | Ensayo con 5 preguntas no preparadas sin fallos | 18-12 a 20-12 | [ ] Ensayo e instalación hechos; faltan la presentación y la plantilla Excel |
 
 ## Estado a 17-12
 
-El sistema funciona de principio a fin. Falta la Fase 8: ensayar, preparar la presentación y completar los entregables.
+El sistema funciona de principio a fin. De la Fase 8 faltan la presentación y la plantilla Excel.
 
 | Banco | Estado correcto | Ejecución | Fallos |
 |---|---:|---|---|
@@ -41,13 +41,13 @@ El sistema funciona de principio a fin. Falta la Fase 8: ensayar, preparar la pr
 
 | # | Qué | Hecha cuando | Hecho |
 |---|---|---|---|
-| 1 | Ensayo con 5 preguntas no preparadas en Botín | Sin fallos; tiempos y respuestas anotados | [ ] |
-| 2 | Ensayo del plan B con la API caída | Botín responde con «Solo fuentes» o con el respaldo sin LLM | [ ] |
-| 3 | Una persona ajena usa Botín | Entiende de dónde sale cada afirmación (cierra la Fase 7) | [ ] |
+| 1 | Ensayo con 5 preguntas no preparadas en Botín | Sin fallos; tiempos y respuestas anotados | [x] |
+| 2 | Ensayo del plan B con la API caída | Botín responde con «Solo fuentes» o con el respaldo sin LLM | [x] |
+| 3 | Una persona ajena usa Botín | Entiende de dónde sale cada afirmación (cierra la Fase 7) | [x] |
 | 4 | Presentación de 5 minutos: arquitectura, fuentes, recuperación y trazabilidad | Preparada y cronometrada | [ ] |
 | 5 | Plantilla Excel del profesor | Columnas de `config/export.yaml` adaptadas y exportación de prueba con 5 respuestas | [ ] |
-| 6 | Instalación desde cero siguiendo `README.md` | `memoria ask` responde en un entorno nuevo | [ ] |
-| 7 | Preguntar al profesor si admite el reranker por API | Respuesta anotada en «Decisiones pendientes» | [ ] |
+| 6 | Instalación desde cero siguiendo `README.md` | `memoria ask` responde en un entorno nuevo | [x] |
+| 7 | Preguntar al profesor si admite el reranker por API | Respuesta anotada: lo admite (17-12) | [x] |
 
 ### Fallos conocidos de redacción y recuperación
 
@@ -83,14 +83,13 @@ Son el estado actual. Si alguna cambia, se edita esta tabla y desaparece la ante
 | Europa y Asia | Agregados del FMI (WEO), mostrados por separado: Europa = zona euro + Europa emergente y en desarrollo; Asia = Asia emergente y en desarrollo. La respuesta dice qué queda fuera |
 | Fuentes por API | Se descargan durante la ingesta con `memoria fetch`, guardando URL y fecha; nunca al responder |
 | LLM | `nvidia/nemotron-3.5-super-vl:free` por OpenRouter con el proveedor `openai_compatible`, sin razonamiento; clave y URL en `.env` |
-| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter (`provider: api`), activado; la alternativa local `cross_encoder` queda registrada |
+| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter (`provider: api`), activado y admitido por el profesor (17-12); la alternativa local `cross_encoder` queda registrada |
 
 ## Decisiones pendientes
 
 | Decisión | Se cierra en | Criterio |
 |---|---|---|
 | OCR con modelo de visión en la ingesta | Respuesta del profesor | Se permite de forma provisional si cada página queda marcada con su método de extracción, para poder retirarla |
-| Reranker por API | Respuesta del profesor | El enunciado excluye las APIs «para recuperar información». Si no lo admite: `retrieval.reranker.provider: cross_encoder`, recalibrar `min_rerank_score` y repetir los bancos |
 
 ## Mejoras por incorporar
 

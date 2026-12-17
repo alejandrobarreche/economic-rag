@@ -59,7 +59,7 @@ Estados: **Firme** (no se espera cambiarlo), **A medir** (punto de partida; se d
 | Base de datos vectorial | Qdrant en modo local | Firme, con un riesgo (ver 7) | LanceDB |
 | Búsqueda léxica | bm25s | En uso | BM25 dentro de Qdrant |
 | Fusión de resultados | RRF propia | Firme | La RRF de Qdrant |
-| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter | En uso; falta confirmar con el profesor | `bge-reranker-v2-m3` local |
+| Reranker | `nvidia/nemotron-3.5-rerank-8b:free` por OpenRouter | En uso; admitido por el profesor | `bge-reranker-v2-m3` local |
 | Cifras | DuckDB | Firme | SQLite |
 | PDF y OCR | Docling | Firme, comparado con Marker y MinerU | MinerU, Marker |
 | Fragmentación | `structured`: por secciones y tablas enteras | En uso | Corte por estructura de Docling |
