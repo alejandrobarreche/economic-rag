@@ -25,7 +25,7 @@ from memoria.contracts import (
     SourceRef,
     ValidatedPlan,
 )
-from memoria.pipeline.render import format_number, format_value, is_percent_unit, render_claim
+from memoria.pipeline.render import format_amount, format_value, render_claim
 
 PRICE_BASIS_ES = {
     PriceBasis.nominal: "Nominal",
@@ -92,13 +92,12 @@ def data_table(evidence: Evidence, catalog: Catalog) -> AnswerTable:
     for r in evidence.rows:
         ind = catalog.indicator(r.indicator_id)
         ter = catalog.territory(r.territory)
-        decimals = 1 if is_percent_unit(r.unit) else 2
         rows.append(
             [
                 ind.name_es if ind else r.indicator_id,
                 ter.name_es if ter else r.territory,
                 r.period,
-                format_number(r.value, decimals),
+                format_amount(r.value, r.unit),
                 r.unit,
                 PRICE_BASIS_ES[r.price_basis],
                 str(r.base_year) if r.base_year else "—",

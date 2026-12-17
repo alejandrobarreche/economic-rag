@@ -40,12 +40,16 @@ def test_format_number_spanish() -> None:
     assert format_number(1234567.891, 2) == "1.234.567,89"
     assert format_number(-0.05, 1) == "-0,1"
     assert format_value(12.0, "%") == "12,0 %"
-    assert format_value(1500.5, "millones de euros") == "1.500,50 millones de euros"
+    assert format_value(1500.6, "millones de euros") == "1.501 millones de euros"
+    assert format_value(1267926.0, "millones de euros") == "1.267.926 millones de euros"
+    assert format_value(-1500.4, "dólares") == "-1.500 dólares"
+    assert format_value(999.5, "dólares") == "999,50 dólares"
+    assert format_value(35974.9, "%") == "35.975 %"
 
 
 def test_value_markers() -> None:
     assert render_text("{{E3:ESP:2008}}", EVIDENCE_SET) == "12,0 % de la población activa"
-    assert render_text("{{E3:DEU:2015}}", EVIDENCE_SET) == "1.234.567,89 millones de euros"
+    assert render_text("{{E3:DEU:2015}}", EVIDENCE_SET) == "1.234.568 millones de euros"
 
 
 def test_stat_markers() -> None:

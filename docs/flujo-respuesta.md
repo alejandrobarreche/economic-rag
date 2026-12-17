@@ -86,7 +86,7 @@ Sintaxis: `{{E<n>:<territorio>:<periodo|estadística>}}`.
 
 Estadísticas: `start`, `end`, `min`, `max`, `mean`, `change_abs` (final − inicial), `change_pct` (variación porcentual), `cagr` (tasa anual compuesta, %).
 
-Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes y dos para el resto, seguido de la unidad. `change_abs` de una serie en % se expresa en puntos porcentuales (`p. p.`). Al ensamblar, cada sección escribe la unidad completa la primera vez y después la abrevia («euros por habitante»), salvo que haya salido otra unidad con la misma forma breve (dólares corrientes y constantes). La comprobación semántica recibe las unidades completas.
+Formato al renderizar: coma decimal, punto de miles, un decimal para porcentajes y dos para el resto, ninguno a partir de 1.000, seguido de la unidad. `change_abs` de una serie en % se expresa en puntos porcentuales (`p. p.`). Al ensamblar, cada sección escribe la unidad completa la primera vez y después la abrevia («euros por habitante»), salvo que haya salido otra unidad con la misma forma breve (dólares corrientes y constantes). La comprobación semántica recibe las unidades completas.
 
 ## 3. Comprobaciones
 

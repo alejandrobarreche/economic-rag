@@ -19,6 +19,8 @@ PERCENT_STATS = {"change_pct", "cagr"}
 # Claves con las que se ofrecen comparaciones entre territorios (diferencia y cociente).
 DIFF_KEYS = ("start", "end", "mean", "change_pct")
 RATIO_KEYS = ("start", "end")
+# Desde este valor absoluto las cifras se muestran sin decimales.
+WHOLE_FROM = 1000
 
 
 class MarkerError(ValueError):
@@ -45,10 +47,16 @@ def format_number(value: float, decimals: int) -> str:
     return text.replace(",", "\x00").replace(".", ",").replace("\x00", ".")
 
 
+def format_amount(value: float, unit: str) -> str:
+    """Un decimal para porcentajes, dos para el resto y ninguno a partir de 1.000, donde solo
+    estorban («1.267.926», no «1.267.926,00»)."""
+    decimals = 0 if abs(value) >= WHOLE_FROM else 1 if is_percent_unit(unit) else 2
+    return format_number(value, decimals)
+
+
 def format_value(value: float, unit: str) -> str:
-    """Un decimal para porcentajes, dos para el resto, seguido de la unidad."""
-    decimals = 1 if is_percent_unit(unit) else 2
-    return f"{format_number(value, decimals)} {unit}".strip()
+    """Valor de ``format_amount`` seguido de la unidad."""
+    return f"{format_amount(value, unit)} {unit}".strip()
 
 
 def _comparison(evidence: Evidence, territory: str, key: str) -> ResolvedValue | None:
