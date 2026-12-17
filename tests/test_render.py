@@ -183,3 +183,34 @@ def test_long_units_are_shortened_after_the_first_mention() -> None:
     assert render("E4") == "10,0 % de la población activa a 10,0 %"
     # Sin estado compartido (comprobación semántica), las unidades van completas.
     assert render_text("{{E1:ESP:2000}} a {{E1:ESP:2023}}", evidences).count("2020") == 2
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("una caída del {{E1:WLD:change_pct}}", "una caída del 10,0 %"),
+        ("el PIB cayó un {{E1:WLD:change_pct}}", "el PIB cayó un 10,0 %"),
+        ("un descenso acumulado de {{E1:WLD:change_pct}}", "un descenso acumulado de 10,0 %"),
+        (
+            "un descenso de {{E1:WLD:change_abs}} ({{E1:WLD:change_pct}})",
+            "un descenso de 20,00 dólares (10,0 %)",
+        ),
+        ("una variación de {{E1:WLD:change_pct}}", "una variación de -10,0 %"),
+        ("tras la caída, varió un {{E1:WLD:change_pct}}", "tras la caída, varió un -10,0 %"),
+        ("la caída supuso una variación de {{E1:WLD:change_pct}}",
+         "la caída supuso una variación de -10,0 %"),
+        ("la caída de 2009 llevó a {{E1:WLD:end}}", "la caída de 2009 llevó a 180,00 dólares"),
+    ],
+)  # fmt: skip
+def test_fall_words_drop_the_minus_sign(text: str, expected: str) -> None:
+    rows = [
+        DataRow(indicator_id="gdp_real", territory="WLD", period=str(y), value=v, unit="dólares",
+                price_basis="real", base_year=2015, source_id="s")
+        for y, v in [(2008, 200.0), (2009, 180.0)]
+    ]  # fmt: skip
+    data = Evidence(
+        evidence_id="E1", kind="data", subquestion_ids=["q1"],
+        citation=Citation(source_id="s", title="T", publisher="P"), rows=rows,
+        stats=[compute_series_stats(rows, (2008, 2009))],
+    )  # fmt: skip
+    assert render_text(text, EvidenceSet(evidences=[data])) == expected

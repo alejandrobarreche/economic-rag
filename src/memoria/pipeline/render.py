@@ -23,6 +23,20 @@ RATIO_KEYS = ("start", "end")
 WHOLE_FROM = 1000
 
 
+CHANGE_STATS = {"change_abs", "change_pct", "cagr"}
+# «una caída de», «cayó un», «un descenso de {{…:change_abs}} (»: la palabra ya dice el signo.
+# No cuenta si entre medias hay otra palabra de cambio («la caída supuso una variación de»).
+FALL_BEFORE_RE = re.compile(
+    r"\b(?:ca[ií]da|cay[oó]|cayeron|descen(?:so|di[oó]|dieron)|disminu(?:ci[oó]n|y[oó]|yeron)|"
+    r"reducci[oó]n|red[uú]jo|redujeron|retroce(?:so|di[oó]|dieron)|baj[oó]|bajaron|bajada|"
+    r"contracci[oó]n|contrajo|contrajeron|p[eé]rdida|perdi[oó]|perdieron|"
+    r"fell|fall|decline[d]?|decrease[d]?|drop(?:ped)?|contraction|contracted)\b"
+    r"(?:(?!vari|cambi|crec|aument|sub[ií]|chang|grow|grew|rose|ris)[^.;:,{}\d]){0,40}"
+    r"(?:\{\{[^{}]*\}\}\s*\()?$",
+    re.IGNORECASE,
+)
+
+
 class MarkerError(ValueError):
     """Marcador que no corresponde a ningún dato disponible."""
 
@@ -211,7 +225,9 @@ def render_text(
 ) -> str:
     """Sustituye cada marcador por su valor formateado. Error si alguno no resuelve.
 
-    En una misma frase, la unidad larga de un porcentaje se escribe solo la primera vez.
+    Una variación negativa tras «caída de» o «cayó un» se escribe sin signo («una caída de
+    1,3 %», no «de -1,3 %»). En una misma frase, la unidad larga de un porcentaje se escribe
+    solo la primera vez.
     ``shown_units`` (unidad breve → última unidad completa a la que se refiere) se comparte
     entre las frases de una sección: la unidad ya dicha se abrevia, salvo que entre medias
     haya salido otra con la misma forma breve (dólares corrientes y constantes).
@@ -228,7 +244,11 @@ def render_text(
             if unit == resolved.unit and shown_units.get(brief) == resolved.unit:
                 unit = brief
             shown_units[brief] = resolved.unit
-        return format_value(resolved.value, unit)
+        value = resolved.value
+        change = key in CHANGE_STATS and not set("-/") & set(territory)
+        if change and value < 0 and FALL_BEFORE_RE.search(text[: match.start()]):
+            value = -value
+        return format_value(value, unit)
 
     return MARKER_RE.sub(replace, text)
 
