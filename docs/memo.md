@@ -6,7 +6,7 @@
 
 El chat funciona de principio a fin. Ya se ensayaron la instalación, cinco preguntas imprevistas y el fallo de la API. Para la entrega quedan dos tareas.
 
-- Preparar y cronometrar una presentación de cinco minutos sobre fuentes, recuperación y trazabilidad.
+- Ensayar y cronometrar la [presentación](presentacion/botin.pdf) de cinco minutos sobre fuentes, recuperación y trazabilidad.
 - Adaptar [la exportación](../config/export.yaml) a la plantilla Excel del profesor y probarla con cinco respuestas.
 
 En la última [evaluación](evaluacion.md), **72 de 76 respuestas tuvieron el estado esperado**. Una pregunta adicional falló en el servicio de reordenación. La métrica indica cuándo el sistema responde, responde en parte o se abstiene. Para valorar la exactitud histórica hay que revisar las citas.

@@ -1,139 +1,86 @@
-# Memoria económica
+<div align="center">
 
-Botín responde preguntas de historia económica desde 1900 con pasajes y series que el lector puede comprobar. Si solo encuentra respaldo para una parte, explica qué falta. Si no puede justificar la respuesta, se abstiene.
+# Botín · Memoria económica
 
-**Empieza por el [memo ejecutivo](docs/memo.md)** para conocer el estado del proyecto y las prioridades de entrega.
+**Un asistente RAG para explorar la historia económica desde 1900 con citas y series verificables.**
 
-- [Arquitectura](docs/arquitectura.md) y [flujo del RAG](docs/flujo-rag.md)
-- [Evaluación y experimentos](docs/evaluacion.md) y [enunciado](docs/enunciado/enunciado.md)
-- [Inventario de fuentes](docs/fuentes.md) y [cobertura de series](docs/cobertura.md)
-- Comparativas de [embeddings](docs/proveedores/embeddings.md), [modelos de lenguaje](docs/proveedores/llm.md) y [rerankers](docs/proveedores/rerankers.md)
+[![Python](https://img.shields.io/badge/Python-3.12-0861AA?logo=python&logoColor=white)](pyproject.toml)
+[![Búsqueda](https://img.shields.io/badge/Qdrant-BM25-6741B5)](docs/flujo-rag.md)
+[![Series](https://img.shields.io/badge/DuckDB-SQL-007966?logo=duckdb&logoColor=white)](docs/cobertura.md)
+[![Web](https://img.shields.io/badge/FastAPI-Chat-087F8C?logo=fastapi&logoColor=white)](#probar-botín)
 
-## Requisitos
+[![Presentación de Botín en tres diapositivas. Pulsa para abrir el PDF.](docs/presentacion/botin.gif)](docs/presentacion/botin.pdf)
 
-- Conda (Anaconda o Miniconda) y Python 3.12.
-- Unos 2 GB libres si se instalan los extras `pdf` y `embeddings` (Docling y sentence-transformers descargan modelos la primera vez).
+[**Presentación PDF**](docs/presentacion/botin.pdf) · [Arquitectura ampliada](docs/presentacion/diapositivas/02-Arquitectura.svg) · [Resumen ejecutivo](docs/memo.md) · [Guía técnica](docs/guia.md)
 
-## Instalación
+</div>
+
+## ¿Cuánto cayó el precio del petróleo entre 2008 y 2009?
+
+El precio medio del crudo WTI pasó de **99,57 a 61,69 dólares por barril**. La caída fue del **38,0 %**. Puedes comprobarlo con las doce observaciones mensuales de cada año en el [CSV de FRED](data/raw/fred/fredgraph.csv).
+
+![Precio medio anual del WTI entre 2004 y 2012. Tras la caída de 2009, volvió a superar los 95 dólares en 2011.](docs/diagramas/wti.svg)
+
+La serie permite medir la caída. Si también preguntas **por qué ocurrió**, Botín busca pasajes que expliquen las causas y cita las fuentes. Si solo puede justificar la cifra, te indica qué parte queda pendiente.
+
+## De la pregunta a las fuentes
+
+```mermaid
+flowchart LR
+    Q[Pregunta] --> P{¿Qué necesita?}
+    P -->|Contexto| T["Qdrant + BM25<br/>Reordenación"]
+    P -->|Cifras| D["DuckDB<br/>Consultas SQL"]
+    T --> E{¿Hay respaldo?}
+    D --> E
+    E -->|Sí o parcial| V["Nemotron + controles<br/>de citas y cifras"]
+    V --> R[Respuesta con fuentes]
+    E -->|Ninguno| A[Abstención]
+    style T fill:#dbeafe,stroke:#2563eb,color:#143766
+    style D fill:#ccfbef,stroke:#008574,color:#064e43
+    style R fill:#1061a8,stroke:#1061a8,color:#fff
+    style A fill:#ffedd5,stroke:#ea580c,color:#862f10
+```
+
+[559 documentos](docs/fuentes.md) aportan **122.591 fragmentos** para la búsqueda híbrida. Otras [6 fuentes estadísticas](docs/cobertura.md) aportan **44.237 observaciones**. El [flujo completo](docs/flujo-rag.md) explica cómo se verifica cada afirmación.
+
+## ¿Cuándo decide responder?
+
+En la [evaluación de 77 preguntas](docs/evaluacion.md), **72 de las 76 respuestas evaluables (94,7 %) tuvieron el estado esperado**. Cuatro se desviaron y una petición falló en el proveedor. La prueba mide la decisión de responder por completo, responder en parte o abstenerse. La exactitud histórica requiere revisar las citas.
+
+## Probar Botín
+
+Desde la raíz del repositorio, con Conda instalado:
 
 ```bash
-# Opción A: crear el entorno desde cero
 conda env create -f environment.yml
 conda activate economic-rag
-
-# Opción B: entorno ya creado
-conda activate economic-rag
-pip install -e ".[dev]"                   # base + tests, sin modelos pesados
-pip install -e ".[dev,pdf,embeddings]"    # completo: Docling (PDF) y sentence-transformers
-pip install -e ".[dev,web]"               # interfaz web: FastAPI y Uvicorn
+python -m pip install -e ".[pdf,embeddings,web]"
+cp -n .env.example .env
+memoria check
 ```
 
-Las dependencias se declaran solo en `pyproject.toml`. No uses `conda install` para paquetes del proyecto.
+Añade tu clave de OpenRouter en `LLM_API_KEY` dentro de `.env`. La búsqueda documental también usa este servicio para reordenar pasajes, incluso en modo «Solo fuentes».
 
-## Recorrido rápido
+<details>
+<summary><strong>Primer arranque · Completar el corpus y construir el índice</strong></summary>
+
+Los archivos de más de 20 MB quedan fuera de Git. Descarga el CSV completo de [World Economic Outlook, octubre de 2026](https://data.imf.org/en/datasets/IMF.RES:WEO) y sustituye la ruta del ejemplo. Puedes contrastar la descarga con los [metadatos originales](data/raw/imf_weo/_meta.yaml).
 
 ```bash
-memoria check                                   # valida config/settings.yaml y los catálogos
-memoria fetch --source <id>                     # descarga una fuente (origin: download)
-memoria import --source <id> <archivo>          # registra un archivo bajado a mano (origin: manual)
-memoria build                                   # ingest + index
-memoria ask "¿Cómo evolucionó el desempleo en España entre 2008 y 2015?"
-memoria ask "…" --evidence-only                 # solo evidencias, sin LLM
-memoria ask "…" --json                          # Answer completo en JSON
-memoria web                                     # Botín: chat en http://127.0.0.1:8770
-memoria eval                                    # banco de preguntas → eval/experiments.csv
-memoria eval --audit <run_id>                   # Excel para puntuar a mano esa evaluación
-memoria coverage                                # indicador × territorio × periodo
-memoria coverage --text                         # fragmentos indexados por episodio
-memoria docs                                    # regenera docs/fuentes.md, cobertura.md, schemas/ y diagramas/
-memoria diagram --set pipeline.semantic_check=false   # diagrama Mermaid de una variante
-pytest                                          # tests (sin red ni modelos)
+memoria import --source imf_weo /ruta/al/weo.csv
+for fuente in world_bank_reports bis_annual_reports_historical nasa_history openstax_textbooks us_inquiries_hearings
+do
+  memoria fetch --source "$fuente"
+done
+memoria build
 ```
 
-`index`, `ask` y `eval` aceptan `--set clave.anidada=valor` (repetible) para probar alternativas sin editar `config/settings.yaml`, por ejemplo `memoria eval --set indexing.chunking.chunk_size=500`. Cada índice se guarda en `data/index/<hash>/` con el hash de la sección `indexing`.
+La primera ejecución descarga los modelos locales y procesa los PDF con Docling.
 
-Las fuentes con `origin: manual` se copian a `data/raw/<id>/` junto con un `_meta.yaml` (URL, fecha de descarga UTC y sha256 de cada archivo). `data/raw/` es de solo lectura: todo lo demás se regenera con `memoria build`.
+</details>
 
-## El único LLM
+Con el índice listo, ejecuta `memoria web` y abre [el chat local](http://127.0.0.1:8770). Para ejecutar las pruebas sin modelos ni claves, usa `pytest` en el entorno de desarrollo.
 
-Se configura en la sección `llm` de `config/settings.yaml`:
+---
 
-```yaml
-llm:
-  provider: openai_compatible     # none | fake | ollama | openai_compatible
-  model: nvidia/nemotron-3.5-super-vl:free
-  temperature: 0
-  max_output_tokens: 8000
-  timeout_s: 120
-  api_key_env: LLM_API_KEY
-  base_url_env: LLM_BASE_URL
-```
-
-La clave va en `.env` (copia `.env.example`), nunca en el repositorio ni en las trazas:
-
-```
-LLM_API_KEY=...
-LLM_BASE_URL=https://openrouter.ai/api/v1
-```
-
-- `none`: sin LLM. `memoria ask` solo funciona con `--evidence-only` y `memoria eval` se ejecuta en ese modo.
-- `fake`: `FakeLLM`, determinista, para tests y demostraciones sin API.
-- El modelo redacta, comprueba el respaldo y puede reescribir afirmaciones. La interpretación usa reglas por defecto.
-- El [flujo del RAG](docs/flujo-rag.md) también usa un reranker externo para ordenar pasajes, incluso con `--evidence-only`.
-
-### Cómo añadir un proveedor
-
-1. Crea una clase en `src/memoria/llm/` y regístrala con su nombre:
-
-   ```python
-   from memoria import registry
-   from memoria.contracts import LLMCall, LLMTask
-   from memoria.llm.base import parse_json_response, prompt_sha256
-
-
-   @registry.llm_providers.register("mi_proveedor")
-   class MiProveedor:
-       def __init__(self, settings):
-           self.settings = settings
-           self.model = settings.llm.model
-           # La clave se lee de os.environ[settings.llm.api_key_env]
-
-       def generate_json(self, task: LLMTask, system, user, schema, *, attempt=1):
-           text = ...  # llamada a la API con temperature y max_output_tokens de settings.llm
-           result = parse_json_response(text, schema)  # lanza LLMOutputError si no valida
-           call = LLMCall(
-               task=task,
-               model=self.model,
-               prompt_sha256=prompt_sha256(system, user),
-               input_tokens=...,
-               output_tokens=...,
-               latency_ms=...,
-               attempt=attempt,
-           )
-           return result, call
-   ```
-
-2. Añade el módulo a `_BUILTIN_MODULES` en `src/memoria/registry.py`.
-3. Configura `llm.provider: mi_proveedor` y `llm.model` en `config/settings.yaml`.
-4. `memoria check` comprueba que el nombre esté registrado.
-
-## Ver los diagramas en PyCharm
-
-Los diagramas están en Mermaid (`docs/arquitectura.md`, `docs/diagramas/`). Para verlos en PyCharm, instala el plugin **Mermaid** de JetBrains (Settings › Plugins › Marketplace). Con él, la vista previa de Markdown dibuja los bloques ` ```mermaid ` y los archivos `.mmd` se abren con vista previa. GitHub también los dibuja.
-
-## Estructura
-
-| Ruta | Qué contiene |
-|---|---|
-| `config/` | `settings.yaml`, `sources.yaml`, catálogos, plantillas de respuesta y prompts |
-| `src/memoria/contracts/` | Modelos Pydantic: fuente de verdad de todos los JSON |
-| `src/memoria/ingest/` | `fetch` y un adaptador por formato (texto, tabular, PDF) |
-| `src/memoria/indexing/` | Fragmentación, embeddings, Qdrant local, BM25 y RRF |
-| `src/memoria/data/` | DuckDB, plantillas SQL y estadísticas |
-| `src/memoria/pipeline/` | Las 7 etapas del flujo de respuesta |
-| `src/memoria/llm/` | Interfaz del LLM, `FakeLLM` y fábrica |
-| `src/memoria/eval/` | `memoria eval` y métricas |
-| `eval/` | `questions.yaml` y `experiments.csv` |
-| `data/raw/` | Originales versionados, solo lectura |
-| `data/interim/`, `data/index/`, `data/traces/`, `data/warehouse.duckdb` | Derivados, fuera de git |
-| `tests/` | Tests con `FakeLLM`, `FakeEmbedder` y datos sintéticos en `tests/fixtures/` |
+**Alejandro Barreche Ruiz** · Aprendizaje Automático · Universidad Alfonso X el Sabio · [Caso 3](docs/enunciado/enunciado.md)
