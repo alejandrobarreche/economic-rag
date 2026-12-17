@@ -146,6 +146,15 @@ def test_export_columns_come_from_config(tmp_path: Path) -> None:
     assert " | [E2]" in row[1]
 
 
+def test_export_drops_control_characters(tmp_path: Path) -> None:
+    answer = _complete()
+    answer.sections[0].paragraphs = ["Se creó\x02 el FMI."]
+    path = _write(tmp_path, _trace("aaaa1111", 1, answer))
+    out = tmp_path / "o.xlsx"
+    export_traces([path], load_export_config(), out)
+    assert load_workbook(out).active["D2"].value == "## Contexto\n\nSe creó el FMI."
+
+
 def test_export_cli(project_root: Path, tmp_path: Path) -> None:
     folder = tmp_path / "t"
     folder.mkdir()

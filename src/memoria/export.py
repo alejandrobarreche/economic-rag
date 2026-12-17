@@ -11,8 +11,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from openpyxl import Workbook
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.worksheet import Worksheet
 
 from memoria.constants import ABSTENTION_MESSAGE
 from memoria.contracts import (
@@ -117,6 +119,23 @@ def field_value(trace: Trace, number: int, name: ExportField, separator: str) ->
             return trace.created_at.strftime("%Y-%m-%d %H:%M:%S")
 
 
+def clean_cell[T](value: T) -> T | str:
+    """Quita los caracteres de control que deja algún PDF: Excel no los admite."""
+    return ILLEGAL_CHARACTERS_RE.sub("", value) if isinstance(value, str) else value
+
+
+def format_sheet(ws: Worksheet, widths: list[int], *, header_row: bool) -> None:
+    """Cabecera en negrita, anchos de columna y texto ajustado."""
+    if header_row:
+        for cell in ws[1]:
+            cell.font = Font(bold=True)
+    for i, width in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = width
+    for row in ws.iter_rows():
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+
+
 def write_workbook(traces: list[Trace], config: ExportConfig, out: Path) -> int:
     """Escribe el Excel y devuelve el número de filas de respuestas."""
     wb = Workbook()
@@ -124,17 +143,14 @@ def write_workbook(traces: list[Trace], config: ExportConfig, out: Path) -> int:
     ws.title = config.sheet
     if config.header_row:
         ws.append([c.header for c in config.columns])
-        for cell in ws[1]:
-            cell.font = Font(bold=True)
     for number, trace in enumerate(traces, start=1):
         ws.append(
-            [field_value(trace, number, c.field, config.list_separator) for c in config.columns]
+            [
+                clean_cell(field_value(trace, number, c.field, config.list_separator))
+                for c in config.columns
+            ]
         )
-    for i, column in enumerate(config.columns, start=1):
-        ws.column_dimensions[get_column_letter(i)].width = column.width
-    for row in ws.iter_rows():
-        for cell in row:
-            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    format_sheet(ws, [c.width for c in config.columns], header_row=config.header_row)
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     return len(traces)
