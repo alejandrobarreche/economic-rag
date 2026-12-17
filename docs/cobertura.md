@@ -1,9 +1,22 @@
 Archivo generado por `memoria docs`; no editar a mano.
 
-# Cobertura de datos
+<div align="center">
+
+# Cobertura de las series
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)
+[![Fuentes](https://img.shields.io/badge/Fuentes-b08800?style=for-the-badge)](fuentes.md)
+[![Series](https://img.shields.io/badge/Series-008575?style=for-the-badge)](cobertura.md)
+
+</div>
+
+Abre un indicador para consultar los territorios y sus [fuentes](fuentes.md). Los años extremos pueden ocultar huecos o datos de varias fuentes para un mismo año.
+
+<details>
+<summary><b>Nivel del índice de precios</b> · 1870–2024 · 13 territorios</summary>
 
 | Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
-|---|---|---|---|---|---|
+|---|---|---:|---:|---:|---|
 | cpi_index | AUS | 1870 | 2020 | 151 | jst_macrohistory |
 | cpi_index | CAN | 1870 | 2020 | 151 | jst_macrohistory |
 | cpi_index | DEU | 1870 | 2020 | 151 | jst_macrohistory |
@@ -17,6 +30,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | cpi_index | PRT | 1870 | 2020 | 151 | jst_macrohistory |
 | cpi_index | SWE | 1870 | 2020 | 151 | jst_macrohistory |
 | cpi_index | USA | 1870 | 2024 | 263 | fred, jst_macrohistory |
+
+</details>
+
+<details>
+<summary><b>Exportaciones de bienes y servicios</b> · 1960–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | exports_gs | ARG | 1960 | 2025 | 66 | wb_wdi |
 | exports_gs | AUS | 1960 | 2025 | 66 | wb_wdi |
 | exports_gs | BRA | 1960 | 2025 | 66 | wb_wdi |
@@ -47,6 +68,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | exports_gs | USA | 1970 | 2024 | 55 | wb_wdi |
 | exports_gs | WLD | 1970 | 2025 | 56 | wb_wdi |
 | exports_gs | ZAF | 1960 | 2025 | 66 | wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Exportaciones de mercancías</b> · 1960–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | exports_merchandise | ARG | 1960 | 2025 | 66 | wb_wdi |
 | exports_merchandise | AUS | 1960 | 2025 | 66 | wb_wdi |
 | exports_merchandise | BRA | 1960 | 2025 | 66 | wb_wdi |
@@ -77,6 +106,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | exports_merchandise | USA | 1960 | 2025 | 66 | wb_wdi |
 | exports_merchandise | WLD | 1960 | 2025 | 66 | wb_wdi |
 | exports_merchandise | ZAF | 1960 | 2025 | 66 | wb_wdi |
+
+</details>
+
+<details>
+<summary><b>PIB nominal</b> · 1960–2025 · 32 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | gdp_nominal | ARG | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | AUS | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | BRA | 1960 | 2025 | 112 | imf_weo, wb_wdi |
@@ -109,6 +146,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | gdp_nominal | USA | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | WLD | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | gdp_nominal | ZAF | 1960 | 2025 | 112 | imf_weo, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>PIB real</b> · 1960–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | gdp_real | ARG | 1960 | 2025 | 66 | wb_wdi |
 | gdp_real | AUS | 1960 | 2025 | 66 | wb_wdi |
 | gdp_real | BRA | 1960 | 2025 | 66 | wb_wdi |
@@ -139,6 +184,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | gdp_real | USA | 1960 | 2025 | 66 | wb_wdi |
 | gdp_real | WLD | 1960 | 2025 | 66 | wb_wdi |
 | gdp_real | ZAF | 1960 | 2025 | 66 | wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Crecimiento del PIB real</b> · 1961–2025 · 32 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | gdp_real_growth | ARG | 1961 | 2025 | 111 | imf_weo, wb_wdi |
 | gdp_real_growth | AUS | 1961 | 2025 | 111 | imf_weo, wb_wdi |
 | gdp_real_growth | BRA | 1961 | 2025 | 111 | imf_weo, wb_wdi |
@@ -171,6 +224,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | gdp_real_growth | USA | 1961 | 2025 | 111 | imf_weo, wb_wdi |
 | gdp_real_growth | WLD | 1961 | 2025 | 111 | imf_weo, wb_wdi |
 | gdp_real_growth | ZAF | 1961 | 2025 | 111 | imf_weo, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>PIB real por habitante</b> · 1820–2025 · 32 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | gdp_real_pc | ARG | 1820 | 2025 | 264 | imf_weo, maddison_project, wb_wdi |
 | gdp_real_pc | AUS | 1820 | 2025 | 315 | imf_weo, maddison_project, wb_wdi |
 | gdp_real_pc | BRA | 1820 | 2025 | 286 | imf_weo, maddison_project, wb_wdi |
@@ -203,6 +264,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | gdp_real_pc | USA | 1820 | 2025 | 315 | imf_weo, maddison_project, wb_wdi |
 | gdp_real_pc | WLD | 1960 | 2025 | 66 | wb_wdi |
 | gdp_real_pc | ZAF | 1820 | 2025 | 282 | imf_weo, maddison_project, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Importaciones de bienes y servicios</b> · 1960–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | imports_gs | ARG | 1960 | 2025 | 66 | wb_wdi |
 | imports_gs | AUS | 1960 | 2025 | 66 | wb_wdi |
 | imports_gs | BRA | 1960 | 2025 | 66 | wb_wdi |
@@ -233,6 +302,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | imports_gs | USA | 1970 | 2024 | 55 | wb_wdi |
 | imports_gs | WLD | 1970 | 2025 | 56 | wb_wdi |
 | imports_gs | ZAF | 1960 | 2025 | 66 | wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Inflación (IPC)</b> · 1960–2025 · 32 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | inflation_cpi | ARG | 1998 | 2025 | 32 | imf_weo, wb_wdi |
 | inflation_cpi | AUS | 1960 | 2025 | 112 | imf_weo, wb_wdi |
 | inflation_cpi | BRA | 1980 | 2025 | 91 | imf_weo, wb_wdi |
@@ -265,7 +342,23 @@ Archivo generado por `memoria docs`; no editar a mano.
 | inflation_cpi | USA | 1960 | 2025 | 111 | imf_weo, wb_wdi |
 | inflation_cpi | WLD | 1980 | 2025 | 91 | imf_weo, wb_wdi |
 | inflation_cpi | ZAF | 1960 | 2025 | 112 | imf_weo, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Precio del petróleo</b> · 1946–2025 · 1 territorio</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | oil_price | USA | 1946 | 2025 | 80 | fred |
+
+</details>
+
+<details>
+<summary><b>Población</b> · 1820–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | population | ARG | 1820 | 2025 | 193 | maddison_project, wb_wdi |
 | population | AUS | 1820 | 2025 | 269 | maddison_project, wb_wdi |
 | population | BRA | 1820 | 2025 | 221 | maddison_project, wb_wdi |
@@ -296,6 +389,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | population | USA | 1820 | 2025 | 269 | maddison_project, wb_wdi |
 | population | WLD | 1960 | 2025 | 66 | wb_wdi |
 | population | ZAF | 1820 | 2025 | 142 | maddison_project, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Deuda pública sobre el PIB</b> · 1870–2025 · 31 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | public_debt_gdp | ARG | 1992 | 2025 | 34 | imf_weo |
 | public_debt_gdp | AUS | 1870 | 2025 | 221 | imf_weo, jst_macrohistory, wb_wdi |
 | public_debt_gdp | BRA | 2000 | 2025 | 41 | imf_weo, wb_wdi |
@@ -327,6 +428,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | public_debt_gdp | TUR | 1990 | 2025 | 52 | imf_weo, wb_wdi |
 | public_debt_gdp | USA | 1870 | 2025 | 212 | imf_weo, jst_macrohistory, wb_wdi |
 | public_debt_gdp | ZAF | 1990 | 2025 | 47 | imf_weo, wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Comercio exterior sobre el PIB</b> · 1960–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | trade_gdp | ARG | 1960 | 2025 | 66 | wb_wdi |
 | trade_gdp | AUS | 1960 | 2025 | 66 | wb_wdi |
 | trade_gdp | BRA | 1960 | 2025 | 66 | wb_wdi |
@@ -357,6 +466,14 @@ Archivo generado por `memoria docs`; no editar a mano.
 | trade_gdp | USA | 1970 | 2024 | 55 | wb_wdi |
 | trade_gdp | WLD | 1970 | 2025 | 56 | wb_wdi |
 | trade_gdp | ZAF | 1960 | 2025 | 66 | wb_wdi |
+
+</details>
+
+<details>
+<summary><b>Tasa de desempleo</b> · 1870–2025 · 30 territorios</summary>
+
+| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |
+|---|---|---:|---:|---:|---|
 | unemployment_rate | ARG | 1980 | 2025 | 81 | imf_weo, wb_wdi |
 | unemployment_rate | AUS | 1901 | 2025 | 201 | imf_weo, jst_macrohistory, wb_wdi |
 | unemployment_rate | BRA | 1991 | 2025 | 70 | imf_weo, wb_wdi |
@@ -387,3 +504,5 @@ Archivo generado por `memoria docs`; no editar a mano.
 | unemployment_rate | USA | 1890 | 2025 | 212 | imf_weo, jst_macrohistory, wb_wdi |
 | unemployment_rate | WLD | 1991 | 2025 | 35 | wb_wdi |
 | unemployment_rate | ZAF | 1980 | 2025 | 81 | imf_weo, wb_wdi |
+
+</details>

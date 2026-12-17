@@ -12,19 +12,42 @@
 
 </div>
 
-<a href="docs/presentacion/diapositivas/02-Arquitectura.svg">
+<a href="docs/arquitectura.md">
   <img src="docs/presentacion/arquitectura.gif" width="100%" alt="Arquitectura de Botín. La búsqueda documental y la consulta de series convergen en un control de evidencia. Nemotron redacta la respuesta y Botín verifica las citas y las cifras.">
 </a>
 
-Botín combina **búsqueda documental** y **consultas SQL** en una misma respuesta. Cada cita lleva al pasaje original y cada cifra conserva su fuente, periodo y unidad.
+## El caso
 
-## Cómo responde
+**¿Qué diferencias hubo entre las crisis de 1929 y 2008?** En el [enunciado de la UAX](docs/enunciado/enunciado.md), un instituto de investigación recibe una respuesta convincente, pero sus analistas no pueden rastrear varias afirmaciones. En otra consulta, el asistente mezcla magnitudes nominales y reales.
 
-| Documentos | Series estadísticas |
-| :--- | :--- |
-| Qdrant busca por significado y BM25 por palabras clave. Botín fusiona ambas listas y selecciona hasta ocho pasajes. | DuckDB filtra las series por indicador, territorio y periodo. Python calcula las variaciones y compara las fuentes. |
+Botín permite volver desde cada cita al pasaje original y desde cada cifra a su serie. Para la demostración, el profesor plantea **cinco preguntas desconocidas** y pide las respuestas con sus referencias.
 
-**Nemotron** redacta la respuesta con las evidencias recuperadas. Botín comprueba las citas y las cifras, y contrasta cada afirmación con su fuente. Si falta respaldo, señala qué queda por resolver o se abstiene.
+## Dos formas de buscar
+
+| | Documentos | Series estadísticas |
+| :--- | :--- | :--- |
+| **Corpus** | 559 documentos de 60 fuentes | 44.237 observaciones de 6 fuentes |
+| **Preparación** | PDF, HTML y TXT en 122.591 fragmentos | CSV, Excel y JSON en 14 indicadores |
+| **Consulta** | Qdrant y BM25 combinan significado y palabras clave. Un modelo reordena los pasajes. | DuckDB filtra por indicador, territorio y periodo. Python calcula las variaciones. |
+| **Referencia** | Documento, sección y página cuando está disponible | Fuente, unidad, periodo y año base cuando corresponde |
+
+Una pregunta puede activar ambas rutas. **Nemotron 3.5 Super** redacta la respuesta con las evidencias seleccionadas. El código comprueba citas y cifras, y el mismo modelo revisa cada afirmación. Si solo hay respaldo para una parte, Botín explica qué queda pendiente. Si ninguna parte tiene respaldo, el mensaje es el que exige el enunciado.
+
+> No dispongo de evidencia suficiente para responder
+
+## Resultados
+
+![Estado esperado en 17 de 18, 28 de 30, 20 de 21 y 7 de 7 respuestas. Tiempos medios de 16,8 a 28,0 segundos.](docs/diagramas/resultados.svg)
+
+En **72 de 76 respuestas evaluables (94,7 %)**, Botín tomó la decisión esperada entre responder por completo, responder en parte o abstenerse. Una de las 77 consultas falló durante la reordenación.
+
+**¿Qué opinaba Keynes sobre la crisis financiera de 2008?** Botín respondió a [esta pregunta](eval/questions_v3.yaml) cuando debía abstenerse. Keynes murió en 1946. Un texto sobre el keynesianismo en 2008 no permite atribuirle una opinión personal.
+
+El 94,7 % mide la decisión de responder. La exactitud histórica requiere revisar las afirmaciones y sus citas.
+
+[Ver los fallos y sus causas](docs/evaluacion.md#qué-falló) · [Consultar las ejecuciones](eval/experiments.csv)
+
+## Documentación técnica
 
 [Flujo del RAG](docs/flujo-rag.md) · [Cobertura de las series](docs/cobertura.md) · [Embeddings](docs/proveedores/embeddings.md) · [Rerankers](docs/proveedores/rerankers.md) · [Modelos de lenguaje](docs/proveedores/llm.md)
 

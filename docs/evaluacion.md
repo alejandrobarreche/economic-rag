@@ -1,8 +1,21 @@
+<div align="center">
+
 # Evaluación de Botín
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-0760ab?style=for-the-badge)](arquitectura.md)
+[![Flujo](https://img.shields.io/badge/Flujo-008575?style=for-the-badge)](flujo-rag.md)
+[![Guía](https://img.shields.io/badge/Guía-2da44e?style=for-the-badge)](guia.md)
+
+</div>
 
 ## Resultados del 17 de diciembre de 2026
 
 **72 de 76 respuestas tuvieron el estado esperado.** Se lanzaron 77 preguntas. Una terminó con un error del proveedor y quedó fuera del cálculo.
+
+![Estado esperado en 17 de 18, 28 de 30, 20 de 21 y 7 de 7 respuestas. Tiempos medios de 16,8 a 28,0 segundos.](diagramas/resultados.svg)
+
+La latencia es la media por banco de las consultas completadas. Las ejecuciones pueden reutilizar caché.
 
 | Banco | Estado correcto | Casos que revisar | Ejecución |
 |---|---:|---|---|
@@ -15,7 +28,7 @@ Las cuatro ejecuciones usaron la configuración `190f7ee65888` y el índice `2c2
 
 ### Qué falló
 
-- **V3_04** recibió una respuesta completa cuando correspondía abstenerse. Es el caso prioritario por el riesgo de afirmar algo sin respaldo suficiente.
+- **V3_04** preguntaba qué opinaba Keynes de la crisis de 2008. Murió en 1946. Botín dio una respuesta completa cuando debía abstenerse. La prueba exige distinguir las opiniones del autor de las interpretaciones posteriores de su obra.
 - **X077** terminó en abstención aunque se esperaba una respuesta parcial.
 - **anexo_05 y X061** recibieron respuestas parciales cuando se esperaban completas.
 - **V3_21** comparaba las crisis asiática y del tequila. El servicio de reordenación devolvió HTTP 422. El respaldo que muestra fuentes si falla la redacción no resuelve este fallo previo.

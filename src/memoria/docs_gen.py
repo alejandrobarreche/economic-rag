@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from html import escape
+from itertools import groupby
 from pathlib import Path
 
-from memoria.config import Settings, load_sources
+from memoria.config import Settings, load_catalog, load_sources
 from memoria.contracts import PUBLIC_MODELS, SourceRecord
 from memoria.data.queries import coverage
 from memoria.data.store import WarehouseNotFoundError, connect
@@ -58,38 +60,67 @@ def _coverage_text(source: SourceRecord) -> str:
     return "; ".join(parts)
 
 
-def write_sources(settings: Settings) -> Path:
-    """``docs/fuentes.md`` desde ``config/sources.yaml``."""
-    sources = load_sources(settings.root)
-    lines = [
+def _header(title: str) -> list[str]:
+    return [
         GENERATED_NOTICE,
         "",
-        "# Inventario de fuentes",
+        '<div align="center">',
         "",
-        "Fuente de verdad: `config/sources.yaml`. Solo se ingieren las fuentes `active`.",
+        f"# {title}",
         "",
-        "| Id | Título | Editor | Formato | Origen | URL | Licencia | Descarga | Cobertura "
-        "| Estado |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)",
+        "[![Fuentes](https://img.shields.io/badge/Fuentes-b08800?style=for-the-badge)](fuentes.md)",
+        "[![Series](https://img.shields.io/badge/Series-008575?style=for-the-badge)](cobertura.md)",
+        "",
+        "</div>",
+        "",
     ]
-    for s in sources:
-        row = [
-            f"`{s.id}`", s.title, s.publisher, s.format.value, s.origin.value, s.url, s.license,
-            s.downloaded_at, _coverage_text(s), s.status.value,
-        ]  # fmt: skip
-        lines.append("| " + " | ".join(_cell(v) for v in row) + " |")
-    notes = [s for s in sources if s.notes]
-    if notes:
-        lines += ["", "## Notas", ""]
-        lines += [f"- `{s.id}`: {s.notes}" for s in notes]
+
+
+def write_sources(settings: Settings) -> Path:
+    """Inventario desplegable con procedencia y licencia por fuente."""
+    sources = load_sources(settings.root)
+    lines = _header("Inventario de fuentes")
+    lines += [
+        "Solo se incorporan las fuentes activas del [catálogo](../config/sources.yaml). "
+        "Abre cada ficha para ver su procedencia, licencia y cobertura.",
+        "",
+    ]
+    groups = {"Series estadísticas": [], "Documentos": [], "Candidatas fuera del corpus": []}
+    for source in sources:
+        if source.status.value != "active":
+            groups["Candidatas fuera del corpus"].append(source)
+        elif source.kind.value == "dataset":
+            groups["Series estadísticas"].append(source)
+        else:
+            groups["Documentos"].append(source)
+    for title, items in groups.items():
+        if not items:
+            continue
+        lines += [f"## {title} · {len(items)}", ""]
+        for s in items:
+            url = f"[Página de origen](<{s.url}>)" if s.url else "—"
+            lines += [
+                "<details>",
+                f"<summary><b>{s.format.value.upper()}</b> · {escape(s.title)}</summary>",
+                "",
+                f"`{s.id}` · {s.publisher}",
+                "",
+                f"- {url} · `{s.origin.value}` · {_cell(s.downloaded_at)}",
+                f"- **Licencia** · {_cell(s.license)}",
+                f"- **Cobertura** · {_cell(_coverage_text(s))}",
+            ]
+            if s.notes:
+                lines += ["", s.notes.strip()]
+            lines += ["", "</details>", ""]
     path = settings.paths.docs / "fuentes.md"
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return path
 
 
 def write_coverage(settings: Settings) -> Path:
     """``docs/cobertura.md``: la tabla de ``memoria coverage``."""
-    lines = [GENERATED_NOTICE, "", "# Cobertura de datos", ""]
+    lines = _header("Cobertura de las series")
     rows = []
     try:
         con = connect(settings)
@@ -103,17 +134,33 @@ def write_coverage(settings: Settings) -> Path:
     if not rows:
         lines.append("Sin datos ingeridos todavía.")
     else:
+        names = {i.id: i.name_es for i in load_catalog(settings.root).indicators}
         lines += [
-            "| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |",
-            "|---|---|---|---|---|---|",
+            "Abre un indicador para consultar los territorios y sus [fuentes](fuentes.md). "
+            "Los años extremos pueden ocultar huecos o datos de varias fuentes para un mismo año.",
+            "",
         ]
-        lines += [
-            f"| {r.indicator_id} | {r.territory} | {r.first_year} | {r.last_year} | {r.n} | "
-            f"{r.sources} |"
-            for r in rows
-        ]
+        for key, group in groupby(rows, key=lambda row: row.indicator_id):
+            series = list(group)
+            first = min(r.first_year for r in series)
+            label = "territorio" if len(series) == 1 else "territorios"
+            last = max(r.last_year for r in series)
+            lines += [
+                "<details>",
+                f"<summary><b>{escape(names.get(key, key))}</b> · {first}–{last} "
+                f"· {len(series)} {label}</summary>",
+                "",
+                "| Indicador | Territorio | Desde | Hasta | Observaciones | Fuentes |",
+                "|---|---|---:|---:|---:|---|",
+            ]
+            lines += [
+                f"| {r.indicator_id} | {r.territory} | {r.first_year} | {r.last_year} | "
+                f"{r.n} | {r.sources} |"
+                for r in series
+            ]
+            lines += ["", "</details>", ""]
     path = settings.paths.docs / "cobertura.md"
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return path
 
 

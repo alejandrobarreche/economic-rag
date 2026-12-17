@@ -1,8 +1,22 @@
-# Proveedores de LLM: precios y dónde conseguir la clave
+<div align="center">
+
+# Modelos de lenguaje
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../../README.md)
+[![Embeddings](https://img.shields.io/badge/Embeddings-008575?style=for-the-badge)](../proveedores/embeddings.md)
+[![Rerankers](https://img.shields.io/badge/Rerankers-8250df?style=for-the-badge)](../proveedores/rerankers.md)
+
+</div>
+
+**Elección del proyecto** · Nemotron 3.5 Super VL mediante OpenRouter. [Ver configuración](../../config/settings.yaml)
+
+> [!NOTE]
+> Comparativa del 7 de diciembre de 2026. Los precios y límites corresponden a esa fecha.
 
 **Finalidad**: comparar modelos y proveedores para elegir el único LLM del asistente.
-**Consultado**: 07-12-2026. Los precios cambian a menudo; confírmalos en la web del proveedor antes de pagar.
+
 **Cómo leer los precios**: dólares por millón de tokens, entrada / salida.
+
 **Coste por 100 preguntas**: estimación con unos 20.000 tokens de entrada y 2.000 de salida por pregunta (redactar y verificar). Sirve para comparar, no es una factura.
 
 ## 1. Gratis (para desarrollar)
@@ -90,7 +104,9 @@ Todos salvo Anthropic ofrecen una API compatible con la de OpenAI: un mismo adap
 - **Candidatos a medir con `memoria eval`**: Claude Haiku 5.5, GPT-6 Luna, Qwen3.8-Flash y Nemotron 3 Ultra. Se elige el que mejor puntúe en `eval/experiments.csv`.
 - **Kimi K3 y Claude Sonnet 5.5** son los más caros de la lista; solo compensan si los baratos fallan en el banco de preguntas.
 
-## Fuentes
+<details>
+<summary><b>Fuentes de la comparativa</b></summary>
+
 
 - [Precios de Claude](https://platform.claude.com/docs/en/about-claude/pricing)
 - [GPT-6 Luna (compareaibots)](https://compareaibots.com/gpt-6-luna-pricing/) · [GPT-5.6 Luna (layer3labs)](https://www.layer3labs.io/guides/gpt-5-6-pricing)
@@ -99,3 +115,5 @@ Todos salvo Anthropic ofrecen una API compatible con la de OpenAI: un mismo adap
 - [Nemotron 3 Ultra frente a Kimi K3 (OpenRouter)](https://openrouter.ai/compare/moonshotai/kimi-k3/nvidia/nemotron-3-ultra-550b-a55b) · [Modelos de NVIDIA en OpenRouter](https://openrouter.ai/nvidia) · [Catálogo de NVIDIA Build](https://build.nvidia.com/models)
 - [Fireworks frente a Together (maximem)](https://www.maximem.ai/blog/fireworks-vs-together-ai-pricing-2026) · [Together, Fireworks y DeepInfra (getoffgridai)](https://getoffgridai.co/articles/together-ai-vs-fireworks-vs-deepinfra-in-2026-open-model-prices-per-million-tokens/) · [Together (aipricing.guru)](https://www.aipricing.guru/together-pricing/) · [Proveedores de inferencia (infrabase)](https://infrabase.ai/blog/ai-inference-api-providers-compared)
 - [Límites del gratis de OpenRouter (klymentiev)](https://klymentiev.com/blog/openrouter-free-tier) · [Modelos gratis de OpenRouter (BULDRR)](https://buldrr.com/openrouter-free-api-keys-free-models-simple-guide)
+
+</details>

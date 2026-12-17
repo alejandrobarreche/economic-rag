@@ -1,6 +1,15 @@
-# Guía técnica de Botín
+<div align="center">
 
-[Volver al proyecto](../README.md)
+# Guía de uso
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-0760ab?style=for-the-badge)](arquitectura.md)
+[![Flujo](https://img.shields.io/badge/Flujo-008575?style=for-the-badge)](flujo-rag.md)
+[![Evaluación](https://img.shields.io/badge/Evaluación-8250df?style=for-the-badge)](evaluacion.md)
+
+</div>
+
+[Instalación](#instalación) · [Corpus](#preparar-el-corpus) · [Comandos](#recorrido-rápido) · [Modelo](#el-único-llm)
 
 ## Requisitos
 
@@ -10,22 +19,18 @@
 ## Instalación
 
 ```bash
-# Opción A: crear el entorno desde cero
 conda env create -f environment.yml
 conda activate economic-rag
-
-# Opción B: entorno ya creado
-conda activate economic-rag
-pip install -e ".[dev]"                   # base + tests, sin modelos pesados
-pip install -e ".[dev,pdf,embeddings]"    # completo: Docling (PDF) y sentence-transformers
-pip install -e ".[dev,web]"               # interfaz web: FastAPI y Uvicorn
+python -m pip install -e ".[pdf,embeddings,web]"
+cp -n .env.example .env
+memoria check
 ```
 
-Las dependencias se declaran solo en `pyproject.toml`. No uses `conda install` para paquetes del proyecto.
+Guarda la clave de OpenRouter en `LLM_API_KEY` dentro de `.env`. La búsqueda documental también utiliza este servicio en modo «Solo fuentes».
 
 ## Preparar el corpus
 
-Los archivos de más de 20 MB quedan fuera de Git. Descarga el CSV completo de [World Economic Outlook, octubre de 2026](https://data.imf.org/en/datasets/IMF.RES:WEO) y sustituye la ruta del ejemplo. Puedes contrastar la descarga con los [metadatos originales](data/raw/imf_weo/_meta.yaml).
+Los archivos de más de 20 MB quedan fuera de Git. Descarga el CSV completo de [World Economic Outlook, octubre de 2026](https://data.imf.org/en/datasets/IMF.RES:WEO) y sustituye la ruta del ejemplo. Puedes contrastar la descarga con los [metadatos originales](../data/raw/imf_weo/_meta.yaml).
 
 ```bash
 memoria import --source imf_weo /ruta/al/weo.csv
@@ -37,6 +42,8 @@ memoria build
 ```
 
 La primera ejecución descarga los modelos locales y procesa los PDF con Docling.
+
+Ejecuta `memoria web` y abre [Botín](http://127.0.0.1:8770). Detén el servidor antes de abrir el mismo índice desde la terminal.
 
 ## Recorrido rápido
 
@@ -87,9 +94,11 @@ LLM_BASE_URL=https://openrouter.ai/api/v1
 - `none`: sin LLM. `memoria ask` solo funciona con `--evidence-only` y `memoria eval` se ejecuta en ese modo.
 - `fake`: `FakeLLM`, determinista, para tests y demostraciones sin API.
 - El modelo redacta, comprueba el respaldo y puede reescribir afirmaciones. La interpretación usa reglas por defecto.
-- El [flujo del RAG](docs/flujo-rag.md) también usa un reranker externo para ordenar pasajes, incluso con `--evidence-only`.
+- El [flujo del RAG](flujo-rag.md) también usa un reranker externo para ordenar pasajes, incluso con `--evidence-only`.
 
-### Cómo añadir un proveedor
+<details>
+<summary><b>Cómo añadir un proveedor</b></summary>
+
 
 1. Crea una clase en `src/memoria/llm/` y regístrala con su nombre:
 
@@ -125,9 +134,11 @@ LLM_BASE_URL=https://openrouter.ai/api/v1
 3. Configura `llm.provider: mi_proveedor` y `llm.model` en `config/settings.yaml`.
 4. `memoria check` comprueba que el nombre esté registrado.
 
+</details>
+
 ## Ver los diagramas en PyCharm
 
-Los diagramas están en Mermaid (`docs/arquitectura.md`, `docs/diagramas/`). Para verlos en PyCharm, instala el plugin **Mermaid** de JetBrains (Settings › Plugins › Marketplace). Con él, la vista previa de Markdown dibuja los bloques ` ```mermaid ` y los archivos `.mmd` se abren con vista previa. GitHub también los dibuja.
+Los diagramas están en Mermaid (`docs/arquitectura.md`, `docs/diagramas/`). Para verlos en PyCharm, instala el plugin **Mermaid** de JetBrains (Settings › Plugins › Marketplace). Con él, la vista previa de Markdown dibuja los bloques de Mermaid y los archivos `.mmd` se abren con vista previa. GitHub también los dibuja.
 
 ## Estructura
 

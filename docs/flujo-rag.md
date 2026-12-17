@@ -1,4 +1,15 @@
+<div align="center">
+
 # De la fuente a la respuesta
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)
+[![Arquitectura](https://img.shields.io/badge/Arquitectura-0760ab?style=for-the-badge)](arquitectura.md)
+[![Evaluación](https://img.shields.io/badge/Evaluación-8250df?style=for-the-badge)](evaluacion.md)
+[![Guía](https://img.shields.io/badge/Guía-2da44e?style=for-the-badge)](guia.md)
+
+</div>
+
+[01 · Preparar el corpus](#a-preparar-el-corpus) · [02 · Recuperar](#b-entender-y-buscar) · [03 · Verificar](#c-redactar-y-comprobar)
 
 Botín prepara los archivos antes de recibir preguntas. Cuando llega una consulta, busca en dos lugares distintos. Los documentos explican los hechos y las series permiten calcular cifras.
 
@@ -6,6 +17,8 @@ Botín prepara los archivos antes de recibir preguntas. Cuando llega una consult
 > ¿Por qué la crisis del petróleo de 1973 generó inflación y frenó la actividad?
 
 Seguiremos este ejemplo para ver por qué Botín devolvió una respuesta parcial. El [diagrama de respuesta](diagramas/flujo-respuesta.md) muestra las rutas posibles con la configuración actual.
+
+---
 
 ## A. Preparar el corpus
 
@@ -59,6 +72,8 @@ Cada fragmento conserva el vínculo al documento. Para indexarlo se añade una c
 
 [Qwen3-Embedding-0.6B](../config/settings.yaml) convierte los pasajes en vectores locales. Qdrant guarda esos vectores para buscar por significado. BM25 indexa palabras y resulta útil para siglas, nombres y fechas. Las consultas numéricas usan DuckDB directamente.
 
+---
+
 ## B. Entender y buscar
 
 ### 8. Interpretar y validar
@@ -99,6 +114,8 @@ Al comparar episodios, puede buscar hasta dos pasajes adicionales por apartado y
 Si todo el plan era numérico y no hay respaldo suficiente para ninguna parte, Botín intenta buscar también en documentos. Si sigue sin respaldo, se abstiene antes de redactar.
 
 **En el ejemplo**, pasaron dos fragmentos de Wikipedia en español. Faltaba la serie mundial de IPC para 1973 y el catálogo no definía miembros para calcularla. La explicación podía continuar con ese hueco explícito.
+
+---
 
 ## C. Redactar y comprobar
 

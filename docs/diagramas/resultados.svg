@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 284" role="img" aria-labelledby="title">
+<title id="title">Estado esperado y latencia media por banco de preguntas</title>
+<rect width="960" height="284" rx="14" fill="#10243b"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#f7fbff" font-size="19">
+<g fill="#c0d3eb" font-weight="bold"><text x="26" y="38">Banco</text><text x="210" y="38">Estado esperado</text><text x="646" y="38">Tiempo medio</text></g>
+<path d="M26 56H931" stroke="#435770"/>
+<text x="26" y="90">Principal</text>
+<rect x="210" y="75" width="290" height="15" rx="5" fill="#304763"/><rect x="210" y="75" width="273.9" height="15" rx="5" fill="#46dfbf"/><text x="518" y="90" font-weight="bold">17 / 18</text>
+<rect x="646" y="75" width="191" height="15" rx="5" fill="#304763"/><rect x="646" y="75" width="107.1" height="15" rx="5" fill="#79bbff"/><text x="855" y="90" font-weight="bold">16,8 s</text>
+<text x="26" y="136">Versión 2</text>
+<rect x="210" y="121" width="290" height="15" rx="5" fill="#304763"/><rect x="210" y="121" width="270.7" height="15" rx="5" fill="#46dfbf"/><text x="518" y="136" font-weight="bold">28 / 30</text>
+<rect x="646" y="121" width="191" height="15" rx="5" fill="#304763"/><rect x="646" y="121" width="148.3" height="15" rx="5" fill="#79bbff"/><text x="855" y="136" font-weight="bold">23,3 s</text>
+<text x="26" y="182">Versión 3</text>
+<rect x="210" y="167" width="290" height="15" rx="5" fill="#304763"/><rect x="210" y="167" width="276.2" height="15" rx="5" fill="#46dfbf"/><text x="518" y="182" font-weight="bold">20 / 21</text>
+<rect x="646" y="167" width="191" height="15" rx="5" fill="#304763"/><rect x="646" y="167" width="112.6" height="15" rx="5" fill="#79bbff"/><text x="855" y="182" font-weight="bold">17,7 s</text>
+<text x="26" y="228">Guía docente</text>
+<rect x="210" y="213" width="290" height="15" rx="5" fill="#304763"/><rect x="210" y="213" width="290.0" height="15" rx="5" fill="#46dfbf"/><text x="518" y="228" font-weight="bold">7 / 7</text>
+<rect x="646" y="213" width="191" height="15" rx="5" fill="#304763"/><rect x="646" y="213" width="178.5" height="15" rx="5" fill="#79bbff"/><text x="855" y="228" font-weight="bold">28,0 s</text>
+<text x="26" y="265" font-size="16" fill="#c0d3eb">17 dic 2026  ·  76 respuestas evaluables  ·  1 error del proveedor en la versión 3  ·  Escala de tiempo de 0 a 30 s</text></g></svg>

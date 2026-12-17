@@ -1,13 +1,27 @@
-# Embeddings por API: modelos, precios y dónde conseguir la clave
+<div align="center">
+
+# Embeddings
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../../README.md)
+[![Rerankers](https://img.shields.io/badge/Rerankers-8250df?style=for-the-badge)](../proveedores/rerankers.md)
+[![LLM](https://img.shields.io/badge/LLM-b08800?style=for-the-badge)](../proveedores/llm.md)
+
+</div>
+
+**Elección del proyecto** · Qwen3-Embedding-0.6B en local. [Ver configuración](../../config/settings.yaml)
+
+> [!NOTE]
+> Comparativa del 7 de diciembre de 2026. Los precios y límites corresponden a esa fecha.
 
 **Finalidad**: ver si un modelo de embeddings por API mejora la búsqueda densa frente al que usamos en local (`Qwen/Qwen3-Embedding-0.6B`).
-**Consultado**: 07-12-2026. Los precios cambian; confírmalos en la web del proveedor antes de pagar.
+
 **Cómo leer los precios**: dólares por millón de tokens.
-**Coste de indexar el corpus**: hoy hay 9.318 fragmentos, unos 6,8 millones de caracteres, que son unos 2 millones de tokens. Indexar todo cuesta unas 2 veces el precio por millón. Las preguntas apenas suman: unos 30 tokens cada una.
+
+**Muestra de coste** · La estimación usa los 9.318 fragmentos de la prueba inicial, unos dos millones de tokens. El índice de la evaluación final contiene 122.591 fragmentos.
 
 ## 1. Modelos por API
 
-| Modelo | Distribuidor | Precio por millón | Indexar el corpus | Notas | Conseguir clave |
+| Modelo | Distribuidor | Precio por millón | Indexar la muestra | Notas | Conseguir clave |
 |---|---|---|---|---|---|
 | voyage-4-large | Voyage AI | 0,12 $ | Gratis (200 M tokens gratis) | Primero en el ranking de recuperación de MTEB (RTEB) | [Voyage › API keys](https://dashboard.voyageai.com/organization/api-keys) |
 | voyage-4 | Voyage AI | 0,06 $ | Gratis (200 M tokens gratis) | Versión media | [Voyage › API keys](https://dashboard.voyageai.com/organization/api-keys) |
@@ -51,10 +65,14 @@ La gran ventaja de una API es poder usar un modelo grande sin la memoria ni el t
    - **voyage-4-large**: el mejor en recuperación, y el corpus entero cabe en los tokens gratis.
 3. Quedarse con la API solo si mejora claramente el banco de preguntas. Si la mejora es pequeña, mantener el modelo local evita depender de otra API y cambiar la regla.
 
-## Fuentes
+<details>
+<summary><b>Fuentes de la comparativa</b></summary>
+
 
 - [Precios de Voyage AI](https://docs.voyageai.com/docs/pricing)
 - [Nemotron 3.5 Embed y Rerank en DeepInfra](https://deepinfra.com/blog/nvidia-nemotron-3.5-embed-rerank-release) · [Qwen3-Embedding-8B en DeepInfra](https://deepinfra.com/Qwen/Qwen3-Embedding-8B)
 - [Embed de Cohere](https://cohere.com/embed) · [Embeddings de Jina](https://jina.ai/embeddings/)
 - [Mejores modelos de embeddings, MTEB y precios (getaight)](https://getaight.ai/blog/best-embedding-models/) · [Ranking para RAG (premai)](https://www.premai.io/blog/best-embedding-models-for-rag-2026-ranked-by-mteb-score-cost-and-self-hosting/) · [Clasificación MTEB 2026 (ailog)](https://app.ailog.fr/en/blog/news/embedding-models-leaderboard-2026)
 - [Precios de embeddings (aitokenprice)](https://aitokenprice.com/embedding-pricing) · [Precios de embeddings (tokenscost)](https://tokenscost.com/embeddings-pricing) · [Precios de OpenAI Embeddings (activepieces)](https://www.activepieces.com/blog/openai-embeddings-api-pricing-in-2026-dated-and-checked)
+
+</details>

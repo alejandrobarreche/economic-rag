@@ -1,27 +1,56 @@
+<div align="center">
+
 # Arquitectura de Botín
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../README.md)
+[![Flujo](https://img.shields.io/badge/Flujo-008575?style=for-the-badge)](flujo-rag.md)
+[![Evaluación](https://img.shields.io/badge/Evaluación-8250df?style=for-the-badge)](evaluacion.md)
+[![Guía](https://img.shields.io/badge/Guía-2da44e?style=for-the-badge)](guia.md)
+
+</div>
 
 La aplicación prepara las fuentes una vez y reutiliza los resultados en cada consulta. El chat web y la línea de comandos comparten el mismo [motor de respuesta](../src/memoria/pipeline/run.py).
 
+## 01 · Preparación del corpus
+
 ```mermaid
-flowchart LR
-    A[Originales] --> B[Adaptadores]
-    B --> C[Documentos]
-    B --> D[Observaciones]
-    C --> E[Fragmentos]
-    E --> F[Qdrant y BM25]
-    D --> G[DuckDB]
-    C -->|Metadatos| G
-    H[Chat o CLI] --> I[Plan de consulta]
-    I --> F
-    I --> G
-    F --> J[Reordenación]
-    J --> K[Control de evidencias]
-    G --> K
-    K -->|Con respaldo| L[Redacción y verificación]
-    K -->|Sin respaldo| M[Abstención]
-    L --> N[Respuesta y traza]
-    M --> N
+flowchart TD
+    A["Archivos originales"] --> B["PDF · HTML · TXT"]
+    A --> C["CSV · Excel · JSON"]
+    B --> D["Texto y páginas"]
+    D --> E["Qdrant + BM25"]
+    C --> F["Series normalizadas"]
+    F --> G["DuckDB"]
+    classDef text fill:#deecff,color:#123d78,stroke:#3674bf
+    classDef data fill:#d5f7ef,color:#075746,stroke:#008575
+    class B,D,E text
+    class C,F,G data
 ```
+
+Los índices permiten buscar un pasaje por significado o por palabras exactas. DuckDB conserva los valores de las series y sus unidades para que el código pueda calcular y comparar cifras.
+
+## 02 · Consulta y control
+
+```mermaid
+flowchart TD
+    A["Pregunta en el chat o la CLI"] --> B["Plan validado"]
+    B --> C["Pasajes reordenados"]
+    B --> D["Datos y cálculos"]
+    C --> E{"¿Hay respaldo?"}
+    D --> E
+    E -->|Total o parcial| F["Redacción y verificación"]
+    E -->|Ninguno| G["Abstención"]
+    F --> H["Respuesta y traza"]
+    G --> H
+    style C fill:#deecff,color:#123d78,stroke:#3674bf
+    style D fill:#d5f7ef,color:#075746,stroke:#008575
+    style G fill:#ffebdb,color:#8e3114,stroke:#bd4428
+    style H fill:#0760ab,color:#fff,stroke:#0760ab
+```
+
+Botín evalúa cada parte de la pregunta por separado. Una serie puede documentar una caída del PIB sin explicar su causa. En ese caso, Botín presenta la variación y deja la explicación pendiente.
+
+[Ver la lámina completa](presentacion/diapositivas/02-Arquitectura.svg) · [Seguir una consulta real](flujo-rag.md)
 
 ## Dónde está cada cosa
 
@@ -55,10 +84,12 @@ Con la configuración predeterminada, OpenRouter presta dos servicios. **Nemotro
 
 Cambiar el modelo de redacción en [Botín](../config/models.yaml) deja intacto el servicio de reordenación. Las llamadas pueden reutilizar resultados de `data/cache/`. Los prompts completos quedan en la traza cuando `save_prompts` está activo.
 
-## Qué actualizar al hacer cambios
+<details>
+<summary><b>Qué actualizar al hacer cambios</b></summary>
+
 
 - Si cambian los originales o su lectura, ejecuta `memoria build` para repetir la ingesta y la indexación.
 - Si solo cambian la fragmentación o los embeddings, ejecuta `memoria index`. El índice se identifica por su configuración.
 - Si cambian contratos, fuentes, cobertura o configuración, ejecuta `memoria docs`. Regenera [fuentes](fuentes.md), [cobertura](cobertura.md), [esquemas](schemas/) y [diagramas](diagramas/).
 
-Para seguir una consulta concreta, abre el [flujo del RAG](flujo-rag.md).
+</details>

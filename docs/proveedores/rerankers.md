@@ -1,9 +1,24 @@
-# Rerankers: modelos, precios y dónde conseguir la clave
+<div align="center">
+
+# Reordenación de pasajes
+
+[![Botín](https://img.shields.io/badge/Botín-0760ab?style=for-the-badge)](../../README.md)
+[![Embeddings](https://img.shields.io/badge/Embeddings-008575?style=for-the-badge)](../proveedores/embeddings.md)
+[![LLM](https://img.shields.io/badge/LLM-b08800?style=for-the-badge)](../proveedores/llm.md)
+
+</div>
+
+**Elección del proyecto** · Nemotron 3.5 Rerank 8B mediante OpenRouter. [Ver configuración](../../config/settings.yaml)
+
+> [!NOTE]
+> Comparativa del 7 de diciembre de 2026. Los precios y límites corresponden a esa fecha.
 
 **Finalidad**: comparar el coste y la calidad de los modelos de reordenación.
-**Consultado**: 07-12-2026. Los precios cambian; confírmalos en la web del proveedor antes de pagar.
+
 **Qué hace un reranker**: recibe la pregunta y los fragmentos que ha encontrado la búsqueda híbrida, los puntúa uno a uno y los reordena. Mejora el orden de las 8 evidencias finales, pero añade tiempo a cada pregunta.
+
 **Cómo leer los precios**: dólares por millón de tokens. Un millón de tokens da para unas 150 preguntas a 6.400 tokens cada una (20 candidatos de unos 300 tokens más la pregunta repetida en cada uno).
+
 **Coste por 100 preguntas**: estimación con esos 6.400 tokens por pregunta. Sirve para comparar, no es una factura.
 
 ## 1. Gratis o casi gratis
@@ -51,7 +66,9 @@ El profesor admitió el uso del reranker por API el 17 de diciembre de 2026. Bot
 - El umbral actual es 0,07. Cada modelo usa una escala distinta y requiere [calibración](../evaluacion.md).
 - Para comparar alternativas, mide primero sin reranker, después con los modelos locales y por último con los servicios externos. Usa las mismas preguntas en cada prueba.
 
-## Fuentes
+<details>
+<summary><b>Fuentes de la comparativa</b></summary>
+
 
 - [Precios de Voyage AI](https://docs.voyageai.com/docs/pricing)
 - [Rerank de Cohere](https://cohere.com/rerank) · [Precios de Cohere](https://cohere.com/pricing)
@@ -60,3 +77,5 @@ El profesor admitió el uso del reranker por API el 17 de diciembre de 2026. Bot
 - [Nemotron 3.5 Rerank 8B (free) en OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-rerank-8b:free) · [Qwen3 Reranker 8B en OpenRouter](https://openrouter.ai/qwen/qwen3-reranker-8b)
 - [Banco MIRACL y JQaRA de rerankers (GitHub)](https://github.com/vkehfdl1/jev-reranker)
 - [Comparativa de rerankers (alatirok)](https://alatirok.com/best-reranker-model-2026/) · [Cohere, Voyage y BGE (beri.net)](https://www.beri.net/article/cohere-vs-voyage-vs-bge-reranker-per-search-vs-per-token-cost-2026)
+
+</details>
