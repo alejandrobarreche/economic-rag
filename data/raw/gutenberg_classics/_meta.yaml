@@ -1,6 +1,6 @@
 source_id: gutenberg_classics
 url: https://www.gutenberg.org
-downloaded_at: '2026-12-11T17:09:24.560504Z'
+downloaded_at: '2026-12-18T02:27:08.845867Z'
 files:
 - name: gutenberg_einstein_relativity.txt
   url: https://www.gutenberg.org/cache/epub/30155/pg30155.txt
@@ -78,3 +78,55 @@ files:
   url: https://www.gutenberg.org/cache/epub/67939/pg67939.txt
   sha256: f8b6ae50c4d6ab0ed728605bc29f02426b6bfef65ef48e5e93acaa3163253037
   bytes: 550938
+- name: gutenberg_inaugural_address_of_franklin_delano_roosevelt.txt
+  url: https://gutenberg.pglaf.org/cache/epub/104/pg104.txt
+  sha256: d52ad4f9bb6606864b71486a53c8949474b7a8c3d7becbe651378bb66dd4c876
+  bytes: 31366
+- name: gutenberg_state_of_the_union_addresses_of_herbert_hoover.txt
+  url: https://gutenberg.pglaf.org/cache/epub/5037/pg5037.txt
+  sha256: 3bd8ceccb84ed40a40f86e0e6cbdb7ba4b4cbe2d9241f9f368e918cd44a2fa3a
+  bytes: 163109
+- name: gutenberg_the_principles_of_scientific_management.txt
+  url: https://www.gutenberg.org/cache/epub/6435/pg6435.txt
+  sha256: 1f504a9abe674ee616f13bf1db66ec25cbb1be0ff5fd9bfe70ab8593aa08a3b2
+  bytes: 231049
+- name: gutenberg_my_life_and_work.txt
+  url: https://www.gutenberg.org/cache/epub/7213/pg7213.txt
+  sha256: f01c925ba4a15ccc6a5aa706418cf94149ddd7d8f390c65d132b8675435b00cf
+  bytes: 551120
+- name: gutenberg_lombard_street_a_description_of_the_money_market.txt
+  url: https://www.gutenberg.org/cache/epub/4359/pg4359.txt
+  sha256: fb0f41f842b1c86820e9d92d6c800a55e107878d19680e47cb7173faa7c00eda
+  bytes: 477792
+- name: gutenberg_economic_sophisms.txt
+  url: https://www.gutenberg.org/cache/epub/44145/pg44145.txt
+  sha256: 8da4965380b9c2102ab60fcfd22dfe9cd11cbf766eabfeea61ef65672e1510a2
+  bytes: 517870
+- name: gutenberg_socialism_utopian_and_scientific.txt
+  url: https://www.gutenberg.org/cache/epub/39257/pg39257.txt
+  sha256: b8a6d2c1820113230b6d02666373400e9a3ad01edbeeb101fa431acd20ad87a8
+  bytes: 180149
+- name: gutenberg_socialismo_y_ciencia_positiva_darwin_spencer_marx.txt
+  url: https://www.gutenberg.org/cache/epub/54282/pg54282.txt
+  sha256: 86a798085ff95bc561a5748828fa184008a92d7b44c9d303e4d76fc5217f5163
+  bytes: 255746
+- name: gutenberg_progress_and_poverty.txt
+  url: https://www.gutenberg.org/cache/epub/55308/pg55308.txt
+  sha256: 8223acd3b2555185a99449b8ca561b0783b1899cf83f6552bbd56b22b46dc541
+  bytes: 1077043
+- name: gutenberg_the_evolution_of_modern_capitalism.txt
+  url: https://www.gutenberg.org/cache/epub/28284/pg28284.txt
+  sha256: 9b61b19c7974e1ef02693cd8a675bd07dafb2d6b1a05c983fd82ef45c9120109
+  bytes: 934234
+- name: gutenberg_political_economy.txt
+  url: https://www.gutenberg.org/cache/epub/33219/pg33219.txt
+  sha256: 2eb15a4da5e694455a98b4f7d8c0b608e2326ac1b455cb1d37ceac1e73f606b9
+  bytes: 275300
+- name: gutenberg_the_eighteenth_brumaire_of_louis_bonaparte.txt
+  url: https://www.gutenberg.org/cache/epub/1346/pg1346.txt
+  sha256: af5e849d9eb157bf437ca46808357492f837709af3a44a93cba8e64fed310f95
+  bytes: 276779
+- name: gutenberg_socialism.txt
+  url: https://www.gutenberg.org/cache/epub/38138/pg38138.txt
+  sha256: f741d8ac8a86a58831be64552fd3e352e1d22e3c06d2f132a851b8e189161ce5
+  bytes: 177820

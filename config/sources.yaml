@@ -6326,6 +6326,45 @@ sources:
         title: "El capital: resumido y acompañado de un estudio sobre el socialismo científico"
         author: "Karl Marx (resumen de Gabriel Deville)"
         period: [1867, 2026]
+      - url: https://gutenberg.pglaf.org/cache/epub/104/pg104.txt
+        filename: gutenberg_inaugural_address_of_franklin_delano_roosevelt.txt
+        title: "Inaugural Address of Franklin Delano Roosevelt"
+      - url: https://gutenberg.pglaf.org/cache/epub/5037/pg5037.txt
+        filename: gutenberg_state_of_the_union_addresses_of_herbert_hoover.txt
+        title: "State of the Union Addresses of Herbert Hoover"
+      - url: https://www.gutenberg.org/cache/epub/6435/pg6435.txt
+        filename: gutenberg_the_principles_of_scientific_management.txt
+        title: "The Principles of Scientific Management"
+      - url: https://www.gutenberg.org/cache/epub/7213/pg7213.txt
+        filename: gutenberg_my_life_and_work.txt
+        title: "My Life and Work"
+      - url: https://www.gutenberg.org/cache/epub/4359/pg4359.txt
+        filename: gutenberg_lombard_street_a_description_of_the_money_market.txt
+        title: "Lombard Street: A Description of the Money Market"
+      - url: https://www.gutenberg.org/cache/epub/44145/pg44145.txt
+        filename: gutenberg_economic_sophisms.txt
+        title: "Economic Sophisms"
+      - url: https://www.gutenberg.org/cache/epub/39257/pg39257.txt
+        filename: gutenberg_socialism_utopian_and_scientific.txt
+        title: "Socialism, Utopian and Scientific"
+      - url: https://www.gutenberg.org/cache/epub/54282/pg54282.txt
+        filename: gutenberg_socialismo_y_ciencia_positiva_darwin_spencer_marx.txt
+        title: "Socialismo y ciencia positiva (Darwin-Spencer-Marx)"
+      - url: https://www.gutenberg.org/cache/epub/55308/pg55308.txt
+        filename: gutenberg_progress_and_poverty.txt
+        title: "Progress and Poverty"
+      - url: https://www.gutenberg.org/cache/epub/28284/pg28284.txt
+        filename: gutenberg_the_evolution_of_modern_capitalism.txt
+        title: "The Evolution of Modern Capitalism"
+      - url: https://www.gutenberg.org/cache/epub/33219/pg33219.txt
+        filename: gutenberg_political_economy.txt
+        title: "Political Economy"
+      - url: https://www.gutenberg.org/cache/epub/1346/pg1346.txt
+        filename: gutenberg_the_eighteenth_brumaire_of_louis_bonaparte.txt
+        title: "The Eighteenth Brumaire of Louis Bonaparte"
+      - url: https://www.gutenberg.org/cache/epub/38138/pg38138.txt
+        filename: gutenberg_socialism.txt
+        title: "Socialism"
     license: "Dominio publico (Project Gutenberg)"
     coverage:
       period: [1500, 2026]
@@ -6688,12 +6727,6 @@ sources:
         title: "Announcement of the Ministers of Finance and Central Bank Governors (Plaza Accord), 22 September 1985"
         episodes: [japan_bubble_1980s]
         period: [1985, 1985]
-      - url: https://gutenberg.pglaf.org/cache/epub/104/pg104.txt
-        filename: inaugural_address_of_franklin_delano_roosevelt.html
-        title: "Inaugural Address of Franklin Delano Roosevelt"
-      - url: https://gutenberg.pglaf.org/cache/epub/5037/pg5037.txt
-        filename: state_of_the_union_addresses_of_herbert_hoover.html
-        title: "State of the Union Addresses of Herbert Hoover"
       - url: https://www.nippon.com/es/articles/-/36842
         filename: 70_anos_persiguiendo_la_prosperidad_siete_decadas_de_posguerra_en_japo.html
         title: "70 años persiguiendo la prosperidad (siete décadas de posguerra en Japón)"
@@ -6738,12 +6771,6 @@ sources:
         title: "Del déficit cero hacia un plan de estabilización para erradicar la inflación en Argentina: ¿por qué ahora?"
         episodes: [spain_stabilization_1959]
         period: [1957, 1975]
-      - url: https://www.gutenberg.org/cache/epub/6435/pg6435.txt
-        filename: the_principles_of_scientific_management.html
-        title: "The Principles of Scientific Management"
-      - url: https://www.gutenberg.org/cache/epub/7213/pg7213.txt
-        filename: my_life_and_work.html
-        title: "My Life and Work"
       - url: https://www.resources.org/common-resources/forty-years-later-an-oil-crisis-retrospective/
         filename: forty_years_later_an_oil_crisis_retrospective.html
         title: "Forty Years Later: An Oil Crisis Retrospective"
@@ -6765,33 +6792,6 @@ sources:
       - url: https://www.nobelprize.org/prizes/economic-sciences/1987/solow/lecture/
         filename: growth_theory_and_after_nobel_lecture.html
         title: "Growth Theory and After (Nobel Lecture)"
-      - url: https://www.gutenberg.org/cache/epub/4359/pg4359.txt
-        filename: lombard_street_a_description_of_the_money_market.html
-        title: "Lombard Street: A Description of the Money Market"
-      - url: https://www.gutenberg.org/cache/epub/44145/pg44145.txt
-        filename: economic_sophisms.html
-        title: "Economic Sophisms"
-      - url: https://www.gutenberg.org/cache/epub/39257/pg39257.txt
-        filename: socialism_utopian_and_scientific.html
-        title: "Socialism, Utopian and Scientific"
-      - url: https://www.gutenberg.org/cache/epub/54282/pg54282.txt
-        filename: socialismo_y_ciencia_positiva_darwin_spencer_marx.html
-        title: "Socialismo y ciencia positiva (Darwin-Spencer-Marx)"
-      - url: https://www.gutenberg.org/cache/epub/55308/pg55308.txt
-        filename: progress_and_poverty.html
-        title: "Progress and Poverty"
-      - url: https://www.gutenberg.org/cache/epub/28284/pg28284.txt
-        filename: the_evolution_of_modern_capitalism.html
-        title: "The Evolution of Modern Capitalism"
-      - url: https://www.gutenberg.org/cache/epub/33219/pg33219.txt
-        filename: political_economy.html
-        title: "Political Economy"
-      - url: https://www.gutenberg.org/cache/epub/1346/pg1346.txt
-        filename: the_eighteenth_brumaire_of_louis_bonaparte.html
-        title: "The Eighteenth Brumaire of Louis Bonaparte"
-      - url: https://www.gutenberg.org/cache/epub/38138/pg38138.txt
-        filename: socialism.html
-        title: "Socialism"
       - url: https://www.nobelprize.org/prizes/economic-sciences/1986/buchanan/lecture/
         filename: the_constitution_of_economic_policy_nobel_lecture.html
         title: "The Constitution of Economic Policy (Nobel Lecture)"
@@ -6820,9 +6820,6 @@ sources:
         title: "The Marshall Plan Speech at Harvard (5 June 1947)"
         episodes: [marshall_plan]
         period: [1947, 1947]
-      - url: https://www.gutenberg.org/cache/epub/15776/pg15776.txt
-        filename: pg15776.html
-        title: "pg15776"
       - url: https://es.wikisource.org/w/index.php?title=Ley_de_Bases_de_la_Reforma_Agraria_de_9_de_septiembre_de_1932&oldid=563210
         filename: ley_de_bases_de_la_reforma_agraria_de_9_de_septiembre_de_1932.html
         title: "Ley de Bases de la Reforma Agraria de 9 de septiembre de 1932"
@@ -7896,26 +7893,30 @@ sources:
         period: [2004, 2004]
       - url: https://recyt.fecyt.es/index.php/Hyp/article/download/41322/23500
         filename: 23500.pdf
-        title: "23500"
+        title: "Política y economía: los factores determinantes de la crisis económica durante la Segunda República (1931-1936)"
+        period: [1931, 1936]
       - url: https://revistas.uned.es/index.php/ETFV/article/download/11414/13698/27511
         filename: 27511.pdf
-        title: "27511"
+        title: "Construindo o Estado corporativo: as experiências históricas de Portugal e Espanha"
       - url: https://eml.berkeley.edu/~eichengr/econ_impact_euro_integ.pdf
         filename: econ_impact_euro_integ.pdf
-        title: "econ_impact_euro_integ"
+        title: "The Economic Impact of European Integration"
+        episodes: [globalization_euro]
+        period: [1990, 2006]
       - url: https://www.funcas.es/wp-content/uploads/Migracion/Articulos/FUNCAS_PEE/111art02.pdf
         filename: 111art02.pdf
-        title: "111art02"
+        title: "La economía española en la unión monetaria (Papeles de Economía Española, nº 111)"
       - url: https://dialnet.unirioja.es/descarga/articulo/1961518.pdf
         filename: 1961518.pdf
-        title: "1961518"
+        title: "Las fases de la Unión Económica y Monetaria: criterios de convergencia. El euro"
       - url: https://warwick.ac.uk/markharrison/public/ww1overview2005.pdf
         filename: ww1overview2005.pdf
-        title: "ww1overview2005"
-        period: [2005, 2005]
+        title: "The Economics of World War I: An Overview"
       - url: https://pages.ucsd.edu/~egartzke/papers/ww1interdep_10122011b.pdf
         filename: ww1interdep_10122011b.pdf
-        title: "ww1interdep_10122011b"
+        title: "Economic Interdependence and the First World War"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1900, 1928]
       - url: https://ddd.uab.cat/pub/infanu/47244/iaBANESPa2012ispa.pdf
         filename: banco_de_espana_informe_anual_2012.pdf
         title: "Banco de España, Informe Anual 2012"
@@ -8637,20 +8638,23 @@ sources:
         period: [2007, 2009]
       - url: https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/EstudiosHistoriaEconomica/Fic/roja47.pdf
         filename: roja47.pdf
-        title: "roja47"
+        title: "Ventajas y riesgos del patrón oro para la economía española (1850-1913)"
+        episodes: [gold_standard_ww1_interwar]
+        period: [1913, 1913]
       - url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr234.pdf
         filename: sr234.pdf
-        title: "sr234"
+        title: "Great Expectations and the End of the Depression"
       - url: https://www.ecb.europa.eu/pub/pdf/other/10thanniversaryoftheecbmb200806es.pdf
         filename: 10thanniversaryoftheecbmb200806es.pdf
-        title: "10thanniversaryoftheecbmb200806es"
+        title: "Boletín Mensual del BCE: 10.º aniversario del BCE (1998-2008)"
+        period: [1998, 2008]
       - url: https://www.bde.es/f/webbde/GAP/Secciones/SalaPrensa/Articulos%20Prensa/AAAA-2023-03-17-hdc.pdf
         filename: aaaa_2023_03_17_hdc.pdf
-        title: "AAAA-2023-03-17-hdc"
-        period: [2023, 2023]
+        title: "Veinte años de transformaciones económicas (euro, 2002-2022)"
+        period: [2002, 2022]
       - url: https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/22/Fich/InfAnual_2022_Cap3.pdf
         filename: infanual_2022_cap3.pdf
-        title: "InfAnual_2022_Cap3"
+        title: "Informe Anual 2022, cap. 3: El episodio actual de tensiones inflacionistas en el área del euro, la respuesta de la política monetaria y sus efectos"
         period: [2022, 2022]
       - url: https://www.bis.org/publications/annual-report-1933.pdf
         filename: bis_third_annual_report_1932_1933.pdf
@@ -9840,33 +9844,36 @@ sources:
         period: [2024, 2024]
       - url: https://digitallibrary.un.org/record/1298629/files/E_2017_50-ES.pdf
         filename: e_2017_50_es.pdf
-        title: "E_2017_50-ES"
+        title: "Situación y perspectivas de la economía mundial a mediados de 2017 (Naciones Unidas, E/2017/50)"
         period: [2017, 2017]
       - url: https://www.wto.org/spanish/res_s/booksp_s/anrep_s/world_trade_report08_s.pdf
         filename: world_trade_report08_s.pdf
-        title: "world_trade_report08_s"
+        title: "Informe sobre el comercio mundial 2008: El comercio en un mundo en proceso de globalización"
+        episodes: [globalization_euro]
+        period: [2008, 2008]
       - url: https://www.un.org/en/ga/econcrisissummit/docs/FinalReport_CoE.pdf
         filename: finalreport_coe.pdf
-        title: "FinalReport_CoE"
+        title: "Report of the Commission of Experts on Reforms of the International Monetary and Financial System (2009)"
+        period: [2009, 2009]
       - url: https://www.un.org/development/desa/dpad/wp-content/uploads/sites/45/WESP_2021_Global_Press_Release_S.pdf
         filename: wesp_2021_global_press_release_s.pdf
-        title: "WESP_2021_Global_Press_Release_S"
+        title: "Situación y perspectivas de la economía mundial 2021: la recuperación sigue siendo precaria"
         period: [2021, 2021]
       - url: https://ec.europa.eu/economy_finance/publications/pages/publication16345_en.pdf
         filename: publication16345_en.pdf
-        title: "publication16345_en"
+        title: "The euro: It can't happen, It's a bad idea, It won't last. US economists on the EMU, 1989-2002"
+        period: [1989, 2002]
       - url: https://repositorio.cepal.org/server/api/core/bitstreams/e784210c-5779-47c1-8be8-fdf6c684a853/content
         filename: content.pdf
-        title: "content"
+        title: "La reacción de los gobiernos de las Américas frente a la crisis internacional (medidas hasta el 31 de diciembre de 2009)"
+        period: [2009, 2009]
       - url: https://www.imf.org/external/pubs/ft/history/2001/ch06.pdf
         filename: ch06.pdf
-        title: "ch06"
+        title: "Silent Revolution: The IMF 1979-1989, cap. 6: Crisis and Strategy"
+        period: [1979, 1989]
       - url: https://www.europarl.europa.eu/ftu/pdf/es/FTU_2.1.1.pdf
         filename: ftu_2_1_1.pdf
-        title: "FTU_2.1.1"
-      - url: https://eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=CELEX:11992M/TXT
-        filename: pdf.pdf
-        title: "PDF"
+        title: "El mercado interior: principios generales (fichas temáticas del Parlamento Europeo)"
       - url: https://desapublications.un.org/file/515/download
         filename: world_economic_situation_and_prospects_2009.pdf
         title: "World Economic Situation and Prospects 2009"

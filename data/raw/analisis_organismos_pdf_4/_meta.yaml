@@ -146,10 +146,6 @@ files:
   url: https://www.europarl.europa.eu/ftu/pdf/es/FTU_2.1.1.pdf
   sha256: 6771a2ba376962fdec0e78f29eb190d1d5fa2d672ae4bc4b636382fe2a94d774
   bytes: 146352
-- name: pdf.pdf
-  url: https://eur-lex.europa.eu/legal-content/ES/TXT/PDF/?uri=CELEX:11992M/TXT
-  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-  bytes: 0
 - name: world_economic_situation_and_prospects_2009.pdf
   url: https://desapublications.un.org/file/515/download
   sha256: 8286598f064c230e0c163830e08cb92f7afdff6249869a04dfc03bd8c8a22a78
