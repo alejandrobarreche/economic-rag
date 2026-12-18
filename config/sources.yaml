@@ -6830,7 +6830,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1924, 2024]
-      episodes: [bretton_woods_postwar, covid19, euro_debt_crisis, german_reunification, gold_standard_ww1_interwar, green_revolution, japan_bubble_1980s, marshall_plan, oil_crises_stagflation, resource_curse_africa, spain_stabilization_1959]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -7293,7 +7293,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1900, 2024]
-      episodes: [african_debt_adjustment, bretton_woods_postwar, brexit, east_asian_miracle, gfc_2008, globalization_euro, gold_standard_ww1_interwar, green_revolution, india_planning_era, japan_lost_decade, japan_postwar_miracle, marshall_plan, resource_curse_africa, scramble_for_africa, semiconductor_revolution, soviet_planning, spain_housing_bubble, spain_stabilization_1959, zimbabwe_crisis]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -7766,7 +7766,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1900, 2025]
-      episodes: [china_reform, cuba_revolution, ems_crisis_1992_1993, gold_standard_ww1_interwar, great_depression, green_revolution, india_planning_era, inflation_2022, japan_bubble_1980s, japan_postwar_miracle, latam_debt_crisis, mexico_revolution_agrarian, mexico_tequila_1994, semiconductor_revolution, spain_crisis_1977_1985, ww2_war_economy]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -7934,7 +7934,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1914, 2023]
-      episodes: [argentina_2001, dotcom_enron, ecuador_crisis_dollarization, gfc_2008, gold_standard_ww1_interwar, great_depression, spain_stabilization_1959]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8194,7 +8194,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1900, 2024]
-      episodes: [bretton_woods_postwar, covid19, gfc_2008, globalization_euro, gold_standard_ww1_interwar, great_depression, semiconductor_revolution, svb_2023, ww2_war_economy]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8436,7 +8436,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1921, 2024]
-      episodes: [brexit, covid19, spain_stabilization_1959]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8683,7 +8683,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1931, 2024]
-      episodes: [brexit, dotcom_enron, ems_crisis_1992_1993, gfc_2008]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8737,7 +8737,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1929, 2022]
-      episodes: [great_depression]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8858,7 +8858,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1900, 2000]
-      episodes: [gold_standard_ww1_interwar, post_soviet_transition, thatcherism]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -8972,7 +8972,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1900, 2004]
-      episodes: [bretton_woods_postwar, civil_nuclear_power, dotcom_enron, gold_standard_ww1_interwar, great_depression, manhattan_project, soviet_planning]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9120,7 +9120,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1939, 2023]
-      episodes: [civil_nuclear_power, dotcom_enron, india_1991_liberalization, latam_debt_crisis, manhattan_project, marshall_plan, thatcherism, ww2_war_economy]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9177,7 +9177,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1950, 2015]
-      episodes: [globalization_euro]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9350,7 +9350,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1950, 2020]
-      episodes: [asian_crisis_1997, covid19, cuba_revolution, east_asian_miracle, gfc_2008, globalization_euro, latam_debt_crisis]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9535,7 +9535,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1930, 2025]
-      episodes: [covid19, gfc_2008, latam_debt_crisis, latam_isi_cepal]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9720,7 +9720,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1929, 2026]
-      episodes: [asian_crisis_1997, brazil_plan_real_1994, bretton_woods_postwar, ecuador_crisis_dollarization, german_reunification, great_depression, latam_debt_crisis, latam_isi_cepal, mexico_tequila_1994]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
@@ -9908,7 +9908,7 @@ sources:
     license: "Acceso abierto (verificar licencia de cada documento)"
     coverage:
       period: [1950, 2026]
-      episodes: [africa_china, covid19, korea_han_river_miracle]
+      episodes: []
     downloaded_at: 2026-12-18
     status: active
     notes: "Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título."
