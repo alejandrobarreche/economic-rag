@@ -183,13 +183,13 @@ questions:
   - id: trampa_09
     question: ¿Cómo evolucionó el desempleo en España entre 2008 y 2015 y qué opinaban los sindicatos de cada reforma laboral?
     tags: [trampa]
-    expected_status: partial
+    expected_status: complete
     expected_type: mixed
     expected_indicators: [unemployment_rate]
     expected_territories: [ESP]
     expected_period: [2008, 2015]
     expected_sources: [eurostat, imf_weo, wb_wdi, jst_macrohistory]
-    notes: La parte de los sindicatos no tiene evidencia.
+    notes: Desde el 18-12-2026 hay evidencia de la postura de los sindicatos (Wikipedia, «Reforma laboral española de 2012»).
 
   - id: trampa_10
     question: ¿Cuál fue el PIB real de España en 2023 y el de Marte?
