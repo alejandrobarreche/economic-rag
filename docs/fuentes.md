@@ -92,7 +92,7 @@ Descargado a mano: FRED no responde a descargas automáticas desde este equipo. 
 
 </details>
 
-## Documentos · 61
+## Documentos · 78
 
 <details>
 <summary><b>JSON</b> · Nombres de países en español (CLDR, Banco Mundial y Wikidata)</summary>
@@ -874,6 +874,227 @@ Páginas divulgativas del BCE (BCE Explainers).
 - **Cobertura** · —
 
 Documentos sueltos de distintos editores.
+
+</details>
+
+<details>
+<summary><b>HTML</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (varios)</summary>
+
+`analisis_academicos_html` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1924–2024
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 1) (varios)</summary>
+
+`analisis_academicos_pdf_1` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2024
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 2) (varios)</summary>
+
+`analisis_academicos_pdf_2` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2025
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 3) (varios)</summary>
+
+`analisis_academicos_pdf_3` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1914–2023
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>HTML</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (varios)</summary>
+
+`analisis_bancos_centrales_html` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2024
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (parte 1) (varios)</summary>
+
+`analisis_bancos_centrales_pdf_1` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1921–2024
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (parte 2) (varios)</summary>
+
+`analisis_bancos_centrales_pdf_2` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1931–2024
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (parte 3) (varios)</summary>
+
+`analisis_bancos_centrales_pdf_3` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1929–2022
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>HTML</b> · Artículos de enciclopedias de economía (Econlib y otras) (varios)</summary>
+
+`analisis_enciclopedias_html` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2000
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>HTML</b> · Documentos de gobiernos e instituciones públicas sobre historia económica (varios)</summary>
+
+`analisis_gobiernos_html` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2004
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Documentos de gobiernos e instituciones públicas sobre historia económica (varios)</summary>
+
+`analisis_gobiernos_pdf` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1939–2023
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>HTML</b> · Informes de organismos internacionales sobre desarrollo, crisis y política económica (varios)</summary>
+
+`analisis_organismos_html` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1950–2015
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Informes de organismos internacionales sobre desarrollo, crisis y política económica (parte 1) (varios)</summary>
+
+`analisis_organismos_pdf_1` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1950–2020
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Informes de organismos internacionales sobre desarrollo, crisis y política económica (parte 2) (varios)</summary>
+
+`analisis_organismos_pdf_2` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1930–2025
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Informes de organismos internacionales sobre desarrollo, crisis y política económica (parte 3) (varios)</summary>
+
+`analisis_organismos_pdf_3` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1929–2026
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Informes de organismos internacionales sobre desarrollo, crisis y política económica (parte 4) (varios)</summary>
+
+`analisis_organismos_pdf_4` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1950–2026
+
+Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios clásicos sobre las causas de las crisis (copias abiertas de autores; varios)</summary>
+
+`analisis_crisis_clasicos_pdf` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Copias de acceso abierto de los autores o de la revista (verificar licencia de cada documento)
+- **Cobertura** · 1919–2009; bretton_woods_postwar, gold_standard_ww1_interwar, great_depression
+
+Sustituyen a los documentos de trabajo del NBER que usaban otros grupos: el NBER rechaza las descargas automáticas.
 
 </details>
 
