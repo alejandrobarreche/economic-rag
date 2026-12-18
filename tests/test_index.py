@@ -10,8 +10,9 @@ from memoria.config import EmbeddingsSettings, Settings, get_settings, index_dir
 from memoria.indexing.bm25 import BM25Index
 from memoria.indexing.embeddings import FakeEmbedder
 from memoria.indexing.fusion import rrf_fuse
-from memoria.indexing.run import build_index, load_index
+from memoria.indexing.run import VECTOR_CACHE_DIR, build_index, load_index, release_index
 from memoria.indexing.vector_store import SearchFilters
+from memoria.ingest.run import ingest
 
 
 def test_fake_embedder_is_deterministic_and_normalized() -> None:
@@ -101,3 +102,27 @@ def test_warm_up_skips_api_reranker(project_root) -> None:
 
     settings = get_settings(["retrieval.reranker.enabled=true"], root=project_root)
     assert "reranker" not in warm_up(settings).timings_ms
+
+
+def test_rebuild_reuses_cached_vectors(fresh_project: Path, monkeypatch) -> None:
+    settings = get_settings(root=fresh_project)
+    ingest(settings)
+    build_index(settings)
+    first = load_index(settings)
+    some_id = next(iter(first.chunks))
+    before = first.vector_store.vectors([some_id])[some_id]
+    release_index(settings)
+    calls: list[int] = []
+    original = FakeEmbedder.embed_documents
+
+    def counting(self, texts):
+        calls.append(len(texts))
+        return original(self, texts)
+
+    monkeypatch.setattr(FakeEmbedder, "embed_documents", counting)
+    assert not build_index(settings, force=True).skipped
+    assert calls == []  # ningún texto nuevo: todos los vectores salen de la caché
+    after = load_index(settings).vector_store.vectors([some_id])[some_id]
+    assert math.isclose(sum(a * b for a, b in zip(before, after, strict=True)), 1.0, rel_tol=1e-5)
+    assert len(list((index_dir(settings) / VECTOR_CACHE_DIR).glob("*.npz"))) == 1
+    release_index(settings)

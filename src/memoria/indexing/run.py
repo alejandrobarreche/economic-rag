@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
@@ -24,6 +25,11 @@ from memoria.ingest.run import read_documents
 
 CHUNKS_FILE = "chunks.parquet"
 MANIFEST_FILE = "manifest.json"
+# Vectores ya calculados, por huella del texto: un índice nuevo solo calcula los que faltan.
+# Se guardan por tandas para no perder el trabajo hecho si la indexación se corta.
+VECTOR_CACHE_DIR = "vector_cache"
+EMBED_BATCH = 4096
+UPSERT_BATCH = 4096
 
 
 class IndexNotFoundError(FileNotFoundError):
@@ -93,6 +99,66 @@ def read_chunks(path: Path) -> list[Chunk]:
     return [Chunk.model_validate(row) for row in pq.read_table(path).to_pylist()]
 
 
+def text_key(text: str) -> str:
+    """Huella del texto que se convierte en vector."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def _read_vector_cache(cache: Path) -> tuple[dict[str, tuple[int, int]], list[np.ndarray]]:
+    """Huella → (tanda, fila) de todas las tandas guardadas."""
+    where: dict[str, tuple[int, int]] = {}
+    shards: list[np.ndarray] = []
+    for path in sorted(cache.glob("*.npz")):
+        with np.load(path) as data:
+            keys, vectors = data["keys"], data["vectors"]
+        for row, key in enumerate(keys.tolist()):
+            where[key] = (len(shards), row)
+        shards.append(vectors)
+    return where, shards
+
+
+def embed_with_cache(embedder: Embedder, texts: list[str], cache: Path) -> tuple[np.ndarray, int]:
+    """Vectores de ``texts``; reutiliza los de ``cache`` y guarda allí los nuevos por tandas.
+
+    Devuelve la matriz (float32, una fila por texto) y cuántos vectores se reutilizaron.
+    """
+    cache.mkdir(parents=True, exist_ok=True)
+    keys = [text_key(t) for t in texts]
+    where, shards = _read_vector_cache(cache)
+    out = np.zeros((len(texts), embedder.dimension), dtype=np.float32)
+    missing: dict[str, list[int]] = {}
+    for i, key in enumerate(keys):
+        if key in where:
+            shard, row = where[key]
+            out[i] = shards[shard][row]
+        else:
+            missing.setdefault(key, []).append(i)
+    reused = len(texts) - sum(len(v) for v in missing.values())
+    pending = list(missing)
+    for start in range(0, len(pending), EMBED_BATCH):
+        batch = pending[start : start + EMBED_BATCH]
+        vectors = np.asarray(
+            embedder.embed_documents([texts[missing[k][0]] for k in batch]), dtype=np.float32
+        )
+        for key, vector in zip(batch, vectors, strict=True):
+            out[missing[key]] = vector
+        name = f"{datetime.now(UTC):%Y%m%dT%H%M%S%f}.npz"
+        np.savez(cache / name, keys=np.array(batch), vectors=vectors)
+    return out, reused
+
+
+def compact_vector_cache(cache: Path, texts: list[str], vectors: np.ndarray) -> None:
+    """Deja en la caché solo los vectores del índice actual, en una tanda."""
+    keys = [text_key(t) for t in texts]
+    unique = {k: i for i, k in enumerate(keys)}
+    tmp = cache / "current.npz.part"
+    with tmp.open("wb") as fh:
+        np.savez(fh, keys=np.array(list(unique)), vectors=vectors[list(unique.values())])
+    for path in cache.glob("*.npz"):
+        path.unlink()
+    tmp.replace(cache / "current.npz")
+
+
 def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
     """Fragmenta, calcula embeddings y escribe el índice si ha cambiado algo."""
     target = index_dir(settings)
@@ -109,9 +175,10 @@ def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
     chunker = get_chunker(settings.indexing.chunking, patterns)
     chunks = [chunk for doc in documents for chunk in chunker.split(doc)]
     embedder = get_embedder(settings.indexing.embeddings)
-    vectors = embedder.embed_documents([c.embed_text or c.text for c in chunks]) if chunks else []
-
+    texts = [c.embed_text or c.text for c in chunks]
     target.mkdir(parents=True, exist_ok=True)
+    vectors, _ = embed_with_cache(embedder, texts, target / VECTOR_CACHE_DIR)
+
     write_chunks(target / CHUNKS_FILE, chunks)
     store = get_vector_store(
         settings.indexing.vector_store.provider,
@@ -119,11 +186,11 @@ def build_index(settings: Settings, *, force: bool = False) -> IndexResult:
         embedder.dimension,
         create=True,
     )
-    if chunks:
-        store.upsert(chunks, vectors)
-    BM25Index.build([c.chunk_id for c in chunks], [c.embed_text or c.text for c in chunks]).save(
-        target / "bm25"
-    )
+    for start in range(0, len(chunks), UPSERT_BATCH):
+        end = start + UPSERT_BATCH
+        store.upsert(chunks[start:end], vectors[start:end].tolist())
+    BM25Index.build([c.chunk_id for c in chunks], texts).save(target / "bm25")
+    compact_vector_cache(target / VECTOR_CACHE_DIR, texts, vectors)
     manifest = {
         "index_hash": index_hash(settings),
         "indexing": indexing_config,
