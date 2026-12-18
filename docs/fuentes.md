@@ -92,7 +92,7 @@ Descargado a mano: FRED no responde a descargas automáticas desde este equipo. 
 
 </details>
 
-## Documentos · 78
+## Documentos · 76
 
 <details>
 <summary><b>JSON</b> · Nombres de países en español (CLDR, Banco Mundial y Wikidata)</summary>
@@ -904,19 +904,6 @@ Documentos que usaban otros grupos del curso y no estaban en el corpus; se compr
 </details>
 
 <details>
-<summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 2) (varios)</summary>
-
-`analisis_academicos_pdf_2` · Varios
-
-- — · `download` · 2026-12-18
-- **Licencia** · Acceso abierto (verificar licencia de cada documento)
-- **Cobertura** · 1900–2025
-
-Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
-
-</details>
-
-<details>
 <summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 3) (varios)</summary>
 
 `analisis_academicos_pdf_3` · Varios
@@ -950,19 +937,6 @@ Documentos que usaban otros grupos del curso y no estaban en el corpus; se compr
 - — · `download` · 2026-12-18
 - **Licencia** · Acceso abierto (verificar licencia de cada documento)
 - **Cobertura** · 1921–2024
-
-Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
-
-</details>
-
-<details>
-<summary><b>PDF</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (parte 2) (varios)</summary>
-
-`analisis_bancos_centrales_pdf_2` · Varios
-
-- — · `download` · 2026-12-18
-- **Licencia** · Acceso abierto (verificar licencia de cada documento)
-- **Cobertura** · 1931–2024
 
 Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
 
@@ -1098,7 +1072,7 @@ Sustituyen a los documentos de trabajo del NBER que usaban otros grupos: el NBER
 
 </details>
 
-## Candidatas fuera del corpus · 4
+## Candidatas fuera del corpus · 6
 
 <details>
 <summary><b>PDF</b> · Informes anuales históricos del BIS (1934–1992)</summary>
@@ -1149,5 +1123,31 @@ El capítulo inicial trata la industria rural y el programa de Gandhi. Revisar e
 - **Cobertura** · 1927–1945; CHN; china_republic_era
 
 Ficha y resumen de la obra de Felix Boecking sobre aranceles e ingresos públicos. El enlace no da acceso al libro completo.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios académicos y de centros de análisis sobre causas y desarrollo económico (parte 2) (varios)</summary>
+
+`analisis_academicos_pdf_2` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1900–2025
+
+Descargada pero sin ingerir: la extracción con Docling se interrumpió por tiempo. Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
+
+</details>
+
+<details>
+<summary><b>PDF</b> · Estudios de bancos centrales sobre historia, causas y consecuencias de las crisis (parte 2) (varios)</summary>
+
+`analisis_bancos_centrales_pdf_2` · Varios
+
+- — · `download` · 2026-12-18
+- **Licencia** · Acceso abierto (verificar licencia de cada documento)
+- **Cobertura** · 1931–2024
+
+Descargada pero sin ingerir: la extracción con Docling se interrumpió por tiempo. Documentos que usaban otros grupos del curso y no estaban en el corpus; se comprobó que se descargan y no repiten ninguno existente. Episodios y periodo deducidos del título.
 
 </details>
