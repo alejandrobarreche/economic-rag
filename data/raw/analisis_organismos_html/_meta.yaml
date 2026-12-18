@@ -1,0 +1,52 @@
+source_id: analisis_organismos_html
+url: null
+downloaded_at: '2026-12-18T00:26:00.101061Z'
+files:
+- name: tratado_de_la_union_europea_tratado_de_maastricht_texto_en_espanol.html
+  url: https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:11992M/TXT
+  sha256: 08e3883293024890fad13af205f8487268af753af7f7a3a12e55b8821848f0c7
+  bytes: 643204
+- name: quarterly_report_on_the_euro_area_vol_7_n_o_2_2008_special_report_emu_2.html
+  url: https://eur-lex.europa.eu/eli/dec/2011/833/oj
+  sha256: eb885e760f6bdb8116f303732455f1438918aae7f515186e9e952bea139d20ec
+  bytes: 315086
+- name: los_primeros_tratados_ficha_tematica_1_1_1_2.html
+  url: https://www.europarl.europa.eu/legal-notice/es/
+  sha256: a955bf22bae981aa04df9e64dd12cf00e5feccd1a7389d6dcbaf4a30a5abf250
+  bytes: 70003
+- name: por_que_una_moneda_comun_historia_y_finalidad_del_euro.html
+  url: https://european-union.europa.eu/institutions-law-budget/euro/history-and-purpose_es
+  sha256: c8e1ea8eb4c5d74f3a922e95249cb2e5622ce4da3535006b66e93f113e6a7c18
+  bytes: 98453
+- name: world_development_indicators_gdp_constant_2015_us_ny_gdp_mktp_kd.html
+  url: https://datacatalog.worldbank.org/public-licenses#cc-by
+  sha256: f7106582fe705d8ea31c2bd7ef726636942b870104a88d882563b16bcece3910
+  bytes: 17657
+- name: reforma_rural_china_y_sistema_de_responsabilidad_familiar_huang_y_yang.html
+  url: https://www.fao.org/3/ag088e/AG088E03.htm
+  sha256: 5b187a2af24299ee79c658b6c8e55791e538af842b3b1711e5fdf924122b9048
+  bytes: 119456
+- name: understanding_the_wto_the_gatt_years_from_havana_to_marrakesh.html
+  url: https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact4_e.htm
+  sha256: 4fe1807767280706f78efa406230bfebb77c7ed350e9d7d4892f34a47de537db
+  bytes: 30844
+- name: declaracion_schuman_9_de_mayo_de_1950.html
+  url: https://european-union.europa.eu/principles-countries-history/history-eu/1945-59/schuman-declaration-may-1950_es
+  sha256: 90a1a87a83bd5e56d14d726c51ea62df73620a55558b7270746800806859c715
+  bytes: 100553
+- name: home_eurostat.html
+  url: https://ec.europa.eu/eurostat
+  sha256: d109aae2ee28c11e73d91e02409c0ba744d00b63191722969e3d970e7b87d0ad
+  bytes: 235387
+- name: about_the_indicators_api_documentation_world_bank_data_help_desk.html
+  url: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
+  sha256: 289830a8f1e8fc59f73afddccc84e025af240a7c8a16d43136af52db6de7acbc
+  bytes: 235335
+- name: government_deficit_surplus_debt_and_associated_data_gov_10dd_edpt1.html
+  url: https://ec.europa.eu/eurostat/cache/metadata/en/gov_10dd_esms.htm
+  sha256: 7af6637ae360e35de64cb044fdc2a3155cf261ece502c3aa2a76bee1aeae8eee
+  bytes: 199888
+- name: harmonised_index_of_consumer_prices_hicp_ecoicop_ver_2_indices_and_rat.html
+  url: https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+  sha256: 2d6417905015017725b4fc8524a79dae97a0b7a62057e54bae8aa724c361ba8e
+  bytes: 238220

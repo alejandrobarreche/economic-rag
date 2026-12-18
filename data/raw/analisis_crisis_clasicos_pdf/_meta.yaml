@@ -1,0 +1,24 @@
+source_id: analisis_crisis_clasicos_pdf
+url: null
+downloaded_at: '2026-12-18T00:24:11.881921Z'
+files:
+- name: bernanke_efectos_no_monetarios_gran_depresion.pdf
+  url: https://www.redalyc.org/journal/313/31375247007/31375247007.pdf
+  sha256: ee302dca20a5ec33aec2ad962a55d6155fc6d13e21ac4ffb8aadb873e5cdf691
+  bytes: 657694
+- name: romer_what_ended_great_depression.pdf
+  url: https://eml.berkeley.edu/~cromer/Reprints/What%20Ended%20the%20Great%20Depression.pdf
+  sha256: 5a289a4c4173c2b61b279c009a86c495822f0555654ca7bae35ae92c2c76e571
+  bytes: 548086
+- name: eichengreen_still_fettered_mackintosh_2002.pdf
+  url: https://eml.berkeley.edu/~eichengr/research/goldenfetters2sep27-02.pdf
+  sha256: e63e83ea03c31699b3799df3336986e8adca7653a73628bf1dff1b00883ed50b
+  bytes: 2622813
+- name: bordo_operation_demise_bretton_woods.pdf
+  url: https://www.hoover.org/sites/default/files/research/docs/16116-bordo.pdf
+  sha256: 8d5ef95b173cb59f845b86d08a85c48abd450cc3b320ea52309830f2712e03df
+  bytes: 858126
+- name: reinhart_rogoff_this_time_different_preface.pdf
+  url: https://mpra.ub.uni-muenchen.de/17451/1/MPRA_paper_17451.pdf
+  sha256: 3bc9d32ef04f988aff3da9d6a79ec564d159f150e9c3e01ff97104c59f511eb2
+  bytes: 59882

@@ -1,0 +1,40 @@
+source_id: analisis_bancos_centrales_pdf_3
+url: null
+downloaded_at: '2026-12-18T00:25:08.660436Z'
+files:
+- name: bis_63rd_annual_report_1992_1993.pdf
+  url: https://www.bis.org/publications/annual-report-1993.pdf
+  sha256: 93fbd0954e4b72224fd01c7cd7ce329e03a86a80de804e4911b0e887268eba34
+  bytes: 42692935
+- name: ecb_occasional_paper_no_109_2010.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/scpops/ecbocp109.pdf
+  sha256: 50db7835b55ddb4ce61c753f14e9d4502a95bc0c29a0c1e22c4c1b9edd44f4d1
+  bytes: 1345023
+- name: the_determinants_of_euro_area_sovereign_bond_yield_spreads_during_the.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/other/art1_mb201405en_pp67-83en.pdf
+  sha256: 6b52a1e6c1a6e9ced2557f97f65b3a916121e59636fa03c258dc118ec9b235de
+  bytes: 473237
+- name: banco_de_espana_informe_de_estabilidad_financiera_noviembre_2012.pdf
+  url: https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/InformesEstabilidadFinancera/12/IEF_noviembre2012.pdf
+  sha256: 5abcf37365340c0ca77a0bb2d8492b5b314af47070e1ccd7d2402828f10f3734
+  bytes: 839220
+- name: banco_de_espana_informe_anual_2011_cap_6_la_evolucion_financiera_en_es.pdf
+  url: https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/11/Fich/cap6.pdf
+  sha256: 892d1ddded454ae064d2ba3bff21300c46f16f423b40fbaee86bb4b0e15b534b
+  bytes: 364707
+- name: informe_anual_2012_2.pdf
+  url: https://www.ecb.europa.eu/pub/pdf/annrep/ar2012es.pdf
+  sha256: 7e270a53652446b95a91236719dec9225d93503fc3f538f2b202051a148dfb37
+  bytes: 9265305
+- name: banking_crises_and_the_international_monetary_system_in_the_great_depr.pdf
+  url: https://www.bis.org/publications/working-paper-333-banking-crises-and-international-monetary-system-great-depression-and-now.pdf
+  sha256: fe3acfc5d6a930e5601c90dae0a0036be919d740464770a1f00adcff66877f95
+  bytes: 291591
+- name: the_great_depression_an_overview.pdf
+  url: https://www.stlouisfed.org/~/media/Files/PDFs/Great-Depression/the-great-depression-wheelock-overview.pdf
+  sha256: 45ac51bbcafa429652449d8ba4653bda10c939267e97e6a224a10da1dbf72f8e
+  bytes: 236972
+- name: how_did_it_happen_the_great_inflation_of_the_1970s_and_lessons_for_tod.pdf
+  url: https://www.federalreserve.gov/econres/feds/files/2022037pap.pdf
+  sha256: a05954f90081ede75b092f86b8d19b465d9f5b413555ed6d00b8e51fab265ac9
+  bytes: 581611
