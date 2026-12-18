@@ -45,7 +45,9 @@ class _HTMLToMarkdown(HTMLParser):
     """Convierte HTML a texto plano conservando los títulos como encabezados Markdown.
 
     Guarda aparte lo que está dentro de ``<main>``: en las páginas web es el contenido
-    sin menús, buscadores ni avisos de cookies.
+    sin menús, buscadores ni avisos de cookies. Si no hay ``<main>``, guarda cada
+    ``<article>`` de primer nivel para quedarse con el más largo (el resto suelen ser
+    tarjetas de artículos relacionados).
     """
 
     BLOCK: ClassVar[set[str]] = {
@@ -79,17 +81,25 @@ class _HTMLToMarkdown(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.main_parts: list[str] = []
+        self.articles: list[list[str]] = []
         self._skip = 0
         self._main = 0
+        self._article = 0
 
     def _emit(self, text: str) -> None:
         self.parts.append(text)
         if self._main:
             self.main_parts.append(text)
+        if self._article:
+            self.articles[-1].append(text)
 
     def handle_starttag(self, tag: str, attrs: list) -> None:
         if tag == "main":
             self._main += 1
+        if tag == "article":
+            if not self._article:
+                self.articles.append([])
+            self._article += 1
         if tag in self.SKIP:
             self._skip += 1
         elif re.fullmatch(r"h[1-6]", tag):
@@ -106,6 +116,8 @@ class _HTMLToMarkdown(HTMLParser):
             self._emit("\n\n")
         if tag == "main":
             self._main = max(0, self._main - 1)
+        if tag == "article":
+            self._article = max(0, self._article - 1)
 
     def handle_data(self, data: str) -> None:
         if not self._skip:
@@ -113,7 +125,16 @@ class _HTMLToMarkdown(HTMLParser):
 
     def text(self) -> str:
         main = "".join(self.main_parts)
-        return main if main.strip() else "".join(self.parts)
+        if main.strip():
+            return main
+        article = max(("".join(a) for a in self.articles), key=len, default="")
+        if len(article.strip()) >= ARTICLE_MIN_CHARS:
+            return article
+        return "".join(self.parts)
+
+
+# Un <article> más corto no se toma por el contenido de la página (puede ser un resumen).
+ARTICLE_MIN_CHARS = 1500
 
 
 # Líneas que quedan vacías al quitar menús: viñetas o encabezados sin texto.

@@ -59,6 +59,22 @@ def test_html_to_markdown_prefers_main() -> None:
     assert not [line for line in text.splitlines() if line.strip() in {"-", "#####"}]
 
 
+def test_html_to_markdown_prefers_longest_article_without_main() -> None:
+    body = "La burbuja se formó por el crédito barato. " * 50
+    text = html_to_markdown(
+        "<body><div><ul><li>Browse by Date</li></ul></div>"
+        f"<article class='post'><h1>Burbujas</h1><p>{body}</p></article>"
+        "<article class='card'><p>Artículo relacionado</p></article></body>"
+    )
+    assert "# Burbujas" in text and "crédito barato" in text
+    assert "Browse by Date" not in text and "relacionado" not in text
+
+
+def test_html_to_markdown_ignores_short_article() -> None:
+    text = html_to_markdown("<body><p>Texto de la página.</p><article>Resumen</article></body>")
+    assert "Texto de la página." in text
+
+
 def test_text_adapter_latin1(tmp_path: Path, catalog: Catalog) -> None:
     (tmp_path / "a.txt").write_bytes("Política económica\r\n\r\n\r\n\r\nfin".encode("latin-1"))
     source = SourceRecord(
